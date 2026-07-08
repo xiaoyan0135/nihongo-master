@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="app_title">Beranda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="app-header">
+      <a href="index.html" class="back-btn" data-i18n="back">← Kembali</a>
+      <h1 class="app-title">BERANDA</h1>
+      <div class="header-icon">🎌</div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <h2 data-i18n="hero_title">日本語を学ぼう！</h2>
+      <p data-i18n="hero_subtitle">
+        Belajar Bahasa Jepang dari Nol hingga Mahir
+      </p>
+      <div class="jp-text" data-i18n="hero_jp_text">がんばってください！</div>
+    </div>
+
+    <!-- MENU UTAMA -->
+    <section class="menu-grid">
+      <!-- HURUF -->
+      <div class="menu-item special" data-href="huruf.html">
+        <div class="icon">文字</div>
+        <a href="huruf.html" data-i18n="menu_huruf">HURUF</a>
+        <div class="badge" data-i18n="menu_huruf_badge">Dasar</div>
+      </div>
+
+      <!-- ANGKA & HITUNGAN -->
+      <div class="menu-item" data-href="hitungan.html">
+        <div class="icon">🔢</div>
+        <a href="hitungan.html" data-i18n="menu_angka">ANGKA & HITUNGAN</a>
+        <div class="badge" data-i18n="menu_angka_badge">数</div>
+      </div>
+
+      <!-- JLPT N5 -->
+      <div class="menu-item n5" data-href="n5.html">
+        <div class="icon">N5</div>
+        <a href="n5.html" data-i18n="jlpt_n5">JLPT</a>
+        <div class="badge" data-i18n="menu_n5_badge">Pemula</div>
+      </div>
+
+      <!-- JLPT N4 -->
+      <div class="menu-item n4" data-href="n4.html">
+        <div class="icon">N4</div>
+        <a href="n4.html" data-i18n="jlpt_n4">JLPT </a>
+        <div class="badge" data-i18n="menu_n4_badge">Dasar</div>
+      </div>
+
+      <!-- JLPT N3 -->
+      <div class="menu-item n3" data-href="n3.html">
+        <div class="icon">N3</div>
+        <a href="n3.html" data-i18n="jlpt_n3">JLPT</a>
+        <div class="badge" data-i18n="menu_n3_badge">Menengah</div>
+      </div>
+
+      <!-- JLPT N2 -->
+      <div class="menu-item" data-href="n2.html">
+        <div class="icon">N2</div>
+        <a href="n2.html" data-i18n="jlpt_n2">JLPT</a>
+        <div class="badge" data-i18n="menu_n2_badge">Mahir</div>
+      </div>
+
+      <!-- JLPT N1 -->
+      <div class="menu-item" data-href="n1.html">
+        <div class="icon">N1</div>
+        <a href="n1.html" data-i18n="jlpt_n1">JLPT</a>
+        <div class="badge" data-i18n="menu_n1_badge">Lanjut</div>
+      </div>
+
+      <!-- KANJI / RADIKAL -->
+      <div class="menu-item" data-href="kanji.html">
+        <div class="icon">試験問題</div>
+        <a href="soal.html" data-i18n="kanji">LATIHAN SOAL UJIAN</a>
+        <div class="badge" data-i18n="menu_kanji_badge">Komponen</div>
+      </div>
+    </section>
+
+    <!-- TIPS HARIAN -->
+    <div class="daily-tip-container">
+      <p class="daily-tip-text">
+        <span data-i18n="daily_tip_prefix">💡</span>
+        <span id="daily-tip" data-i18n="daily_tip_default"
+          >Tips hari ini: Hafalkan 5 kata baru setiap hari!</span
+        >
+      </p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p data-i18n="footer_copyright">
+        © 2026 Nihongo Master | 日本語を楽しく学ぼう
+      </p>
+    </footer>
+    <!-- Di bagian footer, ubah script src home.js -->
+    <script src="setting.js"></script>
+    <script type="module" src="home.js"></script>
+    <script type="module" src="translations.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upgrade Premium - Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="upgrade.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="back">← Kembali</a>
+      <h1>UPGRADE</h1>
+      <div>🚀</div>
+    </header>
+
+    <main>
+      <div class="upgrade-container">
+        <div class="premium-badge">✨</div>
+        <h2 class="upgrade-title">MyJLPT Premium</h2>
+        <p class="upgrade-subtitle">Akses semua materi tanpa batas!</p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <span>✅</span><span>Semua level N5-N1</span>
+          </div>
+          <div class="feature-item">
+            <span>📚</span><span>5000+ Kosakata</span>
+          </div>
+          <div class="feature-item">
+            <span>🈶</span><span>2000+ Kanji</span>
+          </div>
+          <div class="feature-item">
+            <span>🎯</span><span>Simulasi JLPT</span>
+          </div>
+          <div class="feature-item">
+            <span>🎧</span><span>Listening Premium</span>
+          </div>
+          <div class="feature-item">
+            <span>🚫</span><span>Tanpa Iklan</span>
+          </div>
+          <div class="feature-item">
+            <span>💾</span><span>Cloud Save Progress</span>
+          </div>
+        </div>
+
+        <div class="price-box">
+          <div class="price">
+            ¥10.000 <span class="price-period">/ bulan</span>
+          </div>
+          <p class="price-note">💰 Batal kapan saja • Akses semua fitur</p>
+        </div>
+
+        <div class="payment-methods">
+          <span class="payment-icon">💳 Stripe</span>
+          <span class="payment-icon">🅿️ PayPal</span>
+          <span class="payment-icon">📱 Google Play</span>
+        </div>
+
+        <div id="premiumStatusMessage"></div>
+
+        <button class="upgrade-btn" id="upgradeBtn">
+          <span class="btn-text">✨ Upgrade Sekarang ✨</span>
+          <span class="btn-loading" style="display: none">⏳ Memproses...</span>
+        </button>
+
+        <button
+          class="upgrade-btn"
+          id="manageBtn"
+          style="
+            display: none;
+            background: linear-gradient(135deg, #4cc9f0, #7209b7);
+          "
+        >
+          <span class="btn-text">⚙️ Kelola Langganan</span>
+          <span class="btn-loading" style="display: none">⏳ Memproses...</span>
+        </button>
+
+        <a
+          href="riwayat.html"
+          id="historyLink"
+          style="
+            display: none;
+            color: var(--accent3);
+            font-size: 0.85rem;
+            text-decoration: none;
+          "
+        >
+          📄 Lihat Riwayat Pembayaran
+        </a>
+
+        <div class="secure-note">🔒 Premium disimpan di cloud • Data aman</div>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2026 Nihongo Master | 日本語を楽しく学ぼう</p>
+    </footer>
+
+    <div id="toast"></div>
+
+    <script type="module" src="upgrade.js"></script>
+  </body>
+</html>

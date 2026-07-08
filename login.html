@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      if (
+        localStorage.getItem("lang_setup_done") !== "true" &&
+        !location.pathname.endsWith("language-select.html")
+      ) {
+        location.replace("language-select.html");
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1>NIHONGO MASTER</h1>
+        <p class="subtitle" id="subtitle">
+          Belajar Bahasa Jepang jadi lebih mudah
+        </p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label id="emailLabel">📧 Email</label>
+            <input
+              type="email"
+              id="email"
+              required
+              placeholder="contoh@email.com"
+            />
+          </div>
+
+          <div class="input-group">
+            <label id="passwordLabel">🔒 Password</label>
+            <input
+              type="password"
+              id="password"
+              required
+              placeholder="Minimal 6 karakter"
+            />
+          </div>
+
+          <button type="submit" class="auth-btn" id="submitBtn">Login</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>
+            <span id="noAccountText">Belum punya akun?</span>
+            <a href="register.html" id="registerLink">Daftar Sekarang</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script type="module" src="login.js"></script>
+    <script type="module" src="translations.js"></script>
+  </body>
+</html>

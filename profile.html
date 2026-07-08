@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil | Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-decoration left">🎌</div>
+      <h1>NIHONGO MASTER</h1>
+      <div class="header-decoration right">🇯🇵</div>
+    </header>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <div class="avatar-container">
+          <div class="avatar" id="avatar">👤</div>
+          <button id="changePhotoBtn" class="avatar-btn">📷 Ganti</button>
+        </div>
+        <h2 id="userName">Memuat...</h2>
+        <p id="userEmail">memuat@email.com</p>
+      </div>
+
+      <div class="premium-status-card" id="premiumCard">
+        <div class="premium-badge" id="premiumBadge">⭐ Member</div>
+        <div class="premium-expiry">
+          Status: <span id="premiumStatus">Memuat...</span>
+        </div>
+        <div class="premium-expiry" id="expiryContainer" style="display: none">
+          Berakhir: <span id="expiryDate"></span>
+        </div>
+        <div class="days-left" id="daysLeft"></div>
+        <button id="renewBtn" class="renew-btn">🔄 Perpanjang Premium</button>
+      </div>
+
+      <div class="stats-section">
+        <h3>📊 Statistik Belajar</h3>
+        <div class="stat-item">
+          <span>📚 Kosakata:</span>
+          <span id="totalVocab">0</span>
+        </div>
+        <div class="stat-item">
+          <span>📖 Kanji:</span>
+          <span id="totalKanji">0</span>
+        </div>
+        <div class="stat-item">
+          <span>🎯 Quiz:</span>
+          <span id="quizCompleted">0</span>
+        </div>
+        <div class="stat-item">
+          <span>🔥 Hari Berturut:</span>
+          <span id="streak">0 hari</span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h3>📈 Progress JLPT</h3>
+        <div class="progress-item">
+          <div class="progress-label">N5</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="n5Progress" style="width: 0%">
+              0%
+            </div>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label">N4</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="n4Progress" style="width: 0%">
+              0%
+            </div>
+          </div>
+        </div>
+        <div class="progress-item" id="n3Item">
+          <div class="progress-label">
+            N3 <span class="premium-lock-label">🔒</span>
+          </div>
+          <div class="progress-bar premium-locked-bar">
+            <div class="progress-fill" id="n3Progress" style="width: 0%">
+              0%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="backup-section">
+        <h3>💾 Backup & Restore</h3>
+        <button id="exportBtn" class="backup-btn">📤 Export Progress</button>
+        <input
+          type="file"
+          id="importFile"
+          accept=".json"
+          style="display: none"
+        />
+        <button id="importBtn" class="backup-btn">📥 Import Progress</button>
+      </div>
+
+      <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+    </div>
+
+    <footer>
+      <p>© 2026 Nihongo Master | 日本語を楽しく学ぼう</p>
+    </footer>
+
+    <script type="module" src="profile.js"></script>
+  </body>
+</html>

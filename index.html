@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nihongo Master | Belajar Bahasa Jepang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-decoration left">🎌</div>
+      <h1 data-protected="true">NIHONGO MASTER</h1>
+      <div class="header-decoration right">🇯🇵</div>
+    </header>
+
+    <!-- WELCOME SECTION -->
+    <div class="welcome-section">
+      <div class="greeting" id="greeting-text">Memuat...</div>
+      <div class="subtitle" data-i18n="subtitle">
+        Belajar Bahasa Jepang jadi lebih mudah dan menyenangkan
+      </div>
+      <div class="jp-quote" data-i18n="jp_quote">「継続は力なり」</div>
+      <div class="jp-quote-meaning" data-i18n="jp_quote_meaning">
+        Ketekunan adalah kekuatan
+      </div>
+    </div>
+
+    <!-- STATISTIK CEPAT -->
+    <div class="quick-stats">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-value" id="stat-vocab">0</div>
+        <div class="stat-label" data-i18n="stat_vocab">Kosakata</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📖</div>
+        <div class="stat-value" id="stat-kanji">0</div>
+        <div class="stat-label" data-i18n="stat_kanji">Kanji</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value" id="stat-quiz">0</div>
+        <div class="stat-label" data-i18n="stat_quiz">Quiz</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value" id="stat-streak">0</div>
+        <div class="stat-label" data-i18n="stat_streak">Hari Berturut</div>
+      </div>
+    </div>
+
+    <!-- MENU UTAMA -->
+    <section class="menu">
+      <div class="card" data-href="home.html">
+        <div class="icon">🏠</div>
+        <a href="home.html" data-i18n="menu_home">Beranda</a>
+        <div class="card-desc" data-i18n="menu_home_desc">Halaman utama</div>
+      </div>
+
+      <div class="card" data-href="mjlpt.html">
+        <div class="icon">🎌</div>
+        <a href="mjlpt.html" data-i18n="menu_mjlpt">MY JLPT</a>
+        <div class="card-desc" data-i18n="menu_mjlpt_desc">Persiapan ujian</div>
+      </div>
+
+      <div class="card" data-href="quiz.html">
+        <div class="icon">🎴</div>
+        <a href="quiz.html" data-i18n="menu_quiz">Kuis</a>
+        <div class="card-desc" data-i18n="menu_quiz_desc">Uji kemampuanmu</div>
+      </div>
+
+      <div class="card" data-href="listening.html">
+        <div class="icon">🎧</div>
+        <a href="listening.html" data-i18n="menu_listening">Mendengar</a>
+        <div class="card-desc" data-i18n="menu_listening_desc">
+          Latihan listening
+        </div>
+      </div>
+
+      <div class="card" data-href="upgrade.html">
+        <div class="icon">🚀</div>
+        <a href="upgrade.html" data-i18n="menu_upgrade">Upgrade</a>
+        <div class="card-desc" data-i18n="menu_upgrade_desc">
+          Akses semua materi premium
+        </div>
+      </div>
+
+      <div class="card" data-href="setting.html">
+        <div class="icon">⚙️</div>
+        <a href="setting.html" data-i18n="menu_setting">Pengaturan</a>
+        <div class="card-desc" data-i18n="menu_settings_desc">
+          Atur aplikasi
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE HARIAN -->
+    <div class="quote-container">
+      <div class="quote-icon">💡</div>
+      <div class="quote-text" id="daily-quote">
+        "Belajar bahasa Jepang adalah perjalanan, bukan tujuan."
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p data-i18n="footer_text">
+        © 2026 Nihongo Master | 日本語を楽しく学ぼう
+      </p>
+      <p class="version" data-i18n="version">Versi 1.0.0</p>
+    </footer>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

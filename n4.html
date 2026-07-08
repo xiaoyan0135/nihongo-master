@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JLPT N4 - Persiapan Lengkap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="n4.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="home.html" class="back-btn">← Kembali</a>
+      <h1 class="app-title">JLPT N4</h1>
+      <div class="header-icon">🎌</div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="vocab" data-i18n="tab_kosakata">
+        📖 Kosakata
+      </button>
+      <button class="tab-btn" data-tab="kanji" data-i18n="tab_kanji">
+        漢 Kanji
+      </button>
+      <button class="tab-btn" data-tab="bunpou" data-i18n="tab_bunpou">
+        📝 Bunpou
+      </button>
+      <button class="tab-btn" data-tab="dokkai" data-i18n="tab_dokkai">
+        📖 Dokkai
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- KOSAKATA N4 -->
+      <section id="tab-vocab" class="tab-section active">
+        <div class="section-header">
+          <h2 data-i18n="tab_kosakata">📖 Kosakata N4</h2>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="vocab-search"
+            data-i18n="placeholder_cari_kosakata"
+            placeholder="Cari kosakata..."
+          />
+        </div>
+        <div class="level-tabs mini">
+          <button class="level-btn active" data-level="all">Semua</button>
+          <button class="level-btn" data-level="verb">Kata Kerja</button>
+          <button class="level-btn" data-level="adj-i">Kata Sifat I</button>
+          <button class="level-btn" data-level="adj-na">Kata Sifat Na</button>
+          <button class="level-btn" data-level="noun">Kata Benda</button>
+        </div>
+        <div class="card-list" id="vocab-list"></div>
+      </section>
+
+      <!-- KANJI N4 -->
+      <section id="tab-kanji" class="tab-section">
+        <div class="section-header">
+          <h2 data-i18n="tab_kanji">漢 Kanji N4</h2>
+          <span class="item-count" id="kanji-count"></span>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="kanji-search"
+            data-i18n="placeholder_cari_kanji"
+            placeholder="Cari kanji..."
+          />
+        </div>
+        <div class="card-list" id="kanji-list"></div>
+      </section>
+
+      <!-- BUNPOU N4 -->
+      <section id="tab-bunpou" class="tab-section">
+        <div class="section-header">
+          <h2 data-i18n="tab_bunpou">📝 Bunpou N4</h2>
+          <span class="item-count" id="bunpou-count"></span>
+        </div>
+        <div class="card-list" id="bunpou-list"></div>
+      </section>
+
+      <!-- DOKKAI (MEMBACA) N4 - 20 SOAL -->
+      <section id="tab-dokkai" class="tab-section">
+        <div class="section-header">
+          <h2>📖 Latihan Membaca (読解) N4</h2>
+          <button class="btn-check" onclick="checkDokkaiAnswers()">
+            ✅ Periksa Jawaban Membaca
+          </button>
+        </div>
+        <div id="dokkai-container"></div>
+        <div class="listening-note">
+          <strong>💡 Tips:</strong> Baca teks dengan saksama, pahami informasi
+          utama, lalu jawab pertanyaan.
+        </div>
+      </section>
+    </main>
+    <script src="n4.js"></script>
+  </body>
+</html>

@@ -1,0 +1,462 @@
+/* ══ RESET & VARS ══ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0d14;
+  --surface: #161622;
+  --card: #1e1e2e;
+  --border: #2a2a3e;
+  --accent: #f72585;
+  --accent2: #7209b7;
+  --accent3: #4cc9f0;
+  --green: #06d6a0;
+  --red: #ef233c;
+  --yellow: #ffd166;
+  --text: #f0eeff;
+  --muted: #8888aa;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% 0%,
+      rgba(114, 9, 183, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 100%,
+      rgba(247, 37, 133, 0.12) 0%,
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+/* ══ HEADER ══ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  background: rgba(13, 13, 20, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.back-btn {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--accent3);
+  border-color: var(--accent3);
+}
+
+.header-icon {
+  font-size: 1.3rem;
+}
+
+/* ══ TAB NAV ══ */
+.tab-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  border-color: var(--accent3);
+  color: var(--accent3);
+  background: rgba(76, 201, 240, 0.08);
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+/* ══ MAIN ══ */
+.main-content {
+  padding: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.tab-section {
+  display: none;
+  animation: fadeUp 0.3s ease;
+}
+.tab-section.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ══ SECTION HEADER ══ */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.item-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.2rem 0.7rem;
+}
+
+/* ══ SEARCH ══ */
+.search-box {
+  margin-bottom: 1rem;
+}
+.search-box input {
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box input:focus {
+  border-color: var(--accent3);
+}
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+/* ══ LEVEL TABS MINI ══ */
+.level-tabs.mini {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.level-btn {
+  padding: 0.3rem 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.level-btn.active,
+.level-btn:hover {
+  border-color: var(--accent3);
+  color: var(--accent3);
+  background: rgba(76, 201, 240, 0.08);
+}
+
+/* ══ CARD LIST ══ */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+
+/* ══ VOCAB CARD ══ */
+.vocab-card,
+.kanji-card,
+.bunpou-card,
+.grammar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.2s,
+    transform 0.18s;
+}
+.vocab-card:hover,
+.kanji-card:hover,
+.bunpou-card:hover,
+.grammar-card:hover {
+  border-color: var(--accent3);
+  transform: translateY(-1px);
+}
+.vocab-card:active,
+.kanji-card:active,
+.bunpou-card:active,
+.grammar-card:active {
+  transform: scale(0.98);
+}
+.vocab-card.learned,
+.kanji-card.learned,
+.bunpou-card.learned,
+.grammar-card.learned {
+  border-color: var(--green);
+}
+
+.vocab-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.vocab-reading {
+  font-size: 0.8rem;
+  color: var(--accent3);
+}
+.vocab-meaning {
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-top: 0.3rem;
+}
+.vocab-example {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+.kanji-char {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.8rem;
+  color: var(--text);
+}
+.kanji-reading {
+  font-size: 0.7rem;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+}
+.kanji-reading span {
+  background: rgba(76, 201, 240, 0.1);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  color: var(--accent3);
+}
+.kanji-meaning {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.kanji-examples {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.bunpou-pattern,
+.grammar-pattern {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.bunpou-desc,
+.grammar-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.btn-learn {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-learn:hover {
+  background: var(--green);
+  color: #0d0d14;
+}
+
+.vocab-card.learned .btn-learn,
+.kanji-card.learned .btn-learn,
+.bunpou-card.learned .btn-learn,
+.grammar-card.learned .btn-learn {
+  background: var(--green);
+  color: #0d0d14;
+}
+
+/* ══ READING ══ */
+.reading-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.reading-text {
+  background: var(--surface);
+  padding: 0.8rem;
+  border-radius: 10px;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.reading-question {
+  margin: 0.7rem 0;
+}
+.reading-question p {
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+.reading-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-left: 1rem;
+}
+.reading-options label {
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  color: var(--text);
+}
+.reading-options input {
+  accent-color: var(--accent3);
+}
+
+.btn-check {
+  width: 100%;
+  padding: 0.8rem;
+  min-height: 48px;
+  background: var(--green);
+  border: none;
+  border-radius: 12px;
+  color: #0d0d14;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-check:hover {
+  opacity: 0.85;
+}
+
+/* ══ FOOTER ══ */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 480px) {
+  .tab-btn {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .vocab-card,
+  .kanji-card,
+  .bunpou-card,
+  .grammar-card {
+    padding: 0.9rem;
+  }
+  .card-list {
+    max-height: none;
+  }
+  .reading-options {
+    margin-left: 0.5rem;
+  }
+  .reading-options label {
+    font-size: 0.82rem;
+  }
+}

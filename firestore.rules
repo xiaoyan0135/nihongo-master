@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Field yang HANYA boleh diubah oleh backend (Cloud Functions, via Admin SDK,
+    // yang otomatis bypass rules ini). Client tidak boleh menyentuhnya sama sekali,
+    // baik saat create maupun update.
+    function lockedPremiumFields() {
+      return ['isPremium', 'premiumExpiry', 'stripeCustomerId', 'stripeSubscriptionId'];
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Dokumen user baru boleh dibuat pemiliknya sendiri, tapi tidak boleh
+      // langsung menyertakan field premium (mis. { isPremium: true } saat signup).
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(lockedPremiumFields());
+
+      // Update boleh untuk field lain (nama, preferensi, progress belajar, dst),
+      // tapi field premium tidak boleh berubah nilainya lewat write dari client.
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(lockedPremiumFields());
+
+      allow delete: if false;
+
+      // Riwayat pembayaran: hanya ditulis oleh Cloud Functions (Admin SDK)
+      // lewat webhook Stripe, tidak pernah dari client. User cuma boleh baca
+      // riwayat miliknya sendiri.
+      match /payments/{paymentId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,640 @@
+/* ========================================
+   ANGKA.CSS - Belajar Angka & Hitungan Jepang
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0d14;
+  --surface: #161622;
+  --card: #1e1e2e;
+  --border: #2a2a3e;
+  --accent: #f72585;
+  --accent2: #7209b7;
+  --accent3: #4cc9f0;
+  --green: #06d6a0;
+  --red: #ef233c;
+  --yellow: #ffd166;
+  --text: #f0eeff;
+  --muted: #8888aa;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% 0%,
+      rgba(114, 9, 183, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 100%,
+      rgba(247, 37, 133, 0.12) 0%,
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+/* HEADER */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  background: rgba(13, 13, 20, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.back-btn {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.back-btn:hover {
+  color: var(--accent3);
+  border-color: var(--accent3);
+}
+
+.header-icon {
+  font-size: 1.3rem;
+}
+
+/* TAB NAVIGATION */
+.tab-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+  white-space: nowrap;
+}
+.tab-btn.active,
+.tab-btn:hover {
+  border-color: var(--accent3);
+  color: var(--accent3);
+  background: rgba(76, 201, 240, 0.08);
+}
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  padding: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeUp 0.3s ease;
+}
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SECTION HEADER */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.section-header h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.item-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.2rem 0.7rem;
+}
+
+/* SEARCH BOX */
+.search-box {
+  margin-bottom: 1rem;
+}
+.search-box input {
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box input:focus {
+  border-color: var(--accent3);
+}
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+/* NUMBER GRID */
+.number-grid,
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.number-card,
+.time-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.number-card:hover,
+.time-card:hover {
+  border-color: var(--accent3);
+  transform: translateY(-2px);
+}
+.number-card:active,
+.time-card:active {
+  transform: scale(0.96);
+}
+.number-card.learned,
+.time-card.learned {
+  border-color: var(--green);
+  background: rgba(6, 214, 160, 0.05);
+}
+.number-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+.number-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.1rem;
+  margin: 0.3rem 0;
+}
+.number-reading {
+  font-size: 0.7rem;
+  color: var(--accent3);
+}
+.btn-learn {
+  margin-top: 0.3rem;
+  font-size: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+}
+
+/* COUNTER LIST */
+.counter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.counter-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.counter-card:hover {
+  border-color: var(--accent3);
+  transform: translateX(5px);
+}
+.counter-card:active {
+  transform: scale(0.98);
+}
+.counter-card.learned {
+  border-color: var(--green);
+}
+.counter-name {
+  font-weight: 700;
+  color: var(--yellow);
+  margin-bottom: 0.2rem;
+}
+.counter-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+.counter-desc {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.counter-example {
+  font-size: 0.7rem;
+  color: var(--accent3);
+  margin-top: 0.2rem;
+}
+
+/* TIPS CARD */
+.tips-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-left: 3px solid var(--accent3);
+}
+.tips-card h3 {
+  font-size: 0.85rem;
+  color: var(--accent3);
+  margin-bottom: 0.5rem;
+}
+.tips-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+/* QUIZ */
+.quiz-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.quiz-type-btn {
+  padding: 0.4rem 1rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quiz-type-btn.active {
+  border-color: var(--accent3);
+  color: var(--accent3);
+  background: rgba(76, 201, 240, 0.1);
+}
+.quiz-setup {
+  margin-bottom: 1rem;
+}
+.quiz-info {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-around;
+}
+.quiz-info p {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.start-btn,
+.next-btn,
+.restart-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.start-btn:hover,
+.next-btn:hover,
+.restart-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.quiz-counter,
+.quiz-score {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.quiz-score {
+  color: var(--yellow);
+}
+.progress-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  width: 0%;
+  transition: width 0.3s;
+}
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.timer-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--green);
+  transition: width 1s linear;
+}
+.timer-bar.warning {
+  background: var(--yellow);
+}
+.timer-bar.danger {
+  background: var(--red);
+}
+.timer-num {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 0.9rem;
+  min-width: 35px;
+  color: var(--green);
+}
+.question-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+}
+.question-number {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 2rem;
+  color: var(--yellow);
+  margin-bottom: 0.5rem;
+}
+.question-text {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.choice-btn {
+  padding: 0.85rem 0.7rem;
+  min-height: 52px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+.choice-btn:hover {
+  border-color: var(--accent2);
+}
+.choice-btn.correct {
+  border-color: var(--green);
+  background: rgba(6, 214, 160, 0.1);
+  color: var(--green);
+}
+.choice-btn.wrong {
+  border-color: var(--red);
+  background: rgba(239, 35, 60, 0.1);
+  color: var(--red);
+}
+.feedback-box {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0.8rem;
+  margin-top: 0.8rem;
+  display: none;
+  text-align: center;
+}
+.feedback-box.show {
+  display: block;
+  animation: slideUp 0.2s;
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.quiz-result {
+  text-align: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.result-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.result-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.result-stats span {
+  background: var(--surface);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+/* PROGRESS */
+.progress-grid {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+.progress-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.progress-icon {
+  font-size: 1.8rem;
+}
+.progress-info {
+  flex: 1;
+}
+.progress-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: block;
+}
+.progress-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent3);
+}
+.prog-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+.prog-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  width: 0%;
+}
+.achievement-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.achievement-card h3 {
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent3);
+}
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .number-grid,
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .choices-grid {
+    grid-template-columns: 1fr;
+  }
+  .quiz-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .quiz-selector {
+    justify-content: center;
+  }
+  .tab-btn {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .counter-card:hover {
+    transform: none;
+  }
+}

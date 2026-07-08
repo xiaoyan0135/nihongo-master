@@ -1,0 +1,445 @@
+<!-- ============================================ -->
+<!-- FILE: listening.html                         -->
+<!-- ============================================ -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#0d0d14" />
+    <title>聴解 Listening — Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="listening.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="app-header">
+      <a href="index.html" class="back-btn">← Kembali</a>
+      <span class="app-title">LISTENING</span>
+      <span class="header-icon">🎧</span>
+    </header>
+
+    <!-- SCREEN: HOME -->
+    <div id="screen-home" class="screen active">
+      <div class="screen-inner">
+        <p class="screen-label">Modul Belajar</p>
+        <h1 class="screen-heading">Listening</h1>
+
+        <!-- Progress Summary -->
+        <div class="progress-summary">
+          <div class="ps-item">
+            <span class="ps-num" id="ps-total">0</span>
+            <span class="ps-label">Total Soal</span>
+          </div>
+          <div class="ps-item">
+            <span class="ps-num" id="ps-correct" style="color: var(--green)"
+              >0</span
+            >
+            <span class="ps-label">Benar</span>
+          </div>
+          <div class="ps-item">
+            <span class="ps-num" id="ps-streak" style="color: var(--yellow)"
+              >0</span
+            >
+            <span class="ps-label">Streak 🔥</span>
+          </div>
+          <div class="ps-item">
+            <span class="ps-num" id="ps-pts" style="color: var(--accent)"
+              >0</span
+            >
+            <span class="ps-label">Poin</span>
+          </div>
+        </div>
+
+        <!-- Menu: Mode Belajar -->
+        <div class="menu-section-label">Mode Belajar</div>
+        <div class="menu-grid">
+          <button class="menu-card highlight" onclick="goToVocab()">
+            <span class="menu-icon">📖</span>
+            <span class="menu-info">
+              <span class="menu-name">Kosakata (Vocab)</span>
+              <span class="menu-sub"
+                >Audio bisa diputar berkali-kali • Ada transkrip &
+                terjemahan</span
+              >
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-card" onclick="goToConv()">
+            <span class="menu-icon">💬</span>
+            <span class="menu-info">
+              <span class="menu-name">Percakapan Sehari-hari</span>
+              <span class="menu-sub">Dialog interaktif per baris</span>
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+        </div>
+
+        <!-- Menu: Quiz -->
+        <div class="menu-section-label">Ujian</div>
+        <div class="menu-grid">
+          <button class="menu-card" onclick="startQuiz()">
+            <span class="menu-icon">🏆</span>
+            <span class="menu-info">
+              <span class="menu-name">Ujian (JLPT-style)</span>
+              <span class="menu-sub">Audio hanya 1× • Tanpa bantuan</span>
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+        </div>
+
+        <!-- Menu: JLPT -->
+        <div class="menu-section-label">JLPT</div>
+        <div class="menu-grid">
+          <button class="menu-card" onclick="goToJLPT('N5')">
+            <span class="lvl-badge n5">N5</span>
+            <span class="menu-info">
+              <span class="menu-name">JLPT N5 Listening</span>
+              <span class="menu-sub"
+                >Pemula • Kosakata dasar & kalimat pendek</span
+              >
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-card" onclick="goToJLPT('N4')">
+            <span class="lvl-badge n4">N4</span>
+            <span class="menu-info">
+              <span class="menu-name">JLPT N4 Listening</span>
+              <span class="menu-sub">Dasar • Percakapan sederhana</span>
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-card" onclick="goToJLPT('N3')">
+            <span class="lvl-badge n3">N3</span>
+            <span class="menu-info">
+              <span class="menu-name">JLPT N3 Listening</span>
+              <span class="menu-sub">Menengah • Situasi sehari-hari</span>
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-card" onclick="goToJLPT('N2')">
+            <span class="lvl-badge n2">N2</span>
+            <span class="menu-info">
+              <span class="menu-name">JLPT N2 Listening</span>
+              <span class="menu-sub">Atas • Percakapan kompleks</span>
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-card" onclick="goToJLPT('N1')">
+            <span class="lvl-badge n1">N1</span>
+            <span class="menu-info">
+              <span class="menu-name">JLPT N1 Listening</span>
+              <span class="menu-sub">Mahir • Setara penutur asli</span>
+            </span>
+            <span class="menu-arrow">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: VOCAB -->
+    <div id="screen-vocab" class="screen">
+      <div class="screen-inner">
+        <div class="sub-header">
+          <button class="sub-back-btn" onclick="showScreen('home')">
+            ← Kembali
+          </button>
+          <span class="sub-title">📖 Kosakata</span>
+        </div>
+        <!-- Level selector untuk Vocab -->
+        <p class="screen-label">Pilih Level</p>
+        <div class="level-selector" id="vocab-level-selector">
+          <button
+            class="lvl-tab active"
+            data-level="N5"
+            onclick="selectVocabLevel('N5', this)"
+          >
+            N5
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N4"
+            onclick="selectVocabLevel('N4', this)"
+          >
+            N4
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N3"
+            onclick="selectVocabLevel('N3', this)"
+          >
+            N3
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N2"
+            onclick="selectVocabLevel('N2', this)"
+          >
+            N2
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N1"
+            onclick="selectVocabLevel('N1', this)"
+          >
+            N1
+          </button>
+        </div>
+        <p class="screen-label">Pilih Kategori</p>
+        <div class="category-tabs" id="vocab-tabs"></div>
+        <div class="cat-description" id="vocab-cat-desc">
+          Kosakata dasar untuk percakapan sehari-hari
+        </div>
+        <div class="vocab-list" id="vocab-list"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN: CONVERSATION -->
+    <div id="screen-conv" class="screen">
+      <div class="screen-inner">
+        <div class="sub-header">
+          <button class="sub-back-btn" onclick="showScreen('home')">
+            ← Kembali
+          </button>
+          <span class="sub-title">💬 Percakapan</span>
+        </div>
+        <!-- Level selector untuk Conversation -->
+        <p class="screen-label">Pilih Level</p>
+        <div class="level-selector" id="conv-level-selector">
+          <button
+            class="lvl-tab active"
+            data-level="N5"
+            onclick="selectConvLevel('N5', this)"
+          >
+            N5
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N4"
+            onclick="selectConvLevel('N4', this)"
+          >
+            N4
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N3"
+            onclick="selectConvLevel('N3', this)"
+          >
+            N3
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N2"
+            onclick="selectConvLevel('N2', this)"
+          >
+            N2
+          </button>
+          <button
+            class="lvl-tab"
+            data-level="N1"
+            onclick="selectConvLevel('N1', this)"
+          >
+            N1
+          </button>
+        </div>
+        <p class="screen-label">Pilih Kategori</p>
+        <div class="category-row" id="conv-cat-selector"></div>
+        <p class="screen-label">Pilih Topik</p>
+        <div class="category-row" id="conv-tabs"></div>
+        <div class="conv-player" id="conv-player"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN: QUIZ SETUP -->
+    <div id="screen-quiz-setup" class="screen">
+      <div class="screen-inner">
+        <div class="sub-header">
+          <button class="sub-back-btn" onclick="showScreen('home')">
+            ← Kembali
+          </button>
+          <span class="sub-title" id="setup-title">🏆 Ujian</span>
+        </div>
+        <p class="screen-label">Pilih Level</p>
+        <div class="level-row" id="level-row"></div>
+        <p class="screen-label">Pilih Kategori</p>
+        <div class="category-row" id="setup-cats"></div>
+        <div class="quiz-info-box" id="quiz-info-box">
+          <div class="qi-row">
+            <span>Mode</span><strong id="qi-mode">—</strong>
+          </div>
+          <div class="qi-row">
+            <span>Audio</span><strong id="qi-audio">—</strong>
+          </div>
+          <div class="qi-row">
+            <span>Bantuan</span><strong id="qi-help">—</strong>
+          </div>
+          <div class="qi-row">
+            <span>Jumlah Soal</span><strong id="qi-count">5 soal</strong>
+          </div>
+        </div>
+        <button class="start-btn" onclick="beginQuiz()">
+          ▶ Mulai Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN: QUIZ SOAL -->
+    <div id="screen-quiz" class="screen">
+      <div class="screen-inner">
+        <div class="quiz-meta">
+          <span class="quiz-cat-badge" id="q-cat-badge">—</span>
+          <span class="quiz-lvl-badge" id="q-lvl-badge">—</span>
+          <span class="quiz-counter" id="q-counter">1/5</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="q-progress"></div>
+        </div>
+        <div class="timer-row" id="timer-row" style="display: none">
+          <div class="timer-bar-wrap">
+            <div class="timer-bar" id="timer-bar"></div>
+          </div>
+          <span class="timer-num" id="timer-num">30</span>
+        </div>
+
+        <!-- Audio Card -->
+        <div class="audio-card">
+          <div class="audio-wave" id="q-wave">
+            <span></span><span></span><span></span><span></span><span></span
+            ><span></span><span></span><span></span>
+          </div>
+          <div class="audio-jp" id="q-audio-jp">—</div>
+          <div class="audio-controls">
+            <button
+              class="replay-btn"
+              id="q-replay-btn"
+              onclick="replayAudio()"
+              title="Putar ulang"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+            <button class="play-btn" id="q-play-btn" onclick="playAudio()">
+              <svg id="q-play-icon" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5,3 19,12 5,21" />
+              </svg>
+            </button>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div id="speed-btns" style="display: flex; gap: 4px">
+                <button
+                  class="tab-btn"
+                  onclick="setSpeed(0.75, this)"
+                  style="padding: 3px 8px; font-size: 0.68rem"
+                >
+                  0.75×
+                </button>
+                <button
+                  class="tab-btn active"
+                  onclick="setSpeed(1, this)"
+                  style="padding: 3px 8px; font-size: 0.68rem"
+                >
+                  1×
+                </button>
+                <button
+                  class="tab-btn"
+                  onclick="setSpeed(1.25, this)"
+                  style="padding: 3px 8px; font-size: 0.68rem"
+                >
+                  1.25×
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="audio-hint" id="q-audio-hint">
+            Tekan ▶ untuk mendengarkan
+          </div>
+          <div class="audio-status" id="q-audio-status"></div>
+        </div>
+
+        <div class="question-text" id="q-text">—</div>
+        <div class="choices-grid" id="q-choices"></div>
+
+        <!-- Feedback -->
+        <div class="feedback-box" id="q-feedback">
+          <div class="fb-top">
+            <div class="feedback-icon" id="q-fb-icon">✓</div>
+            <span class="feedback-msg" id="q-fb-msg">Benar!</span>
+          </div>
+          <p class="feedback-detail" id="q-fb-detail"></p>
+          <button class="next-btn" id="q-next-btn" onclick="nextQuestion()">
+            Soal Berikutnya →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: JLPT -->
+    <div id="screen-jlpt" class="screen">
+      <div class="screen-inner">
+        <div class="sub-header">
+          <button class="sub-back-btn" onclick="showScreen('home')">
+            ← Kembali
+          </button>
+          <span class="sub-title" id="jlpt-screen-title">JLPT N5</span>
+        </div>
+        <div class="jlpt-hero-badge" id="jlpt-hero">N5</div>
+        <p class="jlpt-desc" id="jlpt-desc">Latihan soal listening JLPT N5</p>
+        <div class="jlpt-categories" id="jlpt-cats"></div>
+        <div class="jlpt-list" id="jlpt-list"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN: RESULT -->
+    <div id="screen-result" class="screen">
+      <div class="screen-inner">
+        <div class="result-badge" id="result-badge">🎉</div>
+        <h2 class="result-title" id="result-title">Selesai!</h2>
+        <p class="result-sub" id="result-sub">Kamu sudah menyelesaikan ujian</p>
+        <div class="result-stats">
+          <div class="stat-box correct">
+            <div class="stat-num" id="res-correct">0</div>
+            <div class="stat-label">Benar</div>
+          </div>
+          <div class="stat-box wrong">
+            <div class="stat-num" id="res-wrong">0</div>
+            <div class="stat-label">Salah</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="res-pts" style="color: var(--accent)">
+              0
+            </div>
+            <div class="stat-label">Poin</div>
+          </div>
+        </div>
+        <div class="review-section">
+          <div class="review-heading">Ringkasan Jawaban</div>
+          <div id="review-list"></div>
+        </div>
+        <div class="result-actions">
+          <button class="action-btn primary" onclick="restartQuiz()">
+            🔄 Ulangi
+          </button>
+          <button class="action-btn secondary" onclick="showScreen('home')">
+            🏠 Beranda
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="listening.js"></script>
+  </body>
+</html>

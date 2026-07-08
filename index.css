@@ -1,0 +1,439 @@
+/* ════════════════════════════════════════
+   RESET & VARIABEL
+   ════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0d14;
+  --surface: #161622;
+  --card: #1e1e2e;
+  --border: #2a2a3e;
+  --accent: #f72585;
+  --accent2: #7209b7;
+  --accent3: #4cc9f0;
+  --green: #06d6a0;
+  --red: #ef233c;
+  --yellow: #ffd166;
+  --text: #f0eeff;
+  --muted: #8888aa;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% 0%,
+      rgba(114, 9, 183, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 100%,
+      rgba(247, 37, 133, 0.12) 0%,
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+/* ════════════════════════════════════════
+   HEADER
+   ════════════════════════════════════════ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  background: rgba(13, 13, 20, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-decoration {
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+header h1 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ════════════════════════════════════════
+   WELCOME SECTION
+   ════════════════════════════════════════ */
+.welcome-section {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin: 1rem 1.25rem;
+  background: linear-gradient(
+    135deg,
+    rgba(114, 9, 183, 0.15),
+    rgba(247, 37, 133, 0.08)
+  );
+  border-radius: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.greeting {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, var(--accent3), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.jp-quote {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+  color: var(--yellow);
+  margin-bottom: 0.2rem;
+}
+
+.jp-quote-meaning {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ════════════════════════════════════════
+   QUICK STATS
+   ════════════════════════════════════════ */
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  padding: 0 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem 0.4rem;
+  text-align: center;
+  transition: all 0.2s;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card:hover {
+  border-color: var(--accent3);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.stat-value {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1.1rem;
+  color: var(--accent3);
+}
+
+.stat-label {
+  font-size: 0.62rem;
+  color: var(--muted);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+/* ════════════════════════════════════════
+   MENU GRID & CARD
+   ════════════════════════════════════════ */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--card), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.4rem 0.8rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  border-color: var(--accent3);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(76, 201, 240, 0.2);
+}
+
+.card:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+.card .icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s;
+}
+
+.card:hover .icon {
+  transform: scale(1.1);
+}
+
+.card a {
+  display: block;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 0.3rem;
+}
+
+.card-desc {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+/* ════════════════════════════════════════
+   VOCAB SECTION
+   ════════════════════════════════════════ */
+.vocab-section {
+  padding: 1.25rem;
+}
+
+.vocab-section h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.vocab-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.7rem;
+  box-shadow: var(--shadow);
+}
+
+.vocab-card h3 {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.3rem;
+  color: var(--accent3);
+  margin-bottom: 0.25rem;
+}
+
+.vocab-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ════════════════════════════════════════
+   QUOTE CONTAINER
+   ════════════════════════════════════════ */
+.quote-container {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 1.25rem 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border-radius: 16px;
+  border-left: 3px solid var(--accent3);
+}
+
+.quote-icon {
+  font-size: 1.5rem;
+}
+
+.quote-text {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-style: italic;
+  flex: 1;
+}
+
+/* ════════════════════════════════════════
+   BUTTON
+   ════════════════════════════════════════ */
+button {
+  font-family: "Dela Gothic One", sans-serif;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(247, 37, 133, 0.4);
+  transition:
+    opacity 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(247, 37, 133, 0.55);
+}
+
+/* ════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════ */
+footer {
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
+.version {
+  font-size: 0.6rem;
+  margin-top: 0.3rem;
+  opacity: 0.6;
+}
+
+/* ════════════════════════════════════════
+   ANIMASI
+   ════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-section,
+.quick-stats,
+.menu,
+.quote-container {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.quick-stats {
+  animation-delay: 0.1s;
+}
+
+.menu {
+  animation-delay: 0.2s;
+}
+
+.quote-container {
+  animation-delay: 0.3s;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .quick-stats {
+    gap: 0.5rem;
+  }
+  .stat-card {
+    padding: 0.7rem 0.3rem;
+  }
+  .stat-value {
+    font-size: 1rem;
+  }
+  .menu {
+    gap: 0.8rem;
+  }
+  .card {
+    padding: 1.1rem 0.5rem;
+  }
+  .card .icon {
+    font-size: 1.8rem;
+  }
+  .greeting {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .quick-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  .stat-card {
+    padding: 0.8rem 0.5rem;
+    min-height: 70px;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+  }
+  .card a {
+    font-size: 0.8rem;
+  }
+}

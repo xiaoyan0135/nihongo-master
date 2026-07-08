@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Angka & Hitungan Jepang - Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="hitungan.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="home.html" class="back-btn">← Kembali</a>
+      <h1 class="app-title">ANGKA &amp; HITUNGAN</h1>
+      <div class="header-icon">🔢</div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="basic">🔢 Angka Dasar</button>
+      <button class="tab-btn" data-tab="counter">📦 Satuan Hitung</button>
+      <button class="tab-btn" data-tab="time">⏰ Waktu &amp; Tanggal</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- ANGKA DASAR -->
+      <section id="tab-basic" class="tab-panel active">
+        <div class="section-header">
+          <h2>🔢 Angka Dasar</h2>
+          <span class="item-count" id="basic-count">0/48 dipelajari</span>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="basic-search"
+            placeholder="Cari angka... (contoh: 1, 10, 100, ichi)"
+          />
+        </div>
+        <div class="number-grid" id="basic-grid"></div>
+        <div class="tips-card">
+          <h3>💡 Tips Belajar Angka Jepang</h3>
+          <p>• Angka Jepang memiliki dua sistem: Kun (和語) dan On (漢語)</p>
+          <p>
+            • Untuk hitungan benda, gunakan: 一つ(ひとつ), 二つ(ふたつ), dst
+          </p>
+          <p>
+            • Perhatikan perubahan bunyi pada angka tertentu (300 = さんびゃく)
+          </p>
+        </div>
+      </section>
+
+      <!-- SATUAN HITUNG -->
+      <section id="tab-counter" class="tab-panel">
+        <div class="section-header">
+          <h2>📦 Satuan Hitung (助数詞)</h2>
+          <span class="item-count" id="counter-count">0/20 dipelajari</span>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="counter-search"
+            placeholder="Cari satuan hitung..."
+          />
+        </div>
+        <div class="counter-list" id="counter-list"></div>
+        <div class="tips-card">
+          <h3>💡 Tips Belajar Satuan Hitung</h3>
+          <p>
+            • 人(にん) untuk orang, 匹(ひき) untuk hewan kecil, 台(だい) untuk
+            mesin
+          </p>
+          <p>• Perhatikan perubahan bunyi: 1匹 = いっぴき, 3匹 = さんびき</p>
+          <p>• Banyak satuan hitung yang memiliki pengecualian</p>
+        </div>
+      </section>
+
+      <!-- WAKTU & TANGGAL -->
+      <section id="tab-time" class="tab-panel">
+        <div class="section-header">
+          <h2>⏰ Waktu &amp; Tanggal</h2>
+          <span class="item-count" id="time-count">0/37 dipelajari</span>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="time-search"
+            placeholder="Cari waktu/tanggal..."
+          />
+        </div>
+        <div class="time-grid" id="time-grid"></div>
+        <div class="tips-card">
+          <h3>💡 Tips Belajar Waktu &amp; Tanggal</h3>
+          <p>
+            • Jam: 一時(いちじ), 二時(にじ)... 注意: 4時 = よじ, 7時 = しちじ
+          </p>
+          <p>• Menit: 1分 = いっぷん, 3分 = さんぷん, 6分 = ろっぷん</p>
+          <p>• Hari: 1日 = ついたち (khusus), 2日 = ふつか, 3日 = みっか</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Nihongo Master | Belajar Angka &amp; Hitungan Jepang</p>
+    </footer>
+
+    <script src="hitungan.js"></script>
+  </body>
+</html>

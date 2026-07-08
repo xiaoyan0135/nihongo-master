@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JLPT N3 - Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="n3.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="home.html" class="back-btn">← Kembali</a>
+      <h1 class="app-title">JLPT N3</h1>
+      <div class="header-icon">🎌</div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="vocab">📖 Kosakata</button>
+      <button class="tab-btn" data-tab="kanji">漢 Kanji</button>
+      <button class="tab-btn" data-tab="bunpou">📝 Bunpou</button>
+      <button class="tab-btn" data-tab="dokkai">📖 Dokkai</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- KOSAKATA N3 -->
+      <section id="tab-vocab" class="tab-section active">
+        <div class="section-header">
+          <h2>📖 Kosakata JLPT N3</h2>
+        </div>
+        <div class="search-box">
+          <input type="text" id="vocab-search" placeholder="Cari kosakata..." />
+        </div>
+        <div class="level-tabs mini">
+          <button class="level-btn active" data-level="all">Semua</button>
+          <button class="level-btn" data-level="verb">Kata Kerja</button>
+          <button class="level-btn" data-level="adj-i">Kata Sifat い</button>
+          <button class="level-btn" data-level="adj-na">Kata Sifat な</button>
+          <button class="level-btn" data-level="noun">Kata Benda</button>
+        </div>
+        <div id="vocab-list" class="card-list"></div>
+      </section>
+
+      <!-- KANJI N3 -->
+      <section id="tab-kanji" class="tab-section">
+        <div class="section-header">
+          <h2>漢 Kanji N3</h2>
+          <span class="item-count" id="kanji-count">0 kanji</span>
+        </div>
+        <div class="search-box">
+          <input type="text" id="kanji-search" placeholder="Cari kanji..." />
+        </div>
+        <div class="card-list" id="kanji-list"></div>
+      </section>
+
+      <!-- BUNPOU N3 -->
+      <section id="tab-bunpou" class="tab-section">
+        <div class="section-header">
+          <h2>📝 Bunpou N3</h2>
+          <span class="item-count" id="bunpou-count">0 pola</span>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="bunpou-search"
+            placeholder="Cari pola tata bahasa..."
+          />
+        </div>
+        <div class="card-list" id="bunpou-list"></div>
+      </section>
+
+      <!-- DOKKAI N3 -->
+      <section id="tab-dokkai" class="tab-section">
+        <div class="section-header">
+          <h2>📖 Latihan Membaca (読解)</h2>
+        </div>
+        <div id="dokkai-container"></div>
+        <button class="btn-check" id="check-reading">✅ Periksa Jawaban</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Nihongo Master | JLPT N3 Preparation</p>
+    </footer>
+    <script src="n3.js"></script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengaturan - Nihongo Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="setting.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="back">← Kembali</a>
+      <h1>PENGATURAN</h1>
+      <div>⚙️</div>
+    </header>
+
+    <main>
+      <!-- KARTU AKUN & LOGIN/REGISTER -->
+      <div class="card" id="authCard">
+        <h3>🔐 Akun Saya</h3>
+        <div id="authSection">
+          <!-- Akan diisi oleh JS -->
+        </div>
+      </div>
+
+      <!-- KARTU PROFIL (hanya tampil jika sudah login) -->
+      <div class="card" id="profileCard" style="display: none">
+        <h3>👤 Edit Profil</h3>
+
+        <div class="profile">
+          <div class="avatar-wrapper">
+            <img
+              id="avatar"
+              src="https://i.imgur.com/6VBx3io.png"
+              alt="avatar"
+            />
+            <button id="changeAvatarBtn" class="avatar-change-btn">
+              📷 Ganti Foto
+            </button>
+          </div>
+          <div class="profile-info">
+            <div class="info-row">
+              <label>Nama Lengkap</label>
+              <p id="display-name" class="display-value">Memuat...</p>
+            </div>
+            <div class="info-row">
+              <label>Email</label>
+              <p id="display-email" class="display-value">memuat@email.com</p>
+            </div>
+            <div class="info-row">
+              <label>Level JLPT</label>
+              <p id="display-level" class="display-value level-badge">
+                JLPT N5 Learner
+              </p>
+            </div>
+            <div class="info-row">
+              <label>Status Premium</label>
+              <p id="display-premium" class="display-value premium-status">
+                ⭐ Member Free
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Edit Profil -->
+        <button id="editProfileBtn" class="edit-profile-btn">
+          ✏️ Edit Profil
+        </button>
+
+        <!-- Form Edit Profil (muncul saat klik Edit) -->
+        <div id="editForm" class="edit-form">
+          <div class="form-group">
+            <label>👤 Nama Lengkap</label>
+            <input type="text" id="inputName" placeholder="Nama Lengkap" />
+          </div>
+          <div class="form-group">
+            <label>🎌 Level JLPT</label>
+            <select id="inputLevel">
+              <option value="JLPT N5 Learner">N5 - Pemula</option>
+              <option value="JLPT N4 Learner">N4 - Dasar Menengah</option>
+              <option value="JLPT N3 Learner">N3 - Menengah</option>
+              <option value="JLPT N2 Learner">N2 - Menengah Atas</option>
+              <option value="JLPT N1 Learner">N1 - Mahir</option>
+            </select>
+          </div>
+          <div class="form-buttons">
+            <button id="cancelEditBtn" class="cancel-btn">Batal</button>
+            <button id="saveProfileBtn" class="save-btn">
+              Simpan Perubahan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTU PREFERENSI -->
+      <div class="card">
+        <h3>🎨 Preferensi</h3>
+        <div class="setting-row">
+          <span>🌐 Bahasa / Language</span>
+          <select id="language">
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="zh">🇨🇳 中文 (Chinese)</option>
+            <option value="ko">🇰🇷 한국어 (Korean)</option>
+            <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
+            <option value="my">🇲🇲 မြန်မာဘာသာ (Myanmar)</option>
+            <option value="ne">🇳🇵 नेपाली (Nepali)</option>
+            <option value="ru">🇷🇺 Русский (Russian)</option>
+            <option value="si">🇱🇰 සිංහල (Sinhala)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>🔔 Notifikasi Harian</span>
+          <label class="switch">
+            <input type="checkbox" id="notification" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- KARTU DATA & BACKUP -->
+      <div class="card">
+        <h3>💾 Data & Backup</h3>
+        <div class="setting-row">
+          <span>📤 Export Progress</span>
+          <button id="exportBtn" class="setting-btn">Export</button>
+        </div>
+        <div class="setting-row">
+          <span>📥 Import Progress</span>
+          <button id="importBtn" class="setting-btn">Import</button>
+        </div>
+        <div class="setting-row">
+          <span>🗑️ Hapus Semua Data Progress</span>
+          <button id="resetBtn" class="danger">Hapus</button>
+        </div>
+      </div>
+
+      <!-- KARTU TENTANG -->
+      <div class="card">
+        <h3>ℹ️ Tentang</h3>
+        <div class="setting-row">
+          <span>Versi Aplikasi</span>
+          <span class="version-text">1.0.0</span>
+        </div>
+        <div class="setting-row">
+          <span>Developer</span>
+          <span>Nihongo Master</span>
+        </div>
+      </div>
+    </main>
+
+    <footer>© 2026 Nihongo Master | 日本語を楽しく学ぼう</footer>
+    <div id="toast"></div>
+
+    <script type="module" src="setting.js"></script>
+    <script type="module" src="translations.js"></script>
+  </body>
+</html>

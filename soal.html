@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#0d0d14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>JLPT Quiz - Simulasi Ujian N5-N1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="soal.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="home.html" class="back-btn">← Kembali</a>
+      <h1 class="app-title">JLPT SIMULATION</h1>
+      <div class="header-score" id="headerScore">0 pt</div>
+    </header>
+
+    <!-- SCREEN PILIH LEVEL -->
+    <main id="screenLevel" class="screen active">
+      <div class="screen-inner">
+        <div class="intro-badge">🎌 JLPT</div>
+        <h1 class="intro-title">Pilih Level Ujian</h1>
+        <p class="intro-desc">
+          Simulasi ujian sesuai standar JLPT.<br />
+          50 soal dengan 7 tipe pertanyaan per level.
+        </p>
+
+        <div class="level-grid">
+          <button
+            class="level-card"
+            data-level="n5"
+            aria-label="Mulai ujian N5"
+          >
+            <span class="level-emoji">🟢</span>
+            <span class="level-name">N5</span>
+            <span class="level-desc">Pemula</span>
+            <span class="level-stats">90 menit | Target: 45%</span>
+          </button>
+          <button
+            class="level-card"
+            data-level="n4"
+            aria-label="Mulai ujian N4"
+          >
+            <span class="level-emoji">🔵</span>
+            <span class="level-name">N4</span>
+            <span class="level-desc">Dasar</span>
+            <span class="level-stats">95 menit | Target: 50%</span>
+          </button>
+          <button
+            class="level-card"
+            data-level="n3"
+            aria-label="Mulai ujian N3"
+          >
+            <span class="level-emoji">🟡</span>
+            <span class="level-name">N3</span>
+            <span class="level-desc">Menengah</span>
+            <span class="level-stats">100 menit | Target: 55%</span>
+          </button>
+          <button
+            class="level-card"
+            data-level="n2"
+            aria-label="Mulai ujian N2"
+          >
+            <span class="level-emoji">🟠</span>
+            <span class="level-name">N2</span>
+            <span class="level-desc">Lanjut</span>
+            <span class="level-stats">105 menit | Target: 60%</span>
+          </button>
+          <button
+            class="level-card"
+            data-level="n1"
+            aria-label="Mulai ujian N1"
+          >
+            <span class="level-emoji">🔴</span>
+            <span class="level-name">N1</span>
+            <span class="level-desc">Mahir</span>
+            <span class="level-stats">110 menit | Target: 65%</span>
+          </button>
+        </div>
+
+        <!-- INFORMASI NILAI MINIMAL LULUS JLPT -->
+        <div class="info-section">
+          <div class="info-header">
+            <span class="info-icon">📋</span>
+            <h3>Standar Kelulusan JLPT (Nilai Murni 180 poin)</h3>
+          </div>
+
+          <div class="passing-table">
+            <div class="table-row header">
+              <span class="col-level">Level</span>
+              <span class="col-pass">Nilai Lulus</span>
+              <span class="col-target">Target Aman*</span>
+            </div>
+            <div class="table-row n5">
+              <span class="col-level">N5</span>
+              <span class="col-pass">80 / 180</span>
+              <span class="col-target">≥ 45% (≥ 81/180)</span>
+            </div>
+            <div class="table-row n4">
+              <span class="col-level">N4</span>
+              <span class="col-pass">90 / 180</span>
+              <span class="col-target">≥ 50% (≥ 90/180)</span>
+            </div>
+            <div class="table-row n3">
+              <span class="col-level">N3</span>
+              <span class="col-pass">95 / 180</span>
+              <span class="col-target">≥ 55% (≥ 99/180)</span>
+            </div>
+            <div class="table-row n2">
+              <span class="col-level">N2</span>
+              <span class="col-pass">90 / 180</span>
+              <span class="col-target">≥ 60% (≥ 108/180)</span>
+            </div>
+            <div class="table-row n1">
+              <span class="col-level">N1</span>
+              <span class="col-pass">100 / 180</span>
+              <span class="col-target">≥ 65% (≥ 117/180)</span>
+            </div>
+          </div>
+
+          <div class="section-breakdown">
+            <h4>📌 Nilai Minimum per Bagian</h4>
+            <div class="breakdown-box">
+              <div class="breakdown-group">
+                <strong>N5 & N4</strong>
+                <p>
+                  📝 Bahasa (語彙・漢字・文法・読解):
+                  <strong>minimal 38/120</strong>
+                </p>
+                <p>🎧 Listening (聴解): <strong>minimal 19/60</strong></p>
+              </div>
+              <div class="breakdown-group">
+                <strong>N3, N2 & N1</strong>
+                <p>
+                  📝 Bahasa (語彙・漢字・文法): <strong>minimal 19/60</strong>
+                </p>
+                <p>📖 Membaca (読解): <strong>minimal 19/60</strong></p>
+                <p>🎧 Listening (聴解): <strong>minimal 19/60</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <p>
+              💡 <strong>Catatan:</strong> Anda harus memenuhi
+              <strong>nilai total</strong> dan
+              <strong>semua nilai minimum per bagian</strong> untuk dinyatakan
+              LULUS.
+            </p>
+            <p>
+              🎯 <strong>Target Aman:</strong> Direkomendasikan untuk mencapai
+              target di atas agar memiliki margin aman dari batas kelulusan
+              resmi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN SOAL -->
+    <main id="screenExam" class="screen">
+      <div class="exam-header">
+        <div class="exam-progress">
+          <span class="exam-counter" id="examCounter">Soal 1 / 50</span>
+          <div class="exam-progress-bar">
+            <div class="exam-progress-fill" id="examProgressFill"></div>
+          </div>
+        </div>
+        <div class="exam-timer" id="examTimerDisplay">
+          <span class="timer-icon">⏱️</span>
+          <span id="examTimer">00:00</span>
+        </div>
+      </div>
+
+      <div class="exam-content">
+        <div class="question-type-badge" id="questionTypeBadge">
+          📖 Kosakata
+        </div>
+        <div class="question-box" id="questionBox"></div>
+        <div class="options-container" id="optionsContainer"></div>
+
+        <!-- Khusus untuk soal menyusun kalimat -->
+        <div
+          class="reorder-container"
+          id="reorderContainer"
+          style="display: none"
+        >
+          <p class="reorder-instruction">
+            Klik kata-kata di bawah untuk menyusun kalimat:
+          </p>
+          <div class="reorder-parts" id="reorderParts"></div>
+          <div class="reorder-answer" id="reorderAnswer">
+            <span>Kalimat Anda:</span>
+            <div class="reorder-answer-box" id="reorderAnswerBox"></div>
+          </div>
+          <button id="reorderSubmitBtn" class="reorder-submit">
+            Submit Jawaban
+          </button>
+        </div>
+
+        <div class="exam-actions">
+          <button
+            id="prevBtn"
+            class="nav-btn"
+            disabled
+            aria-label="Soal sebelumnya"
+          >
+            ← Sebelumnya
+          </button>
+          <button
+            id="nextBtn"
+            class="nav-btn primary"
+            aria-label="Soal selanjutnya"
+          >
+            Selanjutnya →
+          </button>
+          <button
+            id="submitBtn"
+            class="submit-btn"
+            style="display: none"
+            aria-label="Selesaikan ujian"
+          >
+            ✅ Selesai & Nilai
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN HASIL -->
+    <main id="screenResult" class="screen">
+      <div class="screen-inner">
+        <div class="result-hero" id="resultHero">
+          <div class="result-emoji" id="resultEmoji">🏆</div>
+          <h1 class="result-title" id="resultTitle">Selamat!</h1>
+          <p class="result-subtitle" id="resultSubtitle">
+            Anda telah menyelesaikan ujian
+          </p>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="result-stat-card">
+            <span class="stat-value" id="resultScore">0</span>
+            <span class="stat-label">Total Skor</span>
+          </div>
+          <div class="result-stat-card">
+            <span class="stat-value" id="resultPercentage">0%</span>
+            <span class="stat-label">Akurasi</span>
+          </div>
+          <div class="result-stat-card">
+            <span class="stat-value" id="resultCorrect">0</span>
+            <span class="stat-label">Benar</span>
+          </div>
+          <div class="result-stat-card">
+            <span class="stat-value" id="resultWrong">0</span>
+            <span class="stat-label">Salah</span>
+          </div>
+        </div>
+
+        <!-- Detail Nilai JLPT -->
+        <div class="jlpt-score-detail" id="jlptDetails"></div>
+
+        <!-- Target Message -->
+        <div class="target-message" id="targetMessage"></div>
+
+        <div class="result-verdict" id="resultVerdict">
+          <div class="verdict-icon">✅</div>
+          <div class="verdict-text">LULUS</div>
+        </div>
+
+        <div class="result-breakdown">
+          <h3>📊 Rincian per Kategori</h3>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="retryExamBtn" class="action-btn primary">
+            🔄 Ulangi Ujian
+          </button>
+          <button id="backLevelBtn" class="action-btn secondary">
+            📂 Pilih Level
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <audio id="audioPlayer" style="display: none"></audio>
+
+    <script src="soal.js"></script>
+  </body>
+</html>
