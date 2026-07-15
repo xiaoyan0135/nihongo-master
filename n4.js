@@ -3252,6 +3252,4182 @@ const VOCAB_DATA = [
     example: "易しい質問",
     trans: "Pertanyaan mudah",
   },
+  {
+    jp: "盗む",
+    reading: "ぬすむ",
+    meaning: "Mencuri",
+    type: "verb",
+    example: "財布を盗む。",
+    trans: "Mencuri dompet.",
+  },
+  {
+    jp: "大抵",
+    reading: "たいてい",
+    meaning: "Biasanya / Umumnya",
+    type: "adv",
+    example: "大抵七時に起きる。",
+    trans: "Biasanya bangun jam tujuh.",
+  },
+  {
+    jp: "ガソリン",
+    reading: "ガソリン",
+    meaning: "Bensin",
+    type: "noun",
+    example: "ガソリンを入れる。",
+    trans: "Mengisi bensin.",
+  },
+  {
+    jp: "漫画",
+    reading: "まんが",
+    meaning: "Komik",
+    type: "noun",
+    example: "漫画を読む。",
+    trans: "Membaca komik.",
+  },
+  {
+    jp: "僕",
+    reading: "ぼく",
+    meaning: "Saya (laki-laki, santai)",
+    type: "noun",
+    example: "僕は学生だ。",
+    trans: "Saya pelajar.",
+  },
+  {
+    jp: "床屋",
+    reading: "とこや",
+    meaning: "Tukang cukur",
+    type: "noun",
+    example: "床屋で髪を切る。",
+    trans: "Memotong rambut di tukang cukur.",
+  },
+  {
+    jp: "大学生",
+    reading: "だいがくせい",
+    meaning: "Mahasiswa",
+    type: "noun",
+    example: "兄は大学生です。",
+    trans: "Kakak laki-laki saya mahasiswa.",
+  },
+  {
+    jp: "予習",
+    reading: "よしゅう",
+    meaning: "Belajar sebelum pelajaran",
+    type: "noun",
+    example: "予習をする。",
+    trans: "Belajar sebelum kelas.",
+  },
+  {
+    jp: "お宅",
+    reading: "おたく",
+    meaning: "Rumah Anda (sopan)",
+    type: "noun",
+    example: "お宅はどちらですか。",
+    trans: "Rumah Anda di mana?",
+  },
+  {
+    jp: "拾う",
+    reading: "ひろう",
+    meaning: "Memungut",
+    type: "verb",
+    example: "ゴミを拾う。",
+    trans: "Memungut sampah.",
+  },
+  {
+    jp: "うん",
+    reading: "うん",
+    meaning: "Ya (santai)",
+    type: "noun",
+    example: "うん、いいよ。",
+    trans: "Ya, boleh.",
+  },
+  {
+    jp: "焼く",
+    reading: "やく",
+    meaning: "Memanggang",
+    type: "verb",
+    example: "肉を焼く。",
+    trans: "Memanggang daging.",
+  },
+  {
+    jp: "ごみ",
+    reading: "ごみ",
+    meaning: "Sampah",
+    type: "noun",
+    example: "ごみを捨てる。",
+    trans: "Membuang sampah.",
+  },
+  {
+    jp: "今度",
+    reading: "こんど",
+    meaning: "Kali ini / Lain kali",
+    type: "noun",
+    example: "今度一緒に行こう。",
+    trans: "Mari pergi bersama lain kali.",
+  },
+  {
+    jp: "彼",
+    reading: "かれ",
+    meaning: "Dia (laki-laki) / Pacar",
+    type: "noun",
+    example: "彼は優しい。",
+    trans: "Dia baik hati.",
+  },
+  {
+    jp: "いらっしゃる",
+    reading: "いらっしゃる",
+    meaning: "Ada/pergi/datang (bentuk hormat)",
+    type: "verb",
+    example: "先生がいらっしゃる。",
+    trans: "Guru datang (bentuk hormat).",
+  },
+  {
+    jp: "泥棒",
+    reading: "どろぼう",
+    meaning: "Pencuri",
+    type: "noun",
+    example: "泥棒に注意する。",
+    trans: "Berhati-hati terhadap pencuri.",
+  },
+  {
+    jp: "台風",
+    reading: "たいふう",
+    meaning: "Topan",
+    type: "noun",
+    example: "台風が来る。",
+    trans: "Topan datang.",
+  },
+  {
+    jp: "日",
+    reading: "ひ",
+    meaning: "Matahari / Hari",
+    type: "noun",
+    example: "いい天気の日。",
+    trans: "Hari dengan cuaca bagus.",
+  },
+  {
+    jp: "地震",
+    reading: "じしん",
+    meaning: "Gempa bumi",
+    type: "noun",
+    example: "地震が起きた。",
+    trans: "Gempa bumi terjadi.",
+  },
+  {
+    jp: "月",
+    reading: "つき",
+    meaning: "Bulan (benda langit)",
+    type: "noun",
+    example: "月がきれいだ。",
+    trans: "Bulan indah.",
+  },
+  {
+    jp: "アルバイト",
+    reading: "アルバイト",
+    meaning: "Kerja paruh waktu",
+    type: "noun",
+    example: "アルバイトをする。",
+    trans: "Bekerja paruh waktu.",
+  },
+  {
+    jp: "致す",
+    reading: "いたす",
+    meaning: "Melakukan (bentuk sangat merendah)",
+    type: "verb",
+    example: "私が致します。",
+    trans: "Saya yang akan melakukannya (merendah).",
+  },
+  {
+    jp: "赤ちゃん",
+    reading: "あかちゃん",
+    meaning: "Bayi",
+    type: "noun",
+    example: "赤ちゃんが泣いている。",
+    trans: "Bayi sedang menangis.",
+  },
+  {
+    jp: "小説",
+    reading: "しょうせつ",
+    meaning: "Novel",
+    type: "noun",
+    example: "小説を書く。",
+    trans: "Menulis novel.",
+  },
+  {
+    jp: "親",
+    reading: "おや",
+    meaning: "Orang tua",
+    type: "noun",
+    example: "親に感謝する。",
+    trans: "Berterima kasih pada orang tua.",
+  },
+  {
+    jp: "社長",
+    reading: "しゃちょう",
+    meaning: "Direktur perusahaan",
+    type: "noun",
+    example: "社長に会う。",
+    trans: "Bertemu direktur.",
+  },
+  {
+    jp: "寄る",
+    reading: "よる",
+    meaning: "Mampir",
+    type: "verb",
+    example: "帰りに店に寄る。",
+    trans: "Mampir ke toko sepulangnya.",
+  },
+  {
+    jp: "だから",
+    reading: "だから",
+    meaning: "Oleh karena itu",
+    type: "adv",
+    example: "雨だ。だから休む。",
+    trans: "Hujan. Oleh karena itu istirahat.",
+  },
+  {
+    jp: "さっき",
+    reading: "さっき",
+    meaning: "Barusan / Tadi",
+    type: "adv",
+    example: "さっき電話した。",
+    trans: "Baru saja menelepon.",
+  },
+  {
+    jp: "包む",
+    reading: "つつむ",
+    meaning: "Membungkus",
+    type: "verb",
+    example: "プレゼントを包む。",
+    trans: "Membungkus hadiah.",
+  },
+  {
+    jp: "用事",
+    reading: "ようじ",
+    meaning: "Urusan / Keperluan",
+    type: "noun",
+    example: "用事がある。",
+    trans: "Ada urusan.",
+  },
+  {
+    jp: "間違える",
+    reading: "まちがえる",
+    meaning: "Salah / Keliru",
+    type: "verb",
+    example: "名前を間違える。",
+    trans: "Salah menyebut nama.",
+  },
+  {
+    jp: "足りる",
+    reading: "たりる",
+    meaning: "Cukup",
+    type: "verb",
+    example: "お金が足りる。",
+    trans: "Uangnya cukup.",
+  },
+  {
+    jp: "世界",
+    reading: "せかい",
+    meaning: "Dunia",
+    type: "noun",
+    example: "世界を旅する。",
+    trans: "Berkeliling dunia.",
+  },
+  {
+    jp: "痩せる",
+    reading: "やせる",
+    meaning: "Kurus / Turun berat badan",
+    type: "verb",
+    example: "最近痩せた。",
+    trans: "Belakangan ini kurus.",
+  },
+  {
+    jp: "小学校",
+    reading: "しょうがっこう",
+    meaning: "Sekolah dasar",
+    type: "noun",
+    example: "小学校に通う。",
+    trans: "Bersekolah di SD.",
+  },
+  {
+    jp: "昔",
+    reading: "むかし",
+    meaning: "Dahulu / Zaman dulu",
+    type: "noun",
+    example: "昔、ここは森だった。",
+    trans: "Dahulu di sini adalah hutan.",
+  },
+  {
+    jp: "なさる",
+    reading: "なさる",
+    meaning: "Melakukan (bentuk hormat)",
+    type: "verb",
+    example: "何をなさいますか。",
+    trans: "Apa yang akan Anda lakukan? (hormat)",
+  },
+  {
+    jp: "事",
+    reading: "こと",
+    meaning: "Hal / Sesuatu",
+    type: "noun",
+    example: "大切な事を話す。",
+    trans: "Membicarakan hal penting.",
+  },
+  {
+    jp: "試合",
+    reading: "しあい",
+    meaning: "Pertandingan",
+    type: "noun",
+    example: "試合に勝つ。",
+    trans: "Memenangkan pertandingan.",
+  },
+  {
+    jp: "文法",
+    reading: "ぶんぽう",
+    meaning: "Tata bahasa",
+    type: "noun",
+    example: "文法を勉強する。",
+    trans: "Belajar tata bahasa.",
+  },
+  {
+    jp: "お礼",
+    reading: "おれい",
+    meaning: "Ucapan terima kasih",
+    type: "noun",
+    example: "お礼を言う。",
+    trans: "Mengucapkan terima kasih.",
+  },
+  {
+    jp: "いただく",
+    reading: "いただく",
+    meaning: "Makan/minum/menerima (bentuk merendah)",
+    type: "verb",
+    example: "お茶をいただく。",
+    trans: "Minum teh (bentuk merendah).",
+  },
+  {
+    jp: "場所",
+    reading: "ばしょ",
+    meaning: "Tempat / Lokasi",
+    type: "noun",
+    example: "会う場所を決める。",
+    trans: "Menentukan tempat bertemu.",
+  },
+  {
+    jp: "もちろん",
+    reading: "もちろん",
+    meaning: "Tentu saja",
+    type: "adv",
+    example: "もちろん行きます。",
+    trans: "Tentu saja saya akan pergi.",
+  },
+  {
+    jp: "受付",
+    reading: "うけつけ",
+    meaning: "Meja resepsionis",
+    type: "noun",
+    example: "受付で聞く。",
+    trans: "Bertanya di resepsionis.",
+  },
+  {
+    jp: "踊る",
+    reading: "おどる",
+    meaning: "Menari",
+    type: "verb",
+    example: "皆で踊る。",
+    trans: "Menari bersama-sama.",
+  },
+  {
+    jp: "ご主人",
+    reading: "ごしゅじん",
+    meaning: "Suami (orang lain)",
+    type: "noun",
+    example: "ご主人はお元気ですか。",
+    trans: "Apakah suami Anda sehat?",
+  },
+  {
+    jp: "お嬢さん",
+    reading: "おじょうさん",
+    meaning: "Putri (orang lain)",
+    type: "noun",
+    example: "お嬢さんは学生ですか。",
+    trans: "Apakah putri Anda seorang pelajar?",
+  },
+  {
+    jp: "探す",
+    reading: "さがす",
+    meaning: "Mencari",
+    type: "verb",
+    example: "仕事を探す。",
+    trans: "Mencari pekerjaan.",
+  },
+  {
+    jp: "お土産",
+    reading: "おみやげ",
+    meaning: "Oleh-oleh",
+    type: "noun",
+    example: "お土産を買う。",
+    trans: "Membeli oleh-oleh.",
+  },
+  {
+    jp: "旅館",
+    reading: "りょかん",
+    meaning: "Penginapan tradisional Jepang",
+    type: "noun",
+    example: "旅館に泊まる。",
+    trans: "Menginap di penginapan tradisional.",
+  },
+  {
+    jp: "育てる",
+    reading: "そだてる",
+    meaning: "Membesarkan / Merawat",
+    type: "verb",
+    example: "子供を育てる。",
+    trans: "Membesarkan anak.",
+  },
+  {
+    jp: "おる",
+    reading: "おる",
+    meaning: "Ada (bentuk sangat merendah)",
+    type: "verb",
+    example: "私は家におります。",
+    trans: "Saya ada di rumah (merendah).",
+  },
+  {
+    jp: "申す",
+    reading: "もうす",
+    meaning: "Berkata (bentuk sangat merendah)",
+    type: "verb",
+    example: "田中と申します。",
+    trans: "Nama saya Tanaka (merendah).",
+  },
+  {
+    jp: "ごらんになる",
+    reading: "ごらんになる",
+    meaning: "Melihat (bentuk hormat)",
+    type: "verb",
+    example: "こちらをごらんになってください。",
+    trans: "Silakan lihat ini (bentuk hormat).",
+  },
+  {
+    jp: "空気",
+    reading: "くうき",
+    meaning: "Udara",
+    type: "noun",
+    example: "空気がきれいだ。",
+    trans: "Udaranya bersih.",
+  },
+  {
+    jp: "手袋",
+    reading: "てぶくろ",
+    meaning: "Sarung tangan",
+    type: "noun",
+    example: "手袋をはめる。",
+    trans: "Memakai sarung tangan.",
+  },
+  {
+    jp: "科学",
+    reading: "かがく",
+    meaning: "Sains / Ilmu pengetahuan",
+    type: "noun",
+    example: "科学を研究する。",
+    trans: "Meneliti ilmu pengetahuan.",
+  },
+  {
+    jp: "差し上げる",
+    reading: "さしあげる",
+    meaning: "Memberi (bentuk merendah)",
+    type: "verb",
+    example: "プレゼントを差し上げる。",
+    trans: "Memberi hadiah (bentuk merendah).",
+  },
+  {
+    jp: "予約",
+    reading: "よやく",
+    meaning: "Reservasi",
+    type: "noun",
+    example: "レストランを予約する。",
+    trans: "Memesan tempat di restoran.",
+  },
+  {
+    jp: "部長",
+    reading: "ぶちょう",
+    meaning: "Kepala bagian/departemen",
+    type: "noun",
+    example: "部長に相談する。",
+    trans: "Berkonsultasi dengan kepala departemen.",
+  },
+  {
+    jp: "アメリカ",
+    reading: "アメリカ",
+    meaning: "Amerika",
+    type: "noun",
+    example: "アメリカへ行く。",
+    trans: "Pergi ke Amerika.",
+  },
+  {
+    jp: "着物",
+    reading: "きもの",
+    meaning: "Kimono",
+    type: "noun",
+    example: "着物を着る。",
+    trans: "Memakai kimono.",
+  },
+  {
+    jp: "おもちゃ",
+    reading: "おもちゃ",
+    meaning: "Mainan",
+    type: "noun",
+    example: "おもちゃで遊ぶ。",
+    trans: "Bermain dengan mainan.",
+  },
+  {
+    jp: "最近",
+    reading: "さいきん",
+    meaning: "Belakangan ini",
+    type: "noun",
+    example: "最近忙しい。",
+    trans: "Belakangan ini sibuk.",
+  },
+  {
+    jp: "歴史",
+    reading: "れきし",
+    meaning: "Sejarah",
+    type: "noun",
+    example: "歴史を学ぶ。",
+    trans: "Mempelajari sejarah.",
+  },
+  {
+    jp: "ひどい",
+    reading: "ひどい",
+    meaning: "Parah / Kejam",
+    type: "adj-i",
+    example: "ひどい雨だ。",
+    trans: "Hujan yang sangat deras.",
+  },
+  {
+    jp: "例えば",
+    reading: "たとえば",
+    meaning: "Contohnya",
+    type: "adv",
+    example: "例えば、これはどうですか。",
+    trans: "Contohnya, bagaimana dengan ini?",
+  },
+  {
+    jp: "びっくりする",
+    reading: "びっくりする",
+    meaning: "Terkejut",
+    type: "verb",
+    example: "びっくりした。",
+    trans: "Terkejut.",
+  },
+  {
+    jp: "是非",
+    reading: "ぜひ",
+    meaning: "Pasti / Tanpa gagal",
+    type: "adv",
+    example: "是非来てください。",
+    trans: "Tolong pastikan datang.",
+  },
+  {
+    jp: "音",
+    reading: "おと",
+    meaning: "Suara / Bunyi",
+    type: "noun",
+    example: "変な音がする。",
+    trans: "Ada suara aneh.",
+  },
+  {
+    jp: "まず",
+    reading: "まず",
+    meaning: "Pertama-tama",
+    type: "adv",
+    example: "まず手を洗う。",
+    trans: "Pertama-tama cuci tangan.",
+  },
+  {
+    jp: "伝える",
+    reading: "つたえる",
+    meaning: "Menyampaikan",
+    type: "verb",
+    example: "気持ちを伝える。",
+    trans: "Menyampaikan perasaan.",
+  },
+  {
+    jp: "プレゼント",
+    reading: "プレゼント",
+    meaning: "Hadiah",
+    type: "noun",
+    example: "プレゼントをもらう。",
+    trans: "Menerima hadiah.",
+  },
+  {
+    jp: "専門",
+    reading: "せんもん",
+    meaning: "Bidang keahlian",
+    type: "noun",
+    example: "専門は経済学だ。",
+    trans: "Bidang keahliannya ekonomi.",
+  },
+  {
+    jp: "指輪",
+    reading: "ゆびわ",
+    meaning: "Cincin",
+    type: "noun",
+    example: "指輪をはめる。",
+    trans: "Memakai cincin.",
+  },
+  {
+    jp: "見つける",
+    reading: "みつける",
+    meaning: "Menemukan",
+    type: "verb",
+    example: "鍵を見つける。",
+    trans: "Menemukan kunci.",
+  },
+  {
+    jp: "高校生",
+    reading: "こうこうせい",
+    meaning: "Siswa SMA",
+    type: "noun",
+    example: "妹は高校生です。",
+    trans: "Adik perempuan saya siswa SMA.",
+  },
+  {
+    jp: "日記",
+    reading: "にっき",
+    meaning: "Buku harian",
+    type: "noun",
+    example: "日記を書く。",
+    trans: "Menulis buku harian.",
+  },
+  {
+    jp: "留守",
+    reading: "るす",
+    meaning: "Tidak ada di rumah",
+    type: "noun",
+    example: "父は留守です。",
+    trans: "Ayah sedang tidak ada di rumah.",
+  },
+  {
+    jp: "お子さん",
+    reading: "おこさん",
+    meaning: "Anak (orang lain)",
+    type: "noun",
+    example: "お子さんは何歳ですか。",
+    trans: "Anak Anda usia berapa?",
+  },
+  {
+    jp: "文学",
+    reading: "ぶんがく",
+    meaning: "Sastra",
+    type: "noun",
+    example: "文学を研究する。",
+    trans: "Meneliti sastra.",
+  },
+  {
+    jp: "字",
+    reading: "じ",
+    meaning: "Huruf / Aksara",
+    type: "noun",
+    example: "字が上手だ。",
+    trans: "Tulisannya bagus.",
+  },
+  {
+    jp: "褒める",
+    reading: "ほめる",
+    meaning: "Memuji",
+    type: "verb",
+    example: "先生に褒められる。",
+    trans: "Dipuji oleh guru.",
+  },
+  {
+    jp: "久しぶり",
+    reading: "ひさしぶり",
+    meaning: "Sudah lama tidak bertemu",
+    type: "noun",
+    example: "久しぶりですね。",
+    trans: "Sudah lama tidak bertemu ya.",
+  },
+  {
+    jp: "カーテン",
+    reading: "カーテン",
+    meaning: "Tirai",
+    type: "noun",
+    example: "カーテンを閉める。",
+    trans: "Menutup tirai.",
+  },
+  {
+    jp: "召し上がる",
+    reading: "めしあがる",
+    meaning: "Makan/minum (bentuk hormat)",
+    type: "verb",
+    example: "どうぞ召し上がってください。",
+    trans: "Silakan dinikmati (bentuk hormat).",
+  },
+  {
+    jp: "太る",
+    reading: "ふとる",
+    meaning: "Gemuk / Menambah berat badan",
+    type: "verb",
+    example: "最近太った。",
+    trans: "Belakangan ini bertambah gemuk.",
+  },
+  {
+    jp: "先輩",
+    reading: "せんぱい",
+    meaning: "Senior",
+    type: "noun",
+    example: "先輩に相談する。",
+    trans: "Berkonsultasi dengan senior.",
+  },
+  {
+    jp: "約束",
+    reading: "やくそく",
+    meaning: "Janji",
+    type: "noun",
+    example: "約束を守る。",
+    trans: "Menepati janji.",
+  },
+  {
+    jp: "将来",
+    reading: "しょうらい",
+    meaning: "Masa depan",
+    type: "noun",
+    example: "将来の夢。",
+    trans: "Cita-cita masa depan.",
+  },
+  {
+    jp: "この間",
+    reading: "このあいだ",
+    meaning: "Beberapa waktu lalu",
+    type: "noun",
+    example: "この間、彼に会った。",
+    trans: "Beberapa waktu lalu bertemu dengannya.",
+  },
+  {
+    jp: "いじめる",
+    reading: "いじめる",
+    meaning: "Membully / Menindas",
+    type: "verb",
+    example: "動物をいじめない。",
+    trans: "Tidak menyiksa hewan.",
+  },
+  {
+    jp: "おっしゃる",
+    reading: "おっしゃる",
+    meaning: "Berkata (bentuk hormat)",
+    type: "verb",
+    example: "先生がおっしゃった。",
+    trans: "Guru berkata (bentuk hormat).",
+  },
+  {
+    jp: "ひげ",
+    reading: "ひげ",
+    meaning: "Kumis / Jenggot",
+    type: "noun",
+    example: "ひげを剃る。",
+    trans: "Mencukur kumis.",
+  },
+  {
+    jp: "工場",
+    reading: "こうじょう",
+    meaning: "Pabrik",
+    type: "noun",
+    example: "工場で働く。",
+    trans: "Bekerja di pabrik.",
+  },
+  {
+    jp: "コンサート",
+    reading: "コンサート",
+    meaning: "Konser",
+    type: "noun",
+    example: "コンサートに行く。",
+    trans: "Pergi ke konser.",
+  },
+  {
+    jp: "警察",
+    reading: "けいさつ",
+    meaning: "Polisi",
+    type: "noun",
+    example: "警察に電話する。",
+    trans: "Menelepon polisi.",
+  },
+  {
+    jp: "参る",
+    reading: "まいる",
+    meaning: "Pergi/datang (bentuk merendah)",
+    type: "verb",
+    example: "すぐ参ります。",
+    trans: "Segera akan datang (merendah).",
+  },
+  {
+    jp: "もうすぐ",
+    reading: "もうすぐ",
+    meaning: "Sebentar lagi",
+    type: "adv",
+    example: "もうすぐ着く。",
+    trans: "Sebentar lagi tiba.",
+  },
+  {
+    jp: "戻る",
+    reading: "もどる",
+    meaning: "Kembali",
+    type: "verb",
+    example: "席に戻る。",
+    trans: "Kembali ke kursi.",
+  },
+  {
+    jp: "ケーキ",
+    reading: "ケーキ",
+    meaning: "Kue",
+    type: "noun",
+    example: "ケーキを作る。",
+    trans: "Membuat kue.",
+  },
+  {
+    jp: "この頃",
+    reading: "このごろ",
+    meaning: "Akhir-akhir ini",
+    type: "noun",
+    example: "この頃、寒い。",
+    trans: "Akhir-akhir ini dingin.",
+  },
+  {
+    jp: "テニス",
+    reading: "テニス",
+    meaning: "Tenis",
+    type: "noun",
+    example: "テニスをする。",
+    trans: "Bermain tenis.",
+  },
+  {
+    jp: "会議",
+    reading: "かいぎ",
+    meaning: "Rapat",
+    type: "noun",
+    example: "会議に出る。",
+    trans: "Menghadiri rapat.",
+  },
+  {
+    jp: "湖",
+    reading: "みずうみ",
+    meaning: "Danau",
+    type: "noun",
+    example: "湖で泳ぐ。",
+    trans: "Berenang di danau.",
+  },
+  {
+    jp: "ピアノ",
+    reading: "ピアノ",
+    meaning: "Piano",
+    type: "noun",
+    example: "ピアノを弾く。",
+    trans: "Memainkan piano.",
+  },
+  {
+    jp: "番組",
+    reading: "ばんぐみ",
+    meaning: "Acara siaran",
+    type: "noun",
+    example: "テレビ番組を見る。",
+    trans: "Menonton acara TV.",
+  },
+  {
+    jp: "すっと",
+    reading: "すっと",
+    meaning: "Langsung / Cepat",
+    type: "adv",
+    example: "すっと立ち上がる。",
+    trans: "Langsung berdiri.",
+  },
+  {
+    jp: "とうとう",
+    reading: "とうとう",
+    meaning: "Akhirnya",
+    type: "adv",
+    example: "とうとう完成した。",
+    trans: "Akhirnya selesai.",
+  },
+  {
+    jp: "鳴る",
+    reading: "なる",
+    meaning: "Berbunyi / Berdering",
+    type: "verb",
+    example: "電話が鳴る。",
+    trans: "Telepon berdering.",
+  },
+  {
+    jp: "しっかり",
+    reading: "しっかり",
+    meaning: "Dengan kokoh / Sungguh-sungguh",
+    type: "adv",
+    example: "しっかり勉強する。",
+    trans: "Belajar dengan sungguh-sungguh.",
+  },
+  {
+    jp: "生きる",
+    reading: "いきる",
+    meaning: "Hidup",
+    type: "verb",
+    example: "百年生きる。",
+    trans: "Hidup seratus tahun.",
+  },
+  {
+    jp: "沸く",
+    reading: "わく",
+    meaning: "Mendidih",
+    type: "verb",
+    example: "お湯が沸く。",
+    trans: "Air mendidih.",
+  },
+  {
+    jp: "やはり",
+    reading: "やはり",
+    meaning: "Seperti dugaan / Tetap saja",
+    type: "adv",
+    example: "やはり彼が正しかった。",
+    trans: "Ternyata dia yang benar.",
+  },
+  {
+    jp: "ステレオ",
+    reading: "ステレオ",
+    meaning: "Stereo",
+    type: "noun",
+    example: "ステレオで聞く。",
+    trans: "Mendengarkan lewat stereo.",
+  },
+  {
+    jp: "医学",
+    reading: "いがく",
+    meaning: "Ilmu kedokteran",
+    type: "noun",
+    example: "医学を学ぶ。",
+    trans: "Belajar ilmu kedokteran.",
+  },
+  {
+    jp: "テキスト",
+    reading: "テキスト",
+    meaning: "Buku teks",
+    type: "noun",
+    example: "テキストを読む。",
+    trans: "Membaca buku teks.",
+  },
+  {
+    jp: "折る",
+    reading: "おる",
+    meaning: "Melipat / Mematahkan",
+    type: "verb",
+    example: "紙を折る。",
+    trans: "Melipat kertas.",
+  },
+  {
+    jp: "うかがう",
+    reading: "うかがう",
+    meaning: "Bertanya / Berkunjung (merendah)",
+    type: "verb",
+    example: "お宅にうかがう。",
+    trans: "Berkunjung ke rumah Anda (merendah).",
+  },
+  {
+    jp: "必ず",
+    reading: "かならず",
+    meaning: "Pasti / Tanpa gagal",
+    type: "adv",
+    example: "必ず来ます。",
+    trans: "Pasti akan datang.",
+  },
+  {
+    jp: "オートバイ",
+    reading: "オートバイ",
+    meaning: "Sepeda motor",
+    type: "noun",
+    example: "オートバイに乗る。",
+    trans: "Naik sepeda motor.",
+  },
+  {
+    jp: "運動",
+    reading: "うんどう",
+    meaning: "Olahraga",
+    type: "noun",
+    example: "毎朝運動する。",
+    trans: "Berolahraga setiap pagi.",
+  },
+  {
+    jp: "止む",
+    reading: "やむ",
+    meaning: "Berhenti (hujan dsb)",
+    type: "verb",
+    example: "雨が止む。",
+    trans: "Hujan berhenti.",
+  },
+  {
+    jp: "もし",
+    reading: "もし",
+    meaning: "Jika / Seandainya",
+    type: "adv",
+    example: "もし雨が降ったら。",
+    trans: "Seandainya hujan turun.",
+  },
+  {
+    jp: "表",
+    reading: "おもて",
+    meaning: "Bagian depan / Permukaan",
+    type: "noun",
+    example: "紙の表に書く。",
+    trans: "Menulis di bagian depan kertas.",
+  },
+  {
+    jp: "運転手",
+    reading: "うんてんしゅ",
+    meaning: "Pengemudi",
+    type: "noun",
+    example: "バスの運転手。",
+    trans: "Pengemudi bus.",
+  },
+  {
+    jp: "心配",
+    reading: "しんぱい",
+    meaning: "Khawatir",
+    type: "noun",
+    example: "心配しないで。",
+    trans: "Jangan khawatir.",
+  },
+  {
+    jp: "別",
+    reading: "べつ",
+    meaning: "Berbeda / Lain",
+    type: "adj-na",
+    example: "別の意見。",
+    trans: "Pendapat yang berbeda.",
+  },
+  {
+    jp: "非常に",
+    reading: "ひじょうに",
+    meaning: "Sangat",
+    type: "adv",
+    example: "非常に難しい。",
+    trans: "Sangat sulit.",
+  },
+  {
+    jp: "気",
+    reading: "き",
+    meaning: "Semangat / Perasaan",
+    type: "noun",
+    example: "気をつける。",
+    trans: "Berhati-hati.",
+  },
+  {
+    jp: "ほとんど",
+    reading: "ほとんど",
+    meaning: "Hampir semua",
+    type: "adv",
+    example: "ほとんど終わった。",
+    trans: "Hampir selesai.",
+  },
+  {
+    jp: "つもり",
+    reading: "つもり",
+    meaning: "Niat / Rencana",
+    type: "noun",
+    example: "行くつもりです。",
+    trans: "Berniat pergi.",
+  },
+  {
+    jp: "郊外",
+    reading: "こうがい",
+    meaning: "Pinggiran kota",
+    type: "noun",
+    example: "郊外に住む。",
+    trans: "Tinggal di pinggiran kota.",
+  },
+  {
+    jp: "だめ",
+    reading: "だめ",
+    meaning: "Tidak boleh / Tidak berguna",
+    type: "adj-na",
+    example: "それはだめです。",
+    trans: "Itu tidak boleh.",
+  },
+  {
+    jp: "売り場",
+    reading: "うりば",
+    meaning: "Bagian penjualan",
+    type: "noun",
+    example: "靴の売り場はどこですか。",
+    trans: "Di mana bagian penjualan sepatu?",
+  },
+  {
+    jp: "正月",
+    reading: "しょうがつ",
+    meaning: "Tahun baru",
+    type: "noun",
+    example: "お正月に帰省する。",
+    trans: "Pulang kampung saat tahun baru.",
+  },
+  {
+    jp: "規則",
+    reading: "きそく",
+    meaning: "Peraturan",
+    type: "noun",
+    example: "規則を守る。",
+    trans: "Mematuhi peraturan.",
+  },
+  {
+    jp: "発音",
+    reading: "はつおん",
+    meaning: "Pelafalan",
+    type: "noun",
+    example: "発音を練習する。",
+    trans: "Berlatih pelafalan.",
+  },
+  {
+    jp: "屋上",
+    reading: "おくじょう",
+    meaning: "Atap gedung",
+    type: "noun",
+    example: "屋上に上がる。",
+    trans: "Naik ke atap gedung.",
+  },
+  {
+    jp: "失礼",
+    reading: "しつれい",
+    meaning: "Tidak sopan / Permisi",
+    type: "adj-na",
+    example: "失礼します。",
+    trans: "Permisi.",
+  },
+  {
+    jp: "アフリカ",
+    reading: "アフリカ",
+    meaning: "Afrika",
+    type: "noun",
+    example: "アフリカへ行く。",
+    trans: "Pergi ke Afrika.",
+  },
+  {
+    jp: "点",
+    reading: "てん",
+    meaning: "Nilai / Titik",
+    type: "noun",
+    example: "点を取る。",
+    trans: "Mendapatkan nilai.",
+  },
+  {
+    jp: "一生懸命",
+    reading: "いっしょうけんめい",
+    meaning: "Sekuat tenaga",
+    type: "adv",
+    example: "一生懸命働く。",
+    trans: "Bekerja sekuat tenaga.",
+  },
+  {
+    jp: "建てる",
+    reading: "たてる",
+    meaning: "Membangun",
+    type: "verb",
+    example: "家を建てる。",
+    trans: "Membangun rumah.",
+  },
+  {
+    jp: "布団",
+    reading: "ふとん",
+    meaning: "Futon",
+    type: "noun",
+    example: "布団を敷く。",
+    trans: "Menggelar futon.",
+  },
+  {
+    jp: "大事",
+    reading: "だいじ",
+    meaning: "Penting",
+    type: "adj-na",
+    example: "大事な物。",
+    trans: "Barang yang penting.",
+  },
+  {
+    jp: "贈り物",
+    reading: "おくりもの",
+    meaning: "Hadiah",
+    type: "noun",
+    example: "贈り物を選ぶ。",
+    trans: "Memilih hadiah.",
+  },
+  {
+    jp: "注意",
+    reading: "ちゅうい",
+    meaning: "Perhatian / Peringatan",
+    type: "noun",
+    example: "注意してください。",
+    trans: "Tolong berhati-hati.",
+  },
+  {
+    jp: "通る",
+    reading: "とおる",
+    meaning: "Melewati",
+    type: "verb",
+    example: "道を通る。",
+    trans: "Melewati jalan.",
+  },
+  {
+    jp: "過ぎる",
+    reading: "すぎる",
+    meaning: "Melebihi / Melewati",
+    type: "verb",
+    example: "十時を過ぎる。",
+    trans: "Melewati jam sepuluh.",
+  },
+  {
+    jp: "レポート",
+    reading: "レポート",
+    meaning: "Laporan",
+    type: "noun",
+    example: "レポートを書く。",
+    trans: "Menulis laporan.",
+  },
+  {
+    jp: "葉",
+    reading: "は",
+    meaning: "Daun",
+    type: "noun",
+    example: "葉が落ちる。",
+    trans: "Daun berguguran.",
+  },
+  {
+    jp: "課長",
+    reading: "かちょう",
+    meaning: "Kepala seksi",
+    type: "noun",
+    example: "課長に報告する。",
+    trans: "Melapor pada kepala seksi.",
+  },
+  {
+    jp: "すると",
+    reading: "すると",
+    meaning: "Maka / Kemudian",
+    type: "adv",
+    example: "すると彼は笑った。",
+    trans: "Kemudian dia tertawa.",
+  },
+  {
+    jp: "ガラス",
+    reading: "ガラス",
+    meaning: "Kaca",
+    type: "noun",
+    example: "ガラスが割れる。",
+    trans: "Kacanya pecah.",
+  },
+  {
+    jp: "エスカレーター",
+    reading: "エスカレーター",
+    meaning: "Eskalator",
+    type: "noun",
+    example: "エスカレーターに乗る。",
+    trans: "Naik eskalator.",
+  },
+  {
+    jp: "人口",
+    reading: "じんこう",
+    meaning: "Populasi",
+    type: "noun",
+    example: "人口が増える。",
+    trans: "Populasi bertambah.",
+  },
+  {
+    jp: "絹",
+    reading: "きぬ",
+    meaning: "Sutra",
+    type: "noun",
+    example: "絹のスカーフ。",
+    trans: "Syal sutra.",
+  },
+  {
+    jp: "ちっとも",
+    reading: "ちっとも",
+    meaning: "Sama sekali tidak",
+    type: "adv",
+    example: "ちっとも分からない。",
+    trans: "Sama sekali tidak mengerti.",
+  },
+  {
+    jp: "深い",
+    reading: "ふかい",
+    meaning: "Dalam (kedalaman)",
+    type: "adj-i",
+    example: "深い川。",
+    trans: "Sungai yang dalam.",
+  },
+  {
+    jp: "揺れる",
+    reading: "ゆれる",
+    meaning: "Bergoyang",
+    type: "verb",
+    example: "電車が揺れる。",
+    trans: "Kereta bergoyang.",
+  },
+  {
+    jp: "落る",
+    reading: "おちる",
+    meaning: "Jatuh",
+    type: "verb",
+    example: "葉が落ちる。",
+    trans: "Daun jatuh.",
+  },
+  {
+    jp: "できるだけ",
+    reading: "できるだけ",
+    meaning: "Sebisa mungkin",
+    type: "adv",
+    example: "できるだけ早く来て。",
+    trans: "Datanglah sebisa mungkin cepat.",
+  },
+  {
+    jp: "中学校",
+    reading: "ちゅうがっこう",
+    meaning: "Sekolah menengah pertama",
+    type: "noun",
+    example: "中学校に通う。",
+    trans: "Bersekolah di SMP.",
+  },
+  {
+    jp: "ガス",
+    reading: "ガス",
+    meaning: "Gas",
+    type: "noun",
+    example: "ガスを止める。",
+    trans: "Mematikan gas.",
+  },
+  {
+    jp: "祈る",
+    reading: "いのる",
+    meaning: "Berdoa",
+    type: "verb",
+    example: "健康を祈る。",
+    trans: "Berdoa untuk kesehatan.",
+  },
+  {
+    jp: "盛ん",
+    reading: "さかん",
+    meaning: "Makmur / Semarak",
+    type: "adj-na",
+    example: "貿易が盛んだ。",
+    trans: "Perdagangan sedang makmur.",
+  },
+  {
+    jp: "噛む",
+    reading: "かむ",
+    meaning: "Menggigit / Mengunyah",
+    type: "verb",
+    example: "ガムを噛む。",
+    trans: "Mengunyah permen karet.",
+  },
+  {
+    jp: "浅い",
+    reading: "あさい",
+    meaning: "Dangkal",
+    type: "adj-i",
+    example: "浅い川。",
+    trans: "Sungai yang dangkal.",
+  },
+  {
+    jp: "うそ",
+    reading: "うそ",
+    meaning: "Bohong",
+    type: "noun",
+    example: "うそをつく。",
+    trans: "Berbohong.",
+  },
+  {
+    jp: "それに",
+    reading: "それに",
+    meaning: "Selain itu",
+    type: "adv",
+    example: "安い。それに美味しい。",
+    trans: "Murah. Selain itu enak.",
+  },
+  {
+    jp: "西洋",
+    reading: "せいよう",
+    meaning: "Dunia Barat",
+    type: "noun",
+    example: "西洋の文化。",
+    trans: "Budaya Barat.",
+  },
+  {
+    jp: "パートタイム",
+    reading: "パートタイム",
+    meaning: "Kerja paruh waktu",
+    type: "noun",
+    example: "パートタイムで働く。",
+    trans: "Bekerja paruh waktu.",
+  },
+  {
+    jp: "時代",
+    reading: "じだい",
+    meaning: "Zaman / Era",
+    type: "noun",
+    example: "新しい時代。",
+    trans: "Zaman baru.",
+  },
+  {
+    jp: "申し上げる",
+    reading: "もうしあげる",
+    meaning: "Mengatakan (bentuk sangat merendah)",
+    type: "verb",
+    example: "お礼を申し上げます。",
+    trans: "Menyampaikan terima kasih (merendah).",
+  },
+  {
+    jp: "出席",
+    reading: "しゅっせき",
+    meaning: "Kehadiran",
+    type: "noun",
+    example: "会議に出席する。",
+    trans: "Menghadiri rapat.",
+  },
+  {
+    jp: "動物園",
+    reading: "どうぶつえん",
+    meaning: "Kebun binatang",
+    type: "noun",
+    example: "動物園に行く。",
+    trans: "Pergi ke kebun binatang.",
+  },
+  {
+    jp: "捕まえる",
+    reading: "つかまえる",
+    meaning: "Menangkap",
+    type: "verb",
+    example: "泥棒を捕まえる。",
+    trans: "Menangkap pencuri.",
+  },
+  {
+    jp: "逃げる",
+    reading: "にげる",
+    meaning: "Melarikan diri",
+    type: "verb",
+    example: "猫が逃げる。",
+    trans: "Kucing melarikan diri.",
+  },
+  {
+    jp: "畳",
+    reading: "たたみ",
+    meaning: "Tikar tatami",
+    type: "noun",
+    example: "畳の部屋。",
+    trans: "Kamar berlantai tatami.",
+  },
+  {
+    jp: "地理",
+    reading: "ちり",
+    meaning: "Geografi",
+    type: "noun",
+    example: "地理を勉強する。",
+    trans: "Belajar geografi.",
+  },
+  {
+    jp: "なるべく",
+    reading: "なるべく",
+    meaning: "Sebisa mungkin",
+    type: "adv",
+    example: "なるべく早く。",
+    trans: "Sebisa mungkin cepat.",
+  },
+  {
+    jp: "無理",
+    reading: "むり",
+    meaning: "Tidak masuk akal / Mustahil",
+    type: "adj-na",
+    example: "それは無理です。",
+    trans: "Itu mustahil.",
+  },
+  {
+    jp: "サンドイッチ",
+    reading: "サンドイッチ",
+    meaning: "Sandwich",
+    type: "noun",
+    example: "サンドイッチを食べる。",
+    trans: "Makan sandwich.",
+  },
+  {
+    jp: "会議室",
+    reading: "かいぎしつ",
+    meaning: "Ruang rapat",
+    type: "noun",
+    example: "会議室に集まる。",
+    trans: "Berkumpul di ruang rapat.",
+  },
+  {
+    jp: "品物",
+    reading: "しなもの",
+    meaning: "Barang",
+    type: "noun",
+    example: "品物を並べる。",
+    trans: "Menata barang.",
+  },
+  {
+    jp: "人形",
+    reading: "にんぎょう",
+    meaning: "Boneka",
+    type: "noun",
+    example: "人形で遊ぶ。",
+    trans: "Bermain boneka.",
+  },
+  {
+    jp: "利用",
+    reading: "りよう",
+    meaning: "Penggunaan / Pemanfaatan",
+    type: "noun",
+    example: "図書館を利用する。",
+    trans: "Memanfaatkan perpustakaan.",
+  },
+  {
+    jp: "飾る",
+    reading: "かざる",
+    meaning: "Menghias",
+    type: "verb",
+    example: "部屋を飾る。",
+    trans: "Menghias kamar.",
+  },
+  {
+    jp: "ビル",
+    reading: "ビル",
+    meaning: "Gedung",
+    type: "noun",
+    example: "高いビル。",
+    trans: "Gedung tinggi.",
+  },
+  {
+    jp: "けんかする",
+    reading: "けんかする",
+    meaning: "Bertengkar",
+    type: "verb",
+    example: "友達とけんかする。",
+    trans: "Bertengkar dengan teman.",
+  },
+  {
+    jp: "投げる",
+    reading: "なげる",
+    meaning: "Melempar",
+    type: "verb",
+    example: "ボールを投げる。",
+    trans: "Melempar bola.",
+  },
+  {
+    jp: "故障",
+    reading: "こしょう",
+    meaning: "Kerusakan",
+    type: "noun",
+    example: "車が故障する。",
+    trans: "Mobil rusak.",
+  },
+  {
+    jp: "力",
+    reading: "ちから",
+    meaning: "Kekuatan",
+    type: "noun",
+    example: "力を出す。",
+    trans: "Mengeluarkan tenaga.",
+  },
+  {
+    jp: "気分",
+    reading: "きぶん",
+    meaning: "Perasaan / Suasana hati",
+    type: "noun",
+    example: "気分がいい。",
+    trans: "Perasaan yang baik.",
+  },
+  {
+    jp: "そんな",
+    reading: "そんな",
+    meaning: "Seperti itu",
+    type: "noun",
+    example: "そんな話は知らない。",
+    trans: "Tidak tahu cerita seperti itu.",
+  },
+  {
+    jp: "星",
+    reading: "ほし",
+    meaning: "Bintang",
+    type: "noun",
+    example: "星がきれいだ。",
+    trans: "Bintangnya indah.",
+  },
+  {
+    jp: "やっと",
+    reading: "やっと",
+    meaning: "Akhirnya",
+    type: "adv",
+    example: "やっと着いた。",
+    trans: "Akhirnya tiba.",
+  },
+  {
+    jp: "行う",
+    reading: "おこなう",
+    meaning: "Melaksanakan",
+    type: "verb",
+    example: "試験を行う。",
+    trans: "Melaksanakan ujian.",
+  },
+  {
+    jp: "ぶどう",
+    reading: "ぶどう",
+    meaning: "Anggur",
+    type: "noun",
+    example: "ぶどうを食べる。",
+    trans: "Makan anggur.",
+  },
+  {
+    jp: "無くなる",
+    reading: "なくなる",
+    meaning: "Hilang / Habis",
+    type: "verb",
+    example: "お金が無くなる。",
+    trans: "Uangnya habis.",
+  },
+  {
+    jp: "準備",
+    reading: "じゅんび",
+    meaning: "Persiapan",
+    type: "noun",
+    example: "旅行の準備をする。",
+    trans: "Menyiapkan perjalanan.",
+  },
+  {
+    jp: "再来月",
+    reading: "さらいげつ",
+    meaning: "Dua bulan lagi",
+    type: "noun",
+    example: "再来月引っ越す。",
+    trans: "Pindah rumah dua bulan lagi.",
+  },
+  {
+    jp: "林",
+    reading: "はやし",
+    meaning: "Hutan kecil",
+    type: "noun",
+    example: "林を歩く。",
+    trans: "Berjalan di hutan kecil.",
+  },
+  {
+    jp: "倍",
+    reading: "ばい",
+    meaning: "Dua kali lipat",
+    type: "noun",
+    example: "値段が倍になる。",
+    trans: "Harganya menjadi dua kali lipat.",
+  },
+  {
+    jp: "線",
+    reading: "せん",
+    meaning: "Garis",
+    type: "noun",
+    example: "線を引く。",
+    trans: "Menarik garis.",
+  },
+  {
+    jp: "戦争",
+    reading: "せんそう",
+    meaning: "Perang",
+    type: "noun",
+    example: "戦争が終わる。",
+    trans: "Perang berakhir.",
+  },
+  {
+    jp: "寝坊",
+    reading: "ねぼう",
+    meaning: "Bangun kesiangan",
+    type: "noun",
+    example: "今朝寝坊した。",
+    trans: "Bangun kesiangan tadi pagi.",
+  },
+  {
+    jp: "パパ",
+    reading: "パパ",
+    meaning: "Papa",
+    type: "noun",
+    example: "パパと遊ぶ。",
+    trans: "Bermain dengan papa.",
+  },
+  {
+    jp: "光る",
+    reading: "ひかる",
+    meaning: "Bersinar",
+    type: "verb",
+    example: "星が光る。",
+    trans: "Bintang bersinar.",
+  },
+  {
+    jp: "雲",
+    reading: "くも",
+    meaning: "Awan",
+    type: "noun",
+    example: "雲が多い。",
+    trans: "Banyak awan.",
+  },
+  {
+    jp: "坂",
+    reading: "さか",
+    meaning: "Tanjakan / Turunan",
+    type: "noun",
+    example: "坂を上る。",
+    trans: "Menaiki tanjakan.",
+  },
+  {
+    jp: "飛行場",
+    reading: "ひこうじょう",
+    meaning: "Bandara",
+    type: "noun",
+    example: "飛行場に着く。",
+    trans: "Tiba di bandara.",
+  },
+  {
+    jp: "柔道",
+    reading: "じゅうどう",
+    meaning: "Judo",
+    type: "noun",
+    example: "柔道を習う。",
+    trans: "Belajar judo.",
+  },
+  {
+    jp: "決して",
+    reading: "けっして",
+    meaning: "Sekali-kali tidak",
+    type: "adv",
+    example: "決して忘れない。",
+    trans: "Tidak akan pernah lupa.",
+  },
+  {
+    jp: "事務所",
+    reading: "じむしょ",
+    meaning: "Kantor",
+    type: "noun",
+    example: "事務所で働く。",
+    trans: "Bekerja di kantor.",
+  },
+  {
+    jp: "連絡",
+    reading: "れんらく",
+    meaning: "Kontak / Komunikasi",
+    type: "noun",
+    example: "連絡してください。",
+    trans: "Tolong hubungi saya.",
+  },
+  {
+    jp: "客",
+    reading: "きゃく",
+    meaning: "Tamu / Pelanggan",
+    type: "noun",
+    example: "客を迎える。",
+    trans: "Menyambut tamu.",
+  },
+  {
+    jp: "どんどん",
+    reading: "どんどん",
+    meaning: "Terus-menerus / Cepat",
+    type: "adv",
+    example: "どんどん増える。",
+    trans: "Terus bertambah.",
+  },
+  {
+    jp: "適当",
+    reading: "てきとう",
+    meaning: "Sesuai / Sembarangan",
+    type: "adj-na",
+    example: "適当な返事。",
+    trans: "Jawaban sembarangan.",
+  },
+  {
+    jp: "素晴らしい",
+    reading: "すばらしい",
+    meaning: "Luar biasa",
+    type: "adj-i",
+    example: "素晴らしい景色。",
+    trans: "Pemandangan yang luar biasa.",
+  },
+  {
+    jp: "終わり",
+    reading: "おわり",
+    meaning: "Akhir",
+    type: "noun",
+    example: "話の終わり。",
+    trans: "Akhir cerita.",
+  },
+  {
+    jp: "一度",
+    reading: "いちど",
+    meaning: "Sekali",
+    type: "noun",
+    example: "もう一度言う。",
+    trans: "Mengatakan sekali lagi.",
+  },
+  {
+    jp: "知らせる",
+    reading: "しらせる",
+    meaning: "Memberitahu",
+    type: "verb",
+    example: "結果を知らせる。",
+    trans: "Memberitahu hasil.",
+  },
+  {
+    jp: "熱心",
+    reading: "ねっしん",
+    meaning: "Antusias / Bersemangat",
+    type: "adj-na",
+    example: "熱心な学生。",
+    trans: "Siswa yang bersemangat.",
+  },
+  {
+    jp: "治る",
+    reading: "なおる",
+    meaning: "Sembuh",
+    type: "verb",
+    example: "風邪が治る。",
+    trans: "Flu sembuh.",
+  },
+  {
+    jp: "熱",
+    reading: "ねつ",
+    meaning: "Demam",
+    type: "noun",
+    example: "熱がある。",
+    trans: "Sedang demam.",
+  },
+  {
+    jp: "お祭り",
+    reading: "おまつり",
+    meaning: "Festival",
+    type: "noun",
+    example: "お祭りに行く。",
+    trans: "Pergi ke festival.",
+  },
+  {
+    jp: "水道",
+    reading: "すいどう",
+    meaning: "Air ledeng",
+    type: "noun",
+    example: "水道を使う。",
+    trans: "Menggunakan air ledeng.",
+  },
+  {
+    jp: "匂い",
+    reading: "におい",
+    meaning: "Bau / Aroma",
+    type: "noun",
+    example: "いい匂いがする。",
+    trans: "Ada bau yang enak.",
+  },
+  {
+    jp: "ベル",
+    reading: "ベル",
+    meaning: "Bel",
+    type: "noun",
+    example: "ベルが鳴る。",
+    trans: "Bel berbunyi.",
+  },
+  {
+    jp: "赤ん坊",
+    reading: "あかんぼう",
+    meaning: "Bayi",
+    type: "noun",
+    example: "赤ん坊が泣く。",
+    trans: "Bayi menangis.",
+  },
+  {
+    jp: "おかしい",
+    reading: "おかしい",
+    meaning: "Aneh / Lucu",
+    type: "adj-i",
+    example: "この音はおかしい。",
+    trans: "Suara ini aneh.",
+  },
+  {
+    jp: "事故",
+    reading: "じこ",
+    meaning: "Kecelakaan",
+    type: "noun",
+    example: "事故が起きる。",
+    trans: "Kecelakaan terjadi.",
+  },
+  {
+    jp: "変",
+    reading: "へん",
+    meaning: "Aneh",
+    type: "adj-na",
+    example: "変な音。",
+    trans: "Suara yang aneh.",
+  },
+  {
+    jp: "辞典",
+    reading: "じてん",
+    meaning: "Kamus / Ensiklopedia",
+    type: "noun",
+    example: "辞典で調べる。",
+    trans: "Mencari di kamus.",
+  },
+  {
+    jp: "立てる",
+    reading: "たてる",
+    meaning: "Mendirikan",
+    type: "verb",
+    example: "旗を立てる。",
+    trans: "Mendirikan bendera.",
+  },
+  {
+    jp: "くれる",
+    reading: "くれる",
+    meaning: "Memberi (kepada saya)",
+    type: "verb",
+    example: "友達がくれる。",
+    trans: "Teman memberi (kepada saya).",
+  },
+  {
+    jp: "原因",
+    reading: "げんいん",
+    meaning: "Penyebab",
+    type: "noun",
+    example: "事故の原因。",
+    trans: "Penyebab kecelakaan.",
+  },
+  {
+    jp: "答",
+    reading: "こたえ",
+    meaning: "Jawaban",
+    type: "noun",
+    example: "答を書く。",
+    trans: "Menulis jawaban.",
+  },
+  {
+    jp: "漬ける",
+    reading: "つける",
+    meaning: "Merendam / Mengasinkan",
+    type: "verb",
+    example: "野菜を漬ける。",
+    trans: "Mengasinkan sayur.",
+  },
+  {
+    jp: "内",
+    reading: "うち",
+    meaning: "Di dalam / Selama",
+    type: "noun",
+    example: "一週間の内に。",
+    trans: "Dalam waktu satu minggu.",
+  },
+  {
+    jp: "スクリーン",
+    reading: "スクリーン",
+    meaning: "Layar",
+    type: "noun",
+    example: "スクリーンに映す。",
+    trans: "Menayangkan di layar.",
+  },
+  {
+    jp: "または",
+    reading: "または",
+    meaning: "Atau",
+    type: "adv",
+    example: "電話または メールで連絡する。",
+    trans: "Menghubungi lewat telepon atau email.",
+  },
+  {
+    jp: "けがする",
+    reading: "けがする",
+    meaning: "Terluka",
+    type: "verb",
+    example: "足をけがする。",
+    trans: "Kaki terluka.",
+  },
+  {
+    jp: "以下",
+    reading: "いか",
+    meaning: "Kurang dari / Di bawah",
+    type: "noun",
+    example: "十歳以下の子供。",
+    trans: "Anak di bawah sepuluh tahun.",
+  },
+  {
+    jp: "心",
+    reading: "こころ",
+    meaning: "Hati / Pikiran",
+    type: "noun",
+    example: "心が温かい。",
+    trans: "Hati yang hangat.",
+  },
+  {
+    jp: "サラダ",
+    reading: "サラダ",
+    meaning: "Salad",
+    type: "noun",
+    example: "サラダを食べる。",
+    trans: "Makan salad.",
+  },
+  {
+    jp: "届ける",
+    reading: "とどける",
+    meaning: "Mengantarkan",
+    type: "verb",
+    example: "荷物を届ける。",
+    trans: "Mengantarkan barang.",
+  },
+  {
+    jp: "あいさつする",
+    reading: "あいさつする",
+    meaning: "Memberi salam",
+    type: "verb",
+    example: "先生にあいさつする。",
+    trans: "Memberi salam pada guru.",
+  },
+  {
+    jp: "景色",
+    reading: "けしき",
+    meaning: "Pemandangan",
+    type: "noun",
+    example: "きれいな景色。",
+    trans: "Pemandangan yang indah.",
+  },
+  {
+    jp: "確か",
+    reading: "たしか",
+    meaning: "Kalau tidak salah / Pasti",
+    type: "adj-na",
+    example: "確か明日休みだ。",
+    trans: "Kalau tidak salah besok libur.",
+  },
+  {
+    jp: "ステーキ",
+    reading: "ステーキ",
+    meaning: "Steak",
+    type: "noun",
+    example: "ステーキを食べる。",
+    trans: "Makan steak.",
+  },
+  {
+    jp: "食料品",
+    reading: "しょくりょうひん",
+    meaning: "Bahan makanan",
+    type: "noun",
+    example: "食料品を買う。",
+    trans: "Membeli bahan makanan.",
+  },
+  {
+    jp: "森",
+    reading: "もり",
+    meaning: "Hutan",
+    type: "noun",
+    example: "森を歩く。",
+    trans: "Berjalan di hutan.",
+  },
+  {
+    jp: "以内",
+    reading: "いない",
+    meaning: "Dalam / Tidak lebih dari",
+    type: "noun",
+    example: "一時間以内に着く。",
+    trans: "Tiba dalam waktu satu jam.",
+  },
+  {
+    jp: "オーバー",
+    reading: "オーバー",
+    meaning: "Mantel tebal / Berlebihan",
+    type: "noun",
+    example: "オーバーを着る。",
+    trans: "Memakai mantel tebal.",
+  },
+  {
+    jp: "石",
+    reading: "いし",
+    meaning: "Batu",
+    type: "noun",
+    example: "石を投げる。",
+    trans: "Melempar batu.",
+  },
+  {
+    jp: "思い出す",
+    reading: "おもいだす",
+    meaning: "Teringat",
+    type: "verb",
+    example: "名前を思い出す。",
+    trans: "Teringat namanya.",
+  },
+  {
+    jp: "塗る",
+    reading: "ぬる",
+    meaning: "Mengecat / Mengoles",
+    type: "verb",
+    example: "壁にペンキを塗る。",
+    trans: "Mengecat dinding.",
+  },
+  {
+    jp: "用",
+    reading: "よう",
+    meaning: "Keperluan",
+    type: "noun",
+    example: "用がある。",
+    trans: "Ada keperluan.",
+  },
+  {
+    jp: "公務員",
+    reading: "こうむいん",
+    meaning: "Pegawai negeri",
+    type: "noun",
+    example: "父は公務員です。",
+    trans: "Ayah adalah pegawai negeri.",
+  },
+  {
+    jp: "用意",
+    reading: "ようい",
+    meaning: "Persiapan",
+    type: "noun",
+    example: "食事の用意をする。",
+    trans: "Menyiapkan makanan.",
+  },
+  {
+    jp: "運転",
+    reading: "うんてん",
+    meaning: "Mengemudi",
+    type: "noun",
+    example: "運転が上手だ。",
+    trans: "Mahir mengemudi.",
+  },
+  {
+    jp: "すっかり",
+    reading: "すっかり",
+    meaning: "Sepenuhnya",
+    type: "adv",
+    example: "すっかり忘れた。",
+    trans: "Sepenuhnya lupa.",
+  },
+  {
+    jp: "アナウンサー",
+    reading: "アナウンサー",
+    meaning: "Penyiar berita",
+    type: "noun",
+    example: "テレビのアナウンサー。",
+    trans: "Penyiar berita televisi.",
+  },
+  {
+    jp: "消しゴム",
+    reading: "けしゴム",
+    meaning: "Penghapus",
+    type: "noun",
+    example: "消しゴムで消す。",
+    trans: "Menghapus dengan penghapus.",
+  },
+  {
+    jp: "海岸",
+    reading: "かいがん",
+    meaning: "Pantai",
+    type: "noun",
+    example: "海岸を歩く。",
+    trans: "Berjalan di pantai.",
+  },
+  {
+    jp: "火",
+    reading: "ひ",
+    meaning: "Api",
+    type: "noun",
+    example: "火をつける。",
+    trans: "Menyalakan api.",
+  },
+  {
+    jp: "味噌",
+    reading: "みそ",
+    meaning: "Miso",
+    type: "noun",
+    example: "味噌を使う。",
+    trans: "Menggunakan miso.",
+  },
+  {
+    jp: "お祝い",
+    reading: "おいわい",
+    meaning: "Perayaan / Ucapan selamat",
+    type: "noun",
+    example: "誕生日のお祝い。",
+    trans: "Perayaan ulang tahun.",
+  },
+  {
+    jp: "乗り物",
+    reading: "のりもの",
+    meaning: "Kendaraan",
+    type: "noun",
+    example: "乗り物に乗る。",
+    trans: "Naik kendaraan.",
+  },
+  {
+    jp: "案内",
+    reading: "あんない",
+    meaning: "Panduan / Pemandu",
+    type: "noun",
+    example: "道を案内する。",
+    trans: "Memandu jalan.",
+  },
+  {
+    jp: "連れる",
+    reading: "つれる",
+    meaning: "Membawa (orang)",
+    type: "verb",
+    example: "子供を連れる。",
+    trans: "Membawa anak.",
+  },
+  {
+    jp: "技術",
+    reading: "ぎじゅつ",
+    meaning: "Teknik / Teknologi",
+    type: "noun",
+    example: "技術を学ぶ。",
+    trans: "Mempelajari teknik.",
+  },
+  {
+    jp: "小鳥",
+    reading: "ことり",
+    meaning: "Burung kecil",
+    type: "noun",
+    example: "小鳥が鳴く。",
+    trans: "Burung kecil berkicau.",
+  },
+  {
+    jp: "下宿",
+    reading: "げしゅく",
+    meaning: "Kos / Penginapan",
+    type: "noun",
+    example: "下宿に住む。",
+    trans: "Tinggal di kos.",
+  },
+  {
+    jp: "ジャム",
+    reading: "ジャム",
+    meaning: "Selai",
+    type: "noun",
+    example: "パンにジャムをつける。",
+    trans: "Mengoleskan selai ke roti.",
+  },
+  {
+    jp: "招待",
+    reading: "しょうたい",
+    meaning: "Undangan",
+    type: "noun",
+    example: "パーティーに招待する。",
+    trans: "Mengundang ke pesta.",
+  },
+  {
+    jp: "鏡",
+    reading: "かがみ",
+    meaning: "Cermin",
+    type: "noun",
+    example: "鏡を見る。",
+    trans: "Melihat cermin.",
+  },
+  {
+    jp: "はず",
+    reading: "はず",
+    meaning: "Seharusnya",
+    type: "noun",
+    example: "来るはずです。",
+    trans: "Seharusnya akan datang.",
+  },
+  {
+    jp: "法律",
+    reading: "ほうりつ",
+    meaning: "Hukum / Undang-undang",
+    type: "noun",
+    example: "法律を守る。",
+    trans: "Mematuhi hukum.",
+  },
+  {
+    jp: "進む",
+    reading: "すすむ",
+    meaning: "Maju",
+    type: "verb",
+    example: "前に進む。",
+    trans: "Maju ke depan.",
+  },
+  {
+    jp: "楽む",
+    reading: "たのしむ",
+    meaning: "Menikmati",
+    type: "verb",
+    example: "旅行を楽しむ。",
+    trans: "Menikmati perjalanan.",
+  },
+  {
+    jp: "貿易",
+    reading: "ぼうえき",
+    meaning: "Perdagangan",
+    type: "noun",
+    example: "貿易の仕事。",
+    trans: "Pekerjaan perdagangan.",
+  },
+  {
+    jp: "反対",
+    reading: "はんたい",
+    meaning: "Menentang / Berlawanan",
+    type: "noun",
+    example: "計画に反対する。",
+    trans: "Menentang rencana.",
+  },
+  {
+    jp: "店員",
+    reading: "てんいん",
+    meaning: "Pegawai toko",
+    type: "noun",
+    example: "店員に聞く。",
+    trans: "Bertanya pada pegawai toko.",
+  },
+  {
+    jp: "泊まる",
+    reading: "とまる",
+    meaning: "Menginap",
+    type: "verb",
+    example: "ホテルに泊まる。",
+    trans: "Menginap di hotel.",
+  },
+  {
+    jp: "よろしい",
+    reading: "よろしい",
+    meaning: "Baik / Boleh (sopan)",
+    type: "adj-i",
+    example: "こちらでよろしいですか。",
+    trans: "Apakah ini sudah baik?",
+  },
+  {
+    jp: "今夜",
+    reading: "こんや",
+    meaning: "Malam ini",
+    type: "noun",
+    example: "今夜は寒い。",
+    trans: "Malam ini dingin.",
+  },
+  {
+    jp: "おつり",
+    reading: "おつり",
+    meaning: "Uang kembalian",
+    type: "noun",
+    example: "おつりをもらう。",
+    trans: "Menerima uang kembalian.",
+  },
+  {
+    jp: "チェックする",
+    reading: "チェックする",
+    meaning: "Mengecek",
+    type: "verb",
+    example: "書類をチェックする。",
+    trans: "Mengecek dokumen.",
+  },
+  {
+    jp: "会話",
+    reading: "かいわ",
+    meaning: "Percakapan",
+    type: "noun",
+    example: "英語で会話する。",
+    trans: "Bercakap dalam bahasa Inggris.",
+  },
+  {
+    jp: "ワープロ",
+    reading: "ワープロ",
+    meaning: "Word processor",
+    type: "noun",
+    example: "ワープロで書く。",
+    trans: "Menulis dengan word processor.",
+  },
+  {
+    jp: "急行",
+    reading: "きゅうこう",
+    meaning: "Kereta/bus cepat",
+    type: "noun",
+    example: "急行に乗る。",
+    trans: "Naik kereta cepat.",
+  },
+  {
+    jp: "皆",
+    reading: "みな",
+    meaning: "Semua orang",
+    type: "noun",
+    example: "皆で行く。",
+    trans: "Pergi bersama semua orang.",
+  },
+  {
+    jp: "味",
+    reading: "あじ",
+    meaning: "Rasa",
+    type: "noun",
+    example: "いい味がする。",
+    trans: "Rasanya enak.",
+  },
+  {
+    jp: "校長",
+    reading: "こうちょう",
+    meaning: "Kepala sekolah",
+    type: "noun",
+    example: "校長先生に会う。",
+    trans: "Bertemu kepala sekolah.",
+  },
+  {
+    jp: "ごちそう",
+    reading: "ごちそう",
+    meaning: "Jamuan / Hidangan lezat",
+    type: "noun",
+    example: "ごちそうを食べる。",
+    trans: "Makan hidangan lezat.",
+  },
+  {
+    jp: "踊り",
+    reading: "おどり",
+    meaning: "Tarian",
+    type: "noun",
+    example: "日本の踊り。",
+    trans: "Tarian Jepang.",
+  },
+  {
+    jp: "興味",
+    reading: "きょうみ",
+    meaning: "Minat / Ketertarikan",
+    type: "noun",
+    example: "音楽に興味がある。",
+    trans: "Tertarik pada musik.",
+  },
+  {
+    jp: "引っ越す",
+    reading: "ひっこす",
+    meaning: "Pindah rumah",
+    type: "verb",
+    example: "東京に引っ越す。",
+    trans: "Pindah ke Tokyo.",
+  },
+  {
+    jp: "冷房",
+    reading: "れいぼう",
+    meaning: "Pendingin ruangan",
+    type: "noun",
+    example: "冷房をつける。",
+    trans: "Menyalakan pendingin ruangan.",
+  },
+  {
+    jp: "都合",
+    reading: "つごう",
+    meaning: "Kondisi / Kesempatan",
+    type: "noun",
+    example: "都合が悪い。",
+    trans: "Kondisinya kurang baik.",
+  },
+  {
+    jp: "遠慮",
+    reading: "えんりょ",
+    meaning: "Sungkan / Menahan diri",
+    type: "noun",
+    example: "遠慮しないで。",
+    trans: "Jangan sungkan.",
+  },
+  {
+    jp: "亡くなる",
+    reading: "なくなる",
+    meaning: "Meninggal dunia",
+    type: "verb",
+    example: "祖父が亡くなる。",
+    trans: "Kakek meninggal dunia.",
+  },
+  {
+    jp: "はっきり",
+    reading: "はっきり",
+    meaning: "Dengan jelas",
+    type: "adv",
+    example: "はっきり話す。",
+    trans: "Berbicara dengan jelas.",
+  },
+  {
+    jp: "祖父",
+    reading: "そふ",
+    meaning: "Kakek (milik sendiri)",
+    type: "noun",
+    example: "祖父は元気です。",
+    trans: "Kakek saya sehat.",
+  },
+  {
+    jp: "港",
+    reading: "みなと",
+    meaning: "Pelabuhan",
+    type: "noun",
+    example: "港に着く。",
+    trans: "Tiba di pelabuhan.",
+  },
+  {
+    jp: "凄い",
+    reading: "すごい",
+    meaning: "Hebat / Luar biasa",
+    type: "adj-i",
+    example: "凄い雨。",
+    trans: "Hujan yang luar biasa.",
+  },
+  {
+    jp: "入学",
+    reading: "にゅうがく",
+    meaning: "Masuk sekolah",
+    type: "noun",
+    example: "大学に入学する。",
+    trans: "Masuk universitas.",
+  },
+  {
+    jp: "写す",
+    reading: "うつす",
+    meaning: "Menyalin / Memotret",
+    type: "verb",
+    example: "ノートを写す。",
+    trans: "Menyalin catatan.",
+  },
+  {
+    jp: "火事",
+    reading: "かじ",
+    meaning: "Kebakaran",
+    type: "noun",
+    example: "火事が起きる。",
+    trans: "Kebakaran terjadi.",
+  },
+  {
+    jp: "足す",
+    reading: "たす",
+    meaning: "Menambahkan",
+    type: "verb",
+    example: "水を足す。",
+    trans: "Menambahkan air.",
+  },
+  {
+    jp: "教会",
+    reading: "きょうかい",
+    meaning: "Gereja",
+    type: "noun",
+    example: "教会に行く。",
+    trans: "Pergi ke gereja.",
+  },
+  {
+    jp: "彼ら",
+    reading: "かれら",
+    meaning: "Mereka",
+    type: "noun",
+    example: "彼らは学生です。",
+    trans: "Mereka pelajar.",
+  },
+  {
+    jp: "いっぱい",
+    reading: "いっぱい",
+    meaning: "Penuh",
+    type: "noun",
+    example: "お腹がいっぱい。",
+    trans: "Perut kenyang.",
+  },
+  {
+    jp: "男性",
+    reading: "だんせい",
+    meaning: "Pria",
+    type: "noun",
+    example: "若い男性。",
+    trans: "Pria muda.",
+  },
+  {
+    jp: "生産",
+    reading: "せいさん",
+    meaning: "Produksi",
+    type: "noun",
+    example: "車を生産する。",
+    trans: "Memproduksi mobil.",
+  },
+  {
+    jp: "暮れる",
+    reading: "くれる",
+    meaning: "Menjadi gelap (senja)",
+    type: "verb",
+    example: "日が暮れる。",
+    trans: "Hari menjadi gelap.",
+  },
+  {
+    jp: "釣る",
+    reading: "つる",
+    meaning: "Memancing",
+    type: "verb",
+    example: "魚を釣る。",
+    trans: "Memancing ikan.",
+  },
+  {
+    jp: "打つ",
+    reading: "うつ",
+    meaning: "Memukul",
+    type: "verb",
+    example: "ボールを打つ。",
+    trans: "Memukul bola.",
+  },
+  {
+    jp: "あんな",
+    reading: "あんな",
+    meaning: "Seperti itu (jauh)",
+    type: "noun",
+    example: "あんな人は嫌だ。",
+    trans: "Tidak suka orang seperti itu.",
+  },
+  {
+    jp: "謝る",
+    reading: "あやまる",
+    meaning: "Meminta maaf",
+    type: "verb",
+    example: "友達に謝る。",
+    trans: "Meminta maaf pada teman.",
+  },
+  {
+    jp: "昼間",
+    reading: "ひるま",
+    meaning: "Siang hari",
+    type: "noun",
+    example: "昼間は暑い。",
+    trans: "Siang hari panas.",
+  },
+  {
+    jp: "教育",
+    reading: "きょういく",
+    meaning: "Pendidikan",
+    type: "noun",
+    example: "教育を受ける。",
+    trans: "Menerima pendidikan.",
+  },
+  {
+    jp: "女性",
+    reading: "じょせい",
+    meaning: "Wanita",
+    type: "noun",
+    example: "若い女性。",
+    trans: "Wanita muda.",
+  },
+  {
+    jp: "邪魔",
+    reading: "じゃま",
+    meaning: "Mengganggu",
+    type: "adj-na",
+    example: "邪魔しないで。",
+    trans: "Jangan mengganggu.",
+  },
+  {
+    jp: "国際",
+    reading: "こくさい",
+    meaning: "Internasional",
+    type: "noun",
+    example: "国際会議。",
+    trans: "Konferensi internasional.",
+  },
+  {
+    jp: "隅",
+    reading: "すみ",
+    meaning: "Sudut ruangan",
+    type: "noun",
+    example: "部屋の隅に置く。",
+    trans: "Meletakkan di sudut ruangan.",
+  },
+  {
+    jp: "伺う",
+    reading: "うかがう",
+    meaning: "Bertanya/pergi/mendengar (merendah)",
+    type: "verb",
+    example: "明日伺います。",
+    trans: "Besok saya akan berkunjung (merendah).",
+  },
+  {
+    jp: "再来週",
+    reading: "さらいしゅう",
+    meaning: "Dua minggu lagi",
+    type: "noun",
+    example: "再来週テストがある。",
+    trans: "Ada ujian dua minggu lagi.",
+  },
+  {
+    jp: "喉",
+    reading: "のど",
+    meaning: "Tenggorokan",
+    type: "noun",
+    example: "喉が痛い。",
+    trans: "Tenggorokan sakit.",
+  },
+  {
+    jp: "周り",
+    reading: "まわり",
+    meaning: "Sekeliling",
+    type: "noun",
+    example: "家の周り。",
+    trans: "Sekeliling rumah.",
+  },
+  {
+    jp: "不便",
+    reading: "ふべん",
+    meaning: "Tidak praktis",
+    type: "adj-na",
+    example: "不便な場所。",
+    trans: "Tempat yang tidak praktis.",
+  },
+  {
+    jp: "血",
+    reading: "ち",
+    meaning: "Darah",
+    type: "noun",
+    example: "血が出る。",
+    trans: "Darah keluar.",
+  },
+  {
+    jp: "毛",
+    reading: "け",
+    meaning: "Rambut / Bulu",
+    type: "noun",
+    example: "猫の毛。",
+    trans: "Bulu kucing.",
+  },
+  {
+    jp: "中々",
+    reading: "なかなか",
+    meaning: "Cukup / Sungguh",
+    type: "adv",
+    example: "中々おいしい。",
+    trans: "Cukup enak.",
+  },
+  {
+    jp: "随分",
+    reading: "ずいぶん",
+    meaning: "Sangat",
+    type: "adv",
+    example: "随分大きい。",
+    trans: "Sangat besar.",
+  },
+  {
+    jp: "押し入れ",
+    reading: "おしいれ",
+    meaning: "Lemari geser Jepang",
+    type: "noun",
+    example: "押し入れに入れる。",
+    trans: "Memasukkan ke lemari geser.",
+  },
+  {
+    jp: "電灯",
+    reading: "でんとう",
+    meaning: "Lampu listrik",
+    type: "noun",
+    example: "電灯をつける。",
+    trans: "Menyalakan lampu.",
+  },
+  {
+    jp: "叱る",
+    reading: "しかる",
+    meaning: "Memarahi",
+    type: "verb",
+    example: "子供を叱る。",
+    trans: "Memarahi anak.",
+  },
+  {
+    jp: "サンダル",
+    reading: "サンダル",
+    meaning: "Sandal",
+    type: "noun",
+    example: "サンダルをはく。",
+    trans: "Memakai sandal.",
+  },
+  {
+    jp: "うまい",
+    reading: "うまい",
+    meaning: "Enak / Mahir",
+    type: "adj-i",
+    example: "料理がうまい。",
+    trans: "Masakannya enak.",
+  },
+  {
+    jp: "講堂",
+    reading: "こうどう",
+    meaning: "Aula",
+    type: "noun",
+    example: "講堂に集まる。",
+    trans: "Berkumpul di aula.",
+  },
+  {
+    jp: "子",
+    reading: "こ",
+    meaning: "Anak",
+    type: "noun",
+    example: "子を育てる。",
+    trans: "Membesarkan anak.",
+  },
+  {
+    jp: "沸かす",
+    reading: "わかす",
+    meaning: "Merebus",
+    type: "verb",
+    example: "お湯を沸かす。",
+    trans: "Merebus air.",
+  },
+  {
+    jp: "レジ",
+    reading: "レジ",
+    meaning: "Kasir",
+    type: "noun",
+    example: "レジで払う。",
+    trans: "Membayar di kasir.",
+  },
+  {
+    jp: "しばらく",
+    reading: "しばらく",
+    meaning: "Sebentar / Sesaat",
+    type: "adv",
+    example: "しばらく待つ。",
+    trans: "Menunggu sebentar.",
+  },
+  {
+    jp: "特に",
+    reading: "とくに",
+    meaning: "Khususnya",
+    type: "adv",
+    example: "特に問題ない。",
+    trans: "Tidak ada masalah khususnya.",
+  },
+  {
+    jp: "空く",
+    reading: "あく",
+    meaning: "Kosong / Lowong",
+    type: "verb",
+    example: "席が空く。",
+    trans: "Kursi kosong.",
+  },
+  {
+    jp: "計画",
+    reading: "けいかく",
+    meaning: "Rencana",
+    type: "noun",
+    example: "旅行の計画を立てる。",
+    trans: "Membuat rencana perjalanan.",
+  },
+  {
+    jp: "通り",
+    reading: "とおり",
+    meaning: "Jalan raya",
+    type: "noun",
+    example: "この通りを歩く。",
+    trans: "Berjalan di jalan ini.",
+  },
+  {
+    jp: "下着",
+    reading: "したぎ",
+    meaning: "Pakaian dalam",
+    type: "noun",
+    example: "下着を洗う。",
+    trans: "Mencuci pakaian dalam.",
+  },
+  {
+    jp: "経済",
+    reading: "けいざい",
+    meaning: "Ekonomi",
+    type: "noun",
+    example: "経済を学ぶ。",
+    trans: "Mempelajari ekonomi.",
+  },
+  {
+    jp: "こう",
+    reading: "こう",
+    meaning: "Seperti ini",
+    type: "adv",
+    example: "こうしてください。",
+    trans: "Lakukan seperti ini.",
+  },
+  {
+    jp: "裏",
+    reading: "うら",
+    meaning: "Bagian belakang",
+    type: "noun",
+    example: "紙の裏に書く。",
+    trans: "Menulis di bagian belakang kertas.",
+  },
+  {
+    jp: "為",
+    reading: "ため",
+    meaning: "Demi / Untuk kepentingan",
+    type: "noun",
+    example: "家族の為に働く。",
+    trans: "Bekerja demi keluarga.",
+  },
+  {
+    jp: "おいでになる",
+    reading: "おいでになる",
+    meaning: "Ada/datang (bentuk hormat)",
+    type: "verb",
+    example: "先生がおいでになる。",
+    trans: "Guru datang (bentuk hormat).",
+  },
+  {
+    jp: "以外",
+    reading: "いがい",
+    meaning: "Selain",
+    type: "noun",
+    example: "彼以外誰も知らない。",
+    trans: "Selain dia, tidak ada yang tahu.",
+  },
+  {
+    jp: "済む",
+    reading: "すむ",
+    meaning: "Selesai",
+    type: "verb",
+    example: "仕事が済む。",
+    trans: "Pekerjaan selesai.",
+  },
+  {
+    jp: "ハンバーグ",
+    reading: "ハンバーグ",
+    meaning: "Hamburg steak",
+    type: "noun",
+    example: "ハンバーグを食べる。",
+    trans: "Makan hamburg steak.",
+  },
+  {
+    jp: "市",
+    reading: "し",
+    meaning: "Kota (administratif)",
+    type: "noun",
+    example: "大阪市に住む。",
+    trans: "Tinggal di Kota Osaka.",
+  },
+  {
+    jp: "引き出し",
+    reading: "ひきだし",
+    meaning: "Laci",
+    type: "noun",
+    example: "引き出しに入れる。",
+    trans: "Memasukkan ke laci.",
+  },
+  {
+    jp: "遊び",
+    reading: "あそび",
+    meaning: "Permainan",
+    type: "noun",
+    example: "遊びに行く。",
+    trans: "Pergi bermain.",
+  },
+  {
+    jp: "支度",
+    reading: "したく",
+    meaning: "Persiapan",
+    type: "noun",
+    example: "出かける支度をする。",
+    trans: "Bersiap-siap untuk pergi.",
+  },
+  {
+    jp: "十分",
+    reading: "じゅうぶん",
+    meaning: "Cukup",
+    type: "adj-na",
+    example: "十分な時間。",
+    trans: "Waktu yang cukup.",
+  },
+  {
+    jp: "きっと",
+    reading: "きっと",
+    meaning: "Pasti",
+    type: "adv",
+    example: "きっと来る。",
+    trans: "Pasti akan datang.",
+  },
+  {
+    jp: "遠く",
+    reading: "とおく",
+    meaning: "Jauh (tempat)",
+    type: "noun",
+    example: "遠くに見える。",
+    trans: "Terlihat jauh di sana.",
+  },
+  {
+    jp: "大体",
+    reading: "だいたい",
+    meaning: "Kira-kira / Umumnya",
+    type: "adv",
+    example: "大体わかった。",
+    trans: "Kira-kira sudah mengerti.",
+  },
+  {
+    jp: "折れる",
+    reading: "おれる",
+    meaning: "Patah",
+    type: "verb",
+    example: "枝が折れる。",
+    trans: "Rantingnya patah.",
+  },
+  {
+    jp: "輸入",
+    reading: "ゆにゅう",
+    meaning: "Impor",
+    type: "noun",
+    example: "車を輸入する。",
+    trans: "Mengimpor mobil.",
+  },
+  {
+    jp: "返事",
+    reading: "へんじ",
+    meaning: "Balasan / Jawaban",
+    type: "noun",
+    example: "返事を待つ。",
+    trans: "Menunggu balasan.",
+  },
+  {
+    jp: "都",
+    reading: "と",
+    meaning: "Metropolitan (Tokyo)",
+    type: "noun",
+    example: "東京都に住む。",
+    trans: "Tinggal di Metropolitan Tokyo.",
+  },
+  {
+    jp: "産業",
+    reading: "さんぎょう",
+    meaning: "Industri",
+    type: "noun",
+    example: "産業が発展する。",
+    trans: "Industri berkembang.",
+  },
+  {
+    jp: "お金持ち",
+    reading: "おかねもち",
+    meaning: "Orang kaya",
+    type: "noun",
+    example: "お金持ちになる。",
+    trans: "Menjadi orang kaya.",
+  },
+  {
+    jp: "説明",
+    reading: "せつめい",
+    meaning: "Penjelasan",
+    type: "noun",
+    example: "説明を聞く。",
+    trans: "Mendengarkan penjelasan.",
+  },
+  {
+    jp: "島",
+    reading: "しま",
+    meaning: "Pulau",
+    type: "noun",
+    example: "島へ行く。",
+    trans: "Pergi ke pulau.",
+  },
+  {
+    jp: "道具",
+    reading: "どうぐ",
+    meaning: "Alat / Perkakas",
+    type: "noun",
+    example: "道具を使う。",
+    trans: "Menggunakan alat.",
+  },
+  {
+    jp: "滑る",
+    reading: "すべる",
+    meaning: "Tergelincir / Meluncur",
+    type: "verb",
+    example: "氷で滑る。",
+    trans: "Tergelincir di atas es.",
+  },
+  {
+    jp: "それほど",
+    reading: "それほど",
+    meaning: "Sedemikian / Segitu",
+    type: "adv",
+    example: "それほど難しくない。",
+    trans: "Tidak sesulit itu.",
+  },
+  {
+    jp: "以上",
+    reading: "いじょう",
+    meaning: "Lebih dari / Di atas",
+    type: "noun",
+    example: "十歳以上の子供。",
+    trans: "Anak di atas sepuluh tahun.",
+  },
+  {
+    jp: "特急",
+    reading: "とっきゅう",
+    meaning: "Kereta cepat spesial",
+    type: "noun",
+    example: "特急に乗る。",
+    trans: "Naik kereta cepat spesial.",
+  },
+  {
+    jp: "帰り",
+    reading: "かえり",
+    meaning: "Perjalanan pulang",
+    type: "noun",
+    example: "帰りに寄る。",
+    trans: "Mampir saat pulang.",
+  },
+  {
+    jp: "具合",
+    reading: "ぐあい",
+    meaning: "Kondisi (kesehatan)",
+    type: "noun",
+    example: "具合が悪い。",
+    trans: "Kondisinya kurang baik.",
+  },
+  {
+    jp: "堅い",
+    reading: "かたい",
+    meaning: "Keras / Kokoh",
+    type: "adj-i",
+    example: "堅いパン。",
+    trans: "Roti yang keras.",
+  },
+  {
+    jp: "駐車場",
+    reading: "ちゅうしゃじょう",
+    meaning: "Tempat parkir",
+    type: "noun",
+    example: "駐車場に停める。",
+    trans: "Memarkir di tempat parkir.",
+  },
+  {
+    jp: "スーツ",
+    reading: "スーツ",
+    meaning: "Setelan jas",
+    type: "noun",
+    example: "スーツを着る。",
+    trans: "Memakai setelan jas.",
+  },
+  {
+    jp: "間",
+    reading: "あいだ",
+    meaning: "Jarak / Selama",
+    type: "noun",
+    example: "二つの間。",
+    trans: "Di antara keduanya.",
+  },
+  {
+    jp: "卒業",
+    reading: "そつぎょう",
+    meaning: "Kelulusan",
+    type: "noun",
+    example: "大学を卒業する。",
+    trans: "Lulus dari universitas.",
+  },
+  {
+    jp: "それで",
+    reading: "それで",
+    meaning: "Oleh karena itu",
+    type: "adv",
+    example: "それでどうしましたか。",
+    trans: "Lalu bagaimana selanjutnya?",
+  },
+  {
+    jp: "枝",
+    reading: "えだ",
+    meaning: "Ranting",
+    type: "noun",
+    example: "枝を折る。",
+    trans: "Mematahkan ranting.",
+  },
+  {
+    jp: "そろそろ",
+    reading: "そろそろ",
+    meaning: "Sebentar lagi",
+    type: "adv",
+    example: "そろそろ行きましょう。",
+    trans: "Sebentar lagi ayo berangkat.",
+  },
+  {
+    jp: "騒ぐ",
+    reading: "さわぐ",
+    meaning: "Membuat gaduh",
+    type: "verb",
+    example: "子供が騒ぐ。",
+    trans: "Anak-anak membuat gaduh.",
+  },
+  {
+    jp: "尋ねる",
+    reading: "たずねる",
+    meaning: "Bertanya",
+    type: "verb",
+    example: "道を尋ねる。",
+    trans: "Bertanya jalan.",
+  },
+  {
+    jp: "放送",
+    reading: "ほうそう",
+    meaning: "Siaran",
+    type: "noun",
+    example: "テレビで放送する。",
+    trans: "Menyiarkan di televisi.",
+  },
+  {
+    jp: "市民",
+    reading: "しみん",
+    meaning: "Warga kota",
+    type: "noun",
+    example: "市民のための施設。",
+    trans: "Fasilitas untuk warga kota.",
+  },
+  {
+    jp: "ファックス",
+    reading: "ファックス",
+    meaning: "Faks",
+    type: "noun",
+    example: "ファックスを送る。",
+    trans: "Mengirim faks.",
+  },
+  {
+    jp: "負ける",
+    reading: "まける",
+    meaning: "Kalah",
+    type: "verb",
+    example: "試合に負ける。",
+    trans: "Kalah dalam pertandingan.",
+  },
+  {
+    jp: "田舎",
+    reading: "いなか",
+    meaning: "Pedesaan",
+    type: "noun",
+    example: "田舎に住む。",
+    trans: "Tinggal di pedesaan.",
+  },
+  {
+    jp: "講義",
+    reading: "こうぎ",
+    meaning: "Kuliah / Ceramah",
+    type: "noun",
+    example: "講義を受ける。",
+    trans: "Mengikuti kuliah.",
+  },
+  {
+    jp: "そんなに",
+    reading: "そんなに",
+    meaning: "Sedemikian rupa",
+    type: "adv",
+    example: "そんなに高くない。",
+    trans: "Tidak semahal itu.",
+  },
+  {
+    jp: "昼休み",
+    reading: "ひるやすみ",
+    meaning: "Istirahat siang",
+    type: "noun",
+    example: "昼休みに食べる。",
+    trans: "Makan saat istirahat siang.",
+  },
+  {
+    jp: "忘れ物",
+    reading: "わすれもの",
+    meaning: "Barang tertinggal",
+    type: "noun",
+    example: "忘れ物をする。",
+    trans: "Meninggalkan barang.",
+  },
+  {
+    jp: "下りる",
+    reading: "おりる",
+    meaning: "Turun",
+    type: "verb",
+    example: "階段を下りる。",
+    trans: "Turun tangga.",
+  },
+  {
+    jp: "訳",
+    reading: "わけ",
+    meaning: "Alasan",
+    type: "noun",
+    example: "訳を話す。",
+    trans: "Menjelaskan alasannya.",
+  },
+  {
+    jp: "承知",
+    reading: "しょうち",
+    meaning: "Persetujuan / Memahami",
+    type: "noun",
+    example: "承知しました。",
+    trans: "Saya mengerti (persetujuan).",
+  },
+  {
+    jp: "高校",
+    reading: "こうこう",
+    meaning: "SMA",
+    type: "noun",
+    example: "高校に通う。",
+    trans: "Bersekolah di SMA.",
+  },
+  {
+    jp: "似る",
+    reading: "にる",
+    meaning: "Mirip",
+    type: "verb",
+    example: "母に似る。",
+    trans: "Mirip dengan ibu.",
+  },
+  {
+    jp: "暖房",
+    reading: "だんぼう",
+    meaning: "Pemanas ruangan",
+    type: "noun",
+    example: "暖房をつける。",
+    trans: "Menyalakan pemanas ruangan.",
+  },
+  {
+    jp: "割合",
+    reading: "わりあい",
+    meaning: "Rasio / Persentase",
+    type: "noun",
+    example: "割合を計算する。",
+    trans: "Menghitung rasio.",
+  },
+  {
+    jp: "寺",
+    reading: "てら",
+    meaning: "Kuil Buddha",
+    type: "noun",
+    example: "寺を訪れる。",
+    trans: "Mengunjungi kuil.",
+  },
+  {
+    jp: "なるほど",
+    reading: "なるほど",
+    meaning: "Oh begitu",
+    type: "noun",
+    example: "なるほど、分かりました。",
+    trans: "Oh begitu, saya mengerti.",
+  },
+  {
+    jp: "くださる",
+    reading: "くださる",
+    meaning: "Memberi (bentuk hormat)",
+    type: "verb",
+    example: "先生がくださる。",
+    trans: "Guru memberi (bentuk hormat).",
+  },
+  {
+    jp: "息子",
+    reading: "むすこ",
+    meaning: "Anak laki-laki (sendiri)",
+    type: "noun",
+    example: "息子は学生です。",
+    trans: "Anak laki-laki saya pelajar.",
+  },
+  {
+    jp: "会場",
+    reading: "かいじょう",
+    meaning: "Tempat acara",
+    type: "noun",
+    example: "会場に集まる。",
+    trans: "Berkumpul di tempat acara.",
+  },
+  {
+    jp: "光",
+    reading: "ひかり",
+    meaning: "Cahaya",
+    type: "noun",
+    example: "光が差す。",
+    trans: "Cahaya menyinari.",
+  },
+  {
+    jp: "お見舞い",
+    reading: "おみまい",
+    meaning: "Menjenguk orang sakit",
+    type: "noun",
+    example: "お見舞いに行く。",
+    trans: "Pergi menjenguk orang sakit.",
+  },
+  {
+    jp: "席",
+    reading: "せき",
+    meaning: "Kursi / Tempat duduk",
+    type: "noun",
+    example: "席に座る。",
+    trans: "Duduk di kursi.",
+  },
+  {
+    jp: "ご存じ",
+    reading: "ごぞんじ",
+    meaning: "Mengetahui (bentuk hormat)",
+    type: "noun",
+    example: "ご存じですか。",
+    trans: "Apakah Anda mengetahuinya?",
+  },
+  {
+    jp: "下る",
+    reading: "さがる",
+    meaning: "Turun / Menurun",
+    type: "verb",
+    example: "温度が下がる。",
+    trans: "Suhu menurun.",
+  },
+  {
+    jp: "アジア",
+    reading: "アジア",
+    meaning: "Asia",
+    type: "noun",
+    example: "アジアを旅行する。",
+    trans: "Bepergian ke Asia.",
+  },
+  {
+    jp: "あ",
+    reading: "あ",
+    meaning: "Ah",
+    type: "noun",
+    example: "あ、忘れた。",
+    trans: "Ah, lupa.",
+  },
+  {
+    jp: "最も",
+    reading: "もっとも",
+    meaning: "Paling",
+    type: "adv",
+    example: "最も高い山。",
+    trans: "Gunung yang paling tinggi.",
+  },
+  {
+    jp: "合う",
+    reading: "あう",
+    meaning: "Cocok / Sesuai",
+    type: "verb",
+    example: "サイズが合う。",
+    trans: "Ukurannya cocok.",
+  },
+  {
+    jp: "最後",
+    reading: "さいご",
+    meaning: "Terakhir",
+    type: "noun",
+    example: "最後まで頑張る。",
+    trans: "Berjuang sampai akhir.",
+  },
+  {
+    jp: "値段",
+    reading: "ねだん",
+    meaning: "Harga",
+    type: "noun",
+    example: "値段が高い。",
+    trans: "Harganya mahal.",
+  },
+  {
+    jp: "退院",
+    reading: "たいいん",
+    meaning: "Keluar dari rumah sakit",
+    type: "noun",
+    example: "明日退院する。",
+    trans: "Besok keluar dari rumah sakit.",
+  },
+  {
+    jp: "展覧会",
+    reading: "てんらんかい",
+    meaning: "Pameran",
+    type: "noun",
+    example: "展覧会を見る。",
+    trans: "Melihat pameran.",
+  },
+  {
+    jp: "汽車",
+    reading: "きしゃ",
+    meaning: "Kereta uap",
+    type: "noun",
+    example: "汽車に乗る。",
+    trans: "Naik kereta uap.",
+  },
+  {
+    jp: "見つかる",
+    reading: "みつかる",
+    meaning: "Ditemukan",
+    type: "verb",
+    example: "鍵が見つかる。",
+    trans: "Kunci ditemukan.",
+  },
+  {
+    jp: "注射",
+    reading: "ちゅうしゃ",
+    meaning: "Suntikan",
+    type: "noun",
+    example: "注射を打つ。",
+    trans: "Memberikan suntikan.",
+  },
+  {
+    jp: "様",
+    reading: "よう",
+    meaning: "Cara / Rupanya",
+    type: "noun",
+    example: "この様にする。",
+    trans: "Melakukan dengan cara ini.",
+  },
+  {
+    jp: "最初",
+    reading: "さいしょ",
+    meaning: "Awal / Pertama",
+    type: "noun",
+    example: "最初から話す。",
+    trans: "Bercerita dari awal.",
+  },
+  {
+    jp: "安心",
+    reading: "あんしん",
+    meaning: "Tenang / Lega",
+    type: "noun",
+    example: "安心してください。",
+    trans: "Tolong tenang saja.",
+  },
+  {
+    jp: "世話",
+    reading: "せわ",
+    meaning: "Perawatan / Bantuan",
+    type: "noun",
+    example: "犬の世話をする。",
+    trans: "Merawat anjing.",
+  },
+  {
+    jp: "近所",
+    reading: "きんじょ",
+    meaning: "Tetangga / Sekitar rumah",
+    type: "noun",
+    example: "近所に住む。",
+    trans: "Tinggal di dekat sini.",
+  },
+  {
+    jp: "億",
+    reading: "おく",
+    meaning: "Ratus juta",
+    type: "noun",
+    example: "一億円。",
+    trans: "Seratus juta yen.",
+  },
+  {
+    jp: "数学",
+    reading: "すうがく",
+    meaning: "Matematika",
+    type: "noun",
+    example: "数学が得意だ。",
+    trans: "Mahir matematika.",
+  },
+  {
+    jp: "焼ける",
+    reading: "やける",
+    meaning: "Terbakar / Matang",
+    type: "verb",
+    example: "肉が焼ける。",
+    trans: "Dagingnya matang.",
+  },
+  {
+    jp: "君",
+    reading: "きみ",
+    meaning: "Kamu (informal, laki-laki)",
+    type: "noun",
+    example: "君はどう思う。",
+    trans: "Menurutmu bagaimana?",
+  },
+  {
+    jp: "冷える",
+    reading: "ひえる",
+    meaning: "Menjadi dingin",
+    type: "verb",
+    example: "夜は冷える。",
+    trans: "Malam hari menjadi dingin.",
+  },
+  {
+    jp: "点く",
+    reading: "つく",
+    meaning: "Menyala",
+    type: "verb",
+    example: "電気が点く。",
+    trans: "Lampu menyala.",
+  },
+  {
+    jp: "かっこう",
+    reading: "かっこう",
+    meaning: "Penampilan",
+    type: "noun",
+    example: "かっこうがいい。",
+    trans: "Penampilannya bagus.",
+  },
+  {
+    jp: "かまう",
+    reading: "かまう",
+    meaning: "Peduli",
+    type: "verb",
+    example: "かまわないでください。",
+    trans: "Tolong jangan pedulikan.",
+  },
+  {
+    jp: "落す",
+    reading: "おとす",
+    meaning: "Menjatuhkan",
+    type: "verb",
+    example: "財布を落す。",
+    trans: "Menjatuhkan dompet.",
+  },
+  {
+    jp: "明日",
+    reading: "あす",
+    meaning: "Besok",
+    type: "noun",
+    example: "明日会う。",
+    trans: "Bertemu besok.",
+  },
+  {
+    jp: "出発",
+    reading: "しゅっぱつ",
+    meaning: "Keberangkatan",
+    type: "noun",
+    example: "九時に出発する。",
+    trans: "Berangkat jam sembilan.",
+  },
+  {
+    jp: "拝見",
+    reading: "はいけん",
+    meaning: "Melihat (bentuk merendah)",
+    type: "noun",
+    example: "拝見します。",
+    trans: "Saya akan melihat (merendah).",
+  },
+  {
+    jp: "割れる",
+    reading: "われる",
+    meaning: "Pecah",
+    type: "verb",
+    example: "ガラスが割れる。",
+    trans: "Kacanya pecah.",
+  },
+  {
+    jp: "背中",
+    reading: "せなか",
+    meaning: "Punggung",
+    type: "noun",
+    example: "背中が痛い。",
+    trans: "Punggung sakit.",
+  },
+  {
+    jp: "新聞社",
+    reading: "しんぶんしゃ",
+    meaning: "Perusahaan surat kabar",
+    type: "noun",
+    example: "新聞社で働く。",
+    trans: "Bekerja di perusahaan surat kabar.",
+  },
+  {
+    jp: "回る",
+    reading: "まわる",
+    meaning: "Berputar",
+    type: "verb",
+    example: "コマが回る。",
+    trans: "Gasing berputar.",
+  },
+  {
+    jp: "濡れる",
+    reading: "ぬれる",
+    meaning: "Basah",
+    type: "verb",
+    example: "雨で濡れる。",
+    trans: "Basah karena hujan.",
+  },
+  {
+    jp: "倒れる",
+    reading: "たおれる",
+    meaning: "Roboh / Pingsan",
+    type: "verb",
+    example: "木が倒れる。",
+    trans: "Pohonnya roboh.",
+  },
+  {
+    jp: "スーパーマーケット",
+    reading: "スーパーマーケット",
+    meaning: "Supermarket",
+    type: "noun",
+    example: "スーパーマーケットで買う。",
+    trans: "Membeli di supermarket.",
+  },
+  {
+    jp: "アクセサリー",
+    reading: "アクセサリー",
+    meaning: "Aksesori",
+    type: "noun",
+    example: "アクセサリーをつける。",
+    trans: "Memakai aksesori.",
+  },
+  {
+    jp: "向かう",
+    reading: "むかう",
+    meaning: "Menuju",
+    type: "verb",
+    example: "駅に向かう。",
+    trans: "Menuju stasiun.",
+  },
+  {
+    jp: "仕方",
+    reading: "しかた",
+    meaning: "Cara melakukan",
+    type: "noun",
+    example: "仕方がない。",
+    trans: "Tidak ada cara lain.",
+  },
+  {
+    jp: "首",
+    reading: "くび",
+    meaning: "Leher",
+    type: "noun",
+    example: "首が痛い。",
+    trans: "Leher sakit.",
+  },
+  {
+    jp: "程",
+    reading: "ほど",
+    meaning: "Sekitar / Sebatas",
+    type: "noun",
+    example: "三日程かかる。",
+    trans: "Memerlukan sekitar tiga hari.",
+  },
+  {
+    jp: "代わり",
+    reading: "かわり",
+    meaning: "Pengganti",
+    type: "noun",
+    example: "私の代わりに行く。",
+    trans: "Pergi sebagai pengganti saya.",
+  },
+  {
+    jp: "失敗",
+    reading: "しっぱい",
+    meaning: "Kegagalan",
+    type: "noun",
+    example: "試験に失敗する。",
+    trans: "Gagal dalam ujian.",
+  },
+  {
+    jp: "工業",
+    reading: "こうぎょう",
+    meaning: "Industri manufaktur",
+    type: "noun",
+    example: "工業が発展する。",
+    trans: "Industri berkembang.",
+  },
+  {
+    jp: "移る",
+    reading: "うつる",
+    meaning: "Berpindah",
+    type: "verb",
+    example: "新しい部署に移る。",
+    trans: "Berpindah ke departemen baru.",
+  },
+  {
+    jp: "スーツケース",
+    reading: "スーツケース",
+    meaning: "Koper",
+    type: "noun",
+    example: "スーツケースを持つ。",
+    trans: "Membawa koper.",
+  },
+  {
+    jp: "研究室",
+    reading: "けんきゅうしつ",
+    meaning: "Ruang penelitian",
+    type: "noun",
+    example: "研究室で働く。",
+    trans: "Bekerja di ruang penelitian.",
+  },
+  {
+    jp: "紹介",
+    reading: "しょうかい",
+    meaning: "Perkenalan",
+    type: "noun",
+    example: "友達を紹介する。",
+    trans: "Memperkenalkan teman.",
+  },
+  {
+    jp: "けれど",
+    reading: "けれど",
+    meaning: "Tetapi",
+    type: "adv",
+    example: "高いけれど買う。",
+    trans: "Mahal tapi tetap dibeli.",
+  },
+  {
+    jp: "舟",
+    reading: "ふね",
+    meaning: "Perahu",
+    type: "noun",
+    example: "舟に乗る。",
+    trans: "Naik perahu.",
+  },
+  {
+    jp: "動く",
+    reading: "うごく",
+    meaning: "Bergerak",
+    type: "verb",
+    example: "機械が動く。",
+    trans: "Mesinnya bergerak.",
+  },
+  {
+    jp: "虫",
+    reading: "むし",
+    meaning: "Serangga",
+    type: "noun",
+    example: "虫がいる。",
+    trans: "Ada serangga.",
+  },
+  {
+    jp: "コンピュータ",
+    reading: "コンピュータ",
+    meaning: "Komputer",
+    type: "noun",
+    example: "コンピュータを使う。",
+    trans: "Menggunakan komputer.",
+  },
+  {
+    jp: "植える",
+    reading: "うえる",
+    meaning: "Menanam",
+    type: "verb",
+    example: "木を植える。",
+    trans: "Menanam pohon.",
+  },
+  {
+    jp: "両方",
+    reading: "りょうほう",
+    meaning: "Keduanya",
+    type: "noun",
+    example: "両方とも好き。",
+    trans: "Suka keduanya.",
+  },
+  {
+    jp: "水泳",
+    reading: "すいえい",
+    meaning: "Renang",
+    type: "noun",
+    example: "水泳をする。",
+    trans: "Berenang.",
+  },
+  {
+    jp: "勝つ",
+    reading: "かつ",
+    meaning: "Menang",
+    type: "verb",
+    example: "試合に勝つ。",
+    trans: "Menang dalam pertandingan.",
+  },
+  {
+    jp: "砂",
+    reading: "すな",
+    meaning: "Pasir",
+    type: "noun",
+    example: "砂で遊ぶ。",
+    trans: "Bermain pasir.",
+  },
+  {
+    jp: "取り替える",
+    reading: "とりかえる",
+    meaning: "Menukar / Mengganti",
+    type: "verb",
+    example: "電池を取り替える。",
+    trans: "Mengganti baterai.",
+  },
+  {
+    jp: "全然",
+    reading: "ぜんぜん",
+    meaning: "Sama sekali (tidak)",
+    type: "adv",
+    example: "全然分からない。",
+    trans: "Sama sekali tidak mengerti.",
+  },
+  {
+    jp: "復習",
+    reading: "ふくしゅう",
+    meaning: "Mengulang pelajaran",
+    type: "noun",
+    example: "毎日復習する。",
+    trans: "Mengulang pelajaran setiap hari.",
+  },
+  {
+    jp: "間に合う",
+    reading: "まにあう",
+    meaning: "Tepat waktu",
+    type: "verb",
+    example: "電車に間に合う。",
+    trans: "Tepat waktu untuk naik kereta.",
+  },
+  {
+    jp: "役に立つ",
+    reading: "やくにたつ",
+    meaning: "Berguna",
+    type: "verb",
+    example: "この本は役に立つ。",
+    trans: "Buku ini berguna.",
+  },
+  {
+    jp: "真中",
+    reading: "まんなか",
+    meaning: "Tepat di tengah",
+    type: "noun",
+    example: "真中に立つ。",
+    trans: "Berdiri tepat di tengah.",
+  },
+  {
+    jp: "研究",
+    reading: "けんきゅう",
+    meaning: "Penelitian",
+    type: "noun",
+    example: "研究を続ける。",
+    trans: "Melanjutkan penelitian.",
+  },
+  {
+    jp: "草",
+    reading: "くさ",
+    meaning: "Rumput",
+    type: "noun",
+    example: "草を刈る。",
+    trans: "Memotong rumput.",
+  },
+  {
+    jp: "込む",
+    reading: "こむ",
+    meaning: "Padat / Ramai",
+    type: "verb",
+    example: "電車が込む。",
+    trans: "Keretanya padat.",
+  },
+  {
+    jp: "訪ねる",
+    reading: "たずねる",
+    meaning: "Berkunjung",
+    type: "verb",
+    example: "友達を訪ねる。",
+    trans: "Berkunjung ke teman.",
+  },
+  {
+    jp: "下げる",
+    reading: "さげる",
+    meaning: "Menurunkan",
+    type: "verb",
+    example: "値段を下げる。",
+    trans: "Menurunkan harga.",
+  },
+  {
+    jp: "花見",
+    reading: "はなみ",
+    meaning: "Melihat bunga sakura",
+    type: "noun",
+    example: "花見に行く。",
+    trans: "Pergi melihat bunga sakura.",
+  },
+  {
+    jp: "途中",
+    reading: "とちゅう",
+    meaning: "Di tengah jalan",
+    type: "noun",
+    example: "途中で会う。",
+    trans: "Bertemu di tengah jalan.",
+  },
+  {
+    jp: "入院",
+    reading: "にゅういん",
+    meaning: "Rawat inap",
+    type: "noun",
+    example: "病院に入院する。",
+    trans: "Dirawat inap di rumah sakit.",
+  },
+  {
+    jp: "乗り換える",
+    reading: "のりかえる",
+    meaning: "Berpindah kendaraan",
+    type: "verb",
+    example: "電車を乗り換える。",
+    trans: "Berpindah kereta.",
+  },
+  {
+    jp: "看護婦",
+    reading: "かんごふ",
+    meaning: "Perawat",
+    type: "noun",
+    example: "看護婦になる。",
+    trans: "Menjadi perawat.",
+  },
+  {
+    jp: "見物",
+    reading: "けんぶつ",
+    meaning: "Melihat-lihat / Berwisata",
+    type: "noun",
+    example: "京都を見物する。",
+    trans: "Berwisata di Kyoto.",
+  },
+  {
+    jp: "相談",
+    reading: "そうだん",
+    meaning: "Konsultasi",
+    type: "noun",
+    example: "先生に相談する。",
+    trans: "Berkonsultasi dengan guru.",
+  },
+  {
+    jp: "ガソリンスタンド",
+    reading: "ガソリンスタンド",
+    meaning: "SPBU",
+    type: "noun",
+    example: "ガソリンスタンドに寄る。",
+    trans: "Mampir ke SPBU.",
+  },
+  {
+    jp: "眠る",
+    reading: "ねむる",
+    meaning: "Tidur",
+    type: "verb",
+    example: "ぐっすり眠る。",
+    trans: "Tidur nyenyak.",
+  },
+  {
+    jp: "翻訳",
+    reading: "ほんやく",
+    meaning: "Terjemahan",
+    type: "noun",
+    example: "本を翻訳する。",
+    trans: "Menerjemahkan buku.",
+  },
+  {
+    jp: "食事",
+    reading: "しょくじ",
+    meaning: "Makan",
+    type: "noun",
+    example: "食事をする。",
+    trans: "Makan.",
+  },
+  {
+    jp: "おかげ",
+    reading: "おかげ",
+    meaning: "Berkat",
+    type: "noun",
+    example: "あなたのおかげです。",
+    trans: "Berkat Anda.",
+  },
+  {
+    jp: "娘",
+    reading: "むすめ",
+    meaning: "Anak perempuan (sendiri)",
+    type: "noun",
+    example: "娘は三歳です。",
+    trans: "Anak perempuan saya tiga tahun.",
+  },
+  {
+    jp: "湯",
+    reading: "ゆ",
+    meaning: "Air panas",
+    type: "noun",
+    example: "湯を沸かす。",
+    trans: "Merebus air.",
+  },
+  {
+    jp: "競争",
+    reading: "きょうそう",
+    meaning: "Kompetisi",
+    type: "noun",
+    example: "競争に勝つ。",
+    trans: "Memenangkan kompetisi.",
+  },
+  {
+    jp: "糸",
+    reading: "いと",
+    meaning: "Benang",
+    type: "noun",
+    example: "糸で縫う。",
+    trans: "Menjahit dengan benang.",
+  },
+  {
+    jp: "棚",
+    reading: "たな",
+    meaning: "Rak",
+    type: "noun",
+    example: "棚に置く。",
+    trans: "Meletakkan di rak.",
+  },
+  {
+    jp: "木綿",
+    reading: "もめん",
+    meaning: "Katun",
+    type: "noun",
+    example: "木綿のシャツ。",
+    trans: "Kemeja katun.",
+  },
+  {
+    jp: "輸出",
+    reading: "ゆしゅつ",
+    meaning: "Ekspor",
+    type: "noun",
+    example: "米を輸出する。",
+    trans: "Mengekspor beras.",
+  },
+  {
+    jp: "タイプ",
+    reading: "タイプ",
+    meaning: "Tipe / Jenis",
+    type: "noun",
+    example: "好きなタイプ。",
+    trans: "Tipe yang disukai.",
+  },
+  {
+    jp: "すり",
+    reading: "すり",
+    meaning: "Pencopet",
+    type: "noun",
+    example: "すりに気をつける。",
+    trans: "Berhati-hati terhadap pencopet.",
+  },
+  {
+    jp: "アルコール",
+    reading: "アルコール",
+    meaning: "Alkohol",
+    type: "noun",
+    example: "アルコールを飲まない。",
+    trans: "Tidak minum alkohol.",
+  },
+  {
+    jp: "ソフト",
+    reading: "ソフト",
+    meaning: "Perangkat lunak / Lembut",
+    type: "noun",
+    example: "ソフトを使う。",
+    trans: "Menggunakan perangkat lunak.",
+  },
+  {
+    jp: "神社",
+    reading: "じんじゃ",
+    meaning: "Kuil Shinto",
+    type: "noun",
+    example: "神社にお参りする。",
+    trans: "Berziarah ke kuil Shinto.",
+  },
+  {
+    jp: "大分",
+    reading: "だいぶ",
+    meaning: "Cukup banyak",
+    type: "adv",
+    example: "大分暖かくなった。",
+    trans: "Sudah cukup hangat.",
+  },
+  {
+    jp: "楽しみ",
+    reading: "たのしみ",
+    meaning: "Kesenangan / Sesuatu yang dinantikan",
+    type: "noun",
+    example: "旅行が楽しみだ。",
+    trans: "Menantikan perjalanan.",
+  },
+  {
+    jp: "電報",
+    reading: "でんぽう",
+    meaning: "Telegram",
+    type: "noun",
+    example: "電報を送る。",
+    trans: "Mengirim telegram.",
+  },
+  {
+    jp: "家内",
+    reading: "かない",
+    meaning: "Istri (sendiri)",
+    type: "noun",
+    example: "家内と話す。",
+    trans: "Berbicara dengan istri.",
+  },
+  {
+    jp: "これから",
+    reading: "これから",
+    meaning: "Mulai sekarang",
+    type: "adv",
+    example: "これから頑張る。",
+    trans: "Mulai sekarang akan berusaha.",
+  },
+  {
+    jp: "たまに",
+    reading: "たまに",
+    meaning: "Sesekali",
+    type: "adv",
+    example: "たまに映画を見る。",
+    trans: "Sesekali menonton film.",
+  },
 ];
 
 // ==================== KANJI N4 ====================
@@ -3261,6 +7437,8 @@ const KANJI_DATA = [
     on: "ネン",
     kun: "とし",
     meaning: "Tahun",
+    explanation:
+      "Kanji yang berarti 'tahun', dibaca onyomi ネン dan kunyomi とし. Contoh: 今年 - Tahun ini.",
     examples: ["今年 - Tahun ini", "毎年 - Setiap tahun"],
   },
   {
@@ -3268,6 +7446,8 @@ const KANJI_DATA = [
     on: "ゲツ",
     kun: "つき",
     meaning: "Bulan",
+    explanation:
+      "Kanji yang berarti 'bulan', dibaca onyomi ゲツ dan kunyomi つき. Contoh: 先月 - Bulan lalu.",
     examples: ["先月 - Bulan lalu", "来月 - Bulan depan"],
   },
   {
@@ -3275,6 +7455,8 @@ const KANJI_DATA = [
     on: "シュウ",
     kun: "",
     meaning: "Minggu",
+    explanation:
+      "Kanji yang berarti 'minggu', dibaca onyomi シュウ. Contoh: 今週 - Minggu ini.",
     examples: ["今週 - Minggu ini", "来週 - Minggu depan"],
   },
   {
@@ -3282,6 +7464,8 @@ const KANJI_DATA = [
     on: "ニチ",
     kun: "ひ",
     meaning: "Hari",
+    explanation:
+      "Kanji yang berarti 'hari', dibaca onyomi ニチ dan kunyomi ひ. Contoh: 今日 - Hari ini.",
     examples: ["今日 - Hari ini", "毎日 - Setiap hari"],
   },
   {
@@ -3289,6 +7473,8 @@ const KANJI_DATA = [
     on: "ジ",
     kun: "とき",
     meaning: "Waktu",
+    explanation:
+      "Kanji yang berarti 'waktu', dibaca onyomi ジ dan kunyomi とき. Contoh: 時間 - Waktu.",
     examples: ["時間 - Waktu", "時々 - Kadang-kadang"],
   },
   {
@@ -3296,6 +7482,8 @@ const KANJI_DATA = [
     on: "ブン",
     kun: "わ",
     meaning: "Menit",
+    explanation:
+      "Kanji yang berarti 'menit', dibaca onyomi ブン dan kunyomi わ. Contoh: 半分 - Setengah.",
     examples: ["半分 - Setengah", "分かる - Mengerti"],
   },
   {
@@ -3303,6 +7491,8 @@ const KANJI_DATA = [
     on: "ハン",
     kun: "なか",
     meaning: "Setengah",
+    explanation:
+      "Kanji yang berarti 'setengah', dibaca onyomi ハン dan kunyomi なか. Contoh: 半分 - Setengah.",
     examples: ["半分 - Setengah"],
   },
   {
@@ -3310,6 +7500,8 @@ const KANJI_DATA = [
     on: "チョウ",
     kun: "あさ",
     meaning: "Pagi",
+    explanation:
+      "Kanji yang berarti 'pagi', dibaca onyomi チョウ dan kunyomi あさ. Contoh: 朝ごはん - Sarapan.",
     examples: ["朝ごはん - Sarapan"],
   },
   {
@@ -3317,6 +7509,8 @@ const KANJI_DATA = [
     on: "チュウ",
     kun: "ひる",
     meaning: "Siang",
+    explanation:
+      "Kanji yang berarti 'siang', dibaca onyomi チュウ dan kunyomi ひる. Contoh: 昼ごはん - Makan siang.",
     examples: ["昼ごはん - Makan siang"],
   },
   {
@@ -3324,6 +7518,8 @@ const KANJI_DATA = [
     on: "バン",
     kun: "ばん",
     meaning: "Malam",
+    explanation:
+      "Kanji yang berarti 'malam', dibaca onyomi バン dan kunyomi ばん. Contoh: 晩ごはん - Makan malam.",
     examples: ["晩ごはん - Makan malam"],
   },
   {
@@ -3331,6 +7527,8 @@ const KANJI_DATA = [
     on: "ヤ",
     kun: "よる",
     meaning: "Malam",
+    explanation:
+      "Kanji yang berarti 'malam', dibaca onyomi ヤ dan kunyomi よる. Contoh: 今夜 - Malam ini.",
     examples: ["今夜 - Malam ini"],
   },
   {
@@ -3338,6 +7536,8 @@ const KANJI_DATA = [
     on: "シュン",
     kun: "はる",
     meaning: "Musim semi",
+    explanation:
+      "Kanji yang berarti 'musim semi', dibaca onyomi シュン dan kunyomi はる.",
     examples: [],
   },
   {
@@ -3345,6 +7545,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "なつ",
     meaning: "Musim panas",
+    explanation:
+      "Kanji yang berarti 'musim panas', dibaca onyomi カ dan kunyomi なつ.",
     examples: [],
   },
   {
@@ -3352,6 +7554,8 @@ const KANJI_DATA = [
     on: "シュウ",
     kun: "あき",
     meaning: "Musim gugur",
+    explanation:
+      "Kanji yang berarti 'musim gugur', dibaca onyomi シュウ dan kunyomi あき.",
     examples: [],
   },
   {
@@ -3359,6 +7563,8 @@ const KANJI_DATA = [
     on: "トウ",
     kun: "ふゆ",
     meaning: "Musim dingin",
+    explanation:
+      "Kanji yang berarti 'musim dingin', dibaca onyomi トウ dan kunyomi ふゆ.",
     examples: [],
   },
   {
@@ -3366,6 +7572,8 @@ const KANJI_DATA = [
     on: "コン",
     kun: "いま",
     meaning: "Sekarang",
+    explanation:
+      "Kanji yang berarti 'sekarang', dibaca onyomi コン dan kunyomi いま. Contoh: 今日 - Hari ini.",
     examples: ["今日 - Hari ini"],
   },
   {
@@ -3373,6 +7581,8 @@ const KANJI_DATA = [
     on: "セン",
     kun: "さき",
     meaning: "Depan",
+    explanation:
+      "Kanji yang berarti 'depan', dibaca onyomi セン dan kunyomi さき. Contoh: 先週 - Minggu lalu.",
     examples: ["先週 - Minggu lalu"],
   },
   {
@@ -3380,6 +7590,8 @@ const KANJI_DATA = [
     on: "ライ",
     kun: "く",
     meaning: "Datang",
+    explanation:
+      "Kanji yang berarti 'datang', dibaca onyomi ライ dan kunyomi く. Contoh: 来年 - Tahun depan.",
     examples: ["来年 - Tahun depan", "来る - Datang"],
   },
   {
@@ -3387,6 +7599,8 @@ const KANJI_DATA = [
     on: "マイ",
     kun: "",
     meaning: "Setiap",
+    explanation:
+      "Kanji yang berarti 'setiap', dibaca onyomi マイ. Contoh: 毎日 - Setiap hari.",
     examples: ["毎日 - Setiap hari"],
   },
   {
@@ -3394,6 +7608,8 @@ const KANJI_DATA = [
     on: "トウ",
     kun: "ひがし",
     meaning: "Timur",
+    explanation:
+      "Kanji yang berarti 'timur', dibaca onyomi トウ dan kunyomi ひがし.",
     examples: [],
   },
   {
@@ -3401,6 +7617,8 @@ const KANJI_DATA = [
     on: "セイ",
     kun: "にし",
     meaning: "Barat",
+    explanation:
+      "Kanji yang berarti 'barat', dibaca onyomi セイ dan kunyomi にし.",
     examples: [],
   },
   {
@@ -3408,6 +7626,8 @@ const KANJI_DATA = [
     on: "ナン",
     kun: "みなみ",
     meaning: "Selatan",
+    explanation:
+      "Kanji yang berarti 'selatan', dibaca onyomi ナン dan kunyomi みなみ.",
     examples: [],
   },
   {
@@ -3415,6 +7635,8 @@ const KANJI_DATA = [
     on: "ホク",
     kun: "きた",
     meaning: "Utara",
+    explanation:
+      "Kanji yang berarti 'utara', dibaca onyomi ホク dan kunyomi きた.",
     examples: [],
   },
   {
@@ -3422,6 +7644,8 @@ const KANJI_DATA = [
     on: "ジョウ",
     kun: "うえ",
     meaning: "Atas",
+    explanation:
+      "Kanji yang berarti 'atas', dibaca onyomi ジョウ dan kunyomi うえ. Contoh: 上がる - Naik.",
     examples: ["上がる - Naik"],
   },
   {
@@ -3429,6 +7653,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "した",
     meaning: "Bawah",
+    explanation:
+      "Kanji yang berarti 'bawah', dibaca onyomi カ dan kunyomi した. Contoh: 下がる - Turun.",
     examples: ["下がる - Turun"],
   },
   {
@@ -3436,6 +7662,8 @@ const KANJI_DATA = [
     on: "ウ",
     kun: "みぎ",
     meaning: "Kanan",
+    explanation:
+      "Kanji yang berarti 'kanan', dibaca onyomi ウ dan kunyomi みぎ.",
     examples: [],
   },
   {
@@ -3443,6 +7671,8 @@ const KANJI_DATA = [
     on: "サ",
     kun: "ひだり",
     meaning: "Kiri",
+    explanation:
+      "Kanji yang berarti 'kiri', dibaca onyomi サ dan kunyomi ひだり.",
     examples: [],
   },
   {
@@ -3450,6 +7680,8 @@ const KANJI_DATA = [
     on: "ゼン",
     kun: "まえ",
     meaning: "Depan",
+    explanation:
+      "Kanji yang berarti 'depan', dibaca onyomi ゼン dan kunyomi まえ.",
     examples: [],
   },
   {
@@ -3457,6 +7689,8 @@ const KANJI_DATA = [
     on: "ゴ",
     kun: "うしろ",
     meaning: "Belakang",
+    explanation:
+      "Kanji yang berarti 'belakang', dibaca onyomi ゴ dan kunyomi うしろ. Contoh: 午後 - Sore.",
     examples: ["午後 - Sore"],
   },
   {
@@ -3464,6 +7698,8 @@ const KANJI_DATA = [
     on: "イチ",
     kun: "ひと",
     meaning: "Satu",
+    explanation:
+      "Kanji yang berarti 'satu', dibaca onyomi イチ dan kunyomi ひと. Contoh: 一つ - Satu buah.",
     examples: ["一つ - Satu buah"],
   },
   {
@@ -3471,6 +7707,8 @@ const KANJI_DATA = [
     on: "ニ",
     kun: "ふた",
     meaning: "Dua",
+    explanation:
+      "Kanji yang berarti 'dua', dibaca onyomi ニ dan kunyomi ふた. Contoh: 二つ - Dua buah.",
     examples: ["二つ - Dua buah"],
   },
   {
@@ -3478,6 +7716,8 @@ const KANJI_DATA = [
     on: "サン",
     kun: "みっ",
     meaning: "Tiga",
+    explanation:
+      "Kanji yang berarti 'tiga', dibaca onyomi サン dan kunyomi みっ. Contoh: 三つ - Tiga buah.",
     examples: ["三つ - Tiga buah"],
   },
   {
@@ -3485,6 +7725,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "よん",
     meaning: "Empat",
+    explanation:
+      "Kanji yang berarti 'empat', dibaca onyomi シ dan kunyomi よん. Contoh: 四つ - Empat buah.",
     examples: ["四つ - Empat buah"],
   },
   {
@@ -3492,6 +7734,8 @@ const KANJI_DATA = [
     on: "ゴ",
     kun: "いつ",
     meaning: "Lima",
+    explanation:
+      "Kanji yang berarti 'lima', dibaca onyomi ゴ dan kunyomi いつ. Contoh: 五つ - Lima buah.",
     examples: ["五つ - Lima buah"],
   },
   {
@@ -3499,6 +7743,8 @@ const KANJI_DATA = [
     on: "ロク",
     kun: "むっ",
     meaning: "Enam",
+    explanation:
+      "Kanji yang berarti 'enam', dibaca onyomi ロク dan kunyomi むっ. Contoh: 六つ - Enam buah.",
     examples: ["六つ - Enam buah"],
   },
   {
@@ -3506,6 +7752,8 @@ const KANJI_DATA = [
     on: "シチ",
     kun: "なな",
     meaning: "Tujuh",
+    explanation:
+      "Kanji yang berarti 'tujuh', dibaca onyomi シチ dan kunyomi なな. Contoh: 七つ - Tujuh buah.",
     examples: ["七つ - Tujuh buah"],
   },
   {
@@ -3513,6 +7761,8 @@ const KANJI_DATA = [
     on: "ハチ",
     kun: "やっ",
     meaning: "Delapan",
+    explanation:
+      "Kanji yang berarti 'delapan', dibaca onyomi ハチ dan kunyomi やっ. Contoh: 八つ - Delapan buah.",
     examples: ["八つ - Delapan buah"],
   },
   {
@@ -3520,6 +7770,8 @@ const KANJI_DATA = [
     on: "キュウ",
     kun: "ここの",
     meaning: "Sembilan",
+    explanation:
+      "Kanji yang berarti 'sembilan', dibaca onyomi キュウ dan kunyomi ここの. Contoh: 九つ - Sembilan buah.",
     examples: ["九つ - Sembilan buah"],
   },
   {
@@ -3527,6 +7779,8 @@ const KANJI_DATA = [
     on: "ジュウ",
     kun: "とお",
     meaning: "Sepuluh",
+    explanation:
+      "Kanji yang berarti 'sepuluh', dibaca onyomi ジュウ dan kunyomi とお.",
     examples: [],
   },
   {
@@ -3534,6 +7788,7 @@ const KANJI_DATA = [
     on: "ヒャク",
     kun: "",
     meaning: "Seratus",
+    explanation: "Kanji yang berarti 'seratus', dibaca onyomi ヒャク.",
     examples: [],
   },
   {
@@ -3541,6 +7796,7 @@ const KANJI_DATA = [
     on: "セン",
     kun: "",
     meaning: "Seribu",
+    explanation: "Kanji yang berarti 'seribu', dibaca onyomi セン.",
     examples: [],
   },
   {
@@ -3548,6 +7804,7 @@ const KANJI_DATA = [
     on: "マン",
     kun: "",
     meaning: "Sepuluh ribu",
+    explanation: "Kanji yang berarti 'sepuluh ribu', dibaca onyomi マン.",
     examples: [],
   },
   {
@@ -3555,6 +7812,7 @@ const KANJI_DATA = [
     on: "エン",
     kun: "",
     meaning: "Yen",
+    explanation: "Kanji yang berarti 'yen', dibaca onyomi エン.",
     examples: [],
   },
   {
@@ -3562,6 +7820,8 @@ const KANJI_DATA = [
     on: "ジン",
     kun: "ひと",
     meaning: "Orang",
+    explanation:
+      "Kanji yang berarti 'orang', dibaca onyomi ジン dan kunyomi ひと. Contoh: 日本人 - Orang Jepang.",
     examples: ["日本人 - Orang Jepang"],
   },
   {
@@ -3569,6 +7829,8 @@ const KANJI_DATA = [
     on: "タイ",
     kun: "からだ",
     meaning: "Tubuh",
+    explanation:
+      "Kanji yang berarti 'tubuh', dibaca onyomi タイ dan kunyomi からだ.",
     examples: [],
   },
   {
@@ -3576,6 +7838,8 @@ const KANJI_DATA = [
     on: "トウ",
     kun: "あたま",
     meaning: "Kepala",
+    explanation:
+      "Kanji yang berarti 'kepala', dibaca onyomi トウ dan kunyomi あたま.",
     examples: [],
   },
   {
@@ -3583,6 +7847,8 @@ const KANJI_DATA = [
     on: "ガン",
     kun: "かお",
     meaning: "Wajah",
+    explanation:
+      "Kanji yang berarti 'wajah', dibaca onyomi ガン dan kunyomi かお.",
     examples: [],
   },
   {
@@ -3590,6 +7856,8 @@ const KANJI_DATA = [
     on: "モク",
     kun: "め",
     meaning: "Mata",
+    explanation:
+      "Kanji yang berarti 'mata', dibaca onyomi モク dan kunyomi め.",
     examples: [],
   },
   {
@@ -3597,6 +7865,8 @@ const KANJI_DATA = [
     on: "ジ",
     kun: "みみ",
     meaning: "Telinga",
+    explanation:
+      "Kanji yang berarti 'telinga', dibaca onyomi ジ dan kunyomi みみ.",
     examples: [],
   },
   {
@@ -3604,6 +7874,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "くち",
     meaning: "Mulut",
+    explanation:
+      "Kanji yang berarti 'mulut', dibaca onyomi コウ dan kunyomi くち.",
     examples: [],
   },
   {
@@ -3611,6 +7883,8 @@ const KANJI_DATA = [
     on: "シュ",
     kun: "て",
     meaning: "Tangan",
+    explanation:
+      "Kanji yang berarti 'tangan', dibaca onyomi シュ dan kunyomi て.",
     examples: [],
   },
   {
@@ -3618,6 +7892,8 @@ const KANJI_DATA = [
     on: "ソク",
     kun: "あし",
     meaning: "Kaki",
+    explanation:
+      "Kanji yang berarti 'kaki', dibaca onyomi ソク dan kunyomi あし.",
     examples: [],
   },
   {
@@ -3625,6 +7901,8 @@ const KANJI_DATA = [
     on: "シン",
     kun: "こころ",
     meaning: "Hati",
+    explanation:
+      "Kanji yang berarti 'hati', dibaca onyomi シン dan kunyomi こころ.",
     examples: [],
   },
   {
@@ -3632,6 +7910,8 @@ const KANJI_DATA = [
     on: "フ",
     kun: "ちち",
     meaning: "Ayah",
+    explanation:
+      "Kanji yang berarti 'ayah', dibaca onyomi フ dan kunyomi ちち.",
     examples: [],
   },
   {
@@ -3639,6 +7919,7 @@ const KANJI_DATA = [
     on: "ボ",
     kun: "はは",
     meaning: "Ibu",
+    explanation: "Kanji yang berarti 'ibu', dibaca onyomi ボ dan kunyomi はは.",
     examples: [],
   },
   {
@@ -3646,6 +7927,8 @@ const KANJI_DATA = [
     on: "ケイ",
     kun: "あに",
     meaning: "Kakak laki",
+    explanation:
+      "Kanji yang berarti 'kakak laki', dibaca onyomi ケイ dan kunyomi あに.",
     examples: [],
   },
   {
@@ -3653,6 +7936,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "あね",
     meaning: "Kakak perempuan",
+    explanation:
+      "Kanji yang berarti 'kakak perempuan', dibaca onyomi シ dan kunyomi あね.",
     examples: [],
   },
   {
@@ -3660,6 +7945,8 @@ const KANJI_DATA = [
     on: "テイ",
     kun: "おとうと",
     meaning: "Adik laki",
+    explanation:
+      "Kanji yang berarti 'adik laki', dibaca onyomi テイ dan kunyomi おとうと.",
     examples: [],
   },
   {
@@ -3667,6 +7954,8 @@ const KANJI_DATA = [
     on: "マイ",
     kun: "いもうと",
     meaning: "Adik perempuan",
+    explanation:
+      "Kanji yang berarti 'adik perempuan', dibaca onyomi マイ dan kunyomi いもうと.",
     examples: [],
   },
   {
@@ -3674,6 +7963,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "こ",
     meaning: "Anak",
+    explanation:
+      "Kanji yang berarti 'anak', dibaca onyomi シ dan kunyomi こ. Contoh: 子供 - Anak.",
     examples: ["子供 - Anak"],
   },
   {
@@ -3681,6 +7972,8 @@ const KANJI_DATA = [
     on: "ガク",
     kun: "まな",
     meaning: "Belajar",
+    explanation:
+      "Kanji yang berarti 'belajar', dibaca onyomi ガク dan kunyomi まな. Contoh: 学校 - Sekolah.",
     examples: ["学校 - Sekolah", "学生 - Siswa"],
   },
   {
@@ -3688,6 +7981,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "",
     meaning: "Sekolah",
+    explanation:
+      "Kanji yang berarti 'sekolah', dibaca onyomi コウ. Contoh: 学校 - Sekolah.",
     examples: ["学校 - Sekolah"],
   },
   {
@@ -3695,6 +7990,8 @@ const KANJI_DATA = [
     on: "ダイ",
     kun: "おお",
     meaning: "Besar",
+    explanation:
+      "Kanji yang berarti 'besar', dibaca onyomi ダイ dan kunyomi おお. Contoh: 大きい - Besar.",
     examples: ["大きい - Besar", "大学 - Universitas"],
   },
   {
@@ -3702,6 +7999,8 @@ const KANJI_DATA = [
     on: "ショウ",
     kun: "ちい",
     meaning: "Kecil",
+    explanation:
+      "Kanji yang berarti 'kecil', dibaca onyomi ショウ dan kunyomi ちい. Contoh: 小さい - Kecil.",
     examples: ["小さい - Kecil"],
   },
   {
@@ -3709,6 +8008,8 @@ const KANJI_DATA = [
     on: "チュウ",
     kun: "なか",
     meaning: "Tengah",
+    explanation:
+      "Kanji yang berarti 'tengah', dibaca onyomi チュウ dan kunyomi なか. Contoh: 中学校 - SMP.",
     examples: ["中学校 - SMP"],
   },
   {
@@ -3716,6 +8017,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "たか",
     meaning: "Tinggi",
+    explanation:
+      "Kanji yang berarti 'tinggi', dibaca onyomi コウ dan kunyomi たか. Contoh: 高い - Tinggi.",
     examples: ["高い - Tinggi", "高校 - SMA"],
   },
   {
@@ -3723,6 +8026,8 @@ const KANJI_DATA = [
     on: "セイ",
     kun: "い",
     meaning: "Hidup",
+    explanation:
+      "Kanji yang berarti 'hidup', dibaca onyomi セイ dan kunyomi い. Contoh: 先生 - Guru.",
     examples: ["先生 - Guru"],
   },
   {
@@ -3730,6 +8035,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "いえ",
     meaning: "Rumah",
+    explanation:
+      "Kanji yang berarti 'rumah', dibaca onyomi カ dan kunyomi いえ. Contoh: 家族 - Keluarga.",
     examples: ["家族 - Keluarga"],
   },
   {
@@ -3737,6 +8044,7 @@ const KANJI_DATA = [
     on: "ゾク",
     kun: "",
     meaning: "Keluarga",
+    explanation: "Kanji yang berarti 'keluarga', dibaca onyomi ゾク.",
     examples: [],
   },
   {
@@ -3744,6 +8052,8 @@ const KANJI_DATA = [
     on: "シツ",
     kun: "",
     meaning: "Ruangan",
+    explanation:
+      "Kanji yang berarti 'ruangan', dibaca onyomi シツ. Contoh: 教室 - Ruang kelas.",
     examples: ["教室 - Ruang kelas"],
   },
   {
@@ -3751,6 +8061,8 @@ const KANJI_DATA = [
     on: "キョウ",
     kun: "おし",
     meaning: "Mengajar",
+    explanation:
+      "Kanji yang berarti 'mengajar', dibaca onyomi キョウ dan kunyomi おし. Contoh: 教える - Mengajar.",
     examples: ["教える - Mengajar"],
   },
   {
@@ -3758,6 +8070,7 @@ const KANJI_DATA = [
     on: "エキ",
     kun: "",
     meaning: "Stasiun",
+    explanation: "Kanji yang berarti 'stasiun', dibaca onyomi エキ.",
     examples: [],
   },
   {
@@ -3765,6 +8078,8 @@ const KANJI_DATA = [
     on: "ショク",
     kun: "た",
     meaning: "Makan",
+    explanation:
+      "Kanji yang berarti 'makan', dibaca onyomi ショク dan kunyomi た. Contoh: 食べる - Makan.",
     examples: ["食べる - Makan"],
   },
   {
@@ -3772,6 +8087,8 @@ const KANJI_DATA = [
     on: "イン",
     kun: "の",
     meaning: "Minum",
+    explanation:
+      "Kanji yang berarti 'minum', dibaca onyomi イン dan kunyomi の. Contoh: 飲む - Minum.",
     examples: ["飲む - Minum"],
   },
   {
@@ -3779,6 +8096,8 @@ const KANJI_DATA = [
     on: "バイ",
     kun: "か",
     meaning: "Membeli",
+    explanation:
+      "Kanji yang berarti 'membeli', dibaca onyomi バイ dan kunyomi か. Contoh: 買う - Membeli.",
     examples: ["買う - Membeli"],
   },
   {
@@ -3786,6 +8105,8 @@ const KANJI_DATA = [
     on: "バイ",
     kun: "う",
     meaning: "Menjual",
+    explanation:
+      "Kanji yang berarti 'menjual', dibaca onyomi バイ dan kunyomi う. Contoh: 売る - Menjual.",
     examples: ["売る - Menjual"],
   },
   {
@@ -3793,6 +8114,8 @@ const KANJI_DATA = [
     on: "テン",
     kun: "みせ",
     meaning: "Toko",
+    explanation:
+      "Kanji yang berarti 'toko', dibaca onyomi テン dan kunyomi みせ.",
     examples: [],
   },
   {
@@ -3800,6 +8123,8 @@ const KANJI_DATA = [
     on: "シャ",
     kun: "",
     meaning: "Perusahaan",
+    explanation:
+      "Kanji yang berarti 'perusahaan', dibaca onyomi シャ. Contoh: 会社 - Perusahaan.",
     examples: ["会社 - Perusahaan"],
   },
   {
@@ -3807,6 +8132,8 @@ const KANJI_DATA = [
     on: "カイ",
     kun: "あ",
     meaning: "Bertemu",
+    explanation:
+      "Kanji yang berarti 'bertemu', dibaca onyomi カイ dan kunyomi あ. Contoh: 会う - Bertemu.",
     examples: ["会う - Bertemu"],
   },
   {
@@ -3814,6 +8141,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "い",
     meaning: "Pergi",
+    explanation:
+      "Kanji yang berarti 'pergi', dibaca onyomi コウ dan kunyomi い. Contoh: 行く - Pergi.",
     examples: ["行く - Pergi"],
   },
   {
@@ -3821,6 +8150,8 @@ const KANJI_DATA = [
     on: "ケン",
     kun: "み",
     meaning: "Melihat",
+    explanation:
+      "Kanji yang berarti 'melihat', dibaca onyomi ケン dan kunyomi み. Contoh: 見る - Melihat.",
     examples: ["見る - Melihat"],
   },
   {
@@ -3828,6 +8159,8 @@ const KANJI_DATA = [
     on: "ブン",
     kun: "き",
     meaning: "Mendengar",
+    explanation:
+      "Kanji yang berarti 'mendengar', dibaca onyomi ブン dan kunyomi き. Contoh: 聞く - Mendengar.",
     examples: ["聞く - Mendengar"],
   },
   {
@@ -3835,6 +8168,8 @@ const KANJI_DATA = [
     on: "ワ",
     kun: "はな",
     meaning: "Bicara",
+    explanation:
+      "Kanji yang berarti 'bicara', dibaca onyomi ワ dan kunyomi はな. Contoh: 話す - Berbicara.",
     examples: ["話す - Berbicara"],
   },
   {
@@ -3842,6 +8177,8 @@ const KANJI_DATA = [
     on: "ドク",
     kun: "よ",
     meaning: "Membaca",
+    explanation:
+      "Kanji yang berarti 'membaca', dibaca onyomi ドク dan kunyomi よ. Contoh: 読む - Membaca.",
     examples: ["読む - Membaca"],
   },
   {
@@ -3849,6 +8186,8 @@ const KANJI_DATA = [
     on: "ショ",
     kun: "か",
     meaning: "Menulis",
+    explanation:
+      "Kanji yang berarti 'menulis', dibaca onyomi ショ dan kunyomi か. Contoh: 書く - Menulis.",
     examples: ["書く - Menulis"],
   },
   {
@@ -3856,6 +8195,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "つか",
     meaning: "Bekerja",
+    explanation:
+      "Kanji yang berarti 'bekerja', dibaca onyomi シ dan kunyomi つか. Contoh: 仕事 - Pekerjaan.",
     examples: ["仕事 - Pekerjaan"],
   },
   {
@@ -3863,6 +8204,8 @@ const KANJI_DATA = [
     on: "ジ",
     kun: "こと",
     meaning: "Hal",
+    explanation:
+      "Kanji yang berarti 'hal', dibaca onyomi ジ dan kunyomi こと. Contoh: 仕事 - Pekerjaan.",
     examples: ["仕事 - Pekerjaan"],
   },
   {
@@ -3870,6 +8213,8 @@ const KANJI_DATA = [
     on: "ベン",
     kun: "",
     meaning: "Berusaha",
+    explanation:
+      "Kanji yang berarti 'berusaha', dibaca onyomi ベン. Contoh: 勉強 - Belajar.",
     examples: ["勉強 - Belajar"],
   },
   {
@@ -3877,6 +8222,8 @@ const KANJI_DATA = [
     on: "キョウ",
     kun: "つよ",
     meaning: "Kuat",
+    explanation:
+      "Kanji yang berarti 'kuat', dibaca onyomi キョウ dan kunyomi つよ. Contoh: 強い - Kuat.",
     examples: ["強い - Kuat"],
   },
   {
@@ -3884,6 +8231,8 @@ const KANJI_DATA = [
     on: "シン",
     kun: "あたら",
     meaning: "Baru",
+    explanation:
+      "Kanji yang berarti 'baru', dibaca onyomi シン dan kunyomi あたら. Contoh: 新しい - Baru.",
     examples: ["新しい - Baru"],
   },
   {
@@ -3891,6 +8240,8 @@ const KANJI_DATA = [
     on: "コ",
     kun: "ふる",
     meaning: "Tua",
+    explanation:
+      "Kanji yang berarti 'tua', dibaca onyomi コ dan kunyomi ふる. Contoh: 古い - Tua.",
     examples: ["古い - Tua"],
   },
   {
@@ -3898,6 +8249,8 @@ const KANJI_DATA = [
     on: "アン",
     kun: "やす",
     meaning: "Murah",
+    explanation:
+      "Kanji yang berarti 'murah', dibaca onyomi アン dan kunyomi やす. Contoh: 安い - Murah.",
     examples: ["安い - Murah"],
   },
   {
@@ -3905,6 +8258,8 @@ const KANJI_DATA = [
     on: "シャ",
     kun: "くるま",
     meaning: "Mobil",
+    explanation:
+      "Kanji yang berarti 'mobil', dibaca onyomi シャ dan kunyomi くるま. Contoh: 電車 - Kereta listrik.",
     examples: ["電車 - Kereta listrik"],
   },
   {
@@ -3912,6 +8267,8 @@ const KANJI_DATA = [
     on: "デン",
     kun: "",
     meaning: "Listrik",
+    explanation:
+      "Kanji yang berarti 'listrik', dibaca onyomi デン. Contoh: 電気 - Listrik.",
     examples: ["電気 - Listrik"],
   },
   {
@@ -3919,6 +8276,8 @@ const KANJI_DATA = [
     on: "キ",
     kun: "",
     meaning: "Energi",
+    explanation:
+      "Kanji yang berarti 'energi', dibaca onyomi キ. Contoh: 元気 - Sehat.",
     examples: ["元気 - Sehat"],
   },
   {
@@ -3926,6 +8285,8 @@ const KANJI_DATA = [
     on: "ゲン",
     kun: "もと",
     meaning: "Asal",
+    explanation:
+      "Kanji yang berarti 'asal', dibaca onyomi ゲン dan kunyomi もと. Contoh: 元気 - Sehat.",
     examples: ["元気 - Sehat"],
   },
   {
@@ -3933,6 +8294,8 @@ const KANJI_DATA = [
     on: "クウ",
     kun: "そら",
     meaning: "Langit",
+    explanation:
+      "Kanji yang berarti 'langit', dibaca onyomi クウ dan kunyomi そら. Contoh: 空港 - Bandara.",
     examples: ["空港 - Bandara"],
   },
   {
@@ -3940,6 +8303,8 @@ const KANJI_DATA = [
     on: "ドウ",
     kun: "みち",
     meaning: "Jalan",
+    explanation:
+      "Kanji yang berarti 'jalan', dibaca onyomi ドウ dan kunyomi みち.",
     examples: [],
   },
   {
@@ -3947,6 +8312,8 @@ const KANJI_DATA = [
     on: "ホン",
     kun: "もと",
     meaning: "Buku",
+    explanation:
+      "Kanji yang berarti 'buku', dibaca onyomi ホン dan kunyomi もと. Contoh: 日本語の本 - Buku bahasa Jepang.",
     examples: ["日本語の本 - Buku bahasa Jepang", "本棚 - Rak buku"],
   },
   {
@@ -3954,6 +8321,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "なに",
     meaning: "Apa",
+    explanation:
+      "Kanji yang berarti 'apa', dibaca onyomi カ dan kunyomi なに. Contoh: 何時 - Jam berapa.",
     examples: ["何時 - Jam berapa", "何曜日 - Hari apa"],
   },
   {
@@ -3961,6 +8330,8 @@ const KANJI_DATA = [
     on: "ショウ",
     kun: "すく",
     meaning: "Sedikit",
+    explanation:
+      "Kanji yang berarti 'sedikit', dibaca onyomi ショウ dan kunyomi すく. Contoh: 少ない - Sedikit.",
     examples: ["少ない - Sedikit", "少年 - Remaja"],
   },
   {
@@ -3968,6 +8339,8 @@ const KANJI_DATA = [
     on: "タ",
     kun: "おお",
     meaning: "Banyak",
+    explanation:
+      "Kanji yang berarti 'banyak', dibaca onyomi タ dan kunyomi おお. Contoh: 多い - Banyak.",
     examples: ["多い - Banyak", "多分 - Mungkin"],
   },
   {
@@ -3975,6 +8348,8 @@ const KANJI_DATA = [
     on: "ハク",
     kun: "しろ",
     meaning: "Putih",
+    explanation:
+      "Kanji yang berarti 'putih', dibaca onyomi ハク dan kunyomi しろ. Contoh: 白い - Putih.",
     examples: ["白い - Putih", "白人 - Orang kulit putih"],
   },
   {
@@ -3982,6 +8357,8 @@ const KANJI_DATA = [
     on: "コク",
     kun: "くろ",
     meaning: "Hitam",
+    explanation:
+      "Kanji yang berarti 'hitam', dibaca onyomi コク dan kunyomi くろ. Contoh: 黒い - Hitam.",
     examples: ["黒い - Hitam", "黒人 - Orang kulit hitam"],
   },
   {
@@ -3989,6 +8366,8 @@ const KANJI_DATA = [
     on: "セキ",
     kun: "あか",
     meaning: "Merah",
+    explanation:
+      "Kanji yang berarti 'merah', dibaca onyomi セキ dan kunyomi あか. Contoh: 赤い - Merah.",
     examples: ["赤い - Merah", "赤ちゃん - Bayi"],
   },
   {
@@ -3996,6 +8375,8 @@ const KANJI_DATA = [
     on: "セイ",
     kun: "あお",
     meaning: "Biru",
+    explanation:
+      "Kanji yang berarti 'biru', dibaca onyomi セイ dan kunyomi あお. Contoh: 青い - Biru.",
     examples: ["青い - Biru", "青空 - Langit biru"],
   },
   {
@@ -4003,6 +8384,8 @@ const KANJI_DATA = [
     on: "キュウ",
     kun: "やす",
     meaning: "Istirahat",
+    explanation:
+      "Kanji yang berarti 'istirahat', dibaca onyomi キュウ dan kunyomi やす. Contoh: 休む - Istirahat.",
     examples: ["休む - Istirahat", "休暇 - Liburan"],
   },
   {
@@ -4010,6 +8393,8 @@ const KANJI_DATA = [
     on: "ゲン",
     kun: "い",
     meaning: "Kata",
+    explanation:
+      "Kanji yang berarti 'kata', dibaca onyomi ゲン dan kunyomi い. Contoh: 言う - Mengatakan.",
     examples: ["言う - Mengatakan", "言葉 - Kata-kata"],
   },
   {
@@ -4017,6 +8402,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "おも",
     meaning: "Pikir",
+    explanation:
+      "Kanji yang berarti 'pikir', dibaca onyomi シ dan kunyomi おも. Contoh: 思う - Berpikir.",
     examples: ["思う - Berpikir", "思い出 - Kenangan"],
   },
   {
@@ -4024,6 +8411,8 @@ const KANJI_DATA = [
     on: "チ",
     kun: "し",
     meaning: "Tahu",
+    explanation:
+      "Kanji yang berarti 'tahu', dibaca onyomi チ dan kunyomi し. Contoh: 知る - Tahu.",
     examples: ["知る - Tahu", "知識 - Pengetahuan"],
   },
   {
@@ -4031,6 +8420,8 @@ const KANJI_DATA = [
     on: "イン",
     kun: "",
     meaning: "Anggota",
+    explanation:
+      "Kanji yang berarti 'anggota', dibaca onyomi イン. Contoh: 社員 - Karyawan.",
     examples: ["社員 - Karyawan", "会員 - Anggota"],
   },
   {
@@ -4038,6 +8429,8 @@ const KANJI_DATA = [
     on: "シャ",
     kun: "もの",
     meaning: "Orang",
+    explanation:
+      "Kanji yang berarti 'orang', dibaca onyomi シャ dan kunyomi もの. Contoh: 医者 - Dokter.",
     examples: ["医者 - Dokter", "学者 - Ilmuwan"],
   },
   {
@@ -4045,6 +8438,8 @@ const KANJI_DATA = [
     on: "ジョウ",
     kun: "ば",
     meaning: "Tempat",
+    explanation:
+      "Kanji yang berarti 'tempat', dibaca onyomi ジョウ dan kunyomi ば. Contoh: 場所 - Tempat.",
     examples: ["場所 - Tempat", "会場 - Tempat pertemuan"],
   },
   {
@@ -4052,6 +8447,8 @@ const KANJI_DATA = [
     on: "ブツ",
     kun: "もの",
     meaning: "Benda",
+    explanation:
+      "Kanji yang berarti 'benda', dibaca onyomi ブツ dan kunyomi もの. Contoh: 食べ物 - Makanan.",
     examples: ["食べ物 - Makanan", "飲み物 - Minuman"],
   },
   {
@@ -4059,6 +8456,8 @@ const KANJI_DATA = [
     on: "ケン",
     kun: "",
     meaning: "Hal",
+    explanation:
+      "Kanji yang berarti 'hal', dibaca onyomi ケン. Contoh: 件名 - Judul.",
     examples: ["件名 - Judul", "事件 - Insiden"],
   },
   {
@@ -4066,6 +8465,8 @@ const KANJI_DATA = [
     on: "ド",
     kun: "たび",
     meaning: "Derajat/Kali",
+    explanation:
+      "Kanji yang berarti 'derajat/kali', dibaca onyomi ド dan kunyomi たび. Contoh: 一度 - Sekali.",
     examples: ["一度 - Sekali", "毎度 - Setiap kali"],
   },
   {
@@ -4073,6 +8474,8 @@ const KANJI_DATA = [
     on: "カイ",
     kun: "まわ",
     meaning: "Kali",
+    explanation:
+      "Kanji yang berarti 'kali', dibaca onyomi カイ dan kunyomi まわ. Contoh: 一回 - Sekali.",
     examples: ["一回 - Sekali", "回る - Berputar"],
   },
   {
@@ -4080,6 +8483,8 @@ const KANJI_DATA = [
     on: "キョ",
     kun: "さ",
     meaning: "Pergi",
+    explanation:
+      "Kanji yang berarti 'pergi', dibaca onyomi キョ dan kunyomi さ. Contoh: 去年 - Tahun lalu.",
     examples: ["去年 - Tahun lalu", "去る - Pergi"],
   },
   {
@@ -4087,6 +8492,8 @@ const KANJI_DATA = [
     on: "ヨウ",
     kun: "もち",
     meaning: "Menggunakan",
+    explanation:
+      "Kanji yang berarti 'menggunakan', dibaca onyomi ヨウ dan kunyomi もち. Contoh: 用事 - Urusan.",
     examples: ["用事 - Urusan", "使う - Menggunakan"],
   },
   {
@@ -4094,6 +8501,8 @@ const KANJI_DATA = [
     on: "リョク",
     kun: "ちから",
     meaning: "Tenaga",
+    explanation:
+      "Kanji yang berarti 'tenaga', dibaca onyomi リョク dan kunyomi ちから. Contoh: 力 - Tenaga.",
     examples: ["力 - Tenaga", "努力 - Usaha"],
   },
   {
@@ -4101,6 +8510,8 @@ const KANJI_DATA = [
     on: "セイ",
     kun: "こえ",
     meaning: "Suara",
+    explanation:
+      "Kanji yang berarti 'suara', dibaca onyomi セイ dan kunyomi こえ. Contoh: 声 - Suara.",
     examples: ["声 - Suara", "大声 - Suara keras"],
   },
   {
@@ -4108,6 +8519,8 @@ const KANJI_DATA = [
     on: "オン",
     kun: "おと",
     meaning: "Suara/Bunyi",
+    explanation:
+      "Kanji yang berarti 'suara/bunyi', dibaca onyomi オン dan kunyomi おと. Contoh: 音楽 - Musik.",
     examples: ["音楽 - Musik", "音 - Bunyi"],
   },
   {
@@ -4115,6 +8528,8 @@ const KANJI_DATA = [
     on: "ラク",
     kun: "たの",
     meaning: "Menyenangkan",
+    explanation:
+      "Kanji yang berarti 'menyenangkan', dibaca onyomi ラク dan kunyomi たの. Contoh: 楽しい - Menyenangkan.",
     examples: ["楽しい - Menyenangkan", "音楽 - Musik"],
   },
   {
@@ -4122,6 +8537,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "す",
     meaning: "Suka",
+    explanation:
+      "Kanji yang berarti 'suka', dibaca onyomi コウ dan kunyomi す. Contoh: 好き - Suka.",
     examples: ["好き - Suka", "好む - Menyukai"],
   },
   {
@@ -4129,6 +8546,8 @@ const KANJI_DATA = [
     on: "ケン",
     kun: "いや",
     meaning: "Tidak suka",
+    explanation:
+      "Kanji yang berarti 'tidak suka', dibaca onyomi ケン dan kunyomi いや. Contoh: 嫌い - Tidak suka.",
     examples: ["嫌い - Tidak suka", "嫌 - Benci"],
   },
   {
@@ -4136,6 +8555,8 @@ const KANJI_DATA = [
     on: "シン",
     kun: "おや",
     meaning: "Orang tua",
+    explanation:
+      "Kanji yang berarti 'orang tua', dibaca onyomi シン dan kunyomi おや. Contoh: 親 - Orang tua.",
     examples: ["親 - Orang tua", "親切 - Baik hati"],
   },
   {
@@ -4143,6 +8564,8 @@ const KANJI_DATA = [
     on: "セツ",
     kun: "き",
     meaning: "Memotong",
+    explanation:
+      "Kanji yang berarti 'memotong', dibaca onyomi セツ dan kunyomi き. Contoh: 切る - Memotong.",
     examples: ["切る - Memotong", "大切 - Penting"],
   },
   {
@@ -4150,6 +8573,8 @@ const KANJI_DATA = [
     on: "タイ",
     kun: "ま",
     meaning: "Menunggu",
+    explanation:
+      "Kanji yang berarti 'menunggu', dibaca onyomi タイ dan kunyomi ま. Contoh: 待つ - Menunggu.",
     examples: ["待つ - Menunggu", "待ち合わせ - Janjian"],
   },
   {
@@ -4157,6 +8582,8 @@ const KANJI_DATA = [
     on: "ジ",
     kun: "も",
     meaning: "Memegang",
+    explanation:
+      "Kanji yang berarti 'memegang', dibaca onyomi ジ dan kunyomi も. Contoh: 持つ - Memegang.",
     examples: ["持つ - Memegang", "維持 - Mempertahankan"],
   },
   {
@@ -4164,6 +8591,8 @@ const KANJI_DATA = [
     on: "カイ",
     kun: "ひら",
     meaning: "Membuka",
+    explanation:
+      "Kanji yang berarti 'membuka', dibaca onyomi カイ dan kunyomi ひら. Contoh: 開く - Membuka.",
     examples: ["開く - Membuka", "開ける - Membuka"],
   },
   {
@@ -4171,6 +8600,8 @@ const KANJI_DATA = [
     on: "ヘイ",
     kun: "し",
     meaning: "Menutup",
+    explanation:
+      "Kanji yang berarti 'menutup', dibaca onyomi ヘイ dan kunyomi し. Contoh: 閉める - Menutup.",
     examples: ["閉める - Menutup", "閉まる - Tertutup"],
   },
   {
@@ -4178,6 +8609,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "はじ",
     meaning: "Memulai",
+    explanation:
+      "Kanji yang berarti 'memulai', dibaca onyomi シ dan kunyomi はじ. Contoh: 始める - Memulai.",
     examples: ["始める - Memulai", "始まる - Dimulai"],
   },
   {
@@ -4185,6 +8618,8 @@ const KANJI_DATA = [
     on: "シュウ",
     kun: "お",
     meaning: "Selesai",
+    explanation:
+      "Kanji yang berarti 'selesai', dibaca onyomi シュウ dan kunyomi お. Contoh: 終わる - Selesai.",
     examples: ["終わる - Selesai", "終了 - Selesai"],
   },
   {
@@ -4192,6 +8627,8 @@ const KANJI_DATA = [
     on: "ゾク",
     kun: "つづ",
     meaning: "Melanjutkan",
+    explanation:
+      "Kanji yang berarti 'melanjutkan', dibaca onyomi ゾク dan kunyomi つづ. Contoh: 続ける - Melanjutkan.",
     examples: ["続ける - Melanjutkan", "続く - Berlanjut"],
   },
   {
@@ -4199,6 +8636,8 @@ const KANJI_DATA = [
     on: "レイ",
     kun: "もど",
     meaning: "Kembali",
+    explanation:
+      "Kanji yang berarti 'kembali', dibaca onyomi レイ dan kunyomi もど. Contoh: 戻る - Kembali.",
     examples: ["戻る - Kembali", "戻す - Mengembalikan"],
   },
   {
@@ -4206,6 +8645,8 @@ const KANJI_DATA = [
     on: "",
     kun: "もどす",
     meaning: "Mengembalikan",
+    explanation:
+      "Kanji yang berarti 'mengembalikan', dibaca kunyomi もどす. Contoh: 戻す - Mengembalikan.",
     examples: ["戻す - Mengembalikan"],
   },
   {
@@ -4213,6 +8654,8 @@ const KANJI_DATA = [
     on: "キ",
     kun: "かえ",
     meaning: "Pulang",
+    explanation:
+      "Kanji yang berarti 'pulang', dibaca onyomi キ dan kunyomi かえ. Contoh: 帰る - Pulang.",
     examples: ["帰る - Pulang", "帰国 - Pulang ke negara"],
   },
   {
@@ -4220,6 +8663,8 @@ const KANJI_DATA = [
     on: "ホ",
     kun: "ある",
     meaning: "Berjalan",
+    explanation:
+      "Kanji yang berarti 'berjalan', dibaca onyomi ホ dan kunyomi ある. Contoh: 歩く - Berjalan.",
     examples: ["歩く - Berjalan", "歩道 - Trotoar"],
   },
   {
@@ -4227,6 +8672,8 @@ const KANJI_DATA = [
     on: "ソウ",
     kun: "はし",
     meaning: "Berlari",
+    explanation:
+      "Kanji yang berarti 'berlari', dibaca onyomi ソウ dan kunyomi はし. Contoh: 走る - Berlari.",
     examples: ["走る - Berlari", "走行 - Berlari"],
   },
   {
@@ -4234,6 +8681,8 @@ const KANJI_DATA = [
     on: "ヒ",
     kun: "と",
     meaning: "Terbang",
+    explanation:
+      "Kanji yang berarti 'terbang', dibaca onyomi ヒ dan kunyomi と. Contoh: 飛ぶ - Terbang.",
     examples: ["飛ぶ - Terbang", "飛行機 - Pesawat"],
   },
   {
@@ -4241,6 +8690,8 @@ const KANJI_DATA = [
     on: "ジョウ",
     kun: "の",
     meaning: "Naik",
+    explanation:
+      "Kanji yang berarti 'naik', dibaca onyomi ジョウ dan kunyomi の. Contoh: 乗る - Naik.",
     examples: ["乗る - Naik", "乗客 - Penumpang"],
   },
   {
@@ -4248,6 +8699,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "お",
     meaning: "Turun",
+    explanation:
+      "Kanji yang berarti 'turun', dibaca onyomi コウ dan kunyomi お. Contoh: 降りる - Turun.",
     examples: ["降りる - Turun", "降る - Hujan turun"],
   },
   {
@@ -4255,6 +8708,8 @@ const KANJI_DATA = [
     on: "テン",
     kun: "ころ",
     meaning: "Jatuh",
+    explanation:
+      "Kanji yang berarti 'jatuh', dibaca onyomi テン dan kunyomi ころ. Contoh: 転ぶ - Jatuh.",
     examples: ["転ぶ - Jatuh", "転勤 - Pindah tugas"],
   },
   {
@@ -4262,6 +8717,8 @@ const KANJI_DATA = [
     on: "",
     kun: "ころぶ",
     meaning: "Jatuh tersandung",
+    explanation:
+      "Kanji yang berarti 'jatuh tersandung', dibaca kunyomi ころぶ. Contoh: 転ぶ - Jatuh.",
     examples: ["転ぶ - Jatuh"],
   },
   {
@@ -4269,6 +8726,8 @@ const KANJI_DATA = [
     on: "キュウ",
     kun: "な",
     meaning: "Menangis",
+    explanation:
+      "Kanji yang berarti 'menangis', dibaca onyomi キュウ dan kunyomi な. Contoh: 泣く - Menangis.",
     examples: ["泣く - Menangis", "泣き声 - Suara tangisan"],
   },
   {
@@ -4276,6 +8735,8 @@ const KANJI_DATA = [
     on: "ショウ",
     kun: "わら",
     meaning: "Tertawa",
+    explanation:
+      "Kanji yang berarti 'tertawa', dibaca onyomi ショウ dan kunyomi わら. Contoh: 笑う - Tertawa.",
     examples: ["笑う - Tertawa", "笑い声 - Suara tawa"],
   },
   {
@@ -4283,6 +8744,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "うた",
     meaning: "Menyanyi",
+    explanation:
+      "Kanji yang berarti 'menyanyi', dibaca onyomi カ dan kunyomi うた. Contoh: 歌う - Menyanyi.",
     examples: ["歌う - Menyanyi", "歌 - Lagu"],
   },
   {
@@ -4290,6 +8753,8 @@ const KANJI_DATA = [
     on: "キュウ",
     kun: "いそ",
     meaning: "Tergesa-gesa",
+    explanation:
+      "Kanji yang berarti 'tergesa-gesa', dibaca onyomi キュウ dan kunyomi いそ. Contoh: 急ぐ - Terburu-buru.",
     examples: ["急ぐ - Terburu-buru", "急に - Tiba-tiba"],
   },
   {
@@ -4297,6 +8762,8 @@ const KANJI_DATA = [
     on: "チュウ",
     kun: "そそ",
     meaning: "Menuang/Memperhatikan",
+    explanation:
+      "Kanji yang berarti 'menuang/memperhatikan', dibaca onyomi チュウ dan kunyomi そそ. Contoh: 注意 - Perhatian.",
     examples: ["注意 - Perhatian", "注文 - Pesanan"],
   },
   {
@@ -4304,6 +8771,8 @@ const KANJI_DATA = [
     on: "イ",
     kun: "",
     meaning: "Niat/Maksud",
+    explanation:
+      "Kanji yang berarti 'niat/maksud', dibaca onyomi イ. Contoh: 注意 - Perhatian.",
     examples: ["注意 - Perhatian", "意見 - Pendapat"],
   },
   {
@@ -4311,6 +8780,8 @@ const KANJI_DATA = [
     on: "カツ",
     kun: "い",
     meaning: "Hidup/Aktif",
+    explanation:
+      "Kanji yang berarti 'hidup/aktif', dibaca onyomi カツ dan kunyomi い. Contoh: 生活 - Kehidupan.",
     examples: ["生活 - Kehidupan", "活動 - Kegiatan"],
   },
   {
@@ -4318,6 +8789,8 @@ const KANJI_DATA = [
     on: "モン",
     kun: "と",
     meaning: "Pertanyaan",
+    explanation:
+      "Kanji yang berarti 'pertanyaan', dibaca onyomi モン dan kunyomi と. Contoh: 問題 - Masalah.",
     examples: ["問題 - Masalah", "質問 - Pertanyaan"],
   },
   {
@@ -4325,6 +8798,8 @@ const KANJI_DATA = [
     on: "ダイ",
     kun: "",
     meaning: "Topik",
+    explanation:
+      "Kanji yang berarti 'topik', dibaca onyomi ダイ. Contoh: 問題 - Masalah.",
     examples: ["問題 - Masalah", "宿題 - PR"],
   },
   {
@@ -4332,6 +8807,8 @@ const KANJI_DATA = [
     on: "トウ",
     kun: "こた",
     meaning: "Jawaban",
+    explanation:
+      "Kanji yang berarti 'jawaban', dibaca onyomi トウ dan kunyomi こた. Contoh: 答える - Menjawab.",
     examples: ["答える - Menjawab", "答え - Jawaban"],
   },
   {
@@ -4339,6 +8816,8 @@ const KANJI_DATA = [
     on: "レン",
     kun: "ね",
     meaning: "Berlatih",
+    explanation:
+      "Kanji yang berarti 'berlatih', dibaca onyomi レン dan kunyomi ね. Contoh: 練習 - Latihan.",
     examples: ["練習 - Latihan", "練る - Melatih"],
   },
   {
@@ -4346,6 +8825,8 @@ const KANJI_DATA = [
     on: "シュウ",
     kun: "なら",
     meaning: "Belajar",
+    explanation:
+      "Kanji yang berarti 'belajar', dibaca onyomi シュウ dan kunyomi なら. Contoh: 習う - Belajar dari.",
     examples: ["習う - Belajar dari", "練習 - Latihan"],
   },
   {
@@ -4353,6 +8834,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "こころ",
     meaning: "Mencoba/Ujian",
+    explanation:
+      "Kanji yang berarti 'mencoba/ujian', dibaca onyomi シ dan kunyomi こころ. Contoh: 試験 - Ujian.",
     examples: ["試験 - Ujian", "試す - Mencoba"],
   },
   {
@@ -4360,6 +8843,8 @@ const KANJI_DATA = [
     on: "ケン",
     kun: "",
     meaning: "Ujian/Pengalaman",
+    explanation:
+      "Kanji yang berarti 'ujian/pengalaman', dibaca onyomi ケン. Contoh: 試験 - Ujian.",
     examples: ["試験 - Ujian", "経験 - Pengalaman"],
   },
   {
@@ -4367,6 +8852,8 @@ const KANJI_DATA = [
     on: "ゴウ",
     kun: "あ",
     meaning: "Cocok/Bergabung",
+    explanation:
+      "Kanji yang berarti 'cocok/bergabung', dibaca onyomi ゴウ dan kunyomi あ. Contoh: 合う - Cocok.",
     examples: ["合う - Cocok", "合格 - Lulus"],
   },
   {
@@ -4374,6 +8861,8 @@ const KANJI_DATA = [
     on: "カク",
     kun: "",
     meaning: "Status/Level",
+    explanation:
+      "Kanji yang berarti 'status/level', dibaca onyomi カク. Contoh: 合格 - Lulus.",
     examples: ["合格 - Lulus", "価格 - Harga"],
   },
   {
@@ -4381,6 +8870,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "ば",
     meaning: "Berubah",
+    explanation:
+      "Kanji yang berarti 'berubah', dibaca onyomi カ dan kunyomi ば. Contoh: 変化 - Perubahan.",
     examples: ["変化 - Perubahan", "文化 - Budaya"],
   },
   {
@@ -4388,6 +8879,8 @@ const KANJI_DATA = [
     on: "ブン",
     kun: "ふみ",
     meaning: "Tulisan/Kalimat",
+    explanation:
+      "Kanji yang berarti 'tulisan/kalimat', dibaca onyomi ブン dan kunyomi ふみ. Contoh: 文化 - Budaya.",
     examples: ["文化 - Budaya", "文章 - Kalimat"],
   },
   {
@@ -4395,6 +8888,8 @@ const KANJI_DATA = [
     on: "ホウ",
     kun: "",
     meaning: "Hukum/Cara",
+    explanation:
+      "Kanji yang berarti 'hukum/cara', dibaca onyomi ホウ. Contoh: 方法 - Cara.",
     examples: ["方法 - Cara", "文法 - Tata bahasa"],
   },
   {
@@ -4402,6 +8897,8 @@ const KANJI_DATA = [
     on: "ホウ",
     kun: "かた",
     meaning: "Arah/Cara",
+    explanation:
+      "Kanji yang berarti 'arah/cara', dibaca onyomi ホウ dan kunyomi かた. Contoh: 方法 - Cara.",
     examples: ["方法 - Cara", "方向 - Arah"],
   },
   {
@@ -4409,6 +8906,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "む",
     meaning: "Menghadap",
+    explanation:
+      "Kanji yang berarti 'menghadap', dibaca onyomi コウ dan kunyomi む. Contoh: 方向 - Arah.",
     examples: ["方向 - Arah", "向かう - Menuju"],
   },
   {
@@ -4416,6 +8915,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "まじ",
     meaning: "Bergaul/Bersilang",
+    explanation:
+      "Kanji yang berarti 'bergaul/bersilang', dibaca onyomi コウ dan kunyomi まじ. Contoh: 交通 - Lalu lintas.",
     examples: ["交通 - Lalu lintas", "交換 - Pertukaran"],
   },
   {
@@ -4423,6 +8924,8 @@ const KANJI_DATA = [
     on: "ツウ",
     kun: "とお",
     meaning: "Lewat/Menembus",
+    explanation:
+      "Kanji yang berarti 'lewat/menembus', dibaca onyomi ツウ dan kunyomi とお. Contoh: 交通 - Lalu lintas.",
     examples: ["交通 - Lalu lintas", "通う - Pergi rutin"],
   },
   {
@@ -4430,6 +8933,8 @@ const KANJI_DATA = [
     on: "ソク",
     kun: "はや",
     meaning: "Cepat",
+    explanation:
+      "Kanji yang berarti 'cepat', dibaca onyomi ソク dan kunyomi はや. Contoh: 速い - Cepat.",
     examples: ["速い - Cepat", "速度 - Kecepatan"],
   },
   {
@@ -4437,6 +8942,8 @@ const KANJI_DATA = [
     on: "チ",
     kun: "おそ",
     meaning: "Lambat/Terlambat",
+    explanation:
+      "Kanji yang berarti 'lambat/terlambat', dibaca onyomi チ dan kunyomi おそ. Contoh: 遅い - Lambat.",
     examples: ["遅い - Lambat", "遅れる - Terlambat"],
   },
   {
@@ -4444,6 +8951,8 @@ const KANJI_DATA = [
     on: "シ",
     kun: "と",
     meaning: "Berhenti",
+    explanation:
+      "Kanji yang berarti 'berhenti', dibaca onyomi シ dan kunyomi と. Contoh: 止まる - Berhenti.",
     examples: ["止まる - Berhenti", "止める - Menghentikan"],
   },
   {
@@ -4451,6 +8960,8 @@ const KANJI_DATA = [
     on: "ウン",
     kun: "はこ",
     meaning: "Membawa/Nasib",
+    explanation:
+      "Kanji yang berarti 'membawa/nasib', dibaca onyomi ウン dan kunyomi はこ. Contoh: 運動 - Olahraga.",
     examples: ["運動 - Olahraga", "運転 - Mengemudi"],
   },
   {
@@ -4458,6 +8969,8 @@ const KANJI_DATA = [
     on: "ドウ",
     kun: "うご",
     meaning: "Bergerak",
+    explanation:
+      "Kanji yang berarti 'bergerak', dibaca onyomi ドウ dan kunyomi うご. Contoh: 運動 - Olahraga.",
     examples: ["運動 - Olahraga", "動く - Bergerak"],
   },
   {
@@ -4465,6 +8978,8 @@ const KANJI_DATA = [
     on: "ジュウ",
     kun: "おも",
     meaning: "Berat/Penting",
+    explanation:
+      "Kanji yang berarti 'berat/penting', dibaca onyomi ジュウ dan kunyomi おも. Contoh: 重い - Berat.",
     examples: ["重い - Berat", "重要 - Penting"],
   },
   {
@@ -4472,6 +8987,8 @@ const KANJI_DATA = [
     on: "ケイ",
     kun: "かる",
     meaning: "Ringan",
+    explanation:
+      "Kanji yang berarti 'ringan', dibaca onyomi ケイ dan kunyomi かる. Contoh: 軽い - Ringan.",
     examples: ["軽い - Ringan", "軽減 - Pengurangan"],
   },
   {
@@ -4479,6 +8996,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "ひろ",
     meaning: "Luas",
+    explanation:
+      "Kanji yang berarti 'luas', dibaca onyomi コウ dan kunyomi ひろ. Contoh: 広い - Luas.",
     examples: ["広い - Luas", "広場 - Lapangan"],
   },
   {
@@ -4486,6 +9005,8 @@ const KANJI_DATA = [
     on: "シン",
     kun: "ふか",
     meaning: "Dalam",
+    explanation:
+      "Kanji yang berarti 'dalam', dibaca onyomi シン dan kunyomi ふか. Contoh: 深い - Dalam.",
     examples: ["深い - Dalam", "深夜 - Tengah malam"],
   },
   {
@@ -4493,6 +9014,8 @@ const KANJI_DATA = [
     on: "セン",
     kun: "あさ",
     meaning: "Dangkal",
+    explanation:
+      "Kanji yang berarti 'dangkal', dibaca onyomi セン dan kunyomi あさ. Contoh: 浅い - Dangkal.",
     examples: ["浅い - Dangkal", "浅草 - Asakusa"],
   },
   {
@@ -4500,6 +9023,8 @@ const KANJI_DATA = [
     on: "タイ",
     kun: "ふと",
     meaning: "Gemuk/Tebal",
+    explanation:
+      "Kanji yang berarti 'gemuk/tebal', dibaca onyomi タイ dan kunyomi ふと. Contoh: 太い - Tebal.",
     examples: ["太い - Tebal", "太る - Gemuk"],
   },
   {
@@ -4507,6 +9032,8 @@ const KANJI_DATA = [
     on: "サイ",
     kun: "ほそ",
     meaning: "Tipis/Halus",
+    explanation:
+      "Kanji yang berarti 'tipis/halus', dibaca onyomi サイ dan kunyomi ほそ. Contoh: 細い - Tipis.",
     examples: ["細い - Tipis", "細かい - Rinci"],
   },
   {
@@ -4514,6 +9041,8 @@ const KANJI_DATA = [
     on: "ネツ",
     kun: "あつ",
     meaning: "Panas",
+    explanation:
+      "Kanji yang berarti 'panas', dibaca onyomi ネツ dan kunyomi あつ. Contoh: 熱い - Panas.",
     examples: ["熱い - Panas", "熱心 - Bersemangat"],
   },
   {
@@ -4521,6 +9050,8 @@ const KANJI_DATA = [
     on: "レイ",
     kun: "つめ",
     meaning: "Dingin",
+    explanation:
+      "Kanji yang berarti 'dingin', dibaca onyomi レイ dan kunyomi つめ. Contoh: 冷たい - Dingin.",
     examples: ["冷たい - Dingin", "冷める - Menjadi dingin"],
   },
   {
@@ -4528,6 +9059,8 @@ const KANJI_DATA = [
     on: "ダン",
     kun: "あたた",
     meaning: "Hangat",
+    explanation:
+      "Kanji yang berarti 'hangat', dibaca onyomi ダン dan kunyomi あたた. Contoh: 暖かい - Hangat.",
     examples: ["暖かい - Hangat", "暖房 - Pemanas"],
   },
   {
@@ -4535,6 +9068,8 @@ const KANJI_DATA = [
     on: "リョウ",
     kun: "すず",
     meaning: "Sejuk",
+    explanation:
+      "Kanji yang berarti 'sejuk', dibaca onyomi リョウ dan kunyomi すず. Contoh: 涼しい - Sejuk.",
     examples: ["涼しい - Sejuk", "涼む - Berteduh"],
   },
   {
@@ -4542,6 +9077,8 @@ const KANJI_DATA = [
     on: "ツウ",
     kun: "いた",
     meaning: "Sakit",
+    explanation:
+      "Kanji yang berarti 'sakit', dibaca onyomi ツウ dan kunyomi いた. Contoh: 痛い - Sakit.",
     examples: ["痛い - Sakit", "頭痛 - Sakit kepala"],
   },
   {
@@ -4549,6 +9086,8 @@ const KANJI_DATA = [
     on: "ヒ",
     kun: "かな",
     meaning: "Sedih",
+    explanation:
+      "Kanji yang berarti 'sedih', dibaca onyomi ヒ dan kunyomi かな. Contoh: 悲しい - Sedih.",
     examples: ["悲しい - Sedih", "悲劇 - Tragedi"],
   },
   {
@@ -4556,6 +9095,8 @@ const KANJI_DATA = [
     on: "キ",
     kun: "よろこ",
     meaning: "Senang",
+    explanation:
+      "Kanji yang berarti 'senang', dibaca onyomi キ dan kunyomi よろこ. Contoh: 喜ぶ - Bergembira.",
     examples: ["喜ぶ - Bergembira", "喜び - Kegembiraan"],
   },
   {
@@ -4563,6 +9104,8 @@ const KANJI_DATA = [
     on: "ド",
     kun: "おこ",
     meaning: "Marah",
+    explanation:
+      "Kanji yang berarti 'marah', dibaca onyomi ド dan kunyomi おこ. Contoh: 怒る - Marah.",
     examples: ["怒る - Marah", "怒り - Kemarahan"],
   },
   {
@@ -4570,6 +9113,8 @@ const KANJI_DATA = [
     on: "キョウ",
     kun: "おどろ",
     meaning: "Terkejut",
+    explanation:
+      "Kanji yang berarti 'terkejut', dibaca onyomi キョウ dan kunyomi おどろ. Contoh: 驚く - Terkejut.",
     examples: ["驚く - Terkejut", "驚き - Kejutan"],
   },
   {
@@ -4577,6 +9122,8 @@ const KANJI_DATA = [
     on: "コン",
     kun: "こま",
     meaning: "Kesulitan",
+    explanation:
+      "Kanji yang berarti 'kesulitan', dibaca onyomi コン dan kunyomi こま. Contoh: 困る - Kesulitan.",
     examples: ["困る - Kesulitan", "困難 - Kesulitan"],
   },
   {
@@ -4584,6 +9131,8 @@ const KANJI_DATA = [
     on: "ボウ",
     kun: "わす",
     meaning: "Lupa",
+    explanation:
+      "Kanji yang berarti 'lupa', dibaca onyomi ボウ dan kunyomi わす. Contoh: 忘れる - Lupa.",
     examples: ["忘れる - Lupa", "忘れ物 - Barang ketinggalan"],
   },
   {
@@ -4591,6 +9140,8 @@ const KANJI_DATA = [
     on: "カク",
     kun: "おぼ",
     meaning: "Ingat",
+    explanation:
+      "Kanji yang berarti 'ingat', dibaca onyomi カク dan kunyomi おぼ. Contoh: 覚える - Mengingat.",
     examples: ["覚える - Mengingat", "目覚める - Terbangun"],
   },
   {
@@ -4598,6 +9149,8 @@ const KANJI_DATA = [
     on: "ケツ",
     kun: "き",
     meaning: "Memutuskan",
+    explanation:
+      "Kanji yang berarti 'memutuskan', dibaca onyomi ケツ dan kunyomi き. Contoh: 決める - Memutuskan.",
     examples: ["決める - Memutuskan", "決まる - Diputuskan"],
   },
   {
@@ -4605,6 +9158,8 @@ const KANJI_DATA = [
     on: "セン",
     kun: "えら",
     meaning: "Memilih",
+    explanation:
+      "Kanji yang berarti 'memilih', dibaca onyomi セン dan kunyomi えら. Contoh: 選ぶ - Memilih.",
     examples: ["選ぶ - Memilih", "選択 - Pilihan"],
   },
   {
@@ -4612,6 +9167,8 @@ const KANJI_DATA = [
     on: "シュウ",
     kun: "あつ",
     meaning: "Mengumpulkan",
+    explanation:
+      "Kanji yang berarti 'mengumpulkan', dibaca onyomi シュウ dan kunyomi あつ. Contoh: 集める - Mengumpulkan.",
     examples: ["集める - Mengumpulkan", "集まる - Berkumpul"],
   },
   {
@@ -4619,6 +9176,8 @@ const KANJI_DATA = [
     on: "ハイ",
     kun: "くば",
     meaning: "Membagi/Khawatir",
+    explanation:
+      "Kanji yang berarti 'membagi/khawatir', dibaca onyomi ハイ dan kunyomi くば. Contoh: 心配 - Khawatir.",
     examples: ["心配 - Khawatir", "配る - Membagi"],
   },
   {
@@ -4626,6 +9185,8 @@ const KANJI_DATA = [
     on: "ショウ",
     kun: "",
     meaning: "Memperkenalkan",
+    explanation:
+      "Kanji yang berarti 'memperkenalkan', dibaca onyomi ショウ. Contoh: 紹介 - Memperkenalkan.",
     examples: ["紹介 - Memperkenalkan"],
   },
   {
@@ -4633,6 +9194,8 @@ const KANJI_DATA = [
     on: "カイ",
     kun: "",
     meaning: "Antara/Memperkenalkan",
+    explanation:
+      "Kanji yang berarti 'antara/memperkenalkan', dibaca onyomi カイ. Contoh: 紹介 - Memperkenalkan.",
     examples: ["紹介 - Memperkenalkan", "介護 - Perawatan"],
   },
   {
@@ -4640,6 +9203,8 @@ const KANJI_DATA = [
     on: "セツ",
     kun: "と",
     meaning: "Menjelaskan",
+    explanation:
+      "Kanji yang berarti 'menjelaskan', dibaca onyomi セツ dan kunyomi と. Contoh: 説明 - Penjelasan.",
     examples: ["説明 - Penjelasan", "小説 - Novel"],
   },
   {
@@ -4647,6 +9212,8 @@ const KANJI_DATA = [
     on: "メイ",
     kun: "あか",
     meaning: "Terang/Jelas",
+    explanation:
+      "Kanji yang berarti 'terang/jelas', dibaca onyomi メイ dan kunyomi あか. Contoh: 説明 - Penjelasan.",
     examples: ["説明 - Penjelasan", "明るい - Cerah"],
   },
   {
@@ -4654,6 +9221,8 @@ const KANJI_DATA = [
     on: "ジュン",
     kun: "",
     meaning: "Standar/Persiapan",
+    explanation:
+      "Kanji yang berarti 'standar/persiapan', dibaca onyomi ジュン. Contoh: 準備 - Persiapan.",
     examples: ["準備 - Persiapan", "標準 - Standar"],
   },
   {
@@ -4661,6 +9230,8 @@ const KANJI_DATA = [
     on: "ビ",
     kun: "そな",
     meaning: "Mempersiapkan",
+    explanation:
+      "Kanji yang berarti 'mempersiapkan', dibaca onyomi ビ dan kunyomi そな. Contoh: 準備 - Persiapan.",
     examples: ["準備 - Persiapan", "設備 - Fasilitas"],
   },
   {
@@ -4668,6 +9239,8 @@ const KANJI_DATA = [
     on: "サン",
     kun: "まい",
     meaning: "Menghadiri",
+    explanation:
+      "Kanji yang berarti 'menghadiri', dibaca onyomi サン dan kunyomi まい. Contoh: 参加 - Berpartisipasi.",
     examples: ["参加 - Berpartisipasi", "参る - Menghadiri"],
   },
   {
@@ -4675,6 +9248,8 @@ const KANJI_DATA = [
     on: "カ",
     kun: "くわ",
     meaning: "Menambah",
+    explanation:
+      "Kanji yang berarti 'menambah', dibaca onyomi カ dan kunyomi くわ. Contoh: 参加 - Berpartisipasi.",
     examples: ["参加 - Berpartisipasi", "加える - Menambahkan"],
   },
   {
@@ -4682,6 +9257,8 @@ const KANJI_DATA = [
     on: "セイ",
     kun: "な",
     meaning: "Berhasil",
+    explanation:
+      "Kanji yang berarti 'berhasil', dibaca onyomi セイ dan kunyomi な. Contoh: 成功 - Sukses.",
     examples: ["成功 - Sukses", "完成 - Selesai"],
   },
   {
@@ -4689,6 +9266,8 @@ const KANJI_DATA = [
     on: "コウ",
     kun: "",
     meaning: "Keberhasilan",
+    explanation:
+      "Kanji yang berarti 'keberhasilan', dibaca onyomi コウ. Contoh: 成功 - Sukses.",
     examples: ["成功 - Sukses", "功績 - Jasa"],
   },
   {
@@ -4696,6 +9275,8 @@ const KANJI_DATA = [
     on: "シツ",
     kun: "うしな",
     meaning: "Kehilangan",
+    explanation:
+      "Kanji yang berarti 'kehilangan', dibaca onyomi シツ dan kunyomi うしな. Contoh: 失敗 - Kegagalan.",
     examples: ["失敗 - Kegagalan", "失う - Kehilangan"],
   },
   {
@@ -4703,6 +9284,8 @@ const KANJI_DATA = [
     on: "ハイ",
     kun: "やぶ",
     meaning: "Kalah",
+    explanation:
+      "Kanji yang berarti 'kalah', dibaca onyomi ハイ dan kunyomi やぶ. Contoh: 失敗 - Kegagalan.",
     examples: ["失敗 - Kegagalan", "敗れる - Kalah"],
   },
   {
@@ -4710,6 +9293,8 @@ const KANJI_DATA = [
     on: "リ",
     kun: "",
     meaning: "Logika/Alasan",
+    explanation:
+      "Kanji yang berarti 'logika/alasan', dibaca onyomi リ. Contoh: 理由 - Alasan.",
     examples: ["理由 - Alasan", "料理 - Masakan"],
   },
   {
@@ -4717,6 +9302,8 @@ const KANJI_DATA = [
     on: "ユウ",
     kun: "よし",
     meaning: "Sebab/Alasan",
+    explanation:
+      "Kanji yang berarti 'sebab/alasan', dibaca onyomi ユウ dan kunyomi よし. Contoh: 理由 - Alasan.",
     examples: ["理由 - Alasan", "自由 - Kebebasan"],
   },
   {
@@ -4724,6 +9311,8 @@ const KANJI_DATA = [
     on: "カン",
     kun: "せき",
     meaning: "Hubungan",
+    explanation:
+      "Kanji yang berarti 'hubungan', dibaca onyomi カン dan kunyomi せき. Contoh: 関係 - Hubungan.",
     examples: ["関係 - Hubungan", "関心 - Kepedulian"],
   },
   {
@@ -4731,6 +9320,8 @@ const KANJI_DATA = [
     on: "ケイ",
     kun: "かかり",
     meaning: "Hubungan/Petugas",
+    explanation:
+      "Kanji yang berarti 'hubungan/petugas', dibaca onyomi ケイ dan kunyomi かかり. Contoh: 関係 - Hubungan.",
     examples: ["関係 - Hubungan", "係員 - Petugas"],
   },
   {
@@ -4738,6 +9329,8 @@ const KANJI_DATA = [
     on: "ム",
     kun: "ゆめ",
     meaning: "Mimpi",
+    explanation:
+      "Kanji yang berarti 'mimpi', dibaca onyomi ム dan kunyomi ゆめ. Contoh: 夢を見る - Bermimpi.",
     examples: ["夢を見る - Bermimpi", "夢中 - Tergila-gila"],
   },
   {
@@ -4745,6 +9338,8 @@ const KANJI_DATA = [
     on: "カン",
     kun: "",
     meaning: "Perasaan",
+    explanation:
+      "Kanji yang berarti 'perasaan', dibaca onyomi カン. Contoh: 感じる - Merasakan.",
     examples: ["感じる - Merasakan", "感謝 - Terima kasih"],
   },
   {
@@ -4752,6 +9347,8 @@ const KANJI_DATA = [
     on: "シャ",
     kun: "あやま",
     meaning: "Meminta maaf/Berterima kasih",
+    explanation:
+      "Kanji yang berarti 'meminta maaf/berterima kasih', dibaca onyomi シャ dan kunyomi あやま. Contoh: 感謝 - Terima kasih.",
     examples: ["感謝 - Terima kasih", "謝る - Meminta maaf"],
   },
   {
@@ -4759,6 +9356,8 @@ const KANJI_DATA = [
     on: "シン",
     kun: "",
     meaning: "Kepercayaan",
+    explanation:
+      "Kanji yang berarti 'kepercayaan', dibaca onyomi シン. Contoh: 信じる - Percaya.",
     examples: ["信じる - Percaya", "自信 - Kepercayaan diri"],
   },
   {
@@ -4766,6 +9365,8 @@ const KANJI_DATA = [
     on: "ガン",
     kun: "",
     meaning: "Tekun",
+    explanation:
+      "Kanji yang berarti 'tekun', dibaca onyomi ガン. Contoh: 頑張る - Berusaha keras.",
     examples: ["頑張る - Berusaha keras", "頑固 - Keras kepala"],
   },
   {
@@ -4773,6 +9374,8 @@ const KANJI_DATA = [
     on: "チョウ",
     kun: "は",
     meaning: "Membentang",
+    explanation:
+      "Kanji yang berarti 'membentang', dibaca onyomi チョウ dan kunyomi は. Contoh: 頑張る - Berusaha keras.",
     examples: ["頑張る - Berusaha keras", "張る - Membentang"],
   },
   {
@@ -4780,6 +9383,8 @@ const KANJI_DATA = [
     on: "テイ",
     kun: "あきら",
     meaning: "Menyerah",
+    explanation:
+      "Kanji yang berarti 'menyerah', dibaca onyomi テイ dan kunyomi あきら. Contoh: 諦める - Menyerah.",
     examples: ["諦める - Menyerah", "諦め - Keputusasaan"],
   },
   {
@@ -4787,6 +9392,8 @@ const KANJI_DATA = [
     on: "ショク",
     kun: "さわ",
     meaning: "Menyentuh",
+    explanation:
+      "Kanji yang berarti 'menyentuh', dibaca onyomi ショク dan kunyomi さわ. Contoh: 触る - Menyentuh.",
     examples: ["触る - Menyentuh", "接触 - Kontak"],
   },
   {
@@ -4794,6 +9401,8 @@ const KANJI_DATA = [
     on: "ビョウ",
     kun: "えが",
     meaning: "Menggambar",
+    explanation:
+      "Kanji yang berarti 'menggambar', dibaca onyomi ビョウ dan kunyomi えが. Contoh: 描く - Menggambar.",
     examples: ["描く - Menggambar", "描写 - Deskripsi"],
   },
   {
@@ -4801,6 +9410,8 @@ const KANJI_DATA = [
     on: "エイ",
     kun: "およ",
     meaning: "Berenang",
+    explanation:
+      "Kanji yang berarti 'berenang', dibaca onyomi エイ dan kunyomi およ. Contoh: 泳ぐ - Berenang.",
     examples: ["泳ぐ - Berenang", "水泳 - Renang"],
   },
   {
@@ -4808,6 +9419,8 @@ const KANJI_DATA = [
     on: "トウ",
     kun: "ふ",
     meaning: "Menginjak",
+    explanation:
+      "Kanji yang berarti 'menginjak', dibaca onyomi トウ dan kunyomi ふ. Contoh: 踏む - Menginjak.",
     examples: ["踏む - Menginjak", "踏まえる - Berdasarkan"],
   },
   {
@@ -4815,6 +9428,8 @@ const KANJI_DATA = [
     on: "マ",
     kun: "みが",
     meaning: "Menggosok/Memoles",
+    explanation:
+      "Kanji yang berarti 'menggosok/memoles', dibaca onyomi マ dan kunyomi みが. Contoh: 磨く - Menggosok.",
     examples: ["磨く - Menggosok", "歯磨き - Sikat gigi"],
   },
   {
@@ -4822,6 +9437,8 @@ const KANJI_DATA = [
     on: "ヨク",
     kun: "あ",
     meaning: "Mandi",
+    explanation:
+      "Kanji yang berarti 'mandi', dibaca onyomi ヨク dan kunyomi あ. Contoh: 浴びる - Mandi shower.",
     examples: ["浴びる - Mandi shower", "入浴 - Mandi"],
   },
   {
@@ -4829,6 +9446,8 @@ const KANJI_DATA = [
     on: "ダツ",
     kun: "ぬ",
     meaning: "Melepas",
+    explanation:
+      "Kanji yang berarti 'melepas', dibaca onyomi ダツ dan kunyomi ぬ. Contoh: 脱ぐ - Melepas baju.",
     examples: ["脱ぐ - Melepas baju", "脱出 - Melarikan diri"],
   },
   {
@@ -4836,6 +9455,8 @@ const KANJI_DATA = [
     on: "チャク",
     kun: "き",
     meaning: "Memakai/Tiba",
+    explanation:
+      "Kanji yang berarti 'memakai/tiba', dibaca onyomi チャク dan kunyomi き. Contoh: 着る - Memakai baju.",
     examples: ["着る - Memakai baju", "到着 - Tiba"],
   },
   {
@@ -4843,6 +9464,8 @@ const KANJI_DATA = [
     on: "ジャク",
     kun: "わか",
     meaning: "Muda",
+    explanation:
+      "Kanji yang berarti 'muda', dibaca onyomi ジャク dan kunyomi わか. Contoh: 若い - Muda.",
     examples: ["若い - Muda", "若者 - Anak muda"],
   },
   {
@@ -4850,6 +9473,8 @@ const KANJI_DATA = [
     on: "カク",
     kun: "かど",
     meaning: "Sudut",
+    explanation:
+      "Kanji yang berarti 'sudut', dibaca onyomi カク dan kunyomi かど. Contoh: 角 - Sudut.",
     examples: ["角 - Sudut", "三角 - Segitiga"],
   },
   {
@@ -4857,6 +9482,8 @@ const KANJI_DATA = [
     on: "セン",
     kun: "すじ",
     meaning: "Garis",
+    explanation:
+      "Kanji yang berarti 'garis', dibaca onyomi セン dan kunyomi すじ. Contoh: 線 - Garis.",
     examples: ["線 - Garis", "新幹線 - Shinkansen"],
   },
   {
@@ -4864,6 +9491,8 @@ const KANJI_DATA = [
     on: "テン",
     kun: "",
     meaning: "Titik/Nilai",
+    explanation:
+      "Kanji yang berarti 'titik/nilai', dibaca onyomi テン. Contoh: 点数 - Nilai.",
     examples: ["点数 - Nilai", "満点 - Nilai penuh"],
   },
   {
@@ -4871,6 +9500,8 @@ const KANJI_DATA = [
     on: "スウ",
     kun: "かず",
     meaning: "Angka/Jumlah",
+    explanation:
+      "Kanji yang berarti 'angka/jumlah', dibaca onyomi スウ dan kunyomi かず. Contoh: 数える - Menghitung.",
     examples: ["数える - Menghitung", "数学 - Matematika"],
   },
   {
@@ -4878,6 +9509,8 @@ const KANJI_DATA = [
     on: "ケイ",
     kun: "はか",
     meaning: "Menghitung/Rencana",
+    explanation:
+      "Kanji yang berarti 'menghitung/rencana', dibaca onyomi ケイ dan kunyomi はか. Contoh: 計算 - Perhitungan.",
     examples: ["計算 - Perhitungan", "時計 - Jam"],
   },
   {
@@ -4885,6 +9518,8 @@ const KANJI_DATA = [
     on: "サン",
     kun: "",
     meaning: "Menghitung",
+    explanation:
+      "Kanji yang berarti 'menghitung', dibaca onyomi サン. Contoh: 計算 - Perhitungan.",
     examples: ["計算 - Perhitungan", "算数 - Aritmatika"],
   },
   {
@@ -4892,6 +9527,8 @@ const KANJI_DATA = [
     on: "ズ",
     kun: "はか",
     meaning: "Gambar/Diagram",
+    explanation:
+      "Kanji yang berarti 'gambar/diagram', dibaca onyomi ズ dan kunyomi はか. Contoh: 地図 - Peta.",
     examples: ["地図 - Peta", "図書館 - Perpustakaan"],
   },
   {
@@ -4899,6 +9536,8 @@ const KANJI_DATA = [
     on: "ガ",
     kun: "えが",
     meaning: "Gambar",
+    explanation:
+      "Kanji yang berarti 'gambar', dibaca onyomi ガ dan kunyomi えが. Contoh: 映画 - Film.",
     examples: ["映画 - Film", "絵画 - Lukisan"],
   },
   {
@@ -4906,6 +9545,8 @@ const KANJI_DATA = [
     on: "シャ",
     kun: "うつ",
     meaning: "Menyalin/Foto",
+    explanation:
+      "Kanji yang berarti 'menyalin/foto', dibaca onyomi シャ dan kunyomi うつ. Contoh: 写真 - Foto.",
     examples: ["写真 - Foto", "写す - Menyalin"],
   },
   {
@@ -4913,6 +9554,8 @@ const KANJI_DATA = [
     on: "エイ",
     kun: "うつ",
     meaning: "Memantul/Memproyeksikan",
+    explanation:
+      "Kanji yang berarti 'memantul/memproyeksikan', dibaca onyomi エイ dan kunyomi うつ. Contoh: 映画 - Film.",
     examples: ["映画 - Film", "映る - Terpantul"],
   },
   {
@@ -4920,6 +9563,8 @@ const KANJI_DATA = [
     on: "イク",
     kun: "そだ",
     meaning: "Mendidik/Tumbuh",
+    explanation:
+      "Kanji yang berarti 'mendidik/tumbuh', dibaca onyomi イク dan kunyomi そだ. Contoh: 教育 - Pendidikan.",
     examples: ["教育 - Pendidikan", "育てる - Membesarkan"],
   },
   {
@@ -4927,6 +9572,8 @@ const KANJI_DATA = [
     on: "",
     kun: "そだてる",
     meaning: "Membesarkan",
+    explanation:
+      "Kanji yang berarti 'membesarkan', dibaca kunyomi そだてる. Contoh: 子供を育てる - Membesarkan anak.",
     examples: ["子供を育てる - Membesarkan anak"],
   },
   {
@@ -4934,6 +9581,8 @@ const KANJI_DATA = [
     on: "ケツ",
     kun: "むす",
     meaning: "Mengikat/Hasil",
+    explanation:
+      "Kanji yang berarti 'mengikat/hasil', dibaca onyomi ケツ dan kunyomi むす. Contoh: 結果 - Hasil.",
     examples: ["結果 - Hasil", "結婚 - Pernikahan"],
   },
   {
@@ -4941,6 +9590,8 @@ const KANJI_DATA = [
     on: "コン",
     kun: "",
     meaning: "Pernikahan",
+    explanation:
+      "Kanji yang berarti 'pernikahan', dibaca onyomi コン. Contoh: 結婚 - Pernikahan.",
     examples: ["結婚 - Pernikahan", "離婚 - Perceraian"],
   },
   {
@@ -4948,6 +9599,8 @@ const KANJI_DATA = [
     on: "リ",
     kun: "はな",
     meaning: "Memisahkan/Berjauhan",
+    explanation:
+      "Kanji yang berarti 'memisahkan/berjauhan', dibaca onyomi リ dan kunyomi はな. Contoh: 離れる - Menjauh.",
     examples: ["離れる - Menjauh", "離婚 - Perceraian"],
   },
   {
@@ -4955,6 +9608,8 @@ const KANJI_DATA = [
     on: "ベツ",
     kun: "わか",
     meaning: "Berpisah/Berbeda",
+    explanation:
+      "Kanji yang berarti 'berpisah/berbeda', dibaca onyomi ベツ dan kunyomi わか. Contoh: 別れる - Berpisah.",
     examples: ["別れる - Berpisah", "特別 - Istimewa"],
   },
   {
@@ -4962,6 +9617,8 @@ const KANJI_DATA = [
     on: "ダン",
     kun: "ことわ",
     meaning: "Menolak/Memutus",
+    explanation:
+      "Kanji yang berarti 'menolak/memutus', dibaca onyomi ダン dan kunyomi ことわ. Contoh: 断る - Menolak.",
     examples: ["断る - Menolak", "判断 - Keputusan"],
   },
   {
@@ -4969,6 +9626,8 @@ const KANJI_DATA = [
     on: "カン",
     kun: "な",
     meaning: "Terbiasa",
+    explanation:
+      "Kanji yang berarti 'terbiasa', dibaca onyomi カン dan kunyomi な. Contoh: 慣れる - Terbiasa.",
     examples: ["慣れる - Terbiasa", "習慣 - Kebiasaan"],
   },
   {
@@ -4976,6 +9635,8 @@ const KANJI_DATA = [
     on: "ゲイ",
     kun: "むか",
     meaning: "Menjemput",
+    explanation:
+      "Kanji yang berarti 'menjemput', dibaca onyomi ゲイ dan kunyomi むか. Contoh: 迎える - Menjemput.",
     examples: ["迎える - Menjemput", "歓迎 - Sambutan"],
   },
   {
@@ -4983,6 +9644,8 @@ const KANJI_DATA = [
     on: "タイ",
     kun: "か",
     meaning: "Meminjamkan",
+    explanation:
+      "Kanji yang berarti 'meminjamkan', dibaca onyomi タイ dan kunyomi か. Contoh: 貸す - Meminjamkan.",
     examples: ["貸す - Meminjamkan", "貸し出し - Peminjaman"],
   },
   {
@@ -4990,6 +9653,8 @@ const KANJI_DATA = [
     on: "ヘン",
     kun: "かた",
     meaning: "Satu sisi",
+    explanation:
+      "Kanji yang berarti 'satu sisi', dibaca onyomi ヘン dan kunyomi かた. Contoh: 片付ける - Membereskan.",
     examples: ["片付ける - Membereskan", "片方 - Satu sisi"],
   },
 ];
@@ -4997,202 +9662,742 @@ const KANJI_DATA = [
 // ==================== GRAMMAR N4 ====================
 const GRAMMAR_DATA = [
   {
-    pattern: "〜てしまう",
-    meaning: "Terlanjur / Selesai",
-    example: "食べてしまった",
-    trans: "Terlanjur makan / Habis dimakan",
-  },
-  {
-    pattern: "〜てみる",
-    meaning: "Mencoba",
-    example: "考えてみる",
-    trans: "Coba pikirkan",
-  },
-  {
-    pattern: "〜てあげる",
-    meaning: "Memberi (tindakan)",
-    example: "教えてあげる",
-    trans: "Memberi tahu",
-  },
-  {
-    pattern: "〜てもらう",
-    meaning: "Menerima (bantuan)",
-    example: "手伝ってもらう",
-    trans: "Minta tolong / Dibantu",
-  },
-  {
-    pattern: "〜てくれる",
-    meaning: "Diberi (tindakan)",
-    example: "友達が教えてくれた",
-    trans: "Teman memberi tahu saya",
-  },
-  {
-    pattern: "〜ことができる",
-    meaning: "Bisa / Dapat",
-    example: "日本語を話すことができる",
-    trans: "Bisa bicara bahasa Jepang",
-  },
-  {
-    pattern: "〜たことがある",
-    meaning: "Pernah",
-    example: "日本に行ったことがある",
-    trans: "Pernah ke Jepang",
-  },
-  {
     pattern: "〜ことがある",
     meaning: "Kadang",
+    structure: "Kata Kerja (bentuk kamus) + ことがある",
+    explanation:
+      "Menyatakan sesuatu yang kadang-kadang terjadi, tidak selalu. Contoh: 映画を見ることがある (kadang nonton film).",
+    tips: "Jangan tertukar dengan 「〜たことがある」 (pernah) yang memakai bentuk lampau, bukan bentuk kamus.",
     example: "映画を見ることがある",
     trans: "Kadang nonton film",
   },
   {
     pattern: "〜たら",
     meaning: "Kalau (jika)",
+    structure: "Kata Kerja/Sifat/Benda (bentuk ~ta) + ら",
+    explanation:
+      "Menyatakan pengandaian atau syarat yang bila terpenuhi, tindakan berikutnya terjadi, setara 'kalau/kalau sudah...'. Contoh: 着いたら電話する (kalau sudah sampai, akan telepon).",
+    tips: "「〜たら」 paling fleksibel di antara bentuk pengandaian lain karena bisa dipakai untuk kejadian satu kali maupun berurutan.",
     example: "着いたら電話する",
     trans: "Telepon setelah sampai",
   },
   {
     pattern: "〜ば",
     meaning: "Jika (pengandaian)",
+    structure: "Kata Kerja/Sifat (bentuk ~ba)",
+    explanation:
+      "Menyatakan pengandaian umum, biasanya untuk syarat/kondisi yang berlaku secara logis. Contoh: 安ければ買う (kalau murah, akan beli).",
+    tips: "Klausa kedua sebaiknya tidak berisi ajakan atau perintah; untuk itu lebih cocok pakai 「〜たら」.",
     example: "安ければ買う",
     trans: "Kalau murah, beli",
   },
   {
     pattern: "〜と",
     meaning: "Kalau (pasti/habitual)",
+    structure: "Kata Kerja/Sifat (bentuk kamus) + と",
+    explanation:
+      "Menyatakan hubungan sebab-akibat yang pasti terjadi atau bersifat kebiasaan, setara 'kalau/setiap kali...'. Contoh: 押すと開く (kalau ditekan, terbuka).",
+    tips: "Klausa setelah 「〜と」 tidak boleh berisi ajakan, perintah, atau permintaan izin.",
     example: "押すと開く",
     trans: "Kalau tekan, terbuka",
   },
   {
     pattern: "〜なら",
     meaning: "Kalau memang",
+    structure: "Kata Kerja/Sifat/Benda (bentuk kamus) + なら",
+    explanation:
+      "Menyatakan pengandaian berdasarkan topik atau informasi yang baru disebutkan lawan bicara, setara 'kalau memang...'. Contoh: 学生なら勉強する (kalau memang pelajar, ya belajar).",
+    tips: "Sering dipakai untuk memberi saran berdasarkan situasi yang baru diketahui, misalnya 東京に行くなら、新幹線が便利です.",
     example: "学生なら勉強する",
     trans: "Kalau pelajar, belajar",
   },
   {
     pattern: "〜ために",
     meaning: "Untuk (tujuan)",
+    structure: "Kata Kerja (bentuk kamus)/Kata Benda + の + ために",
+    explanation:
+      "Menyatakan tujuan dari suatu tindakan, setara 'untuk/demi...'. Contoh: 健康のために運動する (olahraga untuk kesehatan).",
+    tips: "Berbeda dari 「〜ように」, 「〜ために」 dipakai saat pembicara punya kendali penuh terhadap hasilnya.",
     example: "健康のために運動する",
     trans: "Olahraga untuk kesehatan",
   },
   {
     pattern: "〜ように",
     meaning: "Agar / Supaya",
+    structure: "Kata Kerja (bentuk kamus/negatif) + ように",
+    explanation:
+      "Menyatakan tujuan atau harapan agar suatu kondisi tercapai, setara 'agar/supaya...'. Contoh: 遅れないように行く (pergi agar tidak terlambat).",
+    tips: "Dipakai untuk kata kerja yang hasilnya tidak sepenuhnya bisa dikendalikan, seperti kemampuan atau perubahan kondisi.",
     example: "遅れないように行く",
     trans: "Pergi agar tidak terlambat",
   },
   {
-    pattern: "〜より",
-    meaning: "Dari pada",
-    example: "電車はバスより速い",
-    trans: "Kereta lebih cepat dari bus",
-  },
-  {
     pattern: "〜ほど〜ない",
     meaning: "Tidak se-",
+    structure: "Kata Benda + ほど + Kata Sifat/Kerja + ない",
+    explanation:
+      "Menyatakan bahwa sesuatu tidak semencapai tingkat pembandingnya, setara 'tidak se-...seperti...'. Contoh: 今日は昨日ほど寒くない (hari ini tidak sedingin kemarin).",
+    tips: "Pola ini selalu diakhiri bentuk negatif; kalau positif, gunakan pola perbandingan biasa dengan より.",
     example: "今日は昨日ほど寒くない",
     trans: "Hari ini tidak sedingin kemarin",
   },
   {
-    pattern: "〜ので",
-    meaning: "Karena (alasan)",
-    example: "雨なので中止する",
-    trans: "Karena hujan, dibatalkan",
-  },
-  {
     pattern: "〜のに",
     meaning: "Padahal",
+    structure: "Kata Kerja/Sifat/Benda (bentuk kasual) + のに",
+    explanation:
+      "Menyatakan pertentangan dengan nuansa kecewa atau heran, setara 'padahal...'. Contoh: 安いのに買わない (padahal murah, tidak dibeli).",
+    tips: "Berbeda dari 「〜が」 yang netral, 「〜のに」 selalu membawa nuansa emosi (kecewa, heran, atau menyesal).",
     example: "安いのに買わない",
     trans: "Padahal murah, tidak beli",
   },
   {
-    pattern: "〜から",
-    meaning: "Karena",
-    example: "暑いから窓を開ける",
-    trans: "Karena panas, buka jendela",
-  },
-  {
-    pattern: "〜し",
-    meaning: "~ dan juga ~",
-    example: "安いし、美味しい",
-    trans: "Murah dan juga enak",
-  },
-  {
     pattern: "〜だけ",
     meaning: "Hanya",
+    structure: "Kata Benda/Kata Kerja + だけ",
+    explanation:
+      "Menyatakan batasan jumlah atau cakupan, setara 'hanya...'. Contoh: 一つだけ (hanya satu).",
+    tips: "Bersifat netral, tidak menyiratkan bahwa jumlahnya sedikit sekali — berbeda dengan 「〜しか〜ない」.",
     example: "一つだけ",
     trans: "Hanya satu",
   },
   {
     pattern: "〜しか〜ない",
     meaning: "Hanya (sedikit/negatif)",
+    structure: "Kata Benda + しか + Kata Kerja (bentuk negatif)",
+    explanation:
+      "Menyatakan batasan dengan nuansa 'hanya sedikit/tidak lebih dari itu', selalu diikuti bentuk negatif. Contoh: 一人しかいない (hanya ada satu orang).",
+    tips: "Memberi kesan bahwa jumlahnya dirasa kurang atau tidak cukup, berbeda dari 「〜だけ」 yang netral.",
     example: "一人しかいない",
     trans: "Hanya satu orang",
   },
   {
-    pattern: "〜やすい",
-    meaning: "Mudah",
-    example: "書きやすい",
-    trans: "Mudah ditulis",
-  },
-  {
-    pattern: "〜にくい",
-    meaning: "Sulit",
-    example: "読みにくい",
-    trans: "Sulit dibaca",
-  },
-  {
-    pattern: "〜そうだ",
-    meaning: "Kelihatannya",
-    example: "美味しそう",
-    trans: "Kelihatannya enak",
-  },
-  {
-    pattern: "〜たい",
-    meaning: "Ingin",
-    example: "行きたい",
-    trans: "Ingin pergi",
-  },
-  {
-    pattern: "〜ながら",
-    meaning: "Sambil",
-    example: "歩きながら話す",
-    trans: "Bicara sambil berjalan",
-  },
-  {
-    pattern: "〜前に",
-    meaning: "Sebelum",
-    example: "寝る前に歯を磨く",
-    trans: "Menggosok gigi sebelum tidur",
-  },
-  {
-    pattern: "〜後で",
-    meaning: "Setelah",
-    example: "食べた後で寝る",
-    trans: "Tidur setelah makan",
-  },
-  {
-    pattern: "〜つもり",
-    meaning: "Berniat",
-    example: "行くつもり",
-    trans: "Berniat pergi",
-  },
-  {
     pattern: "〜予定",
+    patternRuby: "〜<ruby>予定<rt>よてい</rt></ruby>",
     meaning: "Rencana",
+    structure: "Kata Kerja (bentuk kamus) + 予定",
+    explanation:
+      "Menyatakan rencana atau jadwal yang sudah ditetapkan, setara 'rencananya...'. Contoh: 行く予定 (rencana pergi).",
+    tips: "Lebih menekankan jadwal formal/pasti dibanding 「〜つもり」 yang lebih ke niat pribadi.",
     example: "行く予定",
     trans: "Rencana pergi",
   },
   {
     pattern: "〜はず",
     meaning: "Seharusnya",
+    structure: "Kata Kerja/Sifat/Benda (bentuk kamus) + はず",
+    explanation:
+      "Menyatakan keyakinan pembicara berdasarkan logika atau informasi yang dimiliki, setara 'seharusnya...'. Contoh: 来るはず (seharusnya datang).",
+    tips: "Berbeda dari 「〜でしょう」 yang berupa dugaan, 「〜はず」 membawa keyakinan lebih kuat berdasarkan alasan konkret.",
     example: "来るはず",
     trans: "Seharusnya datang",
   },
   {
     pattern: "〜かどうか",
     meaning: "Apakah",
+    structure: "Kalimat (bentuk kasual) + かどうか",
+    explanation:
+      "Menyatakan ketidakpastian antara dua kemungkinan (ya atau tidak), setara 'apakah...atau tidak'. Contoh: 行くかどうかわからない (tidak tahu mau pergi atau tidak).",
+    tips: "Berbeda dari 「〜か」 biasa yang menanyakan pilihan konkret, 「〜かどうか」 khusus untuk pertanyaan ya/tidak yang disematkan dalam kalimat lain.",
     example: "行くかどうかわからない",
     trans: "Tidak tahu mau pergi atau tidak",
+  },
+  {
+    pattern: "可能形 (Bentuk Potensial)",
+    patternRuby: "<ruby>可能形<rt>かのうけい</rt></ruby> (Bentuk Potensial)",
+    meaning: "Bisa melakukan... (bentuk kata kerja)",
+    structure:
+      "Kata Kerja grup 1: ubah akhiran u→eru | grup 2: buang る + られる | grup 3: irregular (する→できる, 来る→来られる)",
+    explanation:
+      "Bentuk potensial mengubah kata kerja itu sendiri untuk menyatakan kemampuan, berbeda dari 「〜ことができる」 yang menempel di bentuk kamus. Contoh: 話す→話せる (bisa berbicara), 食べる→食べられる (bisa makan). Lebih ringkas dan lebih sering dipakai dalam percakapan sehari-hari dibanding ことができる.",
+    tips: "Untuk kata kerja grup 2, banyak penutur muda menghilangkan ら (disebut ら抜き言葉), misalnya 食べれる alih-alih 食べられる — ini tidak baku tapi umum di percakapan santai.",
+    example: "日本語が話せる。",
+    trans: "Bisa berbicara bahasa Jepang.",
+  },
+  {
+    pattern: "受身形 (Bentuk Pasif)",
+    patternRuby: "<ruby>受身形<rt>うけみけい</rt></ruby> (Bentuk Pasif)",
+    meaning: "Di...(oleh) / Menjadi objek suatu tindakan",
+    structure:
+      "Kata Kerja grup 1: ubah akhiran u→a + れる | grup 2: buang る + られる | grup 3: irregular (される, 来られる)",
+    explanation:
+      "Menyatakan bahwa subjek menerima suatu tindakan dari pihak lain, setara 'di...' dalam bahasa Indonesia. Contoh: 先生に褒められる (dipuji oleh guru). Juga dipakai untuk 'meiwaku no ukemi' — pasif yang menyatakan gangguan/kerugian, misalnya 雨に降られる (kehujanan, secara harfiah 'diturunkan hujan').",
+    tips: "Pelaku tindakan ditandai partikel 「に」, bukan 「が」. Bandingkan dengan bentuk potensial yang bentuknya sama persis untuk kata kerja grup 2 — bedakan lewat konteks kalimat.",
+    example: "犬に噛まれた。",
+    trans: "Digigit anjing.",
+  },
+  {
+    pattern: "使役形 (Bentuk Kausatif)",
+    patternRuby: "<ruby>使役形<rt>しえきけい</rt></ruby> (Bentuk Kausatif)",
+    meaning: "Menyuruh/membiarkan seseorang melakukan...",
+    structure:
+      "Kata Kerja grup 1: ubah akhiran u→a + せる | grup 2: buang る + させる | grup 3: irregular (させる, 来させる)",
+    explanation:
+      "Menyatakan bahwa subjek menyuruh atau mengizinkan orang lain melakukan sesuatu. Untuk kata kerja transitif, orang yang disuruh ditandai 「に」; untuk kata kerja intransitif, bisa ditandai 「を」. Contoh: 子供に野菜を食べさせる (menyuruh anak makan sayur).",
+    tips: "Bedakan nuansa 'menyuruh' (paksaan) dan 'membiarkan' (izin) hanya dari konteks — bentuknya sama persis.",
+    example: "母は子供に薬を飲ませた。",
+    trans: "Ibu menyuruh anak minum obat.",
+  },
+  {
+    pattern: "使役受身形 (Kausatif-Pasif)",
+    patternRuby:
+      "<ruby>使役受身形<rt>しえきうけみけい</rt></ruby> (Kausatif-Pasif)",
+    meaning: "Dipaksa/terpaksa melakukan...",
+    structure:
+      "Kata Kerja grup 1: ubah akhiran u→a + せられる (atau disingkat される) | grup 2: buang る + させられる",
+    explanation:
+      "Gabungan bentuk kausatif dan pasif, menyatakan bahwa subjek dipaksa melakukan sesuatu oleh orang lain dan biasanya merasa tidak senang melakukannya. Contoh: 毎日残業させられる (dipaksa lembur setiap hari).",
+    tips: "Untuk kata kerja grup 1 berakhiran す, bentuk singkatnya (〜される) tidak dipakai karena akan rancu, misalnya 話させられる tetap dipakai penuh.",
+    example: "宿題をさせられた。",
+    trans: "Dipaksa mengerjakan PR.",
+  },
+  {
+    pattern: "意向形 (Bentuk Kehendak)",
+    patternRuby: "<ruby>意向形<rt>いこうけい</rt></ruby> (Bentuk Kehendak)",
+    meaning: "Ayo.../Mari kita... (bentuk kasual)",
+    structure:
+      "Kata Kerja grup 1: ubah akhiran u→o + う | grup 2: buang る + よう | grup 3: irregular (しよう, 来よう)",
+    explanation:
+      "Versi kasual dari 「〜ましょう」, dipakai untuk mengajak diri sendiri atau orang dekat melakukan sesuatu, atau menyatakan niat kuat. Contoh: 食べよう (ayo makan), 頑張ろう (ayo semangat).",
+    tips: "Bentuk ini juga dipakai dalam pola 「〜（よ）うと思う」 untuk menyatakan niat, misalnya 旅行に行こうと思う (saya berniat bepergian).",
+    example: "そろそろ帰ろう。",
+    trans: "Ayo pulang, sudah waktunya.",
+  },
+  {
+    pattern: "命令形 (Bentuk Perintah)",
+    patternRuby: "<ruby>命令形<rt>めいれいけい</rt></ruby> (Bentuk Perintah)",
+    meaning: "Perintah tegas (bentuk kasar)",
+    structure:
+      "Kata Kerja grup 1: ubah akhiran u→e | grup 2: buang る + ろ | grup 3: irregular (しろ, 来い)",
+    explanation:
+      "Bentuk perintah paling tegas dan kasar, biasanya dipakai laki-laki dalam situasi mendesak, olahraga, atau di manga/anime. Contoh: 待て！(tunggu!), 行け！(pergi!). Jarang dipakai dalam percakapan sopan sehari-hari.",
+    tips: "Untuk perintah yang lebih halus namun tetap tegas, gunakan 「〜なさい」 (biasa dipakai orang tua ke anak atau guru ke murid).",
+    example: "早く来い！",
+    trans: "Cepat kemari!",
+  },
+  {
+    pattern: "〜なさい",
+    meaning: "Lakukan... (perintah agak lembut)",
+    structure: "Kata Kerja (bentuk ~masu, tanpa ます) + なさい",
+    explanation:
+      "Bentuk perintah yang lebih lembut daripada bentuk perintah kasar (命令形), biasa dipakai orang tua kepada anak atau guru kepada murid. Contoh: 早く寝なさい (cepat tidur), 宿題をしなさい (kerjakan PR-mu).",
+    tips: "Meskipun lebih lembut dari 命令形, tetap terkesan memerintah/otoritatif, jadi tidak cocok dipakai ke atasan atau orang yang dihormati.",
+    example: "野菜を食べなさい。",
+    trans: "Makan sayurmu.",
+  },
+  {
+    pattern: "〜ようになる",
+    meaning: "Menjadi bisa/mulai terjadi...",
+    structure: "Kata Kerja (bentuk kamus atau bentuk potensial) + ようになる",
+    explanation:
+      "Menyatakan perubahan bertahap dari tidak bisa/tidak terjadi menjadi bisa/terjadi, biasanya karena usaha atau berjalannya waktu. Contoh: 漢字が読めるようになった (jadi bisa membaca kanji).",
+    tips: "Bandingkan dengan 「〜くなる/〜になる」 yang dipakai untuk kata sifat; 「〜ようになる」 khusus untuk kata kerja.",
+    example: "自転車に乗れるようになった。",
+    trans: "Sudah bisa naik sepeda.",
+  },
+  {
+    pattern: "〜ことにする",
+    meaning: "Memutuskan untuk...",
+    structure: "Kata Kerja (bentuk kamus/ない) + ことにする",
+    explanation:
+      "Menyatakan keputusan pribadi pembicara untuk melakukan atau tidak melakukan sesuatu. Contoh: 明日から早く起きることにする (memutuskan untuk bangun pagi mulai besok).",
+    tips: "Bentuk lampau 「〜ことにした」 dipakai untuk menyatakan keputusan yang sudah diambil sebelumnya.",
+    example: "タバコをやめることにした。",
+    trans: "Memutuskan untuk berhenti merokok.",
+  },
+  {
+    pattern: "〜ことになる",
+    meaning: "Diputuskan bahwa... / Ternyata jadi...",
+    structure: "Kata Kerja (bentuk kamus/ない) + ことになる",
+    explanation:
+      "Menyatakan keputusan atau hasil yang ditentukan oleh keadaan/pihak lain, bukan keputusan pribadi pembicara. Contoh: 来月、大阪に転勤することになった (ditentukan bahwa saya akan dipindahtugaskan ke Osaka bulan depan).",
+    tips: "Bandingkan dengan 「〜ことにする」 yang menekankan keputusan aktif; 「〜ことになる」 lebih pasif/terjadi begitu saja.",
+    example: "来年、結婚することになりました。",
+    trans: "Sudah diputuskan akan menikah tahun depan.",
+  },
+  {
+    pattern: "〜という",
+    meaning: "Yang disebut.../Bernama...",
+    structure: "Kata Benda/Kalimat + という + Kata Benda",
+    explanation:
+      "Dipakai untuk memperkenalkan nama atau menjelaskan sesuatu yang mungkin belum diketahui lawan bicara. Contoh: 富士山という山 (gunung yang bernama Fuji), 田中さんという人 (orang bernama Tanaka).",
+    tips: "Juga bisa dipakai untuk mengutip kabar/informasi, misalnya 明日雨だという (katanya besok hujan), mirip fungsi そうだ (伝聞).",
+    example: "「すき焼き」という料理を知っていますか。",
+    trans: "Apakah kamu tahu masakan yang bernama 'sukiyaki'?",
+  },
+  {
+    pattern: "〜ようだ",
+    meaning: "Sepertinya... (berdasarkan bukti/pengamatan)",
+    structure:
+      "Kata Kerja/Kata Sifat (bentuk biasa) + ようだ | Kata Benda + の + ようだ",
+    explanation:
+      "Menyatakan dugaan pembicara berdasarkan bukti yang diamati langsung (penglihatan, pendengaran, dsb). Contoh: 誰かいるようだ (sepertinya ada seseorang, berdasarkan suara yang terdengar).",
+    tips: "Berbeda dari そうです (kelihatannya, N5) yang berdasarkan penampilan sekilas; ようだ menunjukkan dugaan yang lebih beralasan berdasarkan beberapa bukti.",
+    example: "彼は忙しいようだ。",
+    trans: "Sepertinya dia sedang sibuk.",
+  },
+  {
+    pattern: "〜らしい",
+    meaning: "Katanya.../Sepertinya... (berdasarkan info dari luar)",
+    structure: "Kata Kerja/Kata Sifat/Kata Benda (bentuk biasa) + らしい",
+    explanation:
+      "Menyatakan dugaan berdasarkan informasi yang didengar dari orang lain atau sumber luar, bukan pengamatan langsung. Contoh: 明日台風が来るらしい (katanya besok topan akan datang).",
+    tips: "らしい juga bisa berarti 'sangat khas', misalnya 女らしい (sangat feminin) — perhatikan konteksnya untuk membedakan dua makna ini.",
+    example: "彼は来月結婚するらしい。",
+    trans: "Katanya dia akan menikah bulan depan.",
+  },
+  {
+    pattern: "〜みたいだ",
+    meaning: "Sepertinya... (versi santai dari ようだ)",
+    structure:
+      "Kata Kerja/Kata Sifat/Kata Benda (bentuk biasa, tanpa の) + みたいだ",
+    explanation:
+      "Versi kasual/percakapan dari 「〜ようだ」, dengan makna dan fungsi yang hampir sama. Contoh: 雨が降っているみたいだ (sepertinya sedang hujan).",
+    tips: "Karena bersifat santai, hindari memakai 「〜みたいだ」 dalam situasi formal atau tulisan resmi — gunakan 「〜ようだ」 sebagai gantinya.",
+    example: "この店、おいしいみたいだね。",
+    trans: "Kelihatannya toko ini enak, ya.",
+  },
+  {
+    pattern: "〜そうだ (伝聞)",
+    patternRuby: "〜そうだ (<ruby>伝聞<rt>でんぶん</rt></ruby>)",
+    meaning: "Katanya... (mengutip informasi dari sumber lain)",
+    structure: "Kata Kerja/Kata Sifat/Kata Benda (bentuk biasa) + そうだ",
+    explanation:
+      "Dipakai untuk mengutip informasi yang didengar/dibaca dari sumber lain, tanpa opini pembicara. Berbeda dari 「〜そうです」 (N5, kelihatannya berdasarkan penampilan) yang menempel di batang kata sifat/kerja tanpa bentuk lengkap. Contoh: 天気予報によると明日は晴れだそうだ (menurut ramalan cuaca, katanya besok cerah).",
+    tips: "Perhatikan bedanya dengan bentuk N5: 美味しそうだ (kelihatannya enak, dari penampilan) vs 美味しいそうだ (katanya enak, dari kata orang) — hanya beda satu huruf い tapi maknanya sangat berbeda!",
+    example: "ニュースで事故があったそうだ。",
+    trans: "Menurut berita, katanya ada kecelakaan.",
+  },
+  {
+    pattern: "〜てくる",
+    meaning: "Menjadi.../Datang untuk melakukan... (perubahan mendekat)",
+    structure: "Kata Kerja (bentuk ~te) + くる",
+    explanation:
+      "Menyatakan perubahan yang dimulai di masa lalu dan berlanjut mendekati sekarang, atau tindakan pergi lalu kembali. Contoh: 日本語が上手になってきた (bahasa Jepangnya menjadi makin mahir).",
+    tips: "Bisa juga berarti 'pergi melakukan sesuatu lalu kembali', misalnya ちょっと買ってくる (saya pergi beli sebentar, akan kembali).",
+    example: "雨が降ってきた。",
+    trans: "Hujan mulai turun.",
+  },
+  {
+    pattern: "〜ていく",
+    meaning: "Akan terus.../Pergi untuk melakukan... (perubahan menjauh)",
+    structure: "Kata Kerja (bentuk ~te) + いく",
+    explanation:
+      "Menyatakan perubahan yang akan berlanjut dari sekarang ke masa depan, kebalikan arah dari 「〜てくる」. Contoh: これからも日本語を勉強していく (akan terus belajar bahasa Jepang ke depannya).",
+    tips: "Juga dipakai untuk 'membawa sesuatu pergi', misalnya 傘を持っていく (membawa payung pergi).",
+    example: "町がどんどん変わっていく。",
+    trans: "Kota terus berubah.",
+  },
+  {
+    pattern: "〜まま",
+    meaning: "Tetap dalam keadaan...",
+    structure: "Kata Kerja (bentuk た)/Kata Benda + の + まま",
+    explanation:
+      "Menyatakan bahwa suatu keadaan tetap tidak berubah selama tindakan lain berlangsung. Contoh: 靴を履いたまま部屋に入る (masuk kamar dengan tetap memakai sepatu).",
+    tips: "Sering dipakai dengan kata kerja bentuk lampau (た) untuk menekankan kondisi yang 'dibiarkan begitu saja', misalnya 電気をつけたまま寝てしまった (tertidur dengan lampu tetap menyala).",
+    example: "窓を開けたまま出かけた。",
+    trans: "Keluar rumah dengan jendela tetap terbuka.",
+  },
+  {
+    pattern: "〜ばかり",
+    meaning: "Hanya... / Melulu...",
+    structure: "Kata Benda + ばかり | Kata Kerja (bentuk ~te) + ばかり",
+    explanation:
+      "Menyatakan bahwa sesuatu terjadi terus-menerus atau berlebihan, sering dengan nuansa keluhan. Contoh: 彼はゲームばかりしている (dia main game melulu).",
+    tips: "Jangan bingung dengan 「〜たばかり」 (baru saja melakukan) yang punya makna berbeda meski mirip bentuknya.",
+    example: "最近雨ばかりだ。",
+    trans: "Belakangan ini hujan melulu.",
+  },
+  {
+    pattern: "〜たばかり",
+    meaning: "Baru saja melakukan...",
+    structure: "Kata Kerja (bentuk た) + ばかり",
+    explanation:
+      "Menyatakan bahwa suatu tindakan baru saja selesai dilakukan, dengan kesan waktu yang masih sangat dekat dengan sekarang. Contoh: さっき食べたばかりだ (baru saja makan tadi).",
+    tips: "Fokusnya pada perasaan 'baru saja', bukan durasi objektif — bisa dipakai meski secara jam sudah lewat cukup lama, selama pembicara masih merasa itu baru terjadi.",
+    example: "日本に来たばかりです。",
+    trans: "Baru saja datang ke Jepang.",
+  },
+  {
+    pattern: "〜たところ",
+    meaning: "Baru saja... (momen persis)",
+    structure: "Kata Kerja (bentuk た) + ところ",
+    explanation:
+      "Menyatakan momen persis setelah suatu tindakan selesai, lebih menekankan titik waktu dibanding 「〜たばかり」. Contoh: 今、家に着いたところです (baru saja tiba di rumah, momen ini juga).",
+    tips: "Berbeda dari 「〜たばかり」 yang bisa dipakai lebih longgar; 「〜たところ」 benar-benar menekankan momen yang sangat baru saja terjadi.",
+    example: "今、出かけたところです。",
+    trans: "Baru saja berangkat (momen ini juga).",
+  },
+  {
+    pattern: "〜ているところだ",
+    meaning: "Sedang dalam proses melakukan...",
+    structure: "Kata Kerja (bentuk ~te) + いる + ところだ",
+    explanation:
+      "Menekankan bahwa suatu tindakan sedang berlangsung tepat pada saat pembicaraan, lebih kuat penekanannya dibanding 「〜ている」 biasa. Contoh: 今、レポートを書いているところだ (sedang menulis laporan saat ini).",
+    tips: "Tiga bentuk terkait perlu diingat bersama: 〜るところ (akan mulai), 〜ているところ (sedang berlangsung), 〜たところ (baru saja selesai).",
+    example: "今、会議をしているところです。",
+    trans: "Sedang mengadakan rapat saat ini.",
+  },
+  {
+    pattern: "〜ところだ",
+    meaning: "Baru akan.../Sebentar lagi akan...",
+    structure: "Kata Kerja (bentuk kamus) + ところだ",
+    explanation:
+      "Menyatakan bahwa suatu tindakan belum dimulai tapi akan segera dimulai. Contoh: これから出かけるところです (baru akan berangkat sekarang).",
+    tips: "Jangan tertukar dengan 「〜たところ」 (baru saja selesai) — perhatikan bentuk kata kerjanya, kamus vs lampau.",
+    example: "ちょうど電話しようと思っていたところです。",
+    trans: "Kebetulan baru akan menelepon.",
+  },
+  {
+    pattern: "〜なくてはいけない / 〜なくてはならない",
+    meaning: "Harus melakukan... (varian lain)",
+    structure: "Kata Kerja (bentuk ~nai, buang い) + くてはいけない/ならない",
+    explanation:
+      "Menyatakan kewajiban, sama maknanya dengan 「〜なければならない」 (N5) tapi dengan bentuk berbeda dan lebih sering dipakai dalam percakapan. Contoh: 今日中に終わらなくてはいけない (harus selesai hari ini).",
+    tips: "Bentuk singkat percakapan santai: 「〜なくちゃ」 (dari なくては) sering dipakai tanpa menyebut いけない/ならない, misalnya もう行かなくちゃ (harus pergi sekarang).",
+    example: "薬を飲まなくてはいけない。",
+    trans: "Harus minum obat.",
+  },
+  {
+    pattern: "〜ずに",
+    meaning: "Tanpa melakukan... (bentuk formal/tertulis)",
+    structure: "Kata Kerja (bentuk ~nai, buang ない) + ずに",
+    explanation:
+      "Bentuk formal dari 「〜ないで」, dipakai untuk menyatakan suatu tindakan dilakukan tanpa melakukan hal lain terlebih dahulu. Contoh: 朝ご飯を食べずに出かけた (berangkat tanpa sarapan).",
+    tips: "Pengecualian khusus: する menjadi せずに, bukan しずに.",
+    example: "何も言わずに帰った。",
+    trans: "Pulang tanpa berkata apa-apa.",
+  },
+  {
+    pattern: "〜たがる",
+    meaning: "(Orang lain) ingin melakukan...",
+    structure: "Kata Kerja (bentuk ~masu, tanpa ます) + たがる",
+    explanation:
+      "Digunakan untuk menyatakan keinginan orang ketiga (bukan pembicara), berbeda dari 「〜たい」 (N5) yang hanya untuk keinginan diri sendiri. Contoh: 弟はゲームを買いたがっている (adik laki-laki ingin membeli game).",
+    tips: "Biasanya dipakai dalam bentuk 「〜たがっている」 untuk menunjukkan keinginan yang sedang tampak dari luar, bukan sekadar fakta.",
+    example: "子供は外で遊びたがる。",
+    trans: "Anak-anak ingin bermain di luar.",
+  },
+  {
+    pattern: "〜がる",
+    meaning: "Menunjukkan tanda-tanda perasaan...",
+    structure: "Kata Sifat-i (buang い) / Kata Sifat-na (batang) + がる",
+    explanation:
+      "Dipakai untuk menyatakan bahwa orang lain (bukan pembicara) menunjukkan tanda-tanda suatu perasaan dari luar, misalnya 寒がる (menunjukkan kedinginan), 嫌がる (menunjukkan keengganan).",
+    tips: "Mirip prinsipnya dengan 〜たがる (khusus untuk kata sifat, bukan kata kerja) — dipakai untuk orang ketiga, bukan diri sendiri.",
+    example: "妹は虫を怖がる。",
+    trans: "Adik perempuan menunjukkan rasa takut pada serangga.",
+  },
+  {
+    pattern: "お〜になる (尊敬語)",
+    patternRuby: "お〜になる (<ruby>尊敬語<rt>そんけいご</rt></ruby>)",
+    meaning: "Bentuk hormat (sonkeigo) untuk tindakan lawan bicara",
+    structure: "お + Kata Kerja (bentuk ~masu, tanpa ます) + になる",
+    explanation:
+      "Bentuk sopan-hormat (尊敬語) yang dipakai untuk mengangkat derajat tindakan orang yang dihormati (atasan, pelanggan, orang lebih tua), tidak dipakai untuk diri sendiri. Contoh: 先生はもうお帰りになりました (Bapak/Ibu Guru sudah pulang).",
+    tips: "Beberapa kata kerja punya bentuk hormat khusus (tidak beraturan) seperti 言う→おっしゃる, する→なさる, 行く/来る→いらっしゃる — bentuk ini lebih umum dipakai daripada pola お～になる untuk kata-kata tersebut.",
+    example: "社長は何時にお着きになりますか。",
+    trans: "Jam berapa Bapak Direktur akan tiba?",
+  },
+  {
+    pattern: "お〜する (謙譲語)",
+    patternRuby: "お〜する (<ruby>謙譲語<rt>けんじょうご</rt></ruby>)",
+    meaning: "Bentuk merendah (kenjougo) untuk tindakan diri sendiri",
+    structure: "お + Kata Kerja (bentuk ~masu, tanpa ます) + する",
+    explanation:
+      "Bentuk sopan-merendah (謙譲語) yang dipakai untuk merendahkan tindakan diri sendiri demi menghormati lawan bicara. Contoh: 荷物をお持ちします (saya akan membawakan barangnya).",
+    tips: "Sama seperti sonkeigo, beberapa kata kerja punya bentuk merendah khusus tidak beraturan seperti 言う→申す, する→いたす, 食べる/飲む→いただく.",
+    example: "資料をお送りします。",
+    trans: "Saya akan mengirimkan dokumennya.",
+  },
+  {
+    pattern: "〜させてください",
+    meaning: "Izinkan saya melakukan...",
+    structure: "Kata Kerja (bentuk kausatif ~te) + ください",
+    explanation:
+      "Dipakai untuk meminta izin secara sopan agar pembicara sendiri boleh melakukan sesuatu. Contoh: 説明させてください (izinkan saya menjelaskan).",
+    tips: "Lebih sopan dan menekankan permintaan izin dibanding sekadar 「〜てもいいですか」, cocok dipakai dalam situasi formal atau bisnis.",
+    example: "少し考えさせてください。",
+    trans: "Izinkan saya berpikir sebentar.",
+  },
+  {
+    pattern: "〜ていただけますか / 〜てもらえますか",
+    meaning: "Bisakah Anda tolong...? (permintaan sopan)",
+    structure: "Kata Kerja (bentuk ~te) + いただけますか/もらえますか",
+    explanation:
+      "Bentuk permintaan yang lebih sopan dibanding 「〜てください」 (N5), karena secara harfiah menanyakan kesediaan lawan bicara, bukan memerintah. Contoh: もう一度説明していただけますか (bisakah Anda tolong jelaskan sekali lagi?).",
+    tips: "「〜ていただけますか」 lebih formal daripada 「〜てもらえますか」; gunakan yang pertama untuk situasi bisnis/resmi.",
+    example: "ペンを貸していただけますか。",
+    trans: "Bisakah Anda tolong pinjamkan pena?",
+  },
+  {
+    pattern: "〜について",
+    meaning: "Tentang / Mengenai...",
+    structure: "Kata Benda + について",
+    explanation:
+      "Menunjukkan topik yang sedang dibicarakan atau dibahas, setara 'tentang/mengenai' dalam bahasa Indonesia. Contoh: 日本の文化について話す (berbicara tentang budaya Jepang).",
+    tips: "Bentuk penjelas sebelum kata benda menjadi 「〜についての」, misalnya 環境についての本 (buku tentang lingkungan).",
+    example: "この問題について考える。",
+    trans: "Memikirkan tentang masalah ini.",
+  },
+  {
+    pattern: "〜にする",
+    meaning: "Memutuskan memilih...",
+    structure: "Kata Benda + にする",
+    explanation:
+      "Dipakai untuk menyatakan pilihan yang diputuskan dari beberapa opsi, sering dipakai saat memesan makanan atau berbelanja. Contoh: 私はコーヒーにします (saya pilih kopi).",
+    tips: "Berbeda dari 「〜ことにする」 (memutuskan melakukan suatu tindakan) — 「〜にする」 khusus untuk memilih kata benda/objek.",
+    example: "どの色にしますか。",
+    trans: "Warna mana yang akan dipilih?",
+  },
+  {
+    pattern: "〜間に",
+    patternRuby: "〜<ruby>間<rt>あいだ</rt></ruby>に",
+    meaning: "Selama... (di suatu titik dalam periode itu)",
+    structure: "Kata Kerja (bentuk ~teiru/kamus)/Kata Benda + の + 間に",
+    explanation:
+      "Menyatakan bahwa sesuatu terjadi pada satu titik waktu di dalam suatu periode berlangsung, bukan sepanjang periode itu. Contoh: 子供が寝ている間に掃除をした (membersihkan rumah saat anak sedang tidur).",
+    tips: "Bandingkan dengan 「〜間」 (tanpa に) yang menekankan seluruh durasi berlangsung; 「〜間に」 hanya menekankan satu momen di dalamnya.",
+    example: "夏休みの間に旅行に行きたい。",
+    trans: "Ingin bepergian selama liburan musim panas (di suatu waktu).",
+  },
+  {
+    pattern: "〜間",
+    patternRuby: "〜<ruby>間<rt>あいだ</rt></ruby>",
+    meaning: "Selama... (sepanjang periode itu)",
+    structure: "Kata Kerja (bentuk ~teiru/kamus)/Kata Benda + の + 間",
+    explanation:
+      "Menyatakan bahwa suatu tindakan berlangsung terus-menerus sepanjang periode tertentu, berbeda dari 「〜間に」 yang hanya satu momen. Contoh: 授業の間、ずっと寝ていた (tidur terus sepanjang pelajaran).",
+    tips: "Aksi pada klausa utama biasanya bersifat berkelanjutan/berulang saat memakai 「〜間」, bukan aksi sesaat.",
+    example: "彼が話している間、黙っていた。",
+    trans: "Diam saja sepanjang dia berbicara.",
+  },
+  {
+    pattern: "〜さ (名詞化)",
+    patternRuby: "〜さ (<ruby>名詞化<rt>めいしか</rt></ruby>)",
+    meaning: "Ke-...-an (mengubah kata sifat jadi kata benda)",
+    structure: "Kata Sifat-i (buang い) / Kata Sifat-na (batang) + さ",
+    explanation:
+      "Mengubah kata sifat menjadi kata benda abstrak yang menyatakan tingkat/derajat, mirip akhiran '-nya' atau 'ke-...-an'. Contoh: 高い→高さ (tinggi→ketinggian), 便利→便利さ (praktis→kepraktisan).",
+    tips: "Berbeda dari akhiran 「〜み」 yang lebih menekankan kesan subjektif/perasaan (misalnya 楽しみ, kesenangan yang dinanti); 「〜さ」 lebih objektif/terukur.",
+    example: "この橋の長さは百メートルです。",
+    trans: "Panjang jembatan ini seratus meter.",
+  },
+  {
+    pattern: "疑問詞 + ても",
+    patternRuby: "<ruby>疑問詞<rt>ぎもんし</rt></ruby> + ても",
+    meaning: "Tidak peduli...pun / Bagaimanapun...",
+    structure: "Kata Tanya + Kata Kerja/Kata Sifat (bentuk ~te) + も",
+    explanation:
+      "Menyatakan bahwa suatu hal tetap berlaku tidak peduli apa/siapa/kapan pun kondisinya. Contoh: 何を食べても美味しい (apa pun yang dimakan, tetap enak), いくら頑張っても失敗した (sekeras apa pun berusaha, tetap gagal).",
+    tips: "Berbeda dari 「疑問詞+でも」 (N5, yang berarti 'apa saja/siapa saja boleh') — pola ini menekankan hasil yang tetap sama meski kondisi berbeda-beda.",
+    example: "誰と話しても分かってもらえない。",
+    trans: "Bicara dengan siapa pun tetap tidak dimengerti.",
+  },
+  {
+    pattern: "〜てほしい",
+    meaning: "Ingin (orang lain) melakukan...",
+    structure: "Kata Kerja (bentuk ~te) + ほしい",
+    explanation:
+      "Menyatakan harapan pembicara agar orang lain melakukan sesuatu, berbeda dari 「〜たい」 yang untuk keinginan diri sendiri. Contoh: もっと勉強してほしい (ingin kamu belajar lebih giat).",
+    tips: "Subjek yang diharapkan melakukan tindakan ditandai partikel 「に」, misalnya 弟に手伝ってほしい (ingin adik membantu).",
+    example: "早く帰ってきてほしい。",
+    trans: "Ingin kamu segera pulang.",
+  },
+  {
+    pattern: "〜と言っていた",
+    patternRuby: "〜と<ruby>言<rt>い</rt></ruby>っていた",
+    meaning: "Katanya... (mengutip ucapan orang lain)",
+    structure: "Kalimat (bentuk biasa) + と言っていた",
+    explanation:
+      "Dipakai untuk mengutip atau menyampaikan kembali ucapan orang lain kepada pihak ketiga. Contoh: 田中さんは明日来ないと言っていた (Tanaka bilang dia tidak akan datang besok).",
+    tips: "Bandingkan dengan 「〜そうだ (伝聞)」 yang lebih menekankan informasi dari sumber umum (berita, ramalan); 「〜と言っていた」 lebih spesifik mengutip orang tertentu.",
+    example: "彼女は忙しいと言っていた。",
+    trans: "Dia (perempuan) bilang sedang sibuk.",
+  },
+  {
+    pattern: "〜出す",
+    patternRuby: "〜<ruby>出<rt>だ</rt></ruby>す",
+    meaning: "Tiba-tiba mulai...",
+    structure: "Kata Kerja (bentuk ~masu, tanpa ます) + 出す",
+    explanation:
+      "Menyatakan bahwa suatu tindakan/keadaan tiba-tiba dimulai, sering dipakai untuk hal yang mendadak dan di luar kendali. Contoh: 赤ちゃんが急に泣き出した (bayi tiba-tiba menangis).",
+    tips: "Mirip 「〜始める」 tapi 「〜出す」 punya kesan lebih tiba-tiba/tak terduga, sementara 「〜始める」 lebih netral.",
+    example: "雨が降り出した。",
+    trans: "Hujan tiba-tiba mulai turun.",
+  },
+  {
+    pattern: "〜続ける",
+    patternRuby: "〜<ruby>続<rt>つづ</rt></ruby>ける",
+    meaning: "Terus melakukan...",
+    structure: "Kata Kerja (bentuk ~masu, tanpa ます) + 続ける",
+    explanation:
+      "Menyatakan bahwa suatu tindakan dilakukan terus-menerus tanpa berhenti. Contoh: 三時間走り続けた (terus berlari selama tiga jam).",
+    tips: "Bisa dipakai untuk kegiatan fisik maupun keadaan yang berlangsung lama, misalnya 増え続ける (terus bertambah).",
+    example: "彼は毎日練習し続けている。",
+    trans: "Dia terus berlatih setiap hari.",
+  },
+  {
+    pattern: "〜終わる",
+    patternRuby: "〜<ruby>終<rt>お</rt></ruby>わる",
+    meaning: "Selesai melakukan...",
+    structure: "Kata Kerja (bentuk ~masu, tanpa ます) + 終わる",
+    explanation:
+      "Menyatakan bahwa suatu tindakan telah selesai dilakukan sepenuhnya. Contoh: レポートを書き終わった (selesai menulis laporan).",
+    tips: "Lebih menekankan proses selesainya suatu aktivitas dibanding 「〜てしまう」 (N5) yang punya nuansa tuntas/menyesal.",
+    example: "本を読み終わった。",
+    trans: "Selesai membaca buku.",
+  },
+  {
+    pattern: "おかげで",
+    meaning: "Berkat...",
+    structure: "Kata Benda + の + おかげで | Kalimat (bentuk biasa) + おかげで",
+    explanation:
+      "Menyatakan sebab yang membawa hasil positif, setara 'berkat' dalam bahasa Indonesia. Contoh: 先生のおかげで合格できた (berkat guru, saya bisa lulus).",
+    tips: "Kadang dipakai secara ironis untuk hal negatif juga, tapi umumnya bernuansa positif — untuk sebab negatif lebih umum memakai 「せいで」.",
+    example: "あなたのおかげで助かりました。",
+    trans: "Berkat Anda, saya terbantu.",
+  },
+  {
+    pattern: "せいで",
+    meaning: "Gara-gara... (menyalahkan)",
+    structure: "Kata Benda + の + せいで | Kalimat (bentuk biasa) + せいで",
+    explanation:
+      "Menyatakan sebab yang membawa hasil negatif, dengan nuansa menyalahkan sesuatu/seseorang. Contoh: 雨のせいで試合が中止になった (gara-gara hujan, pertandingan dibatalkan).",
+    tips: "Kebalikan nuansa dari 「おかげで」 (berkat, positif); jangan tertukar arah penggunaannya.",
+    example: "彼のせいで遅れた。",
+    trans: "Gara-gara dia, jadi terlambat.",
+  },
+  {
+    pattern: "かわりに",
+    meaning: "Sebagai gantinya / Sebagai imbalan",
+    structure:
+      "Kata Benda + の + かわりに | Kata Kerja (bentuk kamus) + かわりに",
+    explanation:
+      "Menyatakan bahwa sesuatu dilakukan sebagai pengganti atau imbalan dari hal lain. Contoh: 兄のかわりに私が行く (saya pergi menggantikan kakak laki-laki).",
+    tips: "Juga bisa menyatakan pertukaran timbal-balik, misalnya 手伝うかわりに、ご飯をおごってもらう (membantu sebagai gantinya ditraktir makan).",
+    example: "電話のかわりにメールを送った。",
+    trans: "Mengirim email sebagai ganti menelepon.",
+  },
+  {
+    pattern: "〜ながら",
+    meaning: "Sambil melakukan... (dua kegiatan bersamaan)",
+    structure: "Kata Kerja (bentuk ~masu, tanpa ます) + ながら",
+    explanation:
+      "Menyatakan dua tindakan dilakukan secara bersamaan oleh orang yang sama, dengan tindakan setelah ながら sebagai aktivitas utama. Contoh: テレビを見ながら、ご飯を食べます (makan sambil menonton TV).",
+    tips: "Kedua kata kerja harus dilakukan oleh subjek yang sama; tidak bisa dipakai jika pelakunya berbeda.",
+    example: "テレビを見ながら、ご飯を食べます。",
+    trans: "Makan sambil menonton TV.",
+  },
+  {
+    pattern: "〜ことができる",
+    meaning: "Bisa / Dapat melakukan...",
+    structure: "Kata Kerja (bentuk kamus) + ことができる",
+    explanation:
+      "Menyatakan kemampuan melakukan sesuatu dengan menempelkan pola ini pada bentuk kamus kata kerja, cocok dipakai di situasi formal/tertulis. Contoh: 自転車に乗ることができます (bisa naik sepeda).",
+    tips: "Bandingkan dengan bentuk potensial (可能形) yang lebih ringkas dan lebih sering dipakai dalam percakapan santai sehari-hari.",
+    example: "自転車に乗ることができます。",
+    trans: "Bisa naik sepeda.",
+  },
+  {
+    pattern: "〜てみる",
+    meaning: "Mencoba",
+    structure: "Kata Kerja (bentuk ~te) + みる",
+    explanation:
+      "Menyatakan usaha mencoba melakukan sesuatu untuk melihat hasilnya, mirip 'coba...'. Contoh: この服を着てみます (coba memakai baju ini).",
+    tips: "Berbeda dari kata kerja 見る (melihat) yang sebenarnya; di sini みる ditulis hiragana karena berfungsi sebagai kata bantu.",
+    example: "この服を着てみます。",
+    trans: "Coba memakai baju ini.",
+  },
+  {
+    pattern: "〜てしまう",
+    meaning: "Terlanjur / Selesai",
+    structure: "Kata Kerja (bentuk ~te) + しまう",
+    explanation:
+      "Menyatakan bahwa suatu tindakan selesai dilakukan sepenuhnya, atau menyesalkan sesuatu yang sudah terlanjur terjadi. Contoh: 電車の中で財布を忘れてしまいました (terlanjur lupa dompet di kereta).",
+    tips: "Bentuk singkatnya dalam percakapan santai adalah 「〜ちゃう」 (atau 「〜じゃう」 untuk kata kerja berakhiran ぐ/む/ぬ/ぶ).",
+    example: "電車の中で財布を忘れてしまいました。",
+    trans: "Terlanjur lupa dompet di dalam kereta.",
+  },
+  {
+    pattern: "〜ておく",
+    meaning: "Melakukan sesuatu terlebih dahulu (persiapan)",
+    structure: "Kata Kerja (bentuk ~te) + おく",
+    explanation:
+      "Menyatakan bahwa suatu tindakan dilakukan sebagai persiapan untuk keperluan di masa depan. Contoh: 会議の前に資料を準備しておきます (menyiapkan dokumen dulu sebelum rapat).",
+    tips: "Bentuk singkatnya dalam percakapan santai adalah 「〜とく」, misalnya 準備しとく alih-alih 準備しておく.",
+    example: "会議の前に資料を準備しておきます。",
+    trans: "Menyiapkan dokumen terlebih dahulu sebelum rapat.",
+  },
+  {
+    pattern: "〜てあげる",
+    meaning: "Memberi (tindakan) kepada orang lain",
+    structure: "Kata Kerja (bentuk ~te) + あげる",
+    explanation:
+      "Menyatakan bahwa pembicara (atau orang lain) melakukan sesuatu untuk membantu orang lain, dengan sudut pandang 'memberi'. Contoh: 友達に本を貸してあげる (meminjamkan buku ke teman).",
+    tips: "Hati-hati memakainya kepada atasan/orang yang dihormati karena bisa terkesan sombong; untuk situasi sangat sopan pakai 「〜てさしあげる」.",
+    example: "友達に本を貸してあげる。",
+    trans: "Meminjamkan buku ke teman.",
+  },
+  {
+    pattern: "〜てくれる",
+    meaning: "Diberi (tindakan) oleh orang lain",
+    structure: "Kata Kerja (bentuk ~te) + くれる",
+    explanation:
+      "Menyatakan bahwa orang lain melakukan sesuatu untuk pembicara (atau kelompok pembicara), dengan sudut pandang 'memberi kepada saya'. Contoh: 先生が漢字を教えてくれました (guru mengajari saya kanji).",
+    tips: "Berbeda dari てあげる yang berfokus pada pemberi; てくれる selalu berfokus pada penerima yaitu pembicara.",
+    example: "先生が漢字を教えてくれました。",
+    trans: "Guru mengajari saya kanji.",
+  },
+  {
+    pattern: "〜てもらう",
+    meaning: "Menerima (bantuan) dari orang lain",
+    structure: "Kata Kerja (bentuk ~te) + もらう",
+    explanation:
+      "Menyatakan bahwa pembicara menerima manfaat dari tindakan orang lain, dengan sudut pandang 'menerima'. Contoh: 友達に手伝ってもらう (dibantu oleh teman).",
+    tips: "Subjek yang menerima bantuan diikuti は/が, sedangkan orang yang membantu diikuti に.",
+    example: "友達に手伝ってもらう。",
+    trans: "Dibantu oleh teman.",
+  },
+  {
+    pattern: "〜かもしれない",
+    meaning: "Mungkin / Bisa jadi",
+    structure: "Kata Kerja/Kata Sifat (bentuk kasual) + かもしれない",
+    explanation:
+      "Menyatakan kemungkinan atau dugaan dengan tingkat keyakinan rendah-sedang. Contoh: 彼は今日、来ないかもしれません (mungkin dia tidak akan datang hari ini).",
+    tips: "Bentuk sopannya adalah 「〜かもしれません」; bentuk singkat percakapan santai cukup 「〜かも」.",
+    example: "彼は今日、来ないかもしれません。",
+    trans: "Mungkin dia tidak akan datang hari ini.",
+  },
+  {
+    pattern: "〜やすい",
+    meaning: "Mudah dilakukan",
+    structure: "Kata Kerja (bentuk ~masu, buang ます) + やすい",
+    explanation:
+      "Menyatakan bahwa suatu tindakan mudah atau nyaman untuk dilakukan. Contoh: この漢字は覚えやすいです (kanji ini mudah dihafal).",
+    tips: "Berperilaku seperti kata sifat-i setelah ditempel, jadi bisa dikonjugasi menjadi 「〜やすかった」 (dulu mudah) dsb.",
+    example: "この漢字は覚えやすいです。",
+    trans: "Kanji ini mudah dihafal.",
+  },
+  {
+    pattern: "〜にくい",
+    meaning: "Sulit dilakukan",
+    structure: "Kata Kerja (bentuk ~masu, buang ます) + にくい",
+    explanation:
+      "Menyatakan bahwa suatu tindakan sulit atau tidak nyaman untuk dilakukan, kebalikan dari 「〜やすい」. Contoh: この道は歩きにくいです (jalan ini sulit dilalui).",
+    tips: "Sama seperti やすい, にくい juga berperilaku seperti kata sifat-i dalam konjugasinya.",
+    example: "この道は歩きにくいです。",
+    trans: "Jalan ini sulit dilalui.",
+  },
+  {
+    pattern: "〜し",
+    meaning: "Menyebutkan beberapa alasan/sifat sekaligus",
+    structure: "Kata Kerja/Kata Sifat (bentuk kasual) + し、〜し",
+    explanation:
+      "Dipakai untuk menyebutkan beberapa alasan atau sifat sekaligus, memberi kesan 'dan juga', biasanya untuk mendukung suatu kesimpulan. Contoh: 今日は暑いし、疲れました (hari ini panas, dan juga saya lelah).",
+    tips: "Berbeda dari 「〜て」 yang sekadar menyambung kalimat; 「〜し」 memberi nuansa menambahkan alasan pendukung.",
+    example: "今日は暑いし、疲れました。",
+    trans: "Hari ini panas, dan lagi saya lelah.",
   },
 ];
 
@@ -5205,11 +10410,15 @@ const READING_DATA = [
         text: "この人は毎朝何時に起きますか？",
         options: ["5時", "6時", "7時", "8時"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は毎朝6時に起きます' (bangun jam 6 setiap pagi).",
       },
       {
         text: "会社までどのくらいかかりますか？",
         options: ["15分", "20分", "30分", "40分"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '会社まで電車で30分かかります' (naik kereta 30 menit ke kantor).",
       },
     ],
   },
@@ -5220,11 +10429,15 @@ const READING_DATA = [
         text: "この人の趣味は何ですか？",
         options: ["絵を描くこと", "音楽を聞くこと", "写真を撮ること", "読書"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '私の趣味は写真を撮ることです' (hobi saya adalah memotret).",
       },
       {
         text: "一番好きな被写体は何ですか？",
         options: ["人", "動物", "花", "建物"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '一番好きな被写体は花です' (objek foto favorit adalah bunga).",
       },
     ],
   },
@@ -5235,11 +10448,15 @@ const READING_DATA = [
         text: "この人は昨日何を食べましたか？",
         options: ["ラーメン", "カレー", "寿司", "ハンバーガー"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私はカレーを食べました' (saya makan kari).",
       },
       {
         text: "食べ物の味はどうでしたか？",
         options: ["甘かった", "塩辛かった", "辛かった", "酸っぱかった"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan 'とても辛かったです' (rasanya sangat pedas).",
       },
     ],
   },
@@ -5250,11 +10467,15 @@ const READING_DATA = [
         text: "この人が一番好きな季節は何ですか？",
         options: ["春", "夏", "秋", "冬"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '私は秋が一番好きです' (saya paling suka musim gugur).",
       },
       {
         text: "冬には何が降りますか？",
         options: ["雨", "雪", "雹", "霧"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '冬は雪が降ります' (musim dingin turun salju).",
       },
     ],
   },
@@ -5265,11 +10486,15 @@ const READING_DATA = [
         text: "誰と温泉に行きましたか？",
         options: ["友達", "同僚", "家族", "一人"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '先週、家族で温泉に行きました' (minggu lalu pergi ke onsen bersama keluarga).",
       },
       {
         text: "この人は初めての経験は何ですか？",
         options: ["旅行", "温泉", "飛行機", "新幹線"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '温泉は初めてでした' (onsen adalah pengalaman pertama).",
       },
     ],
   },
@@ -5280,6 +10505,8 @@ const READING_DATA = [
         text: "この人は毎日どのくらい勉強しますか？",
         options: ["30分", "1時間", "2時間", "3時間"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は毎日日本語を1時間勉強しています' (belajar bahasa Jepang 1 jam setiap hari).",
       },
       {
         text: "将来の夢は何ですか？",
@@ -5290,6 +10517,8 @@ const READING_DATA = [
           "日本の大学に行く",
         ],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '将来は日本で働きたいです' (ingin bekerja di Jepang di masa depan).",
       },
     ],
   },
@@ -5300,11 +10529,15 @@ const READING_DATA = [
         text: "この人はいつ図書館に行きますか？",
         options: ["日曜日", "土曜日", "平日", "毎日"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '毎週土曜日にそこで本を借ります' (setiap Sabtu meminjam buku di sana).",
       },
       {
         text: "最近読んでいるのは何ですか？",
         options: ["漫画", "新聞", "小説", "雑誌"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '最近は日本の小説を読んでいます' (belakangan ini membaca novel Jepang).",
       },
     ],
   },
@@ -5315,11 +10548,15 @@ const READING_DATA = [
         text: "なぜエアコンをつけましたか？",
         options: ["寒かった", "暑かった", "雨が降った", "風が強かった"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '昨日はとても暑かったので、エアコンをつけました' (kemarin sangat panas, jadi menyalakan AC).",
       },
       {
         text: "何を飲みましたか？",
         options: ["コーヒー", "ジュース", "麦茶", "水"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '冷たい麦茶を飲みました' (minum teh gandum dingin).",
       },
     ],
   },
@@ -5330,11 +10567,15 @@ const READING_DATA = [
         text: "この人は今までどこで働いていましたか？",
         options: ["会社", "銀行", "病院", "学校"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '今まで銀行で働いていました' (selama ini bekerja di bank).",
       },
       {
         text: "この人はこれからどうしますか？",
         options: ["辞める", "転職する", "引退する", "留学する"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '転職することにしました' (memutuskan untuk pindah kerja).",
       },
     ],
   },
@@ -5345,11 +10586,15 @@ const READING_DATA = [
         text: "プレゼントは誰からもらいましたか？",
         options: ["家族", "彼氏", "友達", "先生"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '友達から誕生日プレゼントをもらいました' (menerima hadiah ulang tahun dari teman).",
       },
       {
         text: "プレゼントは何でしたか？",
         options: ["時計", "本", "服", "アクセサリー"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan 'それは私がずっと欲しかった本でした' (itu buku yang sudah lama diinginkan).",
       },
     ],
   },
@@ -5360,11 +10605,15 @@ const READING_DATA = [
         text: "この人は毎日何をしていますか？",
         options: ["水泳", "筋トレ", "ジョギング", "ヨガ"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '特に朝のジョギングが好きです' (terutama suka jogging pagi).",
       },
       {
         text: "どのくらい走りますか？",
         options: ["15分", "30分", "45分", "60分"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '30分走った後は' (setelah lari 30 menit).",
       },
     ],
   },
@@ -5375,11 +10624,15 @@ const READING_DATA = [
         text: "この人の夢は何ですか？",
         options: ["通訳", "日本語の先生", "エンジニア", "デザイナー"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私の夢は日本語の先生になることです' (impian saya menjadi guru bahasa Jepang).",
       },
       {
         text: "卒業したらどこで働きたいですか？",
         options: ["大学", "専門学校", "会社", "国際機関"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '卒業したら、専門学校で働きたいです' (setelah lulus ingin bekerja di sekolah kejuruan).",
       },
     ],
   },
@@ -5390,6 +10643,8 @@ const READING_DATA = [
         text: "この人は週に何回買い物に行きますか？",
         options: ["1回", "2回", "3回", "4回"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は週に2回スーパーへ買い物に行きます' (belanja ke supermarket 2 kali seminggu).",
       },
       {
         text: "なぜその店で買いますか？",
@@ -5400,6 +10655,8 @@ const READING_DATA = [
           "店員が親切だから",
         ],
         correct: 1,
+        explanation:
+          "Teks menyebutkan 'その店は野菜が安くて新鮮だからです' (karena sayurannya murah dan segar di toko itu).",
       },
     ],
   },
@@ -5410,11 +10667,14 @@ const READING_DATA = [
         text: "この人は先週どこへ行きましたか？",
         options: ["東京", "大阪", "名古屋", "福岡"],
         correct: 1,
+        explanation: "Teks menyebutkan '大阪に行きました' (pergi ke Osaka).",
       },
       {
         text: "初めての経験は何ですか？",
         options: ["新幹線", "飛行機", "船", "バス"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は先週、初めて飛行機に乗りました' (naik pesawat untuk pertama kalinya minggu lalu).",
       },
     ],
   },
@@ -5425,11 +10685,14 @@ const READING_DATA = [
         text: "この人は何を飼っていますか？",
         options: ["犬", "猫", "鳥", "ハムスター"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私はペットとして猫を飼っています' (memelihara kucing sebagai hewan peliharaan).",
       },
       {
         text: "ペットの名前は何ですか？",
         options: ["シロ", "クロ", "タマ", "ミケ"],
         correct: 1,
+        explanation: "Teks menyebutkan '名前はクロです' (namanya Kuro).",
       },
     ],
   },
@@ -5440,11 +10703,15 @@ const READING_DATA = [
         text: "この人は毎晩寝る前に何をしますか？",
         options: ["本を読む", "日記を書く", "テレビを見る", "音楽を聞く"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は毎晩寝る前に日記を書いています' (menulis diary setiap malam sebelum tidur).",
       },
       {
         text: "日記を続けてどのくらいになりますか？",
         options: ["3年", "4年", "5年", "6年"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan 'これを続けて5年になります' (sudah 5 tahun melakukan ini).",
       },
     ],
   },
@@ -5455,11 +10722,15 @@ const READING_DATA = [
         text: "この人は今どうやって住んでいますか？",
         options: ["家族と", "友達と", "一人で", "寮で"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '私は一人暮らしをしています' (hidup sendirian).",
       },
       {
         text: "何が楽しいですか？",
         options: ["掃除", "洗濯", "料理", "買い物"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan '自分で料理を作るのが楽しいです' (senang memasak sendiri).",
       },
     ],
   },
@@ -5470,11 +10741,15 @@ const READING_DATA = [
         text: "この人はどこで勉強していますか？",
         options: ["大学", "日本語学校", "専門学校", "高校"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は今、日本語学校で勉強しています' (sedang belajar di sekolah bahasa Jepang).",
       },
       {
         text: "クラスには何人いますか？",
         options: ["5人", "10人", "15人", "20人"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan 'クラスには10人の学生がいます' (ada 10 siswa di kelas).",
       },
     ],
   },
@@ -5485,11 +10760,15 @@ const READING_DATA = [
         text: "この人は何曜日に映画を見に行きましたか？",
         options: ["金曜日", "土曜日", "日曜日", "月曜日"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は土曜日に映画を見に行きました' (menonton film pada hari Sabtu).",
       },
       {
         text: "どんな映画を見ましたか？",
         options: ["コメディ", "アクション", "ホラー", "恋愛"],
         correct: 2,
+        explanation:
+          "Teks menyebutkan 'ホラー映画でしたが' (itu adalah film horor).",
       },
     ],
   },
@@ -5500,11 +10779,15 @@ const READING_DATA = [
         text: "この人は子どもが何人いますか？",
         options: ["一人", "二人", "三人", "四人"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '私は子どもが二人います' (punya dua anak).",
       },
       {
         text: "上の子は何をしていますか？",
         options: ["高校生", "大学生", "社会人", "中学生"],
         correct: 1,
+        explanation:
+          "Teks menyebutkan '一人は大学生で' (satu di antaranya mahasiswa).",
       },
     ],
   },
@@ -5574,11 +10857,15 @@ function renderVocab() {
   container.innerHTML = filtered
     .map(
       (v) => `
-    <div class="vocab-card ${progress.learnedVocab.includes(v.jp) ? "learned" : ""}">
+    <div class="vocab-card ${
+      progress.learnedVocab.includes(v.jp) ? "learned" : ""
+    }">
       <div class="vocab-jp">${v.jp}</div>
       <div class="vocab-reading">${v.reading}</div>
       <div class="vocab-meaning">${v.meaning}</div>
-      <div class="vocab-example" style="font-size:0.75rem;color:#888;margin-top:0.5rem;">例: ${v.example}</div>
+      <div class="vocab-example" style="font-size:0.75rem;color:#888;margin-top:0.5rem;">例: ${
+        v.example
+      }</div>
       <button class="btn-learn" onclick="toggleLearn('vocab','${v.jp}')">
         ${progress.learnedVocab.includes(v.jp) ? "✓ Sudah" : "+ Tandai"}
       </button>
@@ -5599,11 +10886,22 @@ function renderKanji() {
   container.innerHTML = filtered
     .map(
       (k) => `
-    <div class="kanji-card ${progress.learnedKanji.includes(k.char) ? "learned" : ""}">
+    <div class="kanji-card ${
+      progress.learnedKanji.includes(k.char) ? "learned" : ""
+    }">
       <div class="kanji-char">${k.char}</div>
-      <div class="kanji-reading"><span>On: ${k.on}</span> <span>Kun: ${k.kun}</span></div>
+      <div class="kanji-reading"><span>On: ${k.on}</span> <span>Kun: ${
+        k.kun
+      }</span></div>
       <div class="kanji-meaning">${k.meaning}</div>
-      <div style="font-size:0.7rem;color:#888;">${k.examples.join(", ")}</div>
+      ${
+        k.explanation
+          ? `<div class="kanji-explanation" style="font-size:0.8rem;line-height:1.5;margin-top:0.4rem;">${k.explanation}</div>`
+          : ""
+      }
+      <div style="font-size:0.7rem;color:#888;margin-top:0.3rem;">${k.examples.join(
+        ", ",
+      )}</div>
       <button class="btn-learn" onclick="toggleLearn('kanji','${k.char}')">
         ${progress.learnedKanji.includes(k.char) ? "✓ Sudah" : "+ Tandai"}
       </button>
@@ -5626,10 +10924,29 @@ function renderGrammar() {
   container.innerHTML = filtered
     .map(
       (g) => `
-    <div class="grammar-card ${progress.learnedGrammar.includes(g.pattern) ? "learned" : ""}">
-      <div class="grammar-pattern">${g.pattern}</div>
+    <div class="grammar-card ${
+      progress.learnedGrammar.includes(g.pattern) ? "learned" : ""
+    }">
+      <div class="grammar-pattern">${g.patternRuby || g.pattern}</div>
       <div class="grammar-desc">${g.meaning}</div>
-      <div style="font-size:0.75rem;color:#888;margin-top:0.3rem;">例: ${g.example} — ${g.trans}</div>
+      ${
+        g.structure
+          ? `<div class="grammar-structure" style="font-size:0.8rem;font-weight:600;margin-top:0.4rem;padding:0.3rem 0.5rem;background:rgba(255,255,255,0.06);border-radius:6px;">📐 Pola: ${g.structure}</div>`
+          : ""
+      }
+      ${
+        g.explanation
+          ? `<div class="grammar-explanation" style="font-size:0.85rem;line-height:1.6;margin-top:0.5rem;">${g.explanation}</div>`
+          : ""
+      }
+      <div style="font-size:0.75rem;color:#888;margin-top:0.5rem;">例: ${
+        g.example
+      } — ${g.trans}</div>
+      ${
+        g.tips
+          ? `<div class="grammar-tips" style="font-size:0.78rem;line-height:1.5;margin-top:0.5rem;padding:0.4rem 0.5rem;border-left:3px solid currentColor;opacity:0.9;">💡 ${g.tips}</div>`
+          : ""
+      }
       <button class="btn-learn" onclick="toggleLearn('grammar','${g.pattern}')">
         ${progress.learnedGrammar.includes(g.pattern) ? "✓ Sudah" : "+ Tandai"}
       </button>
@@ -5660,47 +10977,98 @@ function toggleLearn(type, id) {
 function renderReading() {
   const container = document.getElementById("dokkai-container");
   if (!container) return;
-  container.innerHTML = READING_DATA.map(
-    (reading, i) => `
+
+  const scoreBox = `<div id="dokkai-score" style="display:none;margin-bottom:1rem;padding:0.8rem 1rem;border-radius:10px;background:rgba(255,255,255,0.06);font-weight:600;"></div>`;
+
+  container.innerHTML =
+    scoreBox +
+    READING_DATA.map(
+      (reading, i) => `
     <div class="reading-card">
       <div class="reading-text">${reading.text}</div>
       ${reading.questions
         .map(
           (q, j) => `
-        <div class="reading-question">
+        <div class="reading-question" id="rq-${i}-${j}">
           <p><strong>Soal ${j + 1}:</strong> ${q.text}</p>
           <div class="reading-options">
             ${q.options
               .map(
                 (opt, k) =>
-                  `<label><input type="radio" name="q${i}_${j}" value="${k}"> ${opt}</label>`,
+                  `<label id="opt-${i}-${j}-${k}" style="display:block;padding:0.25rem 0.4rem;border-radius:6px;"><input type="radio" name="q${i}_${j}" value="${k}"> ${opt}</label>`,
               )
               .join("")}
           </div>
+          <div class="reading-feedback" id="feedback-${i}-${j}" style="display:none;"></div>
         </div>
       `,
         )
         .join("")}
     </div>
   `,
-  ).join("");
+    ).join("");
 }
 
 function checkReading() {
   let correct = 0,
     total = 0;
+
   READING_DATA.forEach((reading, i) => {
     reading.questions.forEach((q, j) => {
       total++;
-      const selected = document.querySelector(
+      const selectedEl = document.querySelector(
         `input[name="q${i}_${j}"]:checked`,
       );
-      if (selected && parseInt(selected.value) === q.correct) correct++;
+      const selected = selectedEl ? parseInt(selectedEl.value) : null;
+      const isCorrect = selected === q.correct;
+      if (isCorrect) correct++;
+
+      // Reset & tandai warna pilihan jawaban
+      q.options.forEach((opt, k) => {
+        const label = document.getElementById(`opt-${i}-${j}-${k}`);
+        if (!label) return;
+        label.style.background = "";
+        if (k === q.correct) {
+          label.style.background = "rgba(76,175,80,0.2)";
+        } else if (k === selected) {
+          label.style.background = "rgba(244,67,54,0.2)";
+        }
+      });
+
+      // Tampilkan feedback + penjelasan per soal
+      const feedbackEl = document.getElementById(`feedback-${i}-${j}`);
+      if (feedbackEl) {
+        feedbackEl.style.display = "block";
+        let statusHtml;
+        if (selected === null) {
+          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(255,193,7,0.15);border-left:3px solid #ffc107;">⚠️ Belum dijawab. Jawaban yang benar: <strong>${
+            q.options[q.correct]
+          }</strong></div>`;
+        } else if (isCorrect) {
+          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(76,175,80,0.15);border-left:3px solid #4caf50;">✅ Benar!</div>`;
+        } else {
+          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(244,67,54,0.15);border-left:3px solid #f44336;">❌ Kurang tepat. Jawaban yang benar: <strong>${
+            q.options[q.correct]
+          }</strong></div>`;
+        }
+        const explHtml = q.explanation
+          ? `<div style="margin-top:0.4rem;font-size:0.85rem;line-height:1.5;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(255,255,255,0.06);">💡 ${q.explanation}</div>`
+          : "";
+        feedbackEl.innerHTML = statusHtml + explHtml;
+      }
     });
   });
-  alert(
-    `Skor Membaca: ${correct}/${total} (${Math.round((correct / total) * 100)}%)`,
-  );
+
+  progress.quizDone = (progress.quizDone || 0) + 1;
+  localStorage.setItem("n4_progress", JSON.stringify(progress));
+
+  const scoreEl = document.getElementById("dokkai-score");
+  if (scoreEl) {
+    const percent = Math.round((correct / total) * 100);
+    scoreEl.style.display = "block";
+    scoreEl.innerHTML = `📊 Skor: ${correct}/${total} (${percent}%) — Quiz ke-${progress.quizDone} selesai! <button class="btn-check" style="margin-left:0.8rem;" onclick="renderReading()">🔄 Ulangi Latihan</button>`;
+    scoreEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 // ==================== EVENT LISTENERS ====================
@@ -5718,6 +11086,10 @@ function initEventListeners() {
     .getElementById("check-reading")
     ?.addEventListener("click", checkReading);
 }
+
+// Alias agar tombol dengan onclick="checkDokkaiAnswers()" (seperti di n5.html)
+// tetap berfungsi walau nama fungsi aslinya checkReading().
+window.checkDokkaiAnswers = checkReading;
 
 // ==================== INIT ====================
 function init() {

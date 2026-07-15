@@ -1,0 +1,34 @@
+{
+  "name": "nihongo-master",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "install:all": "npm install",
+    "build:upgrade": "esbuild upgrade.js --bundle --format=esm --outfile=www/upgrade.js --external:https://www.gstatic.com/*",
+    "sync:www": "powershell -ExecutionPolicy Bypass -File sync-web-assets.ps1",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy:all": "firebase deploy --only firestore:rules,firestore:indexes,functions"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "workspaces": [
+    "functions"
+  ],
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/cli": "^8.4.0",
+    "@capacitor/core": "^8.4.0",
+    "@capgo/native-purchases": "^8.3.6"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "esbuild": "^0.23.1",
+    "firebase-tools": "^13.15.0"
+  }
+}

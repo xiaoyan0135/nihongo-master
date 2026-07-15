@@ -1,18 +1,13 @@
 import {
   auth,
-  db,
   getUserData,
   updateUserData,
   checkPremiumStatus,
-} from "./firebase-config.js";
+} from "./firebase.config.js";
 import {
   onAuthStateChanged,
   signOut,
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import {
-  doc,
-  updateDoc,
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 let currentUser = null;
 
@@ -34,19 +29,27 @@ async function loadProfile(userId) {
   document.getElementById("userName").textContent = userData.name || "Pengguna";
   document.getElementById("userEmail").textContent = currentUser.email;
 
-  // Cek premium status dari database
-  const isPremium = await checkPremiumStatus(userId);
+  // Cek premium status dari server (Cloud Function checkPremiumStatus
+  // memverifikasi LIVE ke Play Developer API). Fungsi ini TIDAK menerima
+  // parameter userId (pakai auth user yang sedang login di server) dan
+  // mengembalikan objek { isPremium, premiumExpiry } — bukan boolean.
+  const premiumStatus = await checkPremiumStatus();
+  const isPremium =
+    premiumStatus?.isPremium &&
+    premiumStatus?.premiumExpiry &&
+    new Date(premiumStatus.premiumExpiry) > new Date();
+  const premiumExpiry = premiumStatus?.premiumExpiry;
   const premiumBadge = document.getElementById("premiumBadge");
   const expiryContainer = document.getElementById("expiryContainer");
   const daysLeftDiv = document.getElementById("daysLeft");
   const renewBtn = document.getElementById("renewBtn");
 
-  if (isPremium && userData.premiumExpiry) {
+  if (isPremium && premiumExpiry) {
     premiumBadge.innerHTML = "⭐ Premium Member ⭐";
     premiumBadge.style.background = "linear-gradient(135deg, #ffd700, #ffb347)";
     document.getElementById("premiumStatus").textContent = "✅ Aktif";
 
-    const expiryDate = new Date(userData.premiumExpiry);
+    const expiryDate = new Date(premiumExpiry);
     const daysLeft = Math.ceil(
       (expiryDate - new Date()) / (1000 * 60 * 60 * 24),
     );
@@ -55,7 +58,7 @@ async function loadProfile(userId) {
     document.getElementById("expiryDate").textContent =
       expiryDate.toLocaleDateString("id-ID");
     daysLeftDiv.textContent = `⏰ ${daysLeft} hari tersisa`;
-    daysLeftDiv.style.color = daysLeft < 7 ? "#dc3545" : "#e65100";
+    daysLeftDiv.style.color = daysLeft < 7 ? "var(--red)" : "var(--yellow)";
   } else {
     premiumBadge.innerHTML = "⭐ Member (Free)";
     premiumBadge.style.background = "#ccc";

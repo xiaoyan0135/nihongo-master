@@ -23,7 +23,7 @@
       <button class="tab-btn active" data-tab="vocab">📖 Kosakata</button>
       <button class="tab-btn" data-tab="kanji">漢 Kanji</button>
       <button class="tab-btn" data-tab="grammar">📝 Bunpou</button>
-      <button class="tab-btn" data-tab="reading">📖 Dokkai</button>
+      <button class="tab-btn" data-tab="dokkai">📖 Dokkai</button>
     </nav>
 
     <main class="main-content">
@@ -62,24 +62,24 @@
       <section id="tab-grammar" class="tab-section">
         <div class="section-header">
           <h2>📝 Bunpou N2</h2>
-          <span class="item-count" id="grammar-count">0 pola</span>
+          <span class="item-count" id="bunpou-count">0 pola</span>
         </div>
         <div class="search-box">
           <input
             type="text"
-            id="grammar-search"
+            id="bunpou-search"
             placeholder="Cari pola tata bahasa..."
           />
         </div>
-        <div class="card-list" id="grammar-list"></div>
+        <div class="card-list" id="bunpou-list"></div>
       </section>
 
       <!-- DOKKAI N2 -->
-      <section id="tab-reading" class="tab-section">
+      <section id="tab-dokkai" class="tab-section">
         <div class="section-header">
           <h2>📖 Latihan Membaca (読解)</h2>
         </div>
-        <div id="reading-container"></div>
+        <div id="dokkai-container"></div>
         <button class="btn-check" id="check-reading">✅ Periksa Jawaban</button>
       </section>
     </main>
@@ -88,5 +88,6 @@
       <p>© 2026 Nihongo Master | JLPT N2 Preparation</p>
     </footer>
     <script src="n2.js"></script>
+    <script type="module" src="premium-guard.js"></script>
   </body>
 </html>

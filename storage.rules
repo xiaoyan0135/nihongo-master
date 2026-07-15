@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Bukti pendaftaran JLPT ("jlptProofs/{uid}/{orderId}/{fileName}").
+    // User hanya boleh upload/lihat/hapus file miliknya sendiri.
+    match /jlptProofs/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Default: tolak semua path lain yang tidak match di atas.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -19,19 +19,19 @@
   <body>
     <!-- HEADER -->
     <header class="app-header">
-      <a href="index.html" class="back-btn">← Kembali</a>
+      <a href="index.html" class="back-btn" data-i18n="back">← Kembali</a>
       <h1 class="app-title">MY JLPT</h1>
       <div class="header-icon">🎌</div>
     </header>
 
     <!-- TAB NAVIGATION -->
     <nav class="tab-nav">
-      <button class="tab-btn active" data-tab="schedule">📅 Jadwal</button>
-      <button class="tab-btn" data-tab="location">📍 Lokasi</button>
-      <button class="tab-btn" data-tab="prep">📋 Persiapan</button>
-      <button class="tab-btn" data-tab="flow">🗓 Alur Ujian</button>
-      <button class="tab-btn" data-tab="info">ℹ️ Info Level</button>
-      <button class="tab-btn" data-tab="register">📝 Daftar JLPT</button>
+      <button class="tab-btn active" data-tab="schedule" data-i18n="mjTabSchedule">📅 Jadwal</button>
+      <button class="tab-btn" data-tab="location" data-i18n="mjTabLocation">📍 Lokasi</button>
+      <button class="tab-btn" data-tab="prep" data-i18n="mjTabPrep">📋 Persiapan</button>
+      <button class="tab-btn" data-tab="flow" data-i18n="mjTabFlow">🗓 Alur Ujian</button>
+      <button class="tab-btn" data-tab="info" data-i18n="mjTabInfo">ℹ️ Info Level</button>
+      <button class="tab-btn" data-tab="register" data-i18n="mjTabRegister">📝 Daftar JLPT</button>
     </nav>
 
     <main class="main-content">
@@ -39,8 +39,8 @@
       <section id="tab-schedule" class="tab-panel active">
         <div class="section-header">
           <span class="section-jp">試験日程</span>
-          <h2>Jadwal Ujian JLPT</h2>
-          <p>Periode Desember 2026 — Lokasi: Seluruh Jepang</p>
+          <h2 data-i18n="mjScheduleTitle">Jadwal Ujian JLPT</h2>
+          <p data-i18n="mjScheduleSubtitle">Periode Desember 2026 — Lokasi: Seluruh Jepang</p>
         </div>
         <div class="schedule-grid" id="schedule-grid"></div>
       </section>
@@ -49,8 +49,8 @@
       <section id="tab-location" class="tab-panel">
         <div class="section-header">
           <span class="section-jp">試験会場</span>
-          <h2>Lokasi Ujian di Jepang</h2>
-          <p>Pusat-pusat penyelenggara JLPT di seluruh Jepang</p>
+          <h2 data-i18n="mjLocationTitle">Lokasi Ujian di Jepang</h2>
+          <p data-i18n="mjLocationSubtitle">Pusat-pusat penyelenggara JLPT di seluruh Jepang</p>
         </div>
         <div class="location-list" id="location-list"></div>
       </section>
@@ -59,24 +59,24 @@
       <section id="tab-prep" class="tab-panel">
         <div class="section-header">
           <span class="section-jp">受験準備</span>
-          <h2>Persiapan Ujian</h2>
-          <p>Centang semua sebelum hari ujian</p>
+          <h2 data-i18n="mjPrepTitle">Persiapan Ujian</h2>
+          <p data-i18n="mjPrepSubtitle">Centang semua sebelum hari ujian</p>
         </div>
         <div class="checklist-wrap">
           <div class="checklist-group">
-            <div class="group-title">📄 Dokumen Wajib</div>
+            <div class="group-title" data-i18n="mjPrepGroupDocs">📄 Dokumen Wajib</div>
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">受験票</span
-                ><span class="check-id">Kartu Peserta Ujian</span>
+                ><span class="check-id" data-i18n="mjPrepItem1">Kartu Peserta Ujian</span>
               </div></label
             >
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">身分証明書</span
-                ><span class="check-id"
+                ><span class="check-id" data-i18n="mjPrepItem2"
                   >Paspor / Kartu Pelajar / My Number Card</span
                 >
               </div></label
@@ -85,43 +85,43 @@
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">在留カード</span
-                ><span class="check-id"
+                ><span class="check-id" data-i18n="mjPrepItem3"
                   >Kartu Penduduk Asing (bagi WNA di Jepang)</span
                 >
               </div></label
             >
           </div>
           <div class="checklist-group">
-            <div class="group-title">✏️ Alat Tulis</div>
+            <div class="group-title" data-i18n="mjPrepGroupStationery">✏️ Alat Tulis</div>
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">鉛筆 (2B)</span
-                ><span class="check-id">Pensil 2B — minimal 3 buah</span>
+                ><span class="check-id" data-i18n="mjPrepItem4">Pensil 2B — minimal 3 buah</span>
               </div></label
             >
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">消しゴム</span
-                ><span class="check-id">Penghapus bersih</span>
+                ><span class="check-id" data-i18n="mjPrepItem5">Penghapus bersih</span>
               </div></label
             >
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">鉛筆削り</span
-                ><span class="check-id">Rautan pensil</span>
+                ><span class="check-id" data-i18n="mjPrepItem6">Rautan pensil</span>
               </div></label
             >
           </div>
           <div class="checklist-group">
-            <div class="group-title">⌚ Perlengkapan Lain</div>
+            <div class="group-title" data-i18n="mjPrepGroupOther">⌚ Perlengkapan Lain</div>
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">時計</span
-                ><span class="check-id"
+                ><span class="check-id" data-i18n="mjPrepItem7"
                   >Jam tangan analog (tanpa alarm/fitur pintar)</span
                 >
               </div></label
@@ -130,14 +130,14 @@
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">飲み物</span
-                ><span class="check-id">Air minum (botol transparan)</span>
+                ><span class="check-id" data-i18n="mjPrepItem8">Air minum (botol transparan)</span>
               </div></label
             >
             <label class="check-item"
               ><input type="checkbox" /><span class="check-box"></span>
               <div class="check-text">
                 <span class="check-jp">軽食</span
-                ><span class="check-id">Camilan ringan untuk istirahat</span>
+                ><span class="check-id" data-i18n="mjPrepItem9">Camilan ringan untuk istirahat</span>
               </div></label
             >
           </div>
@@ -154,8 +154,8 @@
       <section id="tab-flow" class="tab-panel">
         <div class="section-header">
           <span class="section-jp">試験当日の流れ</span>
-          <h2>Alur Hari Ujian</h2>
-          <p>Ikuti langkah ini pada hari H</p>
+          <h2 data-i18n="mjFlowTitle">Alur Hari Ujian</h2>
+          <p data-i18n="mjFlowSubtitle">Ikuti langkah ini pada hari H</p>
         </div>
         <div class="flow-list" id="flow-list"></div>
       </section>
@@ -164,8 +164,8 @@
       <section id="tab-info" class="tab-panel">
         <div class="section-header">
           <span class="section-jp">JLPT情報</span>
-          <h2>Informasi Level JLPT</h2>
-          <p>Japanese Language Proficiency Test — Level N1 sampai N5</p>
+          <h2 data-i18n="mjInfoTitle">Informasi Level JLPT</h2>
+          <p data-i18n="mjInfoSubtitle">Japanese Language Proficiency Test — Level N1 sampai N5</p>
         </div>
         <div class="level-cards" id="level-cards"></div>
       </section>
@@ -174,108 +174,160 @@
       <section id="tab-register" class="tab-panel">
         <div class="section-header">
           <span class="section-jp">申し込み</span>
-          <h2>Pendaftaran JLPT</h2>
-          <p>Isi formulir di bawah untuk mendaftar ujian di Jepang</p>
+          <h2 data-i18n="mjRegisterTitle">Pendaftaran JLPT</h2>
+          <p data-i18n="mjRegisterSubtitle">Pilih cara pendaftaran yang sesuai untukmu</p>
         </div>
 
-        <!-- DASHBOARD STATISTIK PEMBAYARAN -->
-        <div class="dashboard-stats">
-          <div class="stat-card-dashboard">
-            <div class="stat-icon">👥</div>
-            <div class="stat-number" id="stat-total">0</div>
-            <div class="stat-label">Total Pendaftar</div>
+        <!-- PILIHAN CARA DAFTAR -->
+        <div class="register-choice-grid">
+          <div class="choice-card">
+            <div class="choice-icon">🔗</div>
+            <h3 data-i18n="mjChoiceSelfTitle">Daftar Sendiri</h3>
+            <p data-i18n="mjChoiceSelfDesc">
+              Isi & bayar langsung di situs resmi JLPT (MyJLPT). Kamu pegang
+              kendali penuh atas pendaftaranmu sendiri.
+            </p>
+            <a
+              href="https://info.jees-jlpt.jp/application/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary choice-btn"
+              data-i18n="mjChoiceSelfBtn"
+              >Buka Situs Resmi JLPT →</a
+            >
           </div>
-          <div class="stat-card-dashboard paid">
-            <div class="stat-icon">✅</div>
-            <div class="stat-number" id="stat-paid">0</div>
-            <div class="stat-label">Sudah Bayar</div>
-          </div>
-          <div class="stat-card-dashboard pending">
-            <div class="stat-icon">⏳</div>
-            <div class="stat-number" id="stat-pending">0</div>
-            <div class="stat-label">Menunggu Bayar</div>
-          </div>
-          <div class="stat-card-dashboard revenue">
-            <div class="stat-icon">💰</div>
-            <div class="stat-number" id="stat-revenue">¥0</div>
-            <div class="stat-label">Total Pendapatan</div>
+          <div class="choice-card choice-card--service">
+            <span class="choice-badge" data-i18n="mjChoiceServiceBadge">Dibantu Admin</span>
+            <div class="choice-icon">🙋</div>
+            <h3 data-i18n="mjChoiceServiceTitle">Pesan & Kami Daftarkan</h3>
+            <p data-i18n="mjChoiceServiceDesc">
+              Isi data kamu, transfer biaya sesuai instruksi, admin kami akan
+              mendaftarkan ujian kamu secara manual di MyJLPT.
+            </p>
+            <button
+              type="button"
+              class="btn-primary choice-btn"
+              id="scroll-to-service-form"
+              data-i18n="mjChoiceServiceBtn"
+            >
+              Pesan Sekarang ↓
+            </button>
           </div>
         </div>
 
-        <!-- Tombol Konfirmasi Massal -->
-        <div class="admin-actions">
-          <button id="confirm-all-payments" class="btn-confirm-all">
-            ✅ Konfirmasi Semua Pembayaran
-          </button>
+        <!-- PESANAN SAYA (khusus milik user yang login) -->
+        <div class="my-orders-card">
+          <h3 class="form-title" data-i18n="mjMyOrdersTitle">📋 Pesanan Saya</h3>
+          <div id="my-orders-list" class="registrants-list">
+            <div class="empty-message" data-i18n="mjMyOrdersLoginPrompt">
+              🔐 Silakan login untuk melihat pesanan kamu.
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PANEL — hanya tampil untuk akun admin, tidak untuk customer biasa -->
+        <div id="admin-panel" style="display: none">
+          <!-- DASHBOARD STATISTIK PEMBAYARAN -->
+          <div class="dashboard-stats">
+            <div class="stat-card-dashboard">
+              <div class="stat-icon">👥</div>
+              <div class="stat-number" id="stat-total">0</div>
+              <div class="stat-label" data-i18n="mjAdminStatTotal">Total Pendaftar</div>
+            </div>
+            <div class="stat-card-dashboard paid">
+              <div class="stat-icon">✅</div>
+              <div class="stat-number" id="stat-paid">0</div>
+              <div class="stat-label" data-i18n="mjAdminStatPaid">Sudah Bayar</div>
+            </div>
+            <div class="stat-card-dashboard pending">
+              <div class="stat-icon">⏳</div>
+              <div class="stat-number" id="stat-pending">0</div>
+              <div class="stat-label" data-i18n="mjAdminStatPending">Menunggu Bayar</div>
+            </div>
+            <div class="stat-card-dashboard revenue">
+              <div class="stat-icon">💰</div>
+              <div class="stat-number" id="stat-revenue">¥0</div>
+              <div class="stat-label" data-i18n="mjAdminStatRevenue">Total Pendapatan</div>
+            </div>
+          </div>
+
+          <!-- Konfirmasi pembayaran dilakukan per-pesanan di daftar bawah,
+               supaya admin cek satu-satu bukti transfer sebelum konfirmasi
+               (tombol "konfirmasi semua sekaligus" sengaja dihapus karena
+               berisiko kalau ada transfer yang belum benar-benar masuk). -->
+          <div class="registrants-card">
+            <h3 class="form-title">📋 Semua Pendaftar (Admin)</h3>
+            <div class="registrants-stats">
+              <span
+                >Total Pendaftar:
+                <strong id="total-registrants">0</strong></span
+              >
+            </div>
+            <div id="registrants-list" class="registrants-list">
+              <div class="empty-message">✨ Belum ada pendaftar.</div>
+            </div>
+          </div>
         </div>
 
         <!-- PANDUAN PEMBAYARAN -->
         <div class="payment-guide">
-          <h3 class="guide-title">💳 Panduan Pembayaran JLPT di Jepang</h3>
+          <h3 class="guide-title" data-i18n="mjGuideTitle">💳 Cara Kerja Jasa Pendaftaran</h3>
           <div class="guide-grid">
             <div class="guide-card">
-              <div class="guide-icon">🏪</div>
-              <h4>Pembayaran di Konbini</h4>
-              <p>Lawson / FamilyMart / 7-Eleven / MiniStop</p>
-              <ol>
-                <li>
-                  Dapatkan <strong>kode pembayaran</strong> (払込票) via email
-                </li>
-                <li>Datang ke konbini terdekat</li>
-                <li>Scan kode di mesin自助レジ</li>
-                <li>Bayar tunai <strong>¥7,700 + ¥330</strong></li>
-                <li>Simpan struk sebagai bukti</li>
-              </ol>
-              <div class="guide-note">⏰ Batas pembayaran: 3-5 hari</div>
-            </div>
-            <div class="guide-card">
-              <div class="guide-icon">💳</div>
-              <h4>Kartu Kredit</h4>
-              <p>Visa / Mastercard / JCB / Amex</p>
-              <ol>
-                <li>Pilih metode "クレジットカード"</li>
-                <li>Masukkan nomor kartu, masa berlaku, CVV</li>
-                <li>Verifikasi 3D Secure</li>
-                <li>Pembayaran langsung diproses</li>
-                <li>Email konfirmasi segera diterima</li>
-              </ol>
-              <div class="guide-note">✅ Tanpa biaya tambahan</div>
+              <div class="guide-icon">📝</div>
+              <h4 data-i18n="mjGuideStep1Title">1. Isi Formulir</h4>
+              <p data-i18n="mjGuideStep1Desc">Isi data diri & pilihan ujian di form bawah</p>
+              <div class="guide-note" data-i18n="mjGuideStep1Note">Pastikan data sesuai identitas resmi</div>
             </div>
             <div class="guide-card">
               <div class="guide-icon">🏦</div>
-              <h4>Transfer Bank</h4>
-              <p>Japan Post Bank / MUFG / Mizuho</p>
-              <ol>
-                <li>Catat nomor rekening (口座番号)</li>
-                <li>Transfer <strong>¥7,700 + biaya transfer</strong></li>
-                <li>Gunakan ATM atau mobile banking</li>
-                <li>Konfirmasi 2-3 hari kerja</li>
-              </ol>
-              <div class="guide-note">⚠️ Rekening atas nama sendiri</div>
+              <h4 data-i18n="mjGuideStep2Title">2. Transfer Bank</h4>
+              <p data-i18n="mjGuideStep2Desc">
+                Transfer total biaya ke rekening admin (muncul setelah submit)
+              </p>
+              <div class="guide-note" data-i18n="mjGuideStep2Note">⏰ Kirim bukti transfer ke admin</div>
             </div>
+            <div class="guide-card">
+              <div class="guide-icon">✅</div>
+              <h4 data-i18n="mjGuideStep3Title">3. Admin Daftarkan</h4>
+              <p data-i18n="mjGuideStep3Desc">
+                Setelah pembayaran dikonfirmasi, admin daftarkan kamu manual di
+                MyJLPT
+              </p>
+              <div class="guide-note" data-i18n="mjGuideStep3Note">⏰ Proses 1-3 hari kerja</div>
+            </div>
+          </div>
+          <div class="guide-disclaimer">
+            <span data-i18n="mjGuideDisclaimerPre">ℹ️ Ini adalah jasa bantuan pendaftaran pihak ketiga,</span>
+            <strong data-i18n="mjGuideDisclaimerStrong">bukan proses otomatis atau instan</strong><span data-i18n="mjGuideDisclaimerPost">, dan bukan bagian
+            dari Japan Educational Exchanges and Services (JEES)/penyelenggara
+            resmi JLPT. Kalau kamu ingin daftar sendiri langsung ke sistem resmi
+            tanpa biaya jasa tambahan, gunakan opsi "Daftar Sendiri" di atas.</span>
           </div>
         </div>
 
         <!-- FORM PENDAFTARAN -->
-        <div class="register-container">
+        <div class="register-container" id="service-form-section">
           <div class="register-form-card">
-            <h3 class="form-title">📝 Formulir Pendaftaran JLPT</h3>
+            <h3 class="form-title" data-i18n="mjFormTitle">📝 Formulir Pendaftaran JLPT</h3>
+
             <form id="jlpt-registration-form">
               <div class="form-group">
                 <label class="form-label"
-                  >Nama Lengkap <span class="required">*</span></label
+                  ><span data-i18n="mjFormFullName">Nama Lengkap</span> <span class="required">*</span></label
                 >
                 <input
                   type="text"
                   id="fullname"
                   class="form-input"
                   placeholder="Contoh: Ahmad Wijaya"
+                  data-i18n-placeholder="mjFormFullNamePlaceholder"
                   required
                 />
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label">Nama dalam Jepang (Katakana)</label>
+                  <label class="form-label" data-i18n="mjFormJapaneseName">Nama dalam Jepang (Katakana)</label>
                   <input
                     type="text"
                     id="japanese-name"
@@ -285,7 +337,7 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label"
-                    >Email <span class="required">*</span></label
+                    ><span data-i18n="mjFormEmail">Email</span> <span class="required">*</span></label
                   >
                   <input
                     type="email"
@@ -299,7 +351,7 @@
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label"
-                    >Nomor Telepon <span class="required">*</span></label
+                    ><span data-i18n="mjFormPhone">Nomor Telepon</span> <span class="required">*</span></label
                   >
                   <input
                     type="tel"
@@ -311,7 +363,7 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label"
-                    >Tanggal Lahir <span class="required">*</span></label
+                    ><span data-i18n="mjFormBirthdate">Tanggal Lahir</span> <span class="required">*</span></label
                   >
                   <input
                     type="date"
@@ -323,7 +375,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label"
-                  >Alamat di Jepang <span class="required">*</span></label
+                  ><span data-i18n="mjFormAddress">Alamat di Jepang</span> <span class="required">*</span></label
                 >
                 <textarea
                   id="address"
@@ -333,29 +385,29 @@
                   required
                 ></textarea>
               </div>
-              <div class="form-divider"><span>📋 Data Ujian</span></div>
+              <div class="form-divider"><span data-i18n="mjFormExamDataDivider">📋 Data Ujian</span></div>
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label"
-                    >Level JLPT <span class="required">*</span></label
+                    ><span data-i18n="mjFormLevel">Level JLPT</span> <span class="required">*</span></label
                   >
                   <select id="jlpt-level" class="form-select" required>
-                    <option value="">Pilih Level</option>
-                    <option value="N1">N1 — マスター (Mahir)</option>
-                    <option value="N2">
+                    <option value="" data-i18n="mjFormLevelPlaceholder">Pilih Level</option>
+                    <option value="N1" data-i18n="mjFormLevelN1">N1 — マスター (Mahir)</option>
+                    <option value="N2" data-i18n="mjFormLevelN2">
                       N2 — アッパー中級 (Menengah Atas)
                     </option>
-                    <option value="N3">N3 — 中級 (Menengah)</option>
-                    <option value="N4">N4 — 初中級 (Dasar Menengah)</option>
-                    <option value="N5">N5 — 初級 (Pemula)</option>
+                    <option value="N3" data-i18n="mjFormLevelN3">N3 — 中級 (Menengah)</option>
+                    <option value="N4" data-i18n="mjFormLevelN4">N4 — 初中級 (Dasar Menengah)</option>
+                    <option value="N5" data-i18n="mjFormLevelN5">N5 — 初級 (Pemula)</option>
                   </select>
                 </div>
                 <div class="form-group">
                   <label class="form-label"
-                    >Lokasi Ujian <span class="required">*</span></label
+                    ><span data-i18n="mjFormLocation">Lokasi Ujian</span> <span class="required">*</span></label
                   >
                   <select id="exam-location" class="form-select" required>
-                    <option value="">Pilih Lokasi</option>
+                    <option value="" data-i18n="mjFormLocationPlaceholder">Pilih Lokasi</option>
                     <option value="Tokyo (早稲田大学)">
                       📍 Tokyo — Waseda University
                     </option>
@@ -391,7 +443,7 @@
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label">Tanggal Ujian</label>
+                  <label class="form-label" data-i18n="mjFormExamDate">Tanggal Ujian</label>
                   <input
                     type="text"
                     id="exam-date"
@@ -401,75 +453,103 @@
                   />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Biaya Pendaftaran</label>
+                  <label class="form-label" data-i18n="mjFormExamFee">Biaya Ujian Resmi</label>
                   <input
                     type="text"
                     id="exam-fee"
                     class="form-input"
                     readonly
-                    value="¥7,700"
+                    value="¥7,500"
                   />
-                  <small style="color: var(--muted); font-size: 0.65rem"
-                    >※ Biaya sama untuk semua level N1-N5</small
+                  <small style="color: var(--muted); font-size: 0.65rem" data-i18n="mjFormFeeNote"
+                    >※ Biaya resmi JLPT 2026, sama untuk semua level
+                    N1-N5</small
                   >
                 </div>
               </div>
-              <div class="form-divider"><span>💳 Metode Pembayaran</span></div>
-              <div class="payment-options">
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="konbini" checked />
-                  <span class="payment-option-content"
-                    ><strong>🏪 Konbini (コンビニ)</strong
-                    ><small>Lawson / 7-Eleven / FamilyMart (+¥330)</small></span
-                  >
-                </label>
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="credit_card" />
-                  <span class="payment-option-content"
-                    ><strong>💳 Kartu Kredit</strong
-                    ><small>Visa / Mastercard / JCB</small></span
-                  >
-                </label>
-                <label class="payment-option">
-                  <input type="radio" name="payment" value="bank_transfer" />
-                  <span class="payment-option-content"
-                    ><strong>🏦 Transfer Bank</strong
-                    ><small>Japan Post Bank / MUFG / Mizuho</small></span
-                  >
-                </label>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="mjFormServiceFee">Biaya Jasa Pendaftaran</label>
+                  <input
+                    type="text"
+                    id="service-fee"
+                    class="form-input"
+                    readonly
+                    value="¥0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="mjFormTotalFee">Total Bayar</label>
+                  <input
+                    type="text"
+                    id="total-fee"
+                    class="form-input"
+                    readonly
+                    value="¥7,500"
+                  />
+                </div>
               </div>
+              <div class="form-divider"><span data-i18n="mjFormPaymentDivider">🏦 Pembayaran</span></div>
+              <div class="form-group">
+                <label class="form-label"
+                  ><span data-i18n="mjFormPaymentMethod">Metode Pembayaran</span> <span class="required">*</span></label
+                >
+                <div class="payment-method-grid" id="payment-method-grid">
+                  <label class="payment-method-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="bank_transfer"
+                      checked
+                    />
+                    <span class="payment-method-icon">🏦</span>
+                    <span class="payment-method-name" data-i18n="mjFormPayBankTransfer">Transfer Bank</span>
+                  </label>
+                  <label class="payment-method-option">
+                    <input type="radio" name="paymentMethod" value="qris" />
+                    <span class="payment-method-icon">📱</span>
+                    <span class="payment-method-name" data-i18n="mjFormPayQris">QRIS</span>
+                  </label>
+                  <label class="payment-method-option">
+                    <input type="radio" name="paymentMethod" value="paypay" />
+                    <span class="payment-method-icon">📲</span>
+                    <span class="payment-method-name" data-i18n="mjFormPayPaypay">PayPay</span>
+                  </label>
+                  <label class="payment-method-option">
+                    <input type="radio" name="paymentMethod" value="ewallet" />
+                    <span class="payment-method-icon">💳</span>
+                    <span class="payment-method-name" data-i18n="mjFormPayEwallet">E-Wallet</span>
+                  </label>
+                </div>
+              </div>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: 0.8rem;
+                  margin: 0 0 0.75rem;
+                "
+                data-i18n="mjFormPaymentNote"
+              >
+                Detail pembayaran sesuai metode yang kamu pilih akan ditampilkan
+                setelah kamu submit formulir ini.
+              </p>
               <label class="checkbox-label">
                 <input type="checkbox" id="terms" required />
                 <span
-                  >Saya menyetujui
-                  <a href="#" class="terms-link">syarat dan ketentuan</a>
-                  pendaftaran JLPT</span
+                  ><span data-i18n="mjFormTermsPrefix">Saya menyetujui</span>
+                  <a href="#" class="terms-link" data-i18n="mjFormTermsLink">syarat dan ketentuan</a>
+                  <span data-i18n="mjFormTermsSuffix">pendaftaran JLPT</span></span
                 >
               </label>
               <div class="form-actions">
-                <button type="button" class="btn-secondary" id="reset-form">
+                <button type="button" class="btn-secondary" id="reset-form" data-i18n="mjFormReset">
                   Reset
                 </button>
-                <button type="submit" class="btn-primary">
+                <button type="submit" class="btn-primary" data-i18n="mjFormSubmit">
                   Daftar Sekarang
                 </button>
               </div>
             </form>
-          </div>
-          <div class="registrants-card">
-            <h3 class="form-title">📋 Daftar Pendaftar</h3>
-            <div class="registrants-stats">
-              <span
-                >Total Pendaftar:
-                <strong id="total-registrants">0</strong></span
-              >
-              <button class="btn-clear" id="clear-all-data">Hapus Semua</button>
-            </div>
-            <div id="registrants-list" class="registrants-list">
-              <div class="empty-message">
-                ✨ まだ登録者はいません。上のフォームから登録してください。
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -477,12 +557,12 @@
 
     <footer>
       <p>Nihongo Master © 2026 | 日本語能力試験 (JLPT) 公式情報</p>
-      <p style="font-size: 0.65rem; margin-top: 0.3rem">
+      <p style="font-size: 0.65rem; margin-top: 0.3rem" data-i18n="mjFooterFeeNote">
         ※ Biaya pendaftaran berdasarkan informasi resmi Japan Foundation
         (2025-2026)
       </p>
     </footer>
 
-    <script src="mjlpt.js"></script>
+    <script type="module" src="mjlpt.js"></script>
   </body>
 </html>

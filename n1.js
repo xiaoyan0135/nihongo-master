@@ -2350,12 +2350,12 @@ function renderKanji() {
 
 function renderGrammar() {
   const search =
-    document.getElementById("grammar-search")?.value.toLowerCase() || "";
+    document.getElementById("bunpou-search")?.value.toLowerCase() || "";
   const filtered = GRAMMAR_DATA.filter(
     (g) =>
       g.pattern.includes(search) || g.meaning.toLowerCase().includes(search),
   );
-  const container = document.getElementById("grammar-list");
+  const container = document.getElementById("bunpou-list");
   if (!container) return;
   container.innerHTML = filtered
     .map(
@@ -2371,8 +2371,8 @@ function renderGrammar() {
   `,
     )
     .join("");
-  document.getElementById("grammar-count").innerText =
-    `${filtered.length} pola`;
+  const countEl = document.getElementById("bunpou-count");
+  if (countEl) countEl.innerText = `${filtered.length} pola`;
 }
 
 function toggleLearn(type, id) {
@@ -2393,7 +2393,7 @@ function toggleLearn(type, id) {
 
 // ==================== READING ====================
 function renderReading() {
-  const container = document.getElementById("reading-container");
+  const container = document.getElementById("dokkai-container");
   if (!container) return;
   container.innerHTML = READING_DATA.map(
     (reading, i) => `
@@ -2448,7 +2448,7 @@ function initEventListeners() {
     .getElementById("kanji-search")
     ?.addEventListener("input", renderKanji);
   document
-    .getElementById("grammar-search")
+    .getElementById("bunpou-search")
     ?.addEventListener("input", renderGrammar);
   document
     .getElementById("check-reading")

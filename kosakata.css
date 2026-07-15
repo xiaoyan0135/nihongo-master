@@ -271,6 +271,32 @@ header h1 {
   margin-left: 0.4rem;
 }
 
+/* Di layar sempit, num + kana + romaji + arti + tombol aksi butuh ruang
+   lebih dari lebar layar kebanyakan HP (~360-375px), jadi kata Jepang
+   utamanya bisa kepepet hampir tidak terbaca. Di bawah ini kana dipindah
+   jadi baris sendiri (full width), sisanya wrap ke baris berikutnya. */
+@media (max-width: 480px) {
+  .vocab-main {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+  .vocab-num {
+    order: -1;
+  }
+  .vocab-kana {
+    flex: 1 1 100%;
+    order: 0;
+  }
+  .vocab-romaji,
+  .vocab-arti {
+    min-width: 0;
+    text-align: left;
+  }
+  .vocab-actions {
+    margin-left: auto;
+  }
+}
+
 .btn-icon {
   background: none;
   border: none;

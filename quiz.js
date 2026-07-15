@@ -118,8 +118,10 @@ function loadQuestion() {
   }
 
   const q = currentQuestions[currentIndex];
-  $("quizCounter").textContent = `${currentIndex + 1} / ${TOTAL_QUESTIONS}`;
-  $("progressFill").style.width = `${(currentIndex / TOTAL_QUESTIONS) * 100}%`;
+  $("quizCounter").textContent =
+    `${currentIndex + 1} / ${currentQuestions.length}`;
+  $("progressFill").style.width =
+    `${(currentIndex / currentQuestions.length) * 100}%`;
   $("questionJp").textContent = q.jp;
   $("questionReading").textContent = q.reading || "";
   $("questionText").textContent = q.text;
@@ -239,14 +241,14 @@ function showFeedback(isCorrect, q, overrideMsg = "") {
   $("feedbackMsg").textContent =
     overrideMsg || (isCorrect ? "🎉 Benar!" : "😅 Salah!");
   $("feedbackDetail").textContent = q.detail || "";
-  const isLast = currentIndex === TOTAL_QUESTIONS - 1;
+  const isLast = currentIndex === currentQuestions.length - 1;
   $("nextBtn").textContent = isLast ? "Lihat Hasil →" : "Soal Berikutnya →";
 }
 
 // Next
 $("nextBtn").addEventListener("click", () => {
   currentIndex++;
-  if (currentIndex >= TOTAL_QUESTIONS) {
+  if (currentIndex >= currentQuestions.length) {
     showResult();
   } else {
     loadQuestion();
@@ -258,7 +260,7 @@ function showResult() {
   if (timerInterval) clearInterval(timerInterval);
   $("progressFill").style.width = "100%";
 
-  const accuracy = Math.round((correct / TOTAL_QUESTIONS) * 100);
+  const accuracy = Math.round((correct / currentQuestions.length) * 100);
   const badge =
     accuracy >= 80
       ? "🏆"
@@ -286,7 +288,7 @@ function showResult() {
     reading: "Reading",
   };
   $("resultSub").textContent =
-    `Kategori: ${categoryNames[selectedCategory] || selectedCategory} · ${selectedLevel} · ${TOTAL_QUESTIONS} soal`;
+    `Kategori: ${categoryNames[selectedCategory] || selectedCategory} · ${selectedLevel} · ${currentQuestions.length} soal`;
   $("statScore").textContent = score;
   $("statCorrect").textContent = correct;
   $("statWrong").textContent = wrong;
@@ -317,7 +319,7 @@ function showResult() {
     lvl: selectedLevel,
     score: score,
     correct: correct,
-    total: TOTAL_QUESTIONS,
+    total: currentQuestions.length,
     accuracy: accuracy,
   };
   history.unshift(entry);

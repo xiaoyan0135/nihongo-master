@@ -35,8 +35,7 @@ body {
   font-family: "DM Sans", sans-serif;
   font-size: 15px;
   line-height: 1.5;
-  background-image:
-    radial-gradient(
+  background-image: radial-gradient(
       ellipse 80% 50% at 20% 0%,
       rgba(114, 9, 183, 0.18) 0%,
       transparent 60%
@@ -79,11 +78,12 @@ body {
   color: var(--muted);
   text-decoration: none;
   padding: 0.3rem 0.7rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border);
   border-radius: 8px;
-  transition:
-    color 0.2s,
-    border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
 
 .back-btn:hover {
@@ -121,10 +121,7 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
-  transition:
-    border-color 0.2s,
-    color 0.2s,
-    background 0.2s;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
   white-space: nowrap;
 }
 
@@ -257,9 +254,7 @@ body {
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
   box-shadow: var(--shadow);
-  transition:
-    border-color 0.2s,
-    transform 0.18s;
+  transition: border-color 0.2s, transform 0.18s;
 }
 .vocab-card:hover,
 .kanji-card:hover,
@@ -333,11 +328,28 @@ body {
   font-size: 0.95rem;
   color: var(--accent);
   margin-bottom: 0.3rem;
+  line-height: 2;
 }
 .bunpou-desc,
 .grammar-desc {
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* ══ FURIGANA (RUBY) ══ */
+.bunpou-pattern ruby,
+.grammar-pattern ruby {
+  ruby-position: over;
+}
+.bunpou-pattern rt,
+.grammar-pattern rt {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.55em;
+  font-weight: 400;
+  color: var(--accent3);
+  opacity: 0.85;
+  letter-spacing: 0;
+  user-select: none;
 }
 
 .btn-learn {

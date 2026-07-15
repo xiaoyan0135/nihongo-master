@@ -96,6 +96,9 @@ body {
   color: var(--muted);
   text-decoration: none;
   letter-spacing: 0.03em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.2s;
 }
 
@@ -790,6 +793,70 @@ body {
   font-size: 0.72rem;
   color: var(--muted);
   font-style: italic;
+}
+
+/* CATATAN: rule di atas (.jlpt-card-title, .jlpt-card-meta, .jlpt-card-toggle,
+   .jlpt-audio-block, dst.) ditulis untuk desain kartu versi lama yang bisa
+   di-expand/collapse. renderJLPTList() di listening.js sekarang generate
+   struktur kartu yang lebih flat (nomor + tombol play + pertanyaan + pilihan
+   jawaban tampil langsung, teks Jepang & hint baru muncul setelah dijawab),
+   jadi ditambahkan rule baru di bawah ini yang cocok dengan class yang
+   benar-benar dipakai. Rule lama di atas dibiarkan (tidak dipakai lagi tapi
+   tidak mengganggu) untuk jaga-jaga masih ada referensi di tempat lain. */
+.jlpt-num {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.jlpt-q-text {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  padding: 0 1.2rem;
+  margin-top: 0.5rem;
+}
+.jlpt-hint {
+  font-size: 0.75rem;
+  color: var(--accent3);
+  padding: 0 1.2rem;
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+.jlpt-question {
+  font-size: 0.88rem;
+  color: var(--text);
+  padding: 0.8rem 1.2rem 0.5rem;
+}
+.jlpt-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1.2rem 1.2rem;
+}
+.jlpt-choice {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.jlpt-choice:hover:not(.answered) {
+  border-color: var(--accent3);
+}
+.jlpt-choice.answered {
+  cursor: default;
+}
+.jlpt-feedback {
+  margin: 0 1.2rem 1.2rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
 }
 
 /* ══════════════ QUIZ SETUP ══════════════ */

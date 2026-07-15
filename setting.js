@@ -1,4 +1,4 @@
-import { auth, db, getUserData, updateUserData } from "./firebase-config.js";
+import { auth, db, getUserData, updateUserData } from "./firebase.config.js";
 import {
   onAuthStateChanged,
   signOut,
@@ -458,12 +458,18 @@ onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUserData = await getUserData(user.uid);
     if (!currentUserData) {
-      currentUserData = {
+      // CATATAN: sama seperti di register.js — isPremium & premiumExpiry
+      // SENGAJA tidak disertakan di objek yang dikirim ke Firestore, karena
+      // firestore.rules menolak write yang menyentuh field premium terkunci
+      // (lockedPremiumFields()), bahkan kalau nilainya false/null. Field itu
+      // cuma boleh diisi Cloud Function lewat Admin SDK. Di objek LOKAL
+      // (currentUserData) field ini tetap disertakan supaya kode lain yang
+      // membaca currentUserData?.isPremium tidak perlu berubah — undefined
+      // di Firestore tetap dianggap falsy sama seperti false.
+      const newProfile = {
         name: user.email?.split("@")[0] || "Pengguna",
         email: user.email,
         level: "JLPT N5 Learner",
-        isPremium: false,
-        premiumExpiry: null,
         createdAt: new Date().toISOString(),
         progress: {
           vocabulary: 0,
@@ -475,7 +481,12 @@ onAuthStateChanged(auth, async (user) => {
           n3: { completed: 0, total: 100 },
         },
       };
-      await updateUserData(user.uid, currentUserData);
+      await updateUserData(user.uid, newProfile);
+      currentUserData = {
+        ...newProfile,
+        isPremium: false,
+        premiumExpiry: null,
+      };
     }
   }
 

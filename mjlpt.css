@@ -82,11 +82,15 @@ body {
 }
 
 .back-btn {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.78rem;
   color: var(--muted);
   text-decoration: none;
   letter-spacing: 0.03em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.2s;
 }
 
@@ -149,6 +153,16 @@ body {
   transition: all 0.2s;
   position: relative;
   overflow: hidden;
+  /* PENTING: karena .tab-btn punya `overflow: hidden` (buat motong efek
+     underline ::before di bawah), flexbox otomatis MENGHILANGKAN proteksi
+     "min-width: auto" bawaan pada flex item. Efeknya, tombol jadi boleh
+     menyusut lebih kecil dari lebar teksnya sendiri supaya semua tombol
+     tetap muat sejajar — bukannya overflow lalu di-scroll seperti yang
+     diharapkan dari `overflow-x: auto` di .tab-nav. Hasilnya teks kepotong
+     jadi kelihatan seperti lingkaran kecil di layar sempit.
+     flex-shrink: 0 mengunci supaya tombol tidak pernah dipaksa menyusut,
+     jadi kalau memang tidak muat, .tab-nav yang scroll horizontal. */
+  flex-shrink: 0;
 }
 
 .tab-btn::before {
@@ -230,7 +244,8 @@ body {
 }
 
 .section-header h2 {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 1.2rem;
   color: var(--text);
   margin-bottom: 0.15rem;
@@ -417,7 +432,8 @@ body {
 }
 
 .city-badge {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.88rem;
   color: var(--accent3);
 }
@@ -447,7 +463,8 @@ body {
 .maps-btn {
   display: inline-block;
   margin-top: 0.6rem;
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.75rem;
   color: var(--accent3);
   text-decoration: none;
@@ -480,7 +497,8 @@ body {
 }
 
 .group-title {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.85rem;
   color: var(--accent3);
   margin-bottom: 0.7rem;
@@ -613,7 +631,8 @@ body {
 }
 
 .check-progress-text {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.8rem;
   color: var(--muted);
   text-align: right;
@@ -691,7 +710,8 @@ body {
 }
 
 .flow-title {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.92rem;
   color: var(--text);
   margin-bottom: 0.3rem;
@@ -733,7 +753,8 @@ body {
   flex: 1;
 }
 .level-name {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.92rem;
   color: var(--text);
   margin-bottom: 0.3rem;
@@ -784,7 +805,8 @@ body {
 }
 
 .form-title {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 1.1rem;
   color: var(--accent3);
   margin-bottom: 1.2rem;
@@ -961,7 +983,8 @@ body {
 .btn-clear {
   padding: 0.7rem 1.5rem;
   border-radius: 12px;
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
   transition: all 0.2s;
@@ -1141,7 +1164,8 @@ footer {
 }
 
 .guide-title {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 1rem;
   color: var(--accent3);
   margin-bottom: 1rem;
@@ -1181,7 +1205,8 @@ footer {
 }
 
 .guide-card h4 {
-  font-family: "Dela Gothic One", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
   font-size: 0.85rem;
   color: var(--yellow);
   text-align: center;
@@ -1219,6 +1244,50 @@ footer {
   border-radius: 8px;
   text-align: center;
   margin-top: 0.5rem;
+}
+
+/* Pilihan metode pembayaran (Transfer Bank / QRIS / E-Wallet) */
+.payment-method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.6rem;
+}
+.payment-method-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.5rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.payment-method-option input[type="radio"] {
+  display: none;
+}
+.payment-method-option:hover {
+  border-color: var(--accent3);
+}
+.payment-method-option:has(input:checked) {
+  border-color: var(--accent3);
+  background: rgba(76, 201, 240, 0.1);
+}
+.payment-method-icon {
+  font-size: 1.4rem;
+}
+.payment-method-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Label metode pembayaran di daftar pesanan/admin */
+.registrant-method {
+  font-size: 0.7rem;
+  color: var(--muted);
 }
 
 /* Info tambahan biaya */
@@ -1399,4 +1468,177 @@ footer {
 }
 .registrant-level.n5 {
   color: var(--n5);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PILIHAN CARA DAFTAR (Daftar Sendiri vs Pesan & Kami Daftarkan)
+   ═══════════════════════════════════════════════════════════════════════ */
+.register-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 640px) {
+  .register-choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.choice-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.choice-card--service {
+  border-color: var(--accent);
+}
+.choice-badge {
+  position: absolute;
+  top: -0.6rem;
+  right: 1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+}
+.choice-icon {
+  font-size: 2rem;
+}
+.choice-card h3 {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+.choice-card p {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+}
+.choice-btn {
+  width: 100%;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Pesanan Saya */
+.my-orders-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Status badge pesanan */
+.status-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+.status-badge.paid {
+  background: rgba(76, 201, 240, 0.15);
+  color: var(--accent3);
+}
+.status-badge.pending {
+  background: rgba(247, 37, 133, 0.12);
+  color: var(--accent);
+}
+.status-badge.error {
+  background: rgba(220, 53, 69, 0.15);
+  color: #ff6b81;
+}
+.status-detail {
+  display: block;
+  color: var(--muted);
+  font-size: 0.7rem;
+  margin-top: 0.3rem;
+}
+
+/* Instruksi transfer bank */
+.bank-instructions {
+  margin-top: 0.5rem;
+  background: rgba(76, 201, 240, 0.08);
+  border: 1px solid rgba(76, 201, 240, 0.25);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.bank-instructions--warning {
+  background: rgba(255, 193, 7, 0.1);
+  border-color: rgba(255, 193, 7, 0.4);
+  color: #ffc107;
+}
+
+/* Disclaimer di panduan pembayaran */
+.guide-disclaimer {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+/* Upload bukti transfer */
+.proof-block {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+}
+.proof-block--done {
+  background: rgba(76, 201, 240, 0.08);
+}
+.proof-upload-label,
+.proof-reupload-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.proof-block--done {
+  font-size: 0.75rem;
+  color: var(--accent3);
+  line-height: 1.6;
+}
+.proof-block--done a {
+  color: var(--accent3);
+  font-weight: 700;
+}
+.proof-upload-input {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  width: 100%;
+}
+.registrant-proof {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+}
+.proof-view-link {
+  color: var(--accent3);
+  font-weight: 700;
+  text-decoration: none;
+}
+.proof-missing {
+  color: var(--muted);
 }

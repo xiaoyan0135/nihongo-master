@@ -10,17 +10,19 @@
       href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="terjemah.css" />
+    <link rel="stylesheet" href="bahasa.css" />
   </head>
   <body>
     <div class="wrap">
-      <div class="jp">日本語を学ぼう</div>
-      <h1>Pilih Bahasa / Choose Language</h1>
-      <p class="sub">Anda dapat mengubahnya lagi nanti di Pengaturan</p>
+      <div class="jp">Let's Learn Japanese</div>
+      <h1 data-i18n="langSelectTitle">Pilih Bahasa / Choose Language</h1>
+      <p class="sub" data-i18n="langSelectSubtitle">
+        Anda dapat mengubahnya lagi nanti di Pengaturan
+      </p>
       <div class="grid" id="langGrid"></div>
       <footer>© 2026 Nihongo Master</footer>
     </div>
 
-    <script type="module" src="terjemah.js"></script>
+    <script type="module" src="bahasa.js"></script>
   </body>
 </html>

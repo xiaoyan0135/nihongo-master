@@ -2,6 +2,12 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Kalau user belum pernah pilih bahasa, paksa ke halaman pilih bahasa dulu.
+      if (localStorage.getItem("lang_setup_done") !== "true") {
+        location.replace("bahasa.html");
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nihongo Master | Belajar Bahasa Jepang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

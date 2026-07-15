@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JLPT N5 - Persiapan Lengkap</title>
+    <title data-i18n="n5_pageTitle">JLPT N5 - Persiapan Lengkap</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,34 +14,81 @@
   </head>
   <body>
     <header>
-      <a href="index.html" class="back-btn">← Kembali</a>
-      <h1>JLPT N5</h1>
+      <a href="home.html" class="back-btn" data-i18n="back">← Kembali</a>
+      <h1 data-i18n="n5_headerTitle">JLPT N5</h1>
       <div style="width: 72px"></div>
     </header>
 
     <nav class="tab-nav">
-      <button class="tab-btn active" data-tab="vocab">📖 Kosakata</button>
-      <button class="tab-btn" data-tab="kanji">🈴 Kanji</button>
-      <button class="tab-btn" data-tab="bunpou">📝 Bunpou</button>
-      <button class="tab-btn" data-tab="dokkai">📖 Dokkai</button>
+      <button
+        class="tab-btn active"
+        data-tab="vocab"
+        data-i18n="jlpt_tabKosakata"
+      >
+        📖 Kosakata
+      </button>
+      <button class="tab-btn" data-tab="kanji" data-i18n="jlpt_tabKanji">
+        🈴 Kanji
+      </button>
+      <button class="tab-btn" data-tab="bunpou" data-i18n="jlpt_tabBunpou">
+        📝 Bunpou
+      </button>
+      <button class="tab-btn" data-tab="dokkai" data-i18n="jlpt_tabDokkai">
+        📖 Dokkai
+      </button>
     </nav>
 
     <main class="main-content">
       <!-- KOSAKATA N5 -->
       <section id="tab-vocab" class="tab-section active">
         <div class="section-header">
-          <h2>📖 Kosakata N5</h2>
+          <h2 data-i18n="n5_kosakataSectionTitle">📖 Kosakata N5</h2>
           <span class="item-count" id="vocab-count">0 kata</span>
         </div>
         <div class="search-box">
-          <input type="text" id="vocab-search" placeholder="Cari kosakata..." />
+          <input
+            type="text"
+            id="vocab-search"
+            data-i18n="jlpt_searchKosakataPlaceholder"
+            placeholder="Cari kosakata..."
+          />
         </div>
         <div class="level-tabs mini">
-          <button class="level-btn active" data-level="all">Semua</button>
-          <button class="level-btn" data-level="verb">Kata Kerja</button>
-          <button class="level-btn" data-level="adj-i">Kata Sifat I</button>
-          <button class="level-btn" data-level="adj-na">Kata Sifat Na</button>
-          <button class="level-btn" data-level="noun">Kata Benda</button>
+          <button
+            class="level-btn active"
+            data-level="all"
+            data-i18n="jlpt_filterSemua"
+          >
+            Semua
+          </button>
+          <button
+            class="level-btn"
+            data-level="verb"
+            data-i18n="jlpt_filterKataKerja"
+          >
+            Kata Kerja
+          </button>
+          <button
+            class="level-btn"
+            data-level="adj-i"
+            data-i18n="jlpt_filterKataSifatI"
+          >
+            Kata Sifat I
+          </button>
+          <button
+            class="level-btn"
+            data-level="adj-na"
+            data-i18n="jlpt_filterKataSifatNa"
+          >
+            Kata Sifat Na
+          </button>
+          <button
+            class="level-btn"
+            data-level="noun"
+            data-i18n="jlpt_filterKataBenda"
+          >
+            Kata Benda
+          </button>
         </div>
         <div class="card-list" id="vocab-list"></div>
       </section>
@@ -49,11 +96,16 @@
       <!-- KANJI N5 -->
       <section id="tab-kanji" class="tab-section">
         <div class="section-header">
-          <h2>🈴 Kanji N5</h2>
+          <h2 data-i18n="n5_kanjiSectionTitle">🈴 Kanji N5</h2>
           <span class="item-count" id="kanji-count">0 kanji</span>
         </div>
         <div class="search-box">
-          <input type="text" id="kanji-search" placeholder="Cari kanji..." />
+          <input
+            type="text"
+            id="kanji-search"
+            data-i18n="jlpt_searchKanjiPlaceholder"
+            placeholder="Cari kanji..."
+          />
         </div>
         <div class="card-list" id="kanji-list"></div>
       </section>
@@ -61,13 +113,14 @@
       <!-- BUNPOU N5 -->
       <section id="tab-bunpou" class="tab-section">
         <div class="section-header">
-          <h2>📝 Bunpou N5</h2>
+          <h2 data-i18n="n5_bunpouSectionTitle">📝 Bunpou N5</h2>
           <span class="item-count" id="bunpou-count">0 pola</span>
         </div>
         <div class="search-box">
           <input
             type="text"
             id="bunpou-search"
+            data-i18n="jlpt_searchBunpouPlaceholder"
             placeholder="Cari pola tata bahasa..."
           />
         </div>
@@ -77,19 +130,27 @@
       <!-- DOKKAI N5 -->
       <section id="tab-dokkai" class="tab-section">
         <div class="section-header">
-          <h2>📖 Latihan Membaca N5</h2>
-          <button class="btn-check" onclick="checkDokkaiAnswers()">
+          <h2 data-i18n="n5_dokkaiSectionTitle">📖 Latihan Membaca N5</h2>
+          <button
+            class="btn-check"
+            onclick="checkDokkaiAnswers()"
+            data-i18n="jlpt_checkAnswerBtn"
+          >
             ✅ Periksa Jawaban
           </button>
         </div>
         <div id="dokkai-container"></div>
         <div class="listening-note">
-          <strong>💡 Tips:</strong> Baca teks dengan saksama, pahami informasi
-          utama, lalu jawab pertanyaan.
+          <strong data-i18n="jlpt_dokkaiTipsLabel">💡 Tips:</strong>
+          <span data-i18n="jlpt_dokkaiTipsText"
+            >Baca teks dengan saksama, pahami informasi utama, lalu jawab
+            pertanyaan.</span
+          >
         </div>
       </section>
     </main>
 
-    <script src="n5.js"></script>
+    <script type="module" src="translations.js"></script>
+    <script type="module" src="n5.js"></script>
   </body>
 </html>

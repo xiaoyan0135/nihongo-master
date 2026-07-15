@@ -1,5 +1,8 @@
-import { auth, db } from "./firebase-config.js";
-import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { auth, db } from "./firebase.config.js";
+import {
+  createUserWithEmailAndPassword,
+  deleteUser,
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import {
   doc,
   setDoc,
@@ -61,6 +64,16 @@ function applyRegisterTranslations() {
 
 applyRegisterTranslations();
 
+// ==================== HELPERS ====================
+// Kosongkan semua field form supaya user mulai isi dari awal lagi
+// setelah registrasi gagal (termasuk saat rollback akun Auth).
+function resetRegisterForm() {
+  const form = document.getElementById("registerForm");
+  if (form) form.reset();
+  const nameInput = document.getElementById("name");
+  if (nameInput) nameInput.focus();
+}
+
 // ==================== REGISTER FORM ====================
 document
   .getElementById("registerForm")
@@ -88,38 +101,84 @@ document
       return;
     }
 
+    let user = null;
+
     try {
+      // ── Langkah 1: buat akun di Firebase Authentication ──
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         email,
         password,
       );
-      const user = userCredential.user;
+      user = userCredential.user;
 
-      await setDoc(doc(db, "users", user.uid), {
-        name: name,
-        email: email,
-        level: "JLPT N5 Learner",
-        isPremium: false,
-        premiumExpiry: null,
-        createdAt: new Date().toISOString(),
-        progress: {
-          vocabulary: 0,
-          kanji: 0,
-          quiz: 0,
-          streak: 0,
-          n5: { completed: 0, total: 100 },
-          n4: { completed: 0, total: 100 },
-          n3: { completed: 0, total: 100 },
-        },
-      });
+      try {
+        // ── Langkah 2: simpan data profil ke Firestore ──
+        // CATATAN: field isPremium & premiumExpiry SENGAJA TIDAK disertakan di
+        // sini. Firestore Rules menolak create/update yang menyertakan field
+        // premium terkunci (lihat lockedPremiumFields() di firestore.rules),
+        // bahkan kalau nilainya false/null. Field itu hanya diisi oleh Cloud
+        // Function (verifyGooglePlayPurchase) lewat Admin SDK setelah user
+        // benar-benar melakukan pembelian. Kode yang membaca status premium
+        // (mis. getUserData / premium-guard.js) harus menganggap isPremium
+        // yang undefined/tidak ada sebagai false.
+        await setDoc(doc(db, "users", user.uid), {
+          name: name,
+          email: email,
+          level: "Select level",
+          createdAt: new Date().toISOString(),
+          progress: {
+            vocabulary: 0,
+            kanji: 0,
+            quiz: 0,
+            streak: 0,
+            n5: { completed: 0, total: 100 },
+            n4: { completed: 0, total: 100 },
+            n3: { completed: 0, total: 100 },
+          },
+        });
+      } catch (firestoreError) {
+        // Firestore gagal PADAHAL akun Auth sudah kebuat → akan jadi akun
+        // "yatim" (ada di Auth tapi tanpa data profil). Supaya user bisa
+        // mendaftar ulang dari awal dengan bersih, hapus lagi akun Auth-nya.
+        console.error(
+          "Firestore Error, rolling back auth user:",
+          firestoreError,
+        );
+        try {
+          await deleteUser(user);
+        } catch (deleteError) {
+          console.error("Gagal rollback akun Auth:", deleteError);
+        }
+        throw firestoreError;
+      }
 
+      // ── Sukses: langsung arahkan ke halaman Login ──
       showToast(t.registerSuccess, false);
       setTimeout(() => {
-        window.location.href = "setting.html";
-      }, 1000);
+        window.location.href = "login.html";
+      }, 700);
     } catch (error) {
       console.error("Firebase Error:", error);
-      alert(error.code + "\n" + error.message);
+
+      // Email sudah terdaftar → user sebenarnya sudah punya akun,
+      // jadi arahkan langsung ke halaman Login (bukan cuma tampilkan toast).
+      if (error.code === "auth/email-already-in-use") {
+        showToast(t.registerEmailInUse);
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1000);
+        return;
+      }
+
+      let message = t.registerFailedGeneric;
+      if (error.code === "auth/weak-password")
+        message = t.registerWeakPasswordErr;
+      else if (error.code === "auth/invalid-email")
+        message = t.registerInvalidEmailErr;
+      showToast(message);
+
+      // Registrasi gagal → kosongkan form, user isi ulang dari awal.
+      resetRegisterForm();
     }
   });

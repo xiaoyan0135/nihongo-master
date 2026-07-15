@@ -2,6 +2,8 @@
    HURUF.JS - Belajar Hiragana & Katakana (Lengkap)
    ======================================== */
 
+import { applyTranslations, getTranslation } from "./translations.js";
+
 // ==================== DATA HIRAGANA (LENGKAP) ====================
 const HIRAGANA_DATA = [
   // Basic 46
@@ -242,10 +244,11 @@ let progress = JSON.parse(localStorage.getItem("kana_progress")) || {
 function updateTotalCounts() {
   const hiraganaTotal = HIRAGANA_DATA.length;
   const katakanaTotal = KATAKANA_DATA.length;
+  const unit = getTranslation("huruf_charactersUnit");
   document.getElementById("hiragana-count").innerHTML =
-    `${progress.learnedHiragana.length}/${hiraganaTotal} karakter`;
+    `${progress.learnedHiragana.length}/${hiraganaTotal} ${unit}`;
   document.getElementById("katakana-count").innerHTML =
-    `${progress.learnedKatakana.length}/${katakanaTotal} karakter`;
+    `${progress.learnedKatakana.length}/${katakanaTotal} ${unit}`;
 }
 
 // ==================== RENDER HIRAGANA ====================
@@ -386,6 +389,8 @@ document
 
 // ==================== INIT ====================
 function init() {
+  applyTranslations();
+  document.title = getTranslation("huruf_pageTitle");
   initTabs();
   renderHiragana();
   renderKatakana();

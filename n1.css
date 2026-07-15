@@ -79,6 +79,9 @@ body {
   color: var(--muted);
   text-decoration: none;
   padding: 0.3rem 0.7rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border);
   border-radius: 8px;
   transition:
@@ -297,6 +300,11 @@ body {
   font-size: 0.85rem;
   color: var(--text);
   margin-top: 0.3rem;
+}
+.vocab-example {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.5rem;
 }
 
 .kanji-char {

@@ -79,6 +79,9 @@ body {
   color: var(--muted);
   text-decoration: none;
   letter-spacing: 0.03em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.2s;
 }
 

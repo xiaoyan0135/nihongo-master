@@ -1,7 +1,33 @@
-import { LANGUAGE_OPTIONS, completeLanguageSetup } from "./translations.js";
+import {
+  LANGUAGE_OPTIONS,
+  translations,
+  completeLanguageSetup,
+} from "./translations.js";
 
 // Ke mana pengguna diarahkan setelah memilih bahasa.
 const NEXT_PAGE = "login.html";
+
+/**
+ * TERJEMAHAN HALAMAN INI
+ * -----------------------
+ * Di halaman ini pengguna BELUM memilih bahasa (justru sedang memilihnya).
+ * Sebelumnya halaman ini menebak bahasa dari pengaturan browser/perangkat,
+ * tapi itu membuat teks kadang muncul dalam bahasa yang tidak diinginkan
+ * pengguna (mis. Jepang). Sekarang halaman ini selalu ditampilkan dalam
+ * Bahasa Inggris sampai pengguna memilih bahasa lain di grid di bawah.
+ */
+function applyPageTranslations() {
+  const t = translations.en;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  if (t.langSelectPageTitle) document.title = t.langSelectPageTitle;
+}
+
+applyPageTranslations();
 
 const grid = document.getElementById("langGrid");
 

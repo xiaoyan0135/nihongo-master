@@ -5,9 +5,9 @@
     <script>
       if (
         localStorage.getItem("lang_setup_done") !== "true" &&
-        !location.pathname.endsWith("language-select.html")
+        !location.pathname.endsWith("bahasa.html")
       ) {
-        location.replace("language-select.html");
+        location.replace("bahasa.html");
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,6 +64,5 @@
     <div id="toast"></div>
 
     <script type="module" src="login.js"></script>
-    <script type="module" src="translations.js"></script>
   </body>
 </html>

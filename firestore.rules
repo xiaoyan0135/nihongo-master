@@ -6,8 +6,59 @@ service cloud.firestore {
     // Field yang HANYA boleh diubah oleh backend (Cloud Functions, via Admin SDK,
     // yang otomatis bypass rules ini). Client tidak boleh menyentuhnya sama sekali,
     // baik saat create maupun update.
+    //
+    // googlePlayPurchaseToken / googlePlayProductId / googlePlayBasePlanId /
+    // googlePlaySubscriptionState diisi oleh Cloud Function setelah purchaseToken
+    // dari Google Play Billing diverifikasi ke Play Developer API — bukan dipercaya
+    // mentah-mentah dari client (client bisa saja mengirim token palsu).
     function lockedPremiumFields() {
-      return ['isPremium', 'premiumExpiry', 'stripeCustomerId', 'stripeSubscriptionId'];
+      return [
+        'isPremium',
+        'premiumExpiry',
+        'googlePlayPurchaseToken',
+        'googlePlayProductId',
+        'googlePlayBasePlanId',
+        'googlePlaySubscriptionState'
+      ];
+    }
+
+    // Cek apakah uid yang sedang login terdaftar sebagai admin (dokumen
+    // admins/{uid} dibuat manual lewat Firebase Console — TIDAK BISA
+    // dibuat/diubah dari app, supaya orang lain tidak bisa jadi admin
+    // sendiri lewat client).
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Pesanan jasa pendaftaran JLPT ("Pesan & Kami Daftarkan"). Customer
+    // hanya boleh baca/buat pesanan miliknya sendiri (dan hanya boleh
+    // mengubahnya sendiri selagi masih "pending", mis. edit data sebelum
+    // bayar) — tidak bisa melihat atau mengubah pesanan customer lain.
+    // Admin (lihat isAdmin()) boleh baca semua pesanan dan mengubah status
+    // pembayaran/pendaftaran. Tidak ada yang boleh menghapus pesanan
+    // (dipakai sebagai jejak transaksi).
+    match /jlptOrders/{orderId} {
+      allow read: if request.auth != null &&
+        (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if request.auth != null &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.paymentStatus == 'pending';
+
+      allow update: if isAdmin() ||
+        (request.auth != null &&
+          resource.data.uid == request.auth.uid &&
+          resource.data.paymentStatus == 'pending' &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.paymentStatus == 'pending');
+
+      allow delete: if false;
     }
 
     match /users/{userId} {
@@ -27,9 +78,10 @@ service cloud.firestore {
 
       allow delete: if false;
 
-      // Riwayat pembayaran: hanya ditulis oleh Cloud Functions (Admin SDK)
-      // lewat webhook Stripe, tidak pernah dari client. User cuma boleh baca
-      // riwayat miliknya sendiri.
+      // Riwayat pembayaran: hanya ditulis oleh Cloud Functions (Admin SDK) —
+      // lewat verifyGooglePlayPurchase (pembelian awal) atau playRtdnHandler
+      // (perpanjangan/pembatalan/refund) — tidak pernah dari client. User cuma
+      // boleh baca riwayat miliknya sendiri.
       match /payments/{paymentId} {
         allow read: if request.auth != null && request.auth.uid == userId;
         allow write: if false;

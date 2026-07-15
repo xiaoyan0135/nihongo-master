@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Belajar Hiragana & Katakana - Nihongo Master</title>
+    <title data-i18n="huruf_pageTitle">Belajar Hiragana & Katakana - Nihongo Master</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,73 +14,75 @@
   </head>
   <body>
     <header class="app-header">
-      <a href="home.html" class="back-btn">← Kembali</a>
-      <h1 class="app-title">HIRAGANA & KATAKANA</h1>
+      <a href="home.html" class="back-btn" data-i18n="back">← Kembali</a>
+      <h1 class="app-title" data-i18n="huruf_headerTitle">HIRAGANA & KATAKANA</h1>
       <div class="header-icon">📝</div>
     </header>
 
     <nav class="tab-nav">
-      <button class="tab-btn active" data-tab="hiragana">ひ Hiragana</button>
-      <button class="tab-btn" data-tab="katakana">カ Katakana</button>
+      <button class="tab-btn active" data-tab="hiragana" data-i18n="huruf_tabHiragana">ひ Hiragana</button>
+      <button class="tab-btn" data-tab="katakana" data-i18n="huruf_tabKatakana">カ Katakana</button>
     </nav>
 
     <main class="main-content">
       <!-- HIRAGANA -->
       <section id="tab-hiragana" class="tab-panel active">
         <div class="section-header">
-          <h2>📖 Hiragana (ひらがな)</h2>
+          <h2 data-i18n="huruf_hiraganaSectionTitle">📖 Hiragana (ひらがな)</h2>
           <span class="item-count" id="hiragana-count">0/46 karakter</span>
         </div>
         <div class="search-box">
           <input
             type="text"
             id="hiragana-search"
+            data-i18n="huruf_searchHiraganaPlaceholder"
             placeholder="Cari hiragana... (contoh: a, ka, sa)"
           />
         </div>
         <div id="hiragana-grid"></div>
         <div class="kana-tips">
-          <h3>💡 Tips Belajar Hiragana</h3>
-          <p>
+          <h3 data-i18n="huruf_tipsHiraganaTitle">💡 Tips Belajar Hiragana</h3>
+          <p data-i18n="huruf_tipsHiragana1">
             • Hiragana digunakan untuk kata-kata asli Jepang, partikel, dan
             akhiran kata kerja
           </p>
-          <p>
+          <p data-i18n="huruf_tipsHiragana2">
             • Hafalkan dengan mengelompokkan: a-i-u-e-o, ka-ki-ku-ke-ko, dst
           </p>
-          <p>• Tulis ulang setiap karakter minimal 10 kali sehari</p>
-          <p>• Gunakan flashcard untuk menghafal</p>
+          <p data-i18n="huruf_tipsHiragana3">• Tulis ulang setiap karakter minimal 10 kali sehari</p>
+          <p data-i18n="huruf_tipsHiragana4">• Gunakan flashcard untuk menghafal</p>
         </div>
       </section>
 
       <!-- KATAKANA -->
       <section id="tab-katakana" class="tab-panel">
         <div class="section-header">
-          <h2>📖 Katakana (カタカナ)</h2>
+          <h2 data-i18n="huruf_katakanaSectionTitle">📖 Katakana (カタカナ)</h2>
           <span class="item-count" id="katakana-count">0/46 karakter</span>
         </div>
         <div class="search-box">
           <input
             type="text"
             id="katakana-search"
+            data-i18n="huruf_searchKatakanaPlaceholder"
             placeholder="Cari katakana... (contoh: a, ka, sa)"
           />
         </div>
         <div id="katakana-grid"></div>
         <div class="kana-tips">
-          <h3>💡 Tips Belajar Katakana</h3>
-          <p>• Katakana digunakan untuk kata serapan dari bahasa asing</p>
-          <p>• Perhatikan perbedaan bentuk dengan Hiragana</p>
-          <p>• Banyak latihan membaca kata-kata asing dalam Katakana</p>
-          <p>• Contoh: コーヒー (koohii) = kopi, パン (pan) = roti</p>
+          <h3 data-i18n="huruf_tipsKatakanaTitle">💡 Tips Belajar Katakana</h3>
+          <p data-i18n="huruf_tipsKatakana1">• Katakana digunakan untuk kata serapan dari bahasa asing</p>
+          <p data-i18n="huruf_tipsKatakana2">• Perhatikan perbedaan bentuk dengan Hiragana</p>
+          <p data-i18n="huruf_tipsKatakana3">• Banyak latihan membaca kata-kata asing dalam Katakana</p>
+          <p data-i18n="huruf_tipsKatakana4">• Contoh: コーヒー (koohii) = kopi, パン (pan) = roti</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>© 2026 Nihongo Master | Belajar Hiragana & Katakana</p>
+      <p data-i18n="huruf_footer">© 2026 Nihongo Master | Belajar Hiragana & Katakana</p>
     </footer>
 
-    <script src="huruf.js"></script>
+    <script type="module" src="huruf.js"></script>
   </body>
 </html>

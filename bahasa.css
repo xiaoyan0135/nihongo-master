@@ -90,3 +90,9 @@ footer {
   font-size: 0.75rem;
   color: #6b5a4d;
 }
+
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

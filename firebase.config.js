@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getStorage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 import {
   getFirestore,
   doc,
@@ -16,13 +17,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAgkgdwCFnHHoJ3ypNtohpUotdePilGsaY",
-  authDomain: "nihongo-master-1370.firebaseapp.com",
-  projectId: "nihongo-master-1370",
-  storageBucket: "nihongo-master-1370.firebasestorage.app",
-  messagingSenderId: "145614322205",
-  appId: "1:145614322205:web:b96653b9cc91bd01cc64f4",
-  measurementId: "G-SG59L6BTJY",
+  apiKey: "AIzaSyAAddFJYOuX6GVdhxVtzEG7G-zZS2gekQk",
+  authDomain: "nihongo-master-91287.firebaseapp.com",
+  projectId: "nihongo-master-91287",
+  storageBucket: "nihongo-master-91287.firebasestorage.app",
+  messagingSenderId: "499389823189",
+  appId: "1:499389823189:web:8ce7af1557156c8cbd8a5c",
+  measurementId: "G-JPKS0J6PZR",
 };
 
 const app = initializeApp(firebaseConfig);
@@ -30,6 +31,7 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const functions = getFunctions(app);
+export const storage = getStorage(app);
 
 export async function getUserData(userId) {
   try {
@@ -44,10 +46,11 @@ export async function getUserData(userId) {
 
 /**
  * CATATAN: sejak Firestore Rules mengunci field isPremium / premiumExpiry /
- * stripeCustomerId / stripeSubscriptionId, fungsi ini TIDAK BISA dipakai
- * untuk mengubah field-field itu dari client — write akan ditolak oleh
- * Firestore Rules (lihat firestore.rules). Gunakan ini hanya untuk data
- * non-premium (nama, preferensi, progress belajar, dll).
+ * googlePlayPurchaseToken / googlePlayProductId / googlePlayBasePlanId /
+ * googlePlaySubscriptionState, fungsi ini TIDAK BISA dipakai untuk mengubah
+ * field-field itu dari client — write akan ditolak oleh Firestore Rules
+ * (lihat firestore.rules). Gunakan ini hanya untuk data non-premium (nama,
+ * preferensi, progress belajar, dll).
  */
 export async function updateUserData(userId, data) {
   try {
@@ -61,20 +64,23 @@ export async function updateUserData(userId, data) {
 }
 
 /**
- * Memanggil Cloud Function createStripeCheckoutSession.
- * Mengembalikan URL Stripe Checkout untuk di-redirect, atau melempar error
- * (mis. kalau user belum login) yang harus ditangani pemanggil.
+ * Memanggil Cloud Function verifyGooglePlayPurchase setelah purchaseProduct()
+ * dari plugin @capgo/native-purchases sukses di client. purchaseToken TIDAK
+ * pernah dipercaya begitu saja — Cloud Function ini memverifikasinya ke Play
+ * Developer API dulu, baru mengaktifkan Premium.
+ * Mengembalikan { isPremium, premiumExpiry }.
  */
-export async function createCheckoutSession() {
-  const callable = httpsCallable(functions, "createStripeCheckoutSession");
-  const result = await callable();
-  return result.data.url;
+export async function verifyGooglePlayPurchase(purchaseToken) {
+  const callable = httpsCallable(functions, "verifyGooglePlayPurchase");
+  const result = await callable({ purchaseToken });
+  return result.data;
 }
 
 /**
- * Memanggil Cloud Function checkPremiumStatus. Ini menggantikan pembacaan
- * langsung + auto-downgrade dari client di premium-guard.js lama, supaya
- * write "isPremium: false" saat expired juga dilakukan server-side.
+ * Memanggil Cloud Function checkPremiumStatus. Kalau user sudah pernah punya
+ * purchaseToken tersimpan, status-nya selalu diverifikasi ulang LIVE ke Play
+ * Developer API (bukan cuma baca cache Firestore) supaya perubahan seperti
+ * refund, pembatalan, atau perpanjangan langsung ketahuan.
  */
 export async function checkPremiumStatus() {
   const callable = httpsCallable(functions, "checkPremiumStatus");
@@ -85,8 +91,9 @@ export async function checkPremiumStatus() {
 /**
  * Mengambil riwayat pembayaran user dari Firestore
  * (users/{uid}/payments), diurutkan dari yang terbaru.
- * Data ini ditulis oleh Cloud Function stripeWebhook, bukan dari client,
- * jadi aman dibaca langsung tanpa lewat callable.
+ * Data ini ditulis oleh Cloud Function verifyGooglePlayPurchase (pembelian
+ * awal) dan playRtdnHandler (perpanjangan/pembatalan/refund) — bukan dari
+ * client — jadi aman dibaca langsung tanpa lewat callable.
  */
 export async function getPaymentHistory(userId) {
   try {
@@ -98,14 +105,4 @@ export async function getPaymentHistory(userId) {
     console.error("Error getting payment history:", error);
     return [];
   }
-}
-
-/**
- * Memanggil Cloud Function createBillingPortalSession, untuk fitur
- * "Kelola Langganan" (batalkan, update kartu, lihat invoice resmi Stripe).
- */
-export async function openBillingPortal() {
-  const callable = httpsCallable(functions, "createBillingPortalSession");
-  const result = await callable();
-  return result.data.url;
 }

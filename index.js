@@ -1,5 +1,6 @@
 import { auth, getUserData } from "./firebase.config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { applyTranslations, getTranslation } from "./translations.js";
 
 /**
  * NAVIGASI MENU
@@ -24,39 +25,45 @@ function initCardNavigation() {
 /**
  * SAPAAN
  * ------
- * Sapaan berdasarkan jam saat ini, disambung nama user kalau sudah login.
+ * Sapaan berdasarkan jam saat ini (memakai key terjemahan dari
+ * translations.js supaya ikut berubah sesuai bahasa yang dipilih user),
+ * disambung nama user kalau sudah login.
  */
 function getGreetingByHour(displayName) {
   const hour = new Date().getHours();
-  let greeting;
-  if (hour < 10) greeting = "Ohayou";
-  else if (hour < 15) greeting = "Konnichiwa";
-  else if (hour < 18) greeting = "Konbanwa";
-  else greeting = "Oyasumi";
+  let key;
+  if (hour < 5) key = "greeting_dawn";
+  else if (hour < 11) key = "greeting_morning";
+  else if (hour < 15) key = "greeting_afternoon";
+  else if (hour < 18) key = "greeting_evening";
+  else key = "greeting_night";
 
-  return displayName ? `${greeting}, ${displayName}! 👋` : `${greeting}! 👋`;
+  const greeting = getTranslation(key);
+  return displayName ? `${greeting} ${displayName}!` : greeting;
 }
 
 /**
  * QUOTE HARIAN
  * ------------
  * Rotasi quote sederhana berdasarkan tanggal, supaya quote berganti tiap
- * hari tapi tetap sama untuk semua user pada hari yang sama.
+ * hari tapi tetap sama untuk semua user pada hari yang sama. Teksnya diambil
+ * dari translations.js (key daily_quote_0..daily_quote_4) supaya ikut
+ * berubah sesuai bahasa yang dipilih user.
  */
-const DAILY_QUOTES = [
-  "Belajar bahasa Jepang adalah perjalanan, bukan tujuan.",
-  "「千里の道も一歩から」— Perjalanan seribu li dimulai dari satu langkah.",
-  "Konsisten sedikit tiap hari lebih baik daripada banyak sekali lalu berhenti.",
-  "Setiap kanji yang kamu hafal hari ini adalah investasi untuk JLPT nanti.",
-  "「継続は力なり」— Ketekunan adalah kekuatan.",
+const DAILY_QUOTE_KEYS = [
+  "daily_quote_0",
+  "daily_quote_1",
+  "daily_quote_2",
+  "daily_quote_3",
+  "daily_quote_4",
 ];
 
 function setDailyQuote() {
   const quoteEl = document.getElementById("daily-quote");
   if (!quoteEl) return;
   const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-  const quote = DAILY_QUOTES[dayIndex % DAILY_QUOTES.length];
-  quoteEl.textContent = `"${quote}"`;
+  const key = DAILY_QUOTE_KEYS[dayIndex % DAILY_QUOTE_KEYS.length];
+  quoteEl.textContent = `"${getTranslation(key)}"`;
 }
 
 /**
@@ -79,29 +86,63 @@ function renderStats(stats) {
   }
 }
 
-function init() {
+async function init() {
   initCardNavigation();
   setDailyQuote();
 
+  // Terjemahkan semua elemen [data-i18n] sesuai bahasa yang dipilih user,
+  // lalu set judul tab dari key "app_title" (applyTranslations() sendiri
+  // hanya mengisi document.title dari key "pageTitle", yang tidak dipakai
+  // di halaman index ini).
+  applyTranslations();
+  document.title = getTranslation("app_title");
+
   const greetingEl = document.getElementById("greeting-text");
 
-  onAuthStateChanged(auth, async (user) => {
+  /**
+   * KENAPA authStateReady() DIPAKAI DULU
+   * -------------------------------------
+   * onAuthStateChanged() kadang terpanggil PERTAMA KALI dengan user = null
+   * sesaat sebelum sesi login yang tersimpan selesai "dipulihkan" dari
+   * penyimpanan, baru dipanggil ulang dengan data user yang benar begitu
+   * proses itu selesai. Kalau kita langsung redirect ke login.html begitu
+   * ada user = null (tanpa menunggu), ada risiko race condition: pengguna
+   * yang sebenarnya SUDAH login bisa ke-redirect ke login.html gara-gara
+   * "kejebak" di momen callback pertama itu — misalnya kalau mereka sempat
+   * klik menu lain (mis. "Beranda") tepat di saat itu, navigasi ke
+   * halaman lain jadi "kalah" duluan oleh redirect ke login.html ini.
+   *
+   * authStateReady() menunggu sampai status auth BENAR-BENAR final
+   * (baik user maupun null), jadi keputusan redirect di bawah ini sudah
+   * pasti akurat.
+   */
+  await auth.authStateReady();
+  const currentUser = auth.currentUser;
+
+  if (!currentUser) {
+    // Belum login (atau sesi login sudah habis) -> arahkan ke halaman login.
+    // Bahasa TIDAK direset, jadi login.html tidak akan minta pilih bahasa lagi.
+    window.location.replace("login.html");
+    return;
+  }
+
+  if (greetingEl) {
+    greetingEl.textContent = getGreetingByHour(currentUser.displayName || null);
+  }
+
+  try {
+    const userData = await getUserData(currentUser.uid);
+    renderStats(userData || {});
+  } catch (error) {
+    console.error("Gagal memuat statistik:", error);
+    renderStats({});
+  }
+
+  // Tetap pasang listener untuk perubahan auth SETELAH status awal settled —
+  // ini menangani kasus user logout selagi masih membuka halaman index ini.
+  onAuthStateChanged(auth, (user) => {
     if (!user) {
-      if (greetingEl) greetingEl.textContent = getGreetingByHour(null);
-      renderStats({});
-      return;
-    }
-
-    if (greetingEl) {
-      greetingEl.textContent = getGreetingByHour(user.displayName || null);
-    }
-
-    try {
-      const userData = await getUserData(user.uid);
-      renderStats(userData || {});
-    } catch (error) {
-      console.error("Gagal memuat statistik:", error);
-      renderStats({});
+      window.location.replace("login.html");
     }
   });
 }
