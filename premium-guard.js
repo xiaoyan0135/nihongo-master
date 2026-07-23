@@ -15,9 +15,39 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/fi
  * navigasi/UX, tapi bukan pengganti proteksi data di server.
  */
 
+/**
+ * Cek custom claim "admin" pada ID token Firebase Auth user yang sedang
+ * login. Claim ini di-set oleh Cloud Function `syncAdminPremiumClaim`
+ * setiap kali dokumen admins/{uid} dibuat/dihapus di Firestore — lihat
+ * functions/index.js. Sama persis dengan yang dipakai di upgrade.js,
+ * supaya akun admin lolos SEMUA gate premium di app, bukan cuma halaman
+ * upgrade.
+ *
+ * forceRefresh=true supaya perubahan status admin terbaru langsung
+ * kebaca, bukan token lama yang sudah di-cache browser.
+ */
+async function checkIsAdminClaim(user) {
+  try {
+    const tokenResult = await user.getIdTokenResult(true);
+    return Boolean(tokenResult.claims?.admin);
+  } catch (error) {
+    console.error("Gagal memeriksa status admin:", error);
+    return false;
+  }
+}
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     location.href = "login.html";
+    return;
+  }
+
+  // Admin dicek lebih dulu, sebelum manggil checkPremiumStatus() ke server.
+  // Kalau admin, langsung lolos gate tanpa perlu data premium di Firestore
+  // sama sekali (konsisten dengan logic di upgrade.js).
+  const isAdmin = await checkIsAdminClaim(user);
+  if (isAdmin) {
+    console.log("✅ Akses Premium (admin)");
     return;
   }
 

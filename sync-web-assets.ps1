@@ -29,7 +29,6 @@ $pages = @(
     "home.css", "home.html", "home.js",
     "huruf.css", "huruf.html", "huruf.js",
     "index.css", "index.html", "index.js",
-    "kosakata.css", "kosakata.html", "kosakata.js",
     "listening.css", "listening.html", "listening.js",
     "login.css", "login.html", "login.js",
     "mjlpt.css", "mjlpt.html", "mjlpt.js",
@@ -46,7 +45,6 @@ $pages = @(
     "riwayat.css", "riwayat.html", "riwayat.js",
     "setting.css", "setting.html", "setting.js",
     "soal.css", "soal.html", "soal.js",
-    "tentang.html",
     "bahasa.css", "bahasa.html", "bahasa.js",
     "translations.js",
     "firebase.config.js",
@@ -73,10 +71,5 @@ Write-Host "Selesai copy $copied halaman ($missing tidak ditemukan)." -Foregroun
 Write-Host "Sekarang bundle upgrade.js (butuh esbuild)..." -ForegroundColor Cyan
 npm run build:upgrade
 
-Write-Host ""
-Write-Host "www/ sudah sinkron dengan root." -ForegroundColor Green
-Write-Host "CATATAN: www/ masih punya kanji.* dan pilihbahasa.* dari versi lama" -ForegroundColor Yellow
-Write-Host "yang tidak ada lagi di root. Cek manual apakah itu masih dipakai" -ForegroundColor Yellow
-Write-Host "atau sudah usang (mungkin sudah digantikan struktur n1.html - n5.html)." -ForegroundColor Yellow
-Write-Host ""
+
 Write-Host "Lanjut: npx cap sync android"

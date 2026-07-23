@@ -2,6 +2,8 @@
    ANGKA.JS - Belajar Angka & Hitungan Jepang
    ======================================== */
 
+import { applyTranslations, getTranslation } from "./translations.js";
+
 // ==================== DATA ANGKA DASAR ====================
 const BASIC_NUMBERS = [
   { number: 0, jp: "零", reading: "れい / ゼロ", kun: "zero" },
@@ -56,140 +58,140 @@ const BASIC_NUMBERS = [
 // ==================== DATA SATUAN HITUNG ====================
 const COUNTERS = [
   {
-    name: "Umum (benda)",
+    name: "Umum (benda)", key: "counter_umum",
     jp: "〜つ",
     reading: "つ",
     description: "Hitungan umum untuk benda",
     example: "一つ(ひとつ) - satu buah",
   },
   {
-    name: "Orang",
+    name: "Orang", key: "counter_orang",
     jp: "〜人",
     reading: "にん",
     description: "Hitungan untuk orang",
     example: "一人(ひとり) - satu orang",
   },
   {
-    name: "Hewan kecil",
+    name: "Hewan kecil", key: "counter_hewanKecil",
     jp: "〜匹",
     reading: "ひき",
     description: "Ikan, kucing, anjing",
     example: "一匹(いっぴき) - satu ekor",
   },
   {
-    name: "Hewan besar",
+    name: "Hewan besar", key: "counter_hewanBesar",
     jp: "〜頭",
     reading: "とう",
     description: "Sapi, kuda, gajah",
     example: "一頭(いっとう) - satu ekor",
   },
   {
-    name: "Burung",
+    name: "Burung", key: "counter_burung",
     jp: "〜羽",
     reading: "わ",
     description: "Burung, kelinci",
     example: "一羽(いちわ) - satu ekor",
   },
   {
-    name: "Mesin",
+    name: "Mesin", key: "counter_mesin",
     jp: "〜台",
     reading: "だい",
     description: "Mobil, TV, komputer",
     example: "一台(いちだい) - satu unit",
   },
   {
-    name: "Buku",
+    name: "Buku", key: "counter_buku",
     jp: "〜冊",
     reading: "さつ",
     description: "Buku, majalah",
     example: "一冊(いっさつ) - satu buku",
   },
   {
-    name: "Lembar",
+    name: "Lembar", key: "counter_lembar",
     jp: "〜枚",
     reading: "まい",
     description: "Kertas, tiket, piring",
     example: "一枚(いちまい) - satu lembar",
   },
   {
-    name: "Gelas",
+    name: "Gelas", key: "counter_gelas",
     jp: "〜杯",
     reading: "はい",
     description: "Minuman dalam gelas",
     example: "一杯(いっぱい) - satu gelas",
   },
   {
-    name: "Tahun",
+    name: "Tahun", key: "counter_tahun",
     jp: "〜年",
     reading: "ねん",
     description: "Hitungan tahun",
     example: "一年(いちねん) - satu tahun",
   },
   {
-    name: "Bulan",
+    name: "Bulan", key: "counter_bulan",
     jp: "〜ヶ月",
     reading: "かげつ",
     description: "Hitungan bulan",
     example: "一ヶ月(いっかげつ) - satu bulan",
   },
   {
-    name: "Minggu",
+    name: "Minggu", key: "counter_minggu",
     jp: "〜週間",
     reading: "しゅうかん",
     description: "Hitungan minggu",
     example: "一週間(いっしゅうかん) - satu minggu",
   },
   {
-    name: "Hari",
+    name: "Hari", key: "counter_hari",
     jp: "〜日",
     reading: "にち",
     description: "Hitungan hari",
     example: "一日(いちにち) - satu hari",
   },
   {
-    name: "Jam",
+    name: "Jam", key: "counter_jam",
     jp: "〜時間",
     reading: "じかん",
     description: "Hitungan jam",
     example: "一時間(いちじかん) - satu jam",
   },
   {
-    name: "Menit",
+    name: "Menit", key: "counter_menit",
     jp: "〜分",
     reading: "ふん",
     description: "Hitungan menit",
     example: "一分(いっぷん) - satu menit",
   },
   {
-    name: "Detik",
+    name: "Detik", key: "counter_detik",
     jp: "〜秒",
     reading: "びょう",
     description: "Hitungan detik",
     example: "一秒(いちびょう) - satu detik",
   },
   {
-    name: "Lantai",
+    name: "Lantai", key: "counter_lantai",
     jp: "〜階",
     reading: "かい",
     description: "Lantai gedung",
     example: "一階(いっかい) - lantai 1",
   },
   {
-    name: "Usia",
+    name: "Usia", key: "counter_usia",
     jp: "〜歳",
     reading: "さい",
     description: "Hitungan umur",
     example: "一歳(いっさい) - satu tahun",
   },
   {
-    name: "Pasangan",
+    name: "Pasangan", key: "counter_pasangan",
     jp: "〜組",
     reading: "くみ",
     description: "Pasangan, set",
     example: "一组(ひとくみ) - satu pasang",
   },
   {
-    name: "Potongan",
+    name: "Potongan", key: "counter_potongan",
     jp: "〜切れ",
     reading: "きれ",
     description: "Irisan, potongan",
@@ -231,13 +233,13 @@ const TIME_DATA = [
   { name: "Hari 8", jp: "八日", reading: "ようか", category: "tanggal" },
   { name: "Hari 9", jp: "九日", reading: "ここのか", category: "tanggal" },
   { name: "Hari 10", jp: "十日", reading: "とおか", category: "tanggal" },
-  { name: "Senin", jp: "月曜日", reading: "げつようび", category: "hari" },
-  { name: "Selasa", jp: "火曜日", reading: "かようび", category: "hari" },
-  { name: "Rabu", jp: "水曜日", reading: "すいようび", category: "hari" },
-  { name: "Kamis", jp: "木曜日", reading: "もくようび", category: "hari" },
-  { name: "Jumat", jp: "金曜日", reading: "きんようび", category: "hari" },
-  { name: "Sabtu", jp: "土曜日", reading: "どようび", category: "hari" },
-  { name: "Minggu", jp: "日曜日", reading: "にちようび", category: "hari" },
+  { name: "Senin", key: "time_senin", jp: "月曜日", reading: "げつようび", category: "hari" },
+  { name: "Selasa", key: "time_selasa", jp: "火曜日", reading: "かようび", category: "hari" },
+  { name: "Rabu", key: "time_rabu", jp: "水曜日", reading: "すいようび", category: "hari" },
+  { name: "Kamis", key: "time_kamis", jp: "木曜日", reading: "もくようび", category: "hari" },
+  { name: "Jumat", key: "time_jumat", jp: "金曜日", reading: "きんようび", category: "hari" },
+  { name: "Sabtu", key: "time_sabtu", jp: "土曜日", reading: "どようび", category: "hari" },
+  { name: "Minggu", key: "time_minggu", jp: "日曜日", reading: "にちようび", category: "hari" },
 ];
 
 // ==================== STORAGE ====================
@@ -246,6 +248,38 @@ let progress = JSON.parse(localStorage.getItem("angka_progress")) || {
   learnedCounter: [],
   learnedTime: [],
 };
+
+// ==================== HELPER TERJEMAHAN ====================
+function getCounterName(c) {
+  return c.key ? getTranslation(c.key) : c.name;
+}
+
+function getCounterDesc(c) {
+  return c.key ? getTranslation(`${c.key}_desc`) : c.description;
+}
+
+function getCounterExample(c) {
+  return c.key ? getTranslation(`${c.key}_example`) : c.example;
+}
+
+function getTimeName(t) {
+  if (t.category === "jam") {
+    const n = t.name.replace(/[^0-9]/g, "");
+    return `${getTranslation("time_jamLabel")} ${n}`;
+  }
+  if (t.category === "menit") {
+    const n = t.name.replace(/[^0-9]/g, "");
+    return `${n} ${getTranslation("time_menitLabel")}`;
+  }
+  if (t.category === "tanggal") {
+    const n = t.name.replace(/[^0-9]/g, "");
+    return `${getTranslation("time_hariLabel")} ${n}`;
+  }
+  if (t.category === "hari" && t.key) {
+    return getTranslation(t.key);
+  }
+  return t.name;
+}
 
 // ==================== RENDER ANGKA DASAR ====================
 function renderBasic() {
@@ -274,14 +308,14 @@ function renderBasic() {
       <div class="number-value">${b.number}</div>
       <div class="number-jp">${b.jp}</div>
       <div class="number-reading">${b.reading}</div>
-      <div class="number-kun" style="font-size:0.65rem;color:#888;margin-top:0.2rem;">${b.kun ? `Kun: ${b.kun}` : ""}</div>
+      <div class="number-kun" style="font-size:0.65rem;color:#888;margin-top:0.2rem;">${b.kun ? `${getTranslation("hit_kunLabel")} ${b.kun}` : ""}</div>
       <button class="btn-learn">${learned ? "✓" : "+"}</button>
     `;
     container.appendChild(card);
   });
 
   document.getElementById("basic-count").innerHTML =
-    `${progress.learnedBasic.length}/${BASIC_NUMBERS.length} dipelajari`;
+    `${progress.learnedBasic.length}/${BASIC_NUMBERS.length} ${getTranslation("hit_countSuffix")}`;
 }
 
 // ==================== RENDER SATUAN HITUNG ====================
@@ -308,17 +342,17 @@ function renderCounter() {
     card.className = `counter-card ${learned ? "learned" : ""}`;
     card.onclick = () => toggleLearn("counter", c.name);
     card.innerHTML = `
-      <div class="counter-name">${c.name}</div>
+      <div class="counter-name">${getCounterName(c)}</div>
       <div class="counter-jp">${c.jp} (${c.reading})</div>
-      <div class="counter-desc">${c.description}</div>
-      <div class="counter-example">Contoh: ${c.example}</div>
+      <div class="counter-desc">${getCounterDesc(c)}</div>
+      <div class="counter-example">${getTranslation("hit_exampleLabel")} ${getCounterExample(c)}</div>
       <button class="btn-learn">${learned ? "✓" : "+"}</button>
     `;
     container.appendChild(card);
   });
 
   document.getElementById("counter-count").innerHTML =
-    `${progress.learnedCounter.length}/${COUNTERS.length} dipelajari`;
+    `${progress.learnedCounter.length}/${COUNTERS.length} ${getTranslation("hit_countSuffix")}`;
 }
 
 // ==================== RENDER WAKTU & TANGGAL ====================
@@ -346,7 +380,7 @@ function renderTime() {
     card.className = `time-card ${learned ? "learned" : ""}`;
     card.onclick = () => toggleLearn("time", id);
     card.innerHTML = `
-      <div class="number-value">${t.name}</div>
+      <div class="number-value">${getTimeName(t)}</div>
       <div class="number-jp">${t.jp}</div>
       <div class="number-reading">${t.reading}</div>
       <button class="btn-learn">${learned ? "✓" : "+"}</button>
@@ -355,7 +389,7 @@ function renderTime() {
   });
 
   document.getElementById("time-count").innerHTML =
-    `${progress.learnedTime.length}/${TIME_DATA.length} dipelajari`;
+    `${progress.learnedTime.length}/${TIME_DATA.length} ${getTranslation("hit_countSuffix")}`;
 }
 
 // ==================== TOGGLE LEARN ====================
@@ -404,6 +438,7 @@ document.getElementById("time-search")?.addEventListener("input", renderTime);
 
 // ==================== INIT ====================
 function init() {
+  applyTranslations();
   initTabs();
   renderBasic();
   renderCounter();

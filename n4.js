@@ -7439,7 +7439,10 @@ const KANJI_DATA = [
     meaning: "Tahun",
     explanation:
       "Kanji yang berarti 'tahun', dibaca onyomi ネン dan kunyomi とし. Contoh: 今年 - Tahun ini.",
-    examples: ["今年 - Tahun ini", "毎年 - Setiap tahun"],
+    examples: [
+      { word: "今年", reading: "ことし", meaning: "Tahun ini" },
+      { word: "毎年", reading: "まいとし", meaning: "Setiap tahun" },
+    ],
   },
   {
     char: "月",
@@ -7448,7 +7451,10 @@ const KANJI_DATA = [
     meaning: "Bulan",
     explanation:
       "Kanji yang berarti 'bulan', dibaca onyomi ゲツ dan kunyomi つき. Contoh: 先月 - Bulan lalu.",
-    examples: ["先月 - Bulan lalu", "来月 - Bulan depan"],
+    examples: [
+      { word: "先月", reading: "せんげつ", meaning: "Bulan lalu" },
+      { word: "来月", reading: "らいげつ", meaning: "Bulan depan" },
+    ],
   },
   {
     char: "週",
@@ -7457,7 +7463,10 @@ const KANJI_DATA = [
     meaning: "Minggu",
     explanation:
       "Kanji yang berarti 'minggu', dibaca onyomi シュウ. Contoh: 今週 - Minggu ini.",
-    examples: ["今週 - Minggu ini", "来週 - Minggu depan"],
+    examples: [
+      { word: "今週", reading: "こんしゅう", meaning: "Minggu ini" },
+      { word: "来週", reading: "らいしゅう", meaning: "Minggu depan" },
+    ],
   },
   {
     char: "日",
@@ -7466,7 +7475,10 @@ const KANJI_DATA = [
     meaning: "Hari",
     explanation:
       "Kanji yang berarti 'hari', dibaca onyomi ニチ dan kunyomi ひ. Contoh: 今日 - Hari ini.",
-    examples: ["今日 - Hari ini", "毎日 - Setiap hari"],
+    examples: [
+      { word: "今日", reading: "きょう", meaning: "Hari ini" },
+      { word: "毎日", reading: "まいにち", meaning: "Setiap hari" },
+    ],
   },
   {
     char: "時",
@@ -7475,7 +7487,10 @@ const KANJI_DATA = [
     meaning: "Waktu",
     explanation:
       "Kanji yang berarti 'waktu', dibaca onyomi ジ dan kunyomi とき. Contoh: 時間 - Waktu.",
-    examples: ["時間 - Waktu", "時々 - Kadang-kadang"],
+    examples: [
+      { word: "時間", reading: "じかん", meaning: "Waktu" },
+      { word: "時々", reading: "ときどき", meaning: "Kadang-kadang" },
+    ],
   },
   {
     char: "分",
@@ -7484,7 +7499,10 @@ const KANJI_DATA = [
     meaning: "Menit",
     explanation:
       "Kanji yang berarti 'menit', dibaca onyomi ブン dan kunyomi わ. Contoh: 半分 - Setengah.",
-    examples: ["半分 - Setengah", "分かる - Mengerti"],
+    examples: [
+      { word: "半分", reading: "はんぶん", meaning: "Setengah" },
+      { word: "分かる", reading: "わかる", meaning: "Mengerti" },
+    ],
   },
   {
     char: "半",
@@ -7493,7 +7511,10 @@ const KANJI_DATA = [
     meaning: "Setengah",
     explanation:
       "Kanji yang berarti 'setengah', dibaca onyomi ハン dan kunyomi なか. Contoh: 半分 - Setengah.",
-    examples: ["半分 - Setengah"],
+    examples: [
+      { word: "半分", reading: "はんぶん", meaning: "Setengah" },
+      { word: "半年", reading: "はんとし", meaning: "Setengah tahun" },
+    ],
   },
   {
     char: "朝",
@@ -7502,7 +7523,10 @@ const KANJI_DATA = [
     meaning: "Pagi",
     explanation:
       "Kanji yang berarti 'pagi', dibaca onyomi チョウ dan kunyomi あさ. Contoh: 朝ごはん - Sarapan.",
-    examples: ["朝ごはん - Sarapan"],
+    examples: [
+      { word: "朝ごはん", reading: "あさごはん", meaning: "Sarapan" },
+      { word: "毎朝", reading: "まいあさ", meaning: "Setiap pagi" },
+    ],
   },
   {
     char: "昼",
@@ -7511,7 +7535,10 @@ const KANJI_DATA = [
     meaning: "Siang",
     explanation:
       "Kanji yang berarti 'siang', dibaca onyomi チュウ dan kunyomi ひる. Contoh: 昼ごはん - Makan siang.",
-    examples: ["昼ごはん - Makan siang"],
+    examples: [
+      { word: "昼ごはん", reading: "ひるごはん", meaning: "Makan siang" },
+      { word: "昼休み", reading: "ひるやすみ", meaning: "Istirahat siang" },
+    ],
   },
   {
     char: "晩",
@@ -7520,7 +7547,10 @@ const KANJI_DATA = [
     meaning: "Malam",
     explanation:
       "Kanji yang berarti 'malam', dibaca onyomi バン dan kunyomi ばん. Contoh: 晩ごはん - Makan malam.",
-    examples: ["晩ごはん - Makan malam"],
+    examples: [
+      { word: "晩ごはん", reading: "ばんごはん", meaning: "Makan malam" },
+      { word: "今晩", reading: "こんばん", meaning: "Malam ini" },
+    ],
   },
   {
     char: "夜",
@@ -7529,7 +7559,10 @@ const KANJI_DATA = [
     meaning: "Malam",
     explanation:
       "Kanji yang berarti 'malam', dibaca onyomi ヤ dan kunyomi よる. Contoh: 今夜 - Malam ini.",
-    examples: ["今夜 - Malam ini"],
+    examples: [
+      { word: "今夜", reading: "こんや", meaning: "Malam ini" },
+      { word: "夜中", reading: "よなか", meaning: "Tengah malam" },
+    ],
   },
   {
     char: "春",
@@ -7538,7 +7571,10 @@ const KANJI_DATA = [
     meaning: "Musim semi",
     explanation:
       "Kanji yang berarti 'musim semi', dibaca onyomi シュン dan kunyomi はる.",
-    examples: [],
+    examples: [
+      { word: "春", reading: "はる", meaning: "Musim semi" },
+      { word: "春休み", reading: "はるやすみ", meaning: "Liburan musim semi" },
+    ],
   },
   {
     char: "夏",
@@ -7547,7 +7583,10 @@ const KANJI_DATA = [
     meaning: "Musim panas",
     explanation:
       "Kanji yang berarti 'musim panas', dibaca onyomi カ dan kunyomi なつ.",
-    examples: [],
+    examples: [
+      { word: "夏", reading: "なつ", meaning: "Musim panas" },
+      { word: "夏休み", reading: "なつやすみ", meaning: "Liburan musim panas" },
+    ],
   },
   {
     char: "秋",
@@ -7556,7 +7595,10 @@ const KANJI_DATA = [
     meaning: "Musim gugur",
     explanation:
       "Kanji yang berarti 'musim gugur', dibaca onyomi シュウ dan kunyomi あき.",
-    examples: [],
+    examples: [
+      { word: "秋", reading: "あき", meaning: "Musim gugur" },
+      { word: "秋風", reading: "あきかぜ", meaning: "Angin musim gugur" },
+    ],
   },
   {
     char: "冬",
@@ -7565,7 +7607,14 @@ const KANJI_DATA = [
     meaning: "Musim dingin",
     explanation:
       "Kanji yang berarti 'musim dingin', dibaca onyomi トウ dan kunyomi ふゆ.",
-    examples: [],
+    examples: [
+      { word: "冬", reading: "ふゆ", meaning: "Musim dingin" },
+      {
+        word: "冬休み",
+        reading: "ふゆやすみ",
+        meaning: "Liburan musim dingin",
+      },
+    ],
   },
   {
     char: "今",
@@ -7574,7 +7623,10 @@ const KANJI_DATA = [
     meaning: "Sekarang",
     explanation:
       "Kanji yang berarti 'sekarang', dibaca onyomi コン dan kunyomi いま. Contoh: 今日 - Hari ini.",
-    examples: ["今日 - Hari ini"],
+    examples: [
+      { word: "今日", reading: "きょう", meaning: "Hari ini" },
+      { word: "今年", reading: "ことし", meaning: "Tahun ini" },
+    ],
   },
   {
     char: "先",
@@ -7583,7 +7635,10 @@ const KANJI_DATA = [
     meaning: "Depan",
     explanation:
       "Kanji yang berarti 'depan', dibaca onyomi セン dan kunyomi さき. Contoh: 先週 - Minggu lalu.",
-    examples: ["先週 - Minggu lalu"],
+    examples: [
+      { word: "先週", reading: "せんしゅう", meaning: "Minggu lalu" },
+      { word: "先月", reading: "せんげつ", meaning: "Bulan lalu" },
+    ],
   },
   {
     char: "来",
@@ -7592,7 +7647,10 @@ const KANJI_DATA = [
     meaning: "Datang",
     explanation:
       "Kanji yang berarti 'datang', dibaca onyomi ライ dan kunyomi く. Contoh: 来年 - Tahun depan.",
-    examples: ["来年 - Tahun depan", "来る - Datang"],
+    examples: [
+      { word: "来年", reading: "らいねん", meaning: "Tahun depan" },
+      { word: "来る", reading: "くる", meaning: "Datang" },
+    ],
   },
   {
     char: "毎",
@@ -7601,7 +7659,10 @@ const KANJI_DATA = [
     meaning: "Setiap",
     explanation:
       "Kanji yang berarti 'setiap', dibaca onyomi マイ. Contoh: 毎日 - Setiap hari.",
-    examples: ["毎日 - Setiap hari"],
+    examples: [
+      { word: "毎日", reading: "まいにち", meaning: "Setiap hari" },
+      { word: "毎週", reading: "まいしゅう", meaning: "Setiap minggu" },
+    ],
   },
   {
     char: "東",
@@ -7610,7 +7671,10 @@ const KANJI_DATA = [
     meaning: "Timur",
     explanation:
       "Kanji yang berarti 'timur', dibaca onyomi トウ dan kunyomi ひがし.",
-    examples: [],
+    examples: [
+      { word: "東", reading: "ひがし", meaning: "Timur" },
+      { word: "東京", reading: "とうきょう", meaning: "Tokyo" },
+    ],
   },
   {
     char: "西",
@@ -7619,7 +7683,10 @@ const KANJI_DATA = [
     meaning: "Barat",
     explanation:
       "Kanji yang berarti 'barat', dibaca onyomi セイ dan kunyomi にし.",
-    examples: [],
+    examples: [
+      { word: "西", reading: "にし", meaning: "Barat" },
+      { word: "関西", reading: "かんさい", meaning: "Kansai" },
+    ],
   },
   {
     char: "南",
@@ -7628,7 +7695,10 @@ const KANJI_DATA = [
     meaning: "Selatan",
     explanation:
       "Kanji yang berarti 'selatan', dibaca onyomi ナン dan kunyomi みなみ.",
-    examples: [],
+    examples: [
+      { word: "南", reading: "みなみ", meaning: "Selatan" },
+      { word: "南口", reading: "みなみぐち", meaning: "Pintu selatan" },
+    ],
   },
   {
     char: "北",
@@ -7637,7 +7707,10 @@ const KANJI_DATA = [
     meaning: "Utara",
     explanation:
       "Kanji yang berarti 'utara', dibaca onyomi ホク dan kunyomi きた.",
-    examples: [],
+    examples: [
+      { word: "北", reading: "きた", meaning: "Utara" },
+      { word: "北海道", reading: "ほっかいどう", meaning: "Hokkaido" },
+    ],
   },
   {
     char: "上",
@@ -7646,7 +7719,10 @@ const KANJI_DATA = [
     meaning: "Atas",
     explanation:
       "Kanji yang berarti 'atas', dibaca onyomi ジョウ dan kunyomi うえ. Contoh: 上がる - Naik.",
-    examples: ["上がる - Naik"],
+    examples: [
+      { word: "上がる", reading: "あがる", meaning: "Naik" },
+      { word: "上手", reading: "じょうず", meaning: "Pandai" },
+    ],
   },
   {
     char: "下",
@@ -7655,7 +7731,10 @@ const KANJI_DATA = [
     meaning: "Bawah",
     explanation:
       "Kanji yang berarti 'bawah', dibaca onyomi カ dan kunyomi した. Contoh: 下がる - Turun.",
-    examples: ["下がる - Turun"],
+    examples: [
+      { word: "下がる", reading: "さがる", meaning: "Turun" },
+      { word: "下手", reading: "へた", meaning: "Tidak pandai" },
+    ],
   },
   {
     char: "右",
@@ -7664,7 +7743,10 @@ const KANJI_DATA = [
     meaning: "Kanan",
     explanation:
       "Kanji yang berarti 'kanan', dibaca onyomi ウ dan kunyomi みぎ.",
-    examples: [],
+    examples: [
+      { word: "右", reading: "みぎ", meaning: "Kanan" },
+      { word: "右側", reading: "みぎがわ", meaning: "Sisi kanan" },
+    ],
   },
   {
     char: "左",
@@ -7673,7 +7755,10 @@ const KANJI_DATA = [
     meaning: "Kiri",
     explanation:
       "Kanji yang berarti 'kiri', dibaca onyomi サ dan kunyomi ひだり.",
-    examples: [],
+    examples: [
+      { word: "左", reading: "ひだり", meaning: "Kiri" },
+      { word: "左側", reading: "ひだりがわ", meaning: "Sisi kiri" },
+    ],
   },
   {
     char: "前",
@@ -7682,7 +7767,11 @@ const KANJI_DATA = [
     meaning: "Depan",
     explanation:
       "Kanji yang berarti 'depan', dibaca onyomi ゼン dan kunyomi まえ.",
-    examples: [],
+    examples: [
+      { word: "前", reading: "まえ", meaning: "Depan" },
+      { word: "名前", reading: "なまえ", meaning: "Nama" },
+      { word: "午前", reading: "ごぜん", meaning: "Pagi hari" },
+    ],
   },
   {
     char: "後",
@@ -7691,7 +7780,10 @@ const KANJI_DATA = [
     meaning: "Belakang",
     explanation:
       "Kanji yang berarti 'belakang', dibaca onyomi ゴ dan kunyomi うしろ. Contoh: 午後 - Sore.",
-    examples: ["午後 - Sore"],
+    examples: [
+      { word: "午後", reading: "ごご", meaning: "Sore" },
+      { word: "後で", reading: "あとで", meaning: "Nanti" },
+    ],
   },
   {
     char: "一",
@@ -7700,7 +7792,10 @@ const KANJI_DATA = [
     meaning: "Satu",
     explanation:
       "Kanji yang berarti 'satu', dibaca onyomi イチ dan kunyomi ひと. Contoh: 一つ - Satu buah.",
-    examples: ["一つ - Satu buah"],
+    examples: [
+      { word: "一つ", reading: "ひとつ", meaning: "Satu buah" },
+      { word: "一人", reading: "ひとり", meaning: "Satu orang" },
+    ],
   },
   {
     char: "二",
@@ -7709,7 +7804,10 @@ const KANJI_DATA = [
     meaning: "Dua",
     explanation:
       "Kanji yang berarti 'dua', dibaca onyomi ニ dan kunyomi ふた. Contoh: 二つ - Dua buah.",
-    examples: ["二つ - Dua buah"],
+    examples: [
+      { word: "二つ", reading: "ふたつ", meaning: "Dua buah" },
+      { word: "二人", reading: "ふたり", meaning: "Dua orang" },
+    ],
   },
   {
     char: "三",
@@ -7718,7 +7816,10 @@ const KANJI_DATA = [
     meaning: "Tiga",
     explanation:
       "Kanji yang berarti 'tiga', dibaca onyomi サン dan kunyomi みっ. Contoh: 三つ - Tiga buah.",
-    examples: ["三つ - Tiga buah"],
+    examples: [
+      { word: "三つ", reading: "みっつ", meaning: "Tiga buah" },
+      { word: "三月", reading: "さんがつ", meaning: "Bulan Maret" },
+    ],
   },
   {
     char: "四",
@@ -7727,7 +7828,10 @@ const KANJI_DATA = [
     meaning: "Empat",
     explanation:
       "Kanji yang berarti 'empat', dibaca onyomi シ dan kunyomi よん. Contoh: 四つ - Empat buah.",
-    examples: ["四つ - Empat buah"],
+    examples: [
+      { word: "四つ", reading: "よっつ", meaning: "Empat buah" },
+      { word: "四月", reading: "しがつ", meaning: "Bulan April" },
+    ],
   },
   {
     char: "五",
@@ -7736,7 +7840,10 @@ const KANJI_DATA = [
     meaning: "Lima",
     explanation:
       "Kanji yang berarti 'lima', dibaca onyomi ゴ dan kunyomi いつ. Contoh: 五つ - Lima buah.",
-    examples: ["五つ - Lima buah"],
+    examples: [
+      { word: "五つ", reading: "いつつ", meaning: "Lima buah" },
+      { word: "五月", reading: "ごがつ", meaning: "Bulan Mei" },
+    ],
   },
   {
     char: "六",
@@ -7745,7 +7852,10 @@ const KANJI_DATA = [
     meaning: "Enam",
     explanation:
       "Kanji yang berarti 'enam', dibaca onyomi ロク dan kunyomi むっ. Contoh: 六つ - Enam buah.",
-    examples: ["六つ - Enam buah"],
+    examples: [
+      { word: "六つ", reading: "むっつ", meaning: "Enam buah" },
+      { word: "六月", reading: "ろくがつ", meaning: "Bulan Juni" },
+    ],
   },
   {
     char: "七",
@@ -7754,7 +7864,10 @@ const KANJI_DATA = [
     meaning: "Tujuh",
     explanation:
       "Kanji yang berarti 'tujuh', dibaca onyomi シチ dan kunyomi なな. Contoh: 七つ - Tujuh buah.",
-    examples: ["七つ - Tujuh buah"],
+    examples: [
+      { word: "七つ", reading: "ななつ", meaning: "Tujuh buah" },
+      { word: "七月", reading: "しちがつ", meaning: "Bulan Juli" },
+    ],
   },
   {
     char: "八",
@@ -7763,7 +7876,10 @@ const KANJI_DATA = [
     meaning: "Delapan",
     explanation:
       "Kanji yang berarti 'delapan', dibaca onyomi ハチ dan kunyomi やっ. Contoh: 八つ - Delapan buah.",
-    examples: ["八つ - Delapan buah"],
+    examples: [
+      { word: "八つ", reading: "やっつ", meaning: "Delapan buah" },
+      { word: "八月", reading: "はちがつ", meaning: "Bulan Agustus" },
+    ],
   },
   {
     char: "九",
@@ -7772,7 +7888,10 @@ const KANJI_DATA = [
     meaning: "Sembilan",
     explanation:
       "Kanji yang berarti 'sembilan', dibaca onyomi キュウ dan kunyomi ここの. Contoh: 九つ - Sembilan buah.",
-    examples: ["九つ - Sembilan buah"],
+    examples: [
+      { word: "九つ", reading: "ここのつ", meaning: "Sembilan buah" },
+      { word: "九月", reading: "くがつ", meaning: "Bulan September" },
+    ],
   },
   {
     char: "十",
@@ -7781,7 +7900,10 @@ const KANJI_DATA = [
     meaning: "Sepuluh",
     explanation:
       "Kanji yang berarti 'sepuluh', dibaca onyomi ジュウ dan kunyomi とお.",
-    examples: [],
+    examples: [
+      { word: "十", reading: "とお", meaning: "Sepuluh" },
+      { word: "十分", reading: "じゅっぷん", meaning: "Sepuluh menit" },
+    ],
   },
   {
     char: "百",
@@ -7789,7 +7911,10 @@ const KANJI_DATA = [
     kun: "",
     meaning: "Seratus",
     explanation: "Kanji yang berarti 'seratus', dibaca onyomi ヒャク.",
-    examples: [],
+    examples: [
+      { word: "百", reading: "ひゃく", meaning: "Seratus" },
+      { word: "百円", reading: "ひゃくえん", meaning: "Seratus yen" },
+    ],
   },
   {
     char: "千",
@@ -7797,7 +7922,10 @@ const KANJI_DATA = [
     kun: "",
     meaning: "Seribu",
     explanation: "Kanji yang berarti 'seribu', dibaca onyomi セン.",
-    examples: [],
+    examples: [
+      { word: "千", reading: "せん", meaning: "Seribu" },
+      { word: "千円", reading: "せんえん", meaning: "Seribu yen" },
+    ],
   },
   {
     char: "万",
@@ -7805,7 +7933,10 @@ const KANJI_DATA = [
     kun: "",
     meaning: "Sepuluh ribu",
     explanation: "Kanji yang berarti 'sepuluh ribu', dibaca onyomi マン.",
-    examples: [],
+    examples: [
+      { word: "一万", reading: "いちまん", meaning: "Sepuluh ribu" },
+      { word: "百万", reading: "ひゃくまん", meaning: "Satu juta" },
+    ],
   },
   {
     char: "円",
@@ -7813,7 +7944,10 @@ const KANJI_DATA = [
     kun: "",
     meaning: "Yen",
     explanation: "Kanji yang berarti 'yen', dibaca onyomi エン.",
-    examples: [],
+    examples: [
+      { word: "百円", reading: "ひゃくえん", meaning: "Seratus yen" },
+      { word: "円い", reading: "まるい", meaning: "Bulat" },
+    ],
   },
   {
     char: "人",
@@ -7822,7 +7956,10 @@ const KANJI_DATA = [
     meaning: "Orang",
     explanation:
       "Kanji yang berarti 'orang', dibaca onyomi ジン dan kunyomi ひと. Contoh: 日本人 - Orang Jepang.",
-    examples: ["日本人 - Orang Jepang"],
+    examples: [
+      { word: "日本人", reading: "にほんじん", meaning: "Orang Jepang" },
+      { word: "一人", reading: "ひとり", meaning: "Satu orang" },
+    ],
   },
   {
     char: "体",
@@ -7831,7 +7968,10 @@ const KANJI_DATA = [
     meaning: "Tubuh",
     explanation:
       "Kanji yang berarti 'tubuh', dibaca onyomi タイ dan kunyomi からだ.",
-    examples: [],
+    examples: [
+      { word: "体", reading: "からだ", meaning: "Tubuh" },
+      { word: "体育", reading: "たいいく", meaning: "Olahraga (pelajaran)" },
+    ],
   },
   {
     char: "頭",
@@ -7840,7 +7980,10 @@ const KANJI_DATA = [
     meaning: "Kepala",
     explanation:
       "Kanji yang berarti 'kepala', dibaca onyomi トウ dan kunyomi あたま.",
-    examples: [],
+    examples: [
+      { word: "頭", reading: "あたま", meaning: "Kepala" },
+      { word: "頭痛", reading: "ずつう", meaning: "Sakit kepala" },
+    ],
   },
   {
     char: "顔",
@@ -7849,7 +7992,10 @@ const KANJI_DATA = [
     meaning: "Wajah",
     explanation:
       "Kanji yang berarti 'wajah', dibaca onyomi ガン dan kunyomi かお.",
-    examples: [],
+    examples: [
+      { word: "顔", reading: "かお", meaning: "Wajah" },
+      { word: "顔色", reading: "かおいろ", meaning: "Roman muka" },
+    ],
   },
   {
     char: "目",
@@ -7858,7 +8004,10 @@ const KANJI_DATA = [
     meaning: "Mata",
     explanation:
       "Kanji yang berarti 'mata', dibaca onyomi モク dan kunyomi め.",
-    examples: [],
+    examples: [
+      { word: "目", reading: "め", meaning: "Mata" },
+      { word: "目薬", reading: "めぐすり", meaning: "Obat mata" },
+    ],
   },
   {
     char: "耳",
@@ -7867,7 +8016,10 @@ const KANJI_DATA = [
     meaning: "Telinga",
     explanation:
       "Kanji yang berarti 'telinga', dibaca onyomi ジ dan kunyomi みみ.",
-    examples: [],
+    examples: [
+      { word: "耳", reading: "みみ", meaning: "Telinga" },
+      { word: "耳たぶ", reading: "みみたぶ", meaning: "Daun telinga" },
+    ],
   },
   {
     char: "口",
@@ -7876,7 +8028,11 @@ const KANJI_DATA = [
     meaning: "Mulut",
     explanation:
       "Kanji yang berarti 'mulut', dibaca onyomi コウ dan kunyomi くち.",
-    examples: [],
+    examples: [
+      { word: "口", reading: "くち", meaning: "Mulut" },
+      { word: "入口", reading: "いりぐち", meaning: "Pintu masuk" },
+      { word: "出口", reading: "でぐち", meaning: "Pintu keluar" },
+    ],
   },
   {
     char: "手",
@@ -7885,7 +8041,11 @@ const KANJI_DATA = [
     meaning: "Tangan",
     explanation:
       "Kanji yang berarti 'tangan', dibaca onyomi シュ dan kunyomi て.",
-    examples: [],
+    examples: [
+      { word: "手", reading: "て", meaning: "Tangan" },
+      { word: "手紙", reading: "てがみ", meaning: "Surat" },
+      { word: "上手", reading: "じょうず", meaning: "Pandai" },
+    ],
   },
   {
     char: "足",
@@ -7894,7 +8054,10 @@ const KANJI_DATA = [
     meaning: "Kaki",
     explanation:
       "Kanji yang berarti 'kaki', dibaca onyomi ソク dan kunyomi あし.",
-    examples: [],
+    examples: [
+      { word: "足", reading: "あし", meaning: "Kaki" },
+      { word: "足りる", reading: "たりる", meaning: "Cukup" },
+    ],
   },
   {
     char: "心",
@@ -7903,7 +8066,10 @@ const KANJI_DATA = [
     meaning: "Hati",
     explanation:
       "Kanji yang berarti 'hati', dibaca onyomi シン dan kunyomi こころ.",
-    examples: [],
+    examples: [
+      { word: "心", reading: "こころ", meaning: "Hati" },
+      { word: "心配", reading: "しんぱい", meaning: "Khawatir" },
+    ],
   },
   {
     char: "父",
@@ -7912,7 +8078,10 @@ const KANJI_DATA = [
     meaning: "Ayah",
     explanation:
       "Kanji yang berarti 'ayah', dibaca onyomi フ dan kunyomi ちち.",
-    examples: [],
+    examples: [
+      { word: "父", reading: "ちち", meaning: "Ayah" },
+      { word: "お父さん", reading: "おとうさん", meaning: "Ayah" },
+    ],
   },
   {
     char: "母",
@@ -7920,7 +8089,10 @@ const KANJI_DATA = [
     kun: "はは",
     meaning: "Ibu",
     explanation: "Kanji yang berarti 'ibu', dibaca onyomi ボ dan kunyomi はは.",
-    examples: [],
+    examples: [
+      { word: "母", reading: "はは", meaning: "Ibu" },
+      { word: "お母さん", reading: "おかあさん", meaning: "Ibu" },
+    ],
   },
   {
     char: "兄",
@@ -7929,7 +8101,10 @@ const KANJI_DATA = [
     meaning: "Kakak laki",
     explanation:
       "Kanji yang berarti 'kakak laki', dibaca onyomi ケイ dan kunyomi あに.",
-    examples: [],
+    examples: [
+      { word: "兄", reading: "あに", meaning: "Kakak laki-laki" },
+      { word: "お兄さん", reading: "おにいさん", meaning: "Kakak laki-laki" },
+    ],
   },
   {
     char: "姉",
@@ -7938,7 +8113,10 @@ const KANJI_DATA = [
     meaning: "Kakak perempuan",
     explanation:
       "Kanji yang berarti 'kakak perempuan', dibaca onyomi シ dan kunyomi あね.",
-    examples: [],
+    examples: [
+      { word: "姉", reading: "あね", meaning: "Kakak perempuan" },
+      { word: "お姉さん", reading: "おねえさん", meaning: "Kakak perempuan" },
+    ],
   },
   {
     char: "弟",
@@ -7947,7 +8125,10 @@ const KANJI_DATA = [
     meaning: "Adik laki",
     explanation:
       "Kanji yang berarti 'adik laki', dibaca onyomi テイ dan kunyomi おとうと.",
-    examples: [],
+    examples: [
+      { word: "弟", reading: "おとうと", meaning: "Adik laki-laki" },
+      { word: "兄弟", reading: "きょうだい", meaning: "Saudara kandung" },
+    ],
   },
   {
     char: "妹",
@@ -7956,7 +8137,10 @@ const KANJI_DATA = [
     meaning: "Adik perempuan",
     explanation:
       "Kanji yang berarti 'adik perempuan', dibaca onyomi マイ dan kunyomi いもうと.",
-    examples: [],
+    examples: [
+      { word: "妹", reading: "いもうと", meaning: "Adik perempuan" },
+      { word: "姉妹", reading: "しまい", meaning: "Saudara perempuan" },
+    ],
   },
   {
     char: "子",
@@ -7965,7 +8149,10 @@ const KANJI_DATA = [
     meaning: "Anak",
     explanation:
       "Kanji yang berarti 'anak', dibaca onyomi シ dan kunyomi こ. Contoh: 子供 - Anak.",
-    examples: ["子供 - Anak"],
+    examples: [
+      { word: "子供", reading: "こども", meaning: "Anak" },
+      { word: "女の子", reading: "おんなのこ", meaning: "Anak perempuan" },
+    ],
   },
   {
     char: "学",
@@ -7974,7 +8161,10 @@ const KANJI_DATA = [
     meaning: "Belajar",
     explanation:
       "Kanji yang berarti 'belajar', dibaca onyomi ガク dan kunyomi まな. Contoh: 学校 - Sekolah.",
-    examples: ["学校 - Sekolah", "学生 - Siswa"],
+    examples: [
+      { word: "学校", reading: "がっこう", meaning: "Sekolah" },
+      { word: "学生", reading: "がくせい", meaning: "Siswa" },
+    ],
   },
   {
     char: "校",
@@ -7983,7 +8173,10 @@ const KANJI_DATA = [
     meaning: "Sekolah",
     explanation:
       "Kanji yang berarti 'sekolah', dibaca onyomi コウ. Contoh: 学校 - Sekolah.",
-    examples: ["学校 - Sekolah"],
+    examples: [
+      { word: "学校", reading: "がっこう", meaning: "Sekolah" },
+      { word: "高校", reading: "こうこう", meaning: "SMA" },
+    ],
   },
   {
     char: "大",
@@ -7992,7 +8185,10 @@ const KANJI_DATA = [
     meaning: "Besar",
     explanation:
       "Kanji yang berarti 'besar', dibaca onyomi ダイ dan kunyomi おお. Contoh: 大きい - Besar.",
-    examples: ["大きい - Besar", "大学 - Universitas"],
+    examples: [
+      { word: "大きい", reading: "おおきい", meaning: "Besar" },
+      { word: "大学", reading: "だいがく", meaning: "Universitas" },
+    ],
   },
   {
     char: "小",
@@ -8001,7 +8197,10 @@ const KANJI_DATA = [
     meaning: "Kecil",
     explanation:
       "Kanji yang berarti 'kecil', dibaca onyomi ショウ dan kunyomi ちい. Contoh: 小さい - Kecil.",
-    examples: ["小さい - Kecil"],
+    examples: [
+      { word: "小さい", reading: "ちいさい", meaning: "Kecil" },
+      { word: "小学校", reading: "しょうがっこう", meaning: "Sekolah dasar" },
+    ],
   },
   {
     char: "中",
@@ -8010,7 +8209,10 @@ const KANJI_DATA = [
     meaning: "Tengah",
     explanation:
       "Kanji yang berarti 'tengah', dibaca onyomi チュウ dan kunyomi なか. Contoh: 中学校 - SMP.",
-    examples: ["中学校 - SMP"],
+    examples: [
+      { word: "中学校", reading: "ちゅうがっこう", meaning: "SMP" },
+      { word: "中", reading: "なか", meaning: "Tengah/dalam" },
+    ],
   },
   {
     char: "高",
@@ -8019,7 +8221,10 @@ const KANJI_DATA = [
     meaning: "Tinggi",
     explanation:
       "Kanji yang berarti 'tinggi', dibaca onyomi コウ dan kunyomi たか. Contoh: 高い - Tinggi.",
-    examples: ["高い - Tinggi", "高校 - SMA"],
+    examples: [
+      { word: "高い", reading: "たかい", meaning: "Tinggi" },
+      { word: "高校", reading: "こうこう", meaning: "SMA" },
+    ],
   },
   {
     char: "生",
@@ -8028,7 +8233,10 @@ const KANJI_DATA = [
     meaning: "Hidup",
     explanation:
       "Kanji yang berarti 'hidup', dibaca onyomi セイ dan kunyomi い. Contoh: 先生 - Guru.",
-    examples: ["先生 - Guru"],
+    examples: [
+      { word: "先生", reading: "せんせい", meaning: "Guru" },
+      { word: "学生", reading: "がくせい", meaning: "Siswa" },
+    ],
   },
   {
     char: "家",
@@ -8037,7 +8245,10 @@ const KANJI_DATA = [
     meaning: "Rumah",
     explanation:
       "Kanji yang berarti 'rumah', dibaca onyomi カ dan kunyomi いえ. Contoh: 家族 - Keluarga.",
-    examples: ["家族 - Keluarga"],
+    examples: [
+      { word: "家族", reading: "かぞく", meaning: "Keluarga" },
+      { word: "家", reading: "いえ", meaning: "Rumah" },
+    ],
   },
   {
     char: "族",
@@ -8045,7 +8256,7 @@ const KANJI_DATA = [
     kun: "",
     meaning: "Keluarga",
     explanation: "Kanji yang berarti 'keluarga', dibaca onyomi ゾク.",
-    examples: [],
+    examples: [{ word: "家族", reading: "かぞく", meaning: "Keluarga" }],
   },
   {
     char: "室",
@@ -8054,7 +8265,10 @@ const KANJI_DATA = [
     meaning: "Ruangan",
     explanation:
       "Kanji yang berarti 'ruangan', dibaca onyomi シツ. Contoh: 教室 - Ruang kelas.",
-    examples: ["教室 - Ruang kelas"],
+    examples: [
+      { word: "教室", reading: "きょうしつ", meaning: "Ruang kelas" },
+      { word: "会議室", reading: "かいぎしつ", meaning: "Ruang rapat" },
+    ],
   },
   {
     char: "教",
@@ -8063,7 +8277,10 @@ const KANJI_DATA = [
     meaning: "Mengajar",
     explanation:
       "Kanji yang berarti 'mengajar', dibaca onyomi キョウ dan kunyomi おし. Contoh: 教える - Mengajar.",
-    examples: ["教える - Mengajar"],
+    examples: [
+      { word: "教える", reading: "おしえる", meaning: "Mengajar" },
+      { word: "教室", reading: "きょうしつ", meaning: "Ruang kelas" },
+    ],
   },
   {
     char: "駅",
@@ -8071,7 +8288,10 @@ const KANJI_DATA = [
     kun: "",
     meaning: "Stasiun",
     explanation: "Kanji yang berarti 'stasiun', dibaca onyomi エキ.",
-    examples: [],
+    examples: [
+      { word: "駅", reading: "えき", meaning: "Stasiun" },
+      { word: "駅前", reading: "えきまえ", meaning: "Depan stasiun" },
+    ],
   },
   {
     char: "食",
@@ -8080,7 +8300,10 @@ const KANJI_DATA = [
     meaning: "Makan",
     explanation:
       "Kanji yang berarti 'makan', dibaca onyomi ショク dan kunyomi た. Contoh: 食べる - Makan.",
-    examples: ["食べる - Makan"],
+    examples: [
+      { word: "食べる", reading: "たべる", meaning: "Makan" },
+      { word: "食堂", reading: "しょくどう", meaning: "Kantin" },
+    ],
   },
   {
     char: "飲",
@@ -8089,7 +8312,10 @@ const KANJI_DATA = [
     meaning: "Minum",
     explanation:
       "Kanji yang berarti 'minum', dibaca onyomi イン dan kunyomi の. Contoh: 飲む - Minum.",
-    examples: ["飲む - Minum"],
+    examples: [
+      { word: "飲む", reading: "のむ", meaning: "Minum" },
+      { word: "飲み物", reading: "のみもの", meaning: "Minuman" },
+    ],
   },
   {
     char: "買",
@@ -8098,7 +8324,10 @@ const KANJI_DATA = [
     meaning: "Membeli",
     explanation:
       "Kanji yang berarti 'membeli', dibaca onyomi バイ dan kunyomi か. Contoh: 買う - Membeli.",
-    examples: ["買う - Membeli"],
+    examples: [
+      { word: "買う", reading: "かう", meaning: "Membeli" },
+      { word: "買い物", reading: "かいもの", meaning: "Belanja" },
+    ],
   },
   {
     char: "売",
@@ -8107,7 +8336,10 @@ const KANJI_DATA = [
     meaning: "Menjual",
     explanation:
       "Kanji yang berarti 'menjual', dibaca onyomi バイ dan kunyomi う. Contoh: 売る - Menjual.",
-    examples: ["売る - Menjual"],
+    examples: [
+      { word: "売る", reading: "うる", meaning: "Menjual" },
+      { word: "売り場", reading: "うりば", meaning: "Bagian penjualan" },
+    ],
   },
   {
     char: "店",
@@ -8116,7 +8348,10 @@ const KANJI_DATA = [
     meaning: "Toko",
     explanation:
       "Kanji yang berarti 'toko', dibaca onyomi テン dan kunyomi みせ.",
-    examples: [],
+    examples: [
+      { word: "店", reading: "みせ", meaning: "Toko" },
+      { word: "店員", reading: "てんいん", meaning: "Pegawai toko" },
+    ],
   },
   {
     char: "社",
@@ -8125,7 +8360,10 @@ const KANJI_DATA = [
     meaning: "Perusahaan",
     explanation:
       "Kanji yang berarti 'perusahaan', dibaca onyomi シャ. Contoh: 会社 - Perusahaan.",
-    examples: ["会社 - Perusahaan"],
+    examples: [
+      { word: "会社", reading: "かいしゃ", meaning: "Perusahaan" },
+      { word: "社長", reading: "しゃちょう", meaning: "Direktur perusahaan" },
+    ],
   },
   {
     char: "会",
@@ -8134,7 +8372,10 @@ const KANJI_DATA = [
     meaning: "Bertemu",
     explanation:
       "Kanji yang berarti 'bertemu', dibaca onyomi カイ dan kunyomi あ. Contoh: 会う - Bertemu.",
-    examples: ["会う - Bertemu"],
+    examples: [
+      { word: "会う", reading: "あう", meaning: "Bertemu" },
+      { word: "会社", reading: "かいしゃ", meaning: "Perusahaan" },
+    ],
   },
   {
     char: "行",
@@ -8143,7 +8384,10 @@ const KANJI_DATA = [
     meaning: "Pergi",
     explanation:
       "Kanji yang berarti 'pergi', dibaca onyomi コウ dan kunyomi い. Contoh: 行く - Pergi.",
-    examples: ["行く - Pergi"],
+    examples: [
+      { word: "行く", reading: "いく", meaning: "Pergi" },
+      { word: "旅行", reading: "りょこう", meaning: "Bepergian" },
+    ],
   },
   {
     char: "見",
@@ -8152,7 +8396,10 @@ const KANJI_DATA = [
     meaning: "Melihat",
     explanation:
       "Kanji yang berarti 'melihat', dibaca onyomi ケン dan kunyomi み. Contoh: 見る - Melihat.",
-    examples: ["見る - Melihat"],
+    examples: [
+      { word: "見る", reading: "みる", meaning: "Melihat" },
+      { word: "花見", reading: "はなみ", meaning: "Melihat bunga sakura" },
+    ],
   },
   {
     char: "聞",
@@ -8161,7 +8408,10 @@ const KANJI_DATA = [
     meaning: "Mendengar",
     explanation:
       "Kanji yang berarti 'mendengar', dibaca onyomi ブン dan kunyomi き. Contoh: 聞く - Mendengar.",
-    examples: ["聞く - Mendengar"],
+    examples: [
+      { word: "聞く", reading: "きく", meaning: "Mendengar" },
+      { word: "新聞", reading: "しんぶん", meaning: "Koran" },
+    ],
   },
   {
     char: "話",
@@ -8170,7 +8420,10 @@ const KANJI_DATA = [
     meaning: "Bicara",
     explanation:
       "Kanji yang berarti 'bicara', dibaca onyomi ワ dan kunyomi はな. Contoh: 話す - Berbicara.",
-    examples: ["話す - Berbicara"],
+    examples: [
+      { word: "話す", reading: "はなす", meaning: "Berbicara" },
+      { word: "電話", reading: "でんわ", meaning: "Telepon" },
+    ],
   },
   {
     char: "読",
@@ -8179,7 +8432,10 @@ const KANJI_DATA = [
     meaning: "Membaca",
     explanation:
       "Kanji yang berarti 'membaca', dibaca onyomi ドク dan kunyomi よ. Contoh: 読む - Membaca.",
-    examples: ["読む - Membaca"],
+    examples: [
+      { word: "読む", reading: "よむ", meaning: "Membaca" },
+      { word: "読書", reading: "どくしょ", meaning: "Membaca buku" },
+    ],
   },
   {
     char: "書",
@@ -8188,7 +8444,10 @@ const KANJI_DATA = [
     meaning: "Menulis",
     explanation:
       "Kanji yang berarti 'menulis', dibaca onyomi ショ dan kunyomi か. Contoh: 書く - Menulis.",
-    examples: ["書く - Menulis"],
+    examples: [
+      { word: "書く", reading: "かく", meaning: "Menulis" },
+      { word: "辞書", reading: "じしょ", meaning: "Kamus" },
+    ],
   },
   {
     char: "仕",
@@ -8197,7 +8456,10 @@ const KANJI_DATA = [
     meaning: "Bekerja",
     explanation:
       "Kanji yang berarti 'bekerja', dibaca onyomi シ dan kunyomi つか. Contoh: 仕事 - Pekerjaan.",
-    examples: ["仕事 - Pekerjaan"],
+    examples: [
+      { word: "仕事", reading: "しごと", meaning: "Pekerjaan" },
+      { word: "仕方", reading: "しかた", meaning: "Cara/metode" },
+    ],
   },
   {
     char: "事",
@@ -8206,7 +8468,10 @@ const KANJI_DATA = [
     meaning: "Hal",
     explanation:
       "Kanji yang berarti 'hal', dibaca onyomi ジ dan kunyomi こと. Contoh: 仕事 - Pekerjaan.",
-    examples: ["仕事 - Pekerjaan"],
+    examples: [
+      { word: "仕事", reading: "しごと", meaning: "Pekerjaan" },
+      { word: "大事", reading: "だいじ", meaning: "Penting" },
+    ],
   },
   {
     char: "勉",
@@ -8215,7 +8480,7 @@ const KANJI_DATA = [
     meaning: "Berusaha",
     explanation:
       "Kanji yang berarti 'berusaha', dibaca onyomi ベン. Contoh: 勉強 - Belajar.",
-    examples: ["勉強 - Belajar"],
+    examples: [{ word: "勉強", reading: "べんきょう", meaning: "Belajar" }],
   },
   {
     char: "強",
@@ -8224,7 +8489,10 @@ const KANJI_DATA = [
     meaning: "Kuat",
     explanation:
       "Kanji yang berarti 'kuat', dibaca onyomi キョウ dan kunyomi つよ. Contoh: 強い - Kuat.",
-    examples: ["強い - Kuat"],
+    examples: [
+      { word: "強い", reading: "つよい", meaning: "Kuat" },
+      { word: "勉強", reading: "べんきょう", meaning: "Belajar" },
+    ],
   },
   {
     char: "新",
@@ -8233,7 +8501,10 @@ const KANJI_DATA = [
     meaning: "Baru",
     explanation:
       "Kanji yang berarti 'baru', dibaca onyomi シン dan kunyomi あたら. Contoh: 新しい - Baru.",
-    examples: ["新しい - Baru"],
+    examples: [
+      { word: "新しい", reading: "あたらしい", meaning: "Baru" },
+      { word: "新聞", reading: "しんぶん", meaning: "Koran" },
+    ],
   },
   {
     char: "古",
@@ -8242,7 +8513,10 @@ const KANJI_DATA = [
     meaning: "Tua",
     explanation:
       "Kanji yang berarti 'tua', dibaca onyomi コ dan kunyomi ふる. Contoh: 古い - Tua.",
-    examples: ["古い - Tua"],
+    examples: [
+      { word: "古い", reading: "ふるい", meaning: "Tua" },
+      { word: "中古", reading: "ちゅうこ", meaning: "Bekas/second-hand" },
+    ],
   },
   {
     char: "安",
@@ -8251,7 +8525,10 @@ const KANJI_DATA = [
     meaning: "Murah",
     explanation:
       "Kanji yang berarti 'murah', dibaca onyomi アン dan kunyomi やす. Contoh: 安い - Murah.",
-    examples: ["安い - Murah"],
+    examples: [
+      { word: "安い", reading: "やすい", meaning: "Murah" },
+      { word: "安心", reading: "あんしん", meaning: "Tenang/lega" },
+    ],
   },
   {
     char: "車",
@@ -8260,7 +8537,10 @@ const KANJI_DATA = [
     meaning: "Mobil",
     explanation:
       "Kanji yang berarti 'mobil', dibaca onyomi シャ dan kunyomi くるま. Contoh: 電車 - Kereta listrik.",
-    examples: ["電車 - Kereta listrik"],
+    examples: [
+      { word: "電車", reading: "でんしゃ", meaning: "Kereta listrik" },
+      { word: "車", reading: "くるま", meaning: "Mobil" },
+    ],
   },
   {
     char: "電",
@@ -8269,7 +8549,10 @@ const KANJI_DATA = [
     meaning: "Listrik",
     explanation:
       "Kanji yang berarti 'listrik', dibaca onyomi デン. Contoh: 電気 - Listrik.",
-    examples: ["電気 - Listrik"],
+    examples: [
+      { word: "電気", reading: "でんき", meaning: "Listrik" },
+      { word: "電話", reading: "でんわ", meaning: "Telepon" },
+    ],
   },
   {
     char: "気",
@@ -8278,7 +8561,10 @@ const KANJI_DATA = [
     meaning: "Energi",
     explanation:
       "Kanji yang berarti 'energi', dibaca onyomi キ. Contoh: 元気 - Sehat.",
-    examples: ["元気 - Sehat"],
+    examples: [
+      { word: "元気", reading: "げんき", meaning: "Sehat" },
+      { word: "天気", reading: "てんき", meaning: "Cuaca" },
+    ],
   },
   {
     char: "元",
@@ -8287,7 +8573,10 @@ const KANJI_DATA = [
     meaning: "Asal",
     explanation:
       "Kanji yang berarti 'asal', dibaca onyomi ゲン dan kunyomi もと. Contoh: 元気 - Sehat.",
-    examples: ["元気 - Sehat"],
+    examples: [
+      { word: "元気", reading: "げんき", meaning: "Sehat" },
+      { word: "元", reading: "もと", meaning: "Asal" },
+    ],
   },
   {
     char: "空",
@@ -8296,7 +8585,10 @@ const KANJI_DATA = [
     meaning: "Langit",
     explanation:
       "Kanji yang berarti 'langit', dibaca onyomi クウ dan kunyomi そら. Contoh: 空港 - Bandara.",
-    examples: ["空港 - Bandara"],
+    examples: [
+      { word: "空港", reading: "くうこう", meaning: "Bandara" },
+      { word: "空", reading: "そら", meaning: "Langit" },
+    ],
   },
   {
     char: "道",
@@ -8305,7 +8597,10 @@ const KANJI_DATA = [
     meaning: "Jalan",
     explanation:
       "Kanji yang berarti 'jalan', dibaca onyomi ドウ dan kunyomi みち.",
-    examples: [],
+    examples: [
+      { word: "道", reading: "みち", meaning: "Jalan" },
+      { word: "道路", reading: "どうろ", meaning: "Jalan raya" },
+    ],
   },
   {
     char: "本",
@@ -8314,7 +8609,14 @@ const KANJI_DATA = [
     meaning: "Buku",
     explanation:
       "Kanji yang berarti 'buku', dibaca onyomi ホン dan kunyomi もと. Contoh: 日本語の本 - Buku bahasa Jepang.",
-    examples: ["日本語の本 - Buku bahasa Jepang", "本棚 - Rak buku"],
+    examples: [
+      {
+        word: "日本語の本",
+        reading: "にほんごのほん",
+        meaning: "Buku bahasa Jepang",
+      },
+      { word: "本棚", reading: "ほんだな", meaning: "Rak buku" },
+    ],
   },
   {
     char: "何",
@@ -8323,7 +8625,10 @@ const KANJI_DATA = [
     meaning: "Apa",
     explanation:
       "Kanji yang berarti 'apa', dibaca onyomi カ dan kunyomi なに. Contoh: 何時 - Jam berapa.",
-    examples: ["何時 - Jam berapa", "何曜日 - Hari apa"],
+    examples: [
+      { word: "何時", reading: "なんじ", meaning: "Jam berapa" },
+      { word: "何曜日", reading: "なんようび", meaning: "Hari apa" },
+    ],
   },
   {
     char: "少",
@@ -8332,7 +8637,10 @@ const KANJI_DATA = [
     meaning: "Sedikit",
     explanation:
       "Kanji yang berarti 'sedikit', dibaca onyomi ショウ dan kunyomi すく. Contoh: 少ない - Sedikit.",
-    examples: ["少ない - Sedikit", "少年 - Remaja"],
+    examples: [
+      { word: "少ない", reading: "すくない", meaning: "Sedikit" },
+      { word: "少年", reading: "しょうねん", meaning: "Remaja" },
+    ],
   },
   {
     char: "多",
@@ -8341,7 +8649,10 @@ const KANJI_DATA = [
     meaning: "Banyak",
     explanation:
       "Kanji yang berarti 'banyak', dibaca onyomi タ dan kunyomi おお. Contoh: 多い - Banyak.",
-    examples: ["多い - Banyak", "多分 - Mungkin"],
+    examples: [
+      { word: "多い", reading: "おおい", meaning: "Banyak" },
+      { word: "多分", reading: "たぶん", meaning: "Mungkin" },
+    ],
   },
   {
     char: "白",
@@ -8350,7 +8661,10 @@ const KANJI_DATA = [
     meaning: "Putih",
     explanation:
       "Kanji yang berarti 'putih', dibaca onyomi ハク dan kunyomi しろ. Contoh: 白い - Putih.",
-    examples: ["白い - Putih", "白人 - Orang kulit putih"],
+    examples: [
+      { word: "白い", reading: "しろい", meaning: "Putih" },
+      { word: "白人", reading: "はくじん", meaning: "Orang kulit putih" },
+    ],
   },
   {
     char: "黒",
@@ -8359,7 +8673,10 @@ const KANJI_DATA = [
     meaning: "Hitam",
     explanation:
       "Kanji yang berarti 'hitam', dibaca onyomi コク dan kunyomi くろ. Contoh: 黒い - Hitam.",
-    examples: ["黒い - Hitam", "黒人 - Orang kulit hitam"],
+    examples: [
+      { word: "黒い", reading: "くろい", meaning: "Hitam" },
+      { word: "黒人", reading: "こくじん", meaning: "Orang kulit hitam" },
+    ],
   },
   {
     char: "赤",
@@ -8368,7 +8685,10 @@ const KANJI_DATA = [
     meaning: "Merah",
     explanation:
       "Kanji yang berarti 'merah', dibaca onyomi セキ dan kunyomi あか. Contoh: 赤い - Merah.",
-    examples: ["赤い - Merah", "赤ちゃん - Bayi"],
+    examples: [
+      { word: "赤い", reading: "あかい", meaning: "Merah" },
+      { word: "赤ちゃん", reading: "あかちゃん", meaning: "Bayi" },
+    ],
   },
   {
     char: "青",
@@ -8377,7 +8697,10 @@ const KANJI_DATA = [
     meaning: "Biru",
     explanation:
       "Kanji yang berarti 'biru', dibaca onyomi セイ dan kunyomi あお. Contoh: 青い - Biru.",
-    examples: ["青い - Biru", "青空 - Langit biru"],
+    examples: [
+      { word: "青い", reading: "あおい", meaning: "Biru" },
+      { word: "青空", reading: "あおぞら", meaning: "Langit biru" },
+    ],
   },
   {
     char: "休",
@@ -8386,7 +8709,10 @@ const KANJI_DATA = [
     meaning: "Istirahat",
     explanation:
       "Kanji yang berarti 'istirahat', dibaca onyomi キュウ dan kunyomi やす. Contoh: 休む - Istirahat.",
-    examples: ["休む - Istirahat", "休暇 - Liburan"],
+    examples: [
+      { word: "休む", reading: "やすむ", meaning: "Istirahat" },
+      { word: "休暇", reading: "きゅうか", meaning: "Liburan" },
+    ],
   },
   {
     char: "言",
@@ -8395,7 +8721,10 @@ const KANJI_DATA = [
     meaning: "Kata",
     explanation:
       "Kanji yang berarti 'kata', dibaca onyomi ゲン dan kunyomi い. Contoh: 言う - Mengatakan.",
-    examples: ["言う - Mengatakan", "言葉 - Kata-kata"],
+    examples: [
+      { word: "言う", reading: "いう", meaning: "Mengatakan" },
+      { word: "言葉", reading: "ことば", meaning: "Kata-kata" },
+    ],
   },
   {
     char: "思",
@@ -8404,7 +8733,10 @@ const KANJI_DATA = [
     meaning: "Pikir",
     explanation:
       "Kanji yang berarti 'pikir', dibaca onyomi シ dan kunyomi おも. Contoh: 思う - Berpikir.",
-    examples: ["思う - Berpikir", "思い出 - Kenangan"],
+    examples: [
+      { word: "思う", reading: "おもう", meaning: "Berpikir" },
+      { word: "思い出", reading: "おもいで", meaning: "Kenangan" },
+    ],
   },
   {
     char: "知",
@@ -8413,7 +8745,10 @@ const KANJI_DATA = [
     meaning: "Tahu",
     explanation:
       "Kanji yang berarti 'tahu', dibaca onyomi チ dan kunyomi し. Contoh: 知る - Tahu.",
-    examples: ["知る - Tahu", "知識 - Pengetahuan"],
+    examples: [
+      { word: "知る", reading: "しる", meaning: "Tahu" },
+      { word: "知識", reading: "ちしき", meaning: "Pengetahuan" },
+    ],
   },
   {
     char: "員",
@@ -8422,7 +8757,10 @@ const KANJI_DATA = [
     meaning: "Anggota",
     explanation:
       "Kanji yang berarti 'anggota', dibaca onyomi イン. Contoh: 社員 - Karyawan.",
-    examples: ["社員 - Karyawan", "会員 - Anggota"],
+    examples: [
+      { word: "社員", reading: "しゃいん", meaning: "Karyawan" },
+      { word: "会員", reading: "かいいん", meaning: "Anggota" },
+    ],
   },
   {
     char: "者",
@@ -8431,7 +8769,10 @@ const KANJI_DATA = [
     meaning: "Orang",
     explanation:
       "Kanji yang berarti 'orang', dibaca onyomi シャ dan kunyomi もの. Contoh: 医者 - Dokter.",
-    examples: ["医者 - Dokter", "学者 - Ilmuwan"],
+    examples: [
+      { word: "医者", reading: "いしゃ", meaning: "Dokter" },
+      { word: "学者", reading: "がくしゃ", meaning: "Ilmuwan" },
+    ],
   },
   {
     char: "場",
@@ -8440,7 +8781,10 @@ const KANJI_DATA = [
     meaning: "Tempat",
     explanation:
       "Kanji yang berarti 'tempat', dibaca onyomi ジョウ dan kunyomi ば. Contoh: 場所 - Tempat.",
-    examples: ["場所 - Tempat", "会場 - Tempat pertemuan"],
+    examples: [
+      { word: "場所", reading: "ばしょ", meaning: "Tempat" },
+      { word: "会場", reading: "かいじょう", meaning: "Tempat pertemuan" },
+    ],
   },
   {
     char: "物",
@@ -8449,7 +8793,10 @@ const KANJI_DATA = [
     meaning: "Benda",
     explanation:
       "Kanji yang berarti 'benda', dibaca onyomi ブツ dan kunyomi もの. Contoh: 食べ物 - Makanan.",
-    examples: ["食べ物 - Makanan", "飲み物 - Minuman"],
+    examples: [
+      { word: "食べ物", reading: "たべもの", meaning: "Makanan" },
+      { word: "飲み物", reading: "のみもの", meaning: "Minuman" },
+    ],
   },
   {
     char: "件",
@@ -8458,7 +8805,10 @@ const KANJI_DATA = [
     meaning: "Hal",
     explanation:
       "Kanji yang berarti 'hal', dibaca onyomi ケン. Contoh: 件名 - Judul.",
-    examples: ["件名 - Judul", "事件 - Insiden"],
+    examples: [
+      { word: "件名", reading: "けんめい", meaning: "Judul" },
+      { word: "事件", reading: "じけん", meaning: "Insiden" },
+    ],
   },
   {
     char: "度",
@@ -8467,7 +8817,10 @@ const KANJI_DATA = [
     meaning: "Derajat/Kali",
     explanation:
       "Kanji yang berarti 'derajat/kali', dibaca onyomi ド dan kunyomi たび. Contoh: 一度 - Sekali.",
-    examples: ["一度 - Sekali", "毎度 - Setiap kali"],
+    examples: [
+      { word: "一度", reading: "いちど", meaning: "Sekali" },
+      { word: "毎度", reading: "まいど", meaning: "Setiap kali" },
+    ],
   },
   {
     char: "回",
@@ -8476,7 +8829,10 @@ const KANJI_DATA = [
     meaning: "Kali",
     explanation:
       "Kanji yang berarti 'kali', dibaca onyomi カイ dan kunyomi まわ. Contoh: 一回 - Sekali.",
-    examples: ["一回 - Sekali", "回る - Berputar"],
+    examples: [
+      { word: "一回", reading: "いっかい", meaning: "Sekali" },
+      { word: "回る", reading: "まわる", meaning: "Berputar" },
+    ],
   },
   {
     char: "去",
@@ -8485,7 +8841,10 @@ const KANJI_DATA = [
     meaning: "Pergi",
     explanation:
       "Kanji yang berarti 'pergi', dibaca onyomi キョ dan kunyomi さ. Contoh: 去年 - Tahun lalu.",
-    examples: ["去年 - Tahun lalu", "去る - Pergi"],
+    examples: [
+      { word: "去年", reading: "きょねん", meaning: "Tahun lalu" },
+      { word: "去る", reading: "さる", meaning: "Pergi" },
+    ],
   },
   {
     char: "用",
@@ -8494,7 +8853,10 @@ const KANJI_DATA = [
     meaning: "Menggunakan",
     explanation:
       "Kanji yang berarti 'menggunakan', dibaca onyomi ヨウ dan kunyomi もち. Contoh: 用事 - Urusan.",
-    examples: ["用事 - Urusan", "使う - Menggunakan"],
+    examples: [
+      { word: "用事", reading: "ようじ", meaning: "Urusan" },
+      { word: "使う", reading: "つかう", meaning: "Menggunakan" },
+    ],
   },
   {
     char: "力",
@@ -8503,7 +8865,10 @@ const KANJI_DATA = [
     meaning: "Tenaga",
     explanation:
       "Kanji yang berarti 'tenaga', dibaca onyomi リョク dan kunyomi ちから. Contoh: 力 - Tenaga.",
-    examples: ["力 - Tenaga", "努力 - Usaha"],
+    examples: [
+      { word: "力", reading: "ちから", meaning: "Tenaga" },
+      { word: "努力", reading: "どりょく", meaning: "Usaha" },
+    ],
   },
   {
     char: "声",
@@ -8512,7 +8877,10 @@ const KANJI_DATA = [
     meaning: "Suara",
     explanation:
       "Kanji yang berarti 'suara', dibaca onyomi セイ dan kunyomi こえ. Contoh: 声 - Suara.",
-    examples: ["声 - Suara", "大声 - Suara keras"],
+    examples: [
+      { word: "声", reading: "こえ", meaning: "Suara" },
+      { word: "大声", reading: "おおごえ", meaning: "Suara keras" },
+    ],
   },
   {
     char: "音",
@@ -8521,7 +8889,10 @@ const KANJI_DATA = [
     meaning: "Suara/Bunyi",
     explanation:
       "Kanji yang berarti 'suara/bunyi', dibaca onyomi オン dan kunyomi おと. Contoh: 音楽 - Musik.",
-    examples: ["音楽 - Musik", "音 - Bunyi"],
+    examples: [
+      { word: "音楽", reading: "おんがく", meaning: "Musik" },
+      { word: "音", reading: "おと", meaning: "Bunyi" },
+    ],
   },
   {
     char: "楽",
@@ -8530,7 +8901,10 @@ const KANJI_DATA = [
     meaning: "Menyenangkan",
     explanation:
       "Kanji yang berarti 'menyenangkan', dibaca onyomi ラク dan kunyomi たの. Contoh: 楽しい - Menyenangkan.",
-    examples: ["楽しい - Menyenangkan", "音楽 - Musik"],
+    examples: [
+      { word: "楽しい", reading: "たのしい", meaning: "Menyenangkan" },
+      { word: "音楽", reading: "おんがく", meaning: "Musik" },
+    ],
   },
   {
     char: "好",
@@ -8539,7 +8913,10 @@ const KANJI_DATA = [
     meaning: "Suka",
     explanation:
       "Kanji yang berarti 'suka', dibaca onyomi コウ dan kunyomi す. Contoh: 好き - Suka.",
-    examples: ["好き - Suka", "好む - Menyukai"],
+    examples: [
+      { word: "好き", reading: "すき", meaning: "Suka" },
+      { word: "好む", reading: "このむ", meaning: "Menyukai" },
+    ],
   },
   {
     char: "嫌",
@@ -8548,7 +8925,10 @@ const KANJI_DATA = [
     meaning: "Tidak suka",
     explanation:
       "Kanji yang berarti 'tidak suka', dibaca onyomi ケン dan kunyomi いや. Contoh: 嫌い - Tidak suka.",
-    examples: ["嫌い - Tidak suka", "嫌 - Benci"],
+    examples: [
+      { word: "嫌い", reading: "きらい", meaning: "Tidak suka" },
+      { word: "嫌", reading: "いや", meaning: "Benci" },
+    ],
   },
   {
     char: "親",
@@ -8557,7 +8937,10 @@ const KANJI_DATA = [
     meaning: "Orang tua",
     explanation:
       "Kanji yang berarti 'orang tua', dibaca onyomi シン dan kunyomi おや. Contoh: 親 - Orang tua.",
-    examples: ["親 - Orang tua", "親切 - Baik hati"],
+    examples: [
+      { word: "親", reading: "おや", meaning: "Orang tua" },
+      { word: "親切", reading: "しんせつ", meaning: "Baik hati" },
+    ],
   },
   {
     char: "切",
@@ -8566,7 +8949,10 @@ const KANJI_DATA = [
     meaning: "Memotong",
     explanation:
       "Kanji yang berarti 'memotong', dibaca onyomi セツ dan kunyomi き. Contoh: 切る - Memotong.",
-    examples: ["切る - Memotong", "大切 - Penting"],
+    examples: [
+      { word: "切る", reading: "きる", meaning: "Memotong" },
+      { word: "大切", reading: "たいせつ", meaning: "Penting" },
+    ],
   },
   {
     char: "待",
@@ -8575,7 +8961,10 @@ const KANJI_DATA = [
     meaning: "Menunggu",
     explanation:
       "Kanji yang berarti 'menunggu', dibaca onyomi タイ dan kunyomi ま. Contoh: 待つ - Menunggu.",
-    examples: ["待つ - Menunggu", "待ち合わせ - Janjian"],
+    examples: [
+      { word: "待つ", reading: "まつ", meaning: "Menunggu" },
+      { word: "待ち合わせ", reading: "まちあわせ", meaning: "Janjian" },
+    ],
   },
   {
     char: "持",
@@ -8584,7 +8973,10 @@ const KANJI_DATA = [
     meaning: "Memegang",
     explanation:
       "Kanji yang berarti 'memegang', dibaca onyomi ジ dan kunyomi も. Contoh: 持つ - Memegang.",
-    examples: ["持つ - Memegang", "維持 - Mempertahankan"],
+    examples: [
+      { word: "持つ", reading: "もつ", meaning: "Memegang" },
+      { word: "維持", reading: "いじ", meaning: "Mempertahankan" },
+    ],
   },
   {
     char: "開",
@@ -8593,7 +8985,10 @@ const KANJI_DATA = [
     meaning: "Membuka",
     explanation:
       "Kanji yang berarti 'membuka', dibaca onyomi カイ dan kunyomi ひら. Contoh: 開く - Membuka.",
-    examples: ["開く - Membuka", "開ける - Membuka"],
+    examples: [
+      { word: "開く", reading: "あく", meaning: "Membuka" },
+      { word: "開ける", reading: "あける", meaning: "Membuka" },
+    ],
   },
   {
     char: "閉",
@@ -8602,7 +8997,10 @@ const KANJI_DATA = [
     meaning: "Menutup",
     explanation:
       "Kanji yang berarti 'menutup', dibaca onyomi ヘイ dan kunyomi し. Contoh: 閉める - Menutup.",
-    examples: ["閉める - Menutup", "閉まる - Tertutup"],
+    examples: [
+      { word: "閉める", reading: "しめる", meaning: "Menutup" },
+      { word: "閉まる", reading: "しまる", meaning: "Tertutup" },
+    ],
   },
   {
     char: "始",
@@ -8611,7 +9009,10 @@ const KANJI_DATA = [
     meaning: "Memulai",
     explanation:
       "Kanji yang berarti 'memulai', dibaca onyomi シ dan kunyomi はじ. Contoh: 始める - Memulai.",
-    examples: ["始める - Memulai", "始まる - Dimulai"],
+    examples: [
+      { word: "始める", reading: "はじめる", meaning: "Memulai" },
+      { word: "始まる", reading: "はじまる", meaning: "Dimulai" },
+    ],
   },
   {
     char: "終",
@@ -8620,7 +9021,10 @@ const KANJI_DATA = [
     meaning: "Selesai",
     explanation:
       "Kanji yang berarti 'selesai', dibaca onyomi シュウ dan kunyomi お. Contoh: 終わる - Selesai.",
-    examples: ["終わる - Selesai", "終了 - Selesai"],
+    examples: [
+      { word: "終わる", reading: "おわる", meaning: "Selesai" },
+      { word: "終了", reading: "しゅうりょう", meaning: "Selesai" },
+    ],
   },
   {
     char: "続",
@@ -8629,7 +9033,10 @@ const KANJI_DATA = [
     meaning: "Melanjutkan",
     explanation:
       "Kanji yang berarti 'melanjutkan', dibaca onyomi ゾク dan kunyomi つづ. Contoh: 続ける - Melanjutkan.",
-    examples: ["続ける - Melanjutkan", "続く - Berlanjut"],
+    examples: [
+      { word: "続ける", reading: "つづける", meaning: "Melanjutkan" },
+      { word: "続く", reading: "つづく", meaning: "Berlanjut" },
+    ],
   },
   {
     char: "戻",
@@ -8638,7 +9045,10 @@ const KANJI_DATA = [
     meaning: "Kembali",
     explanation:
       "Kanji yang berarti 'kembali', dibaca onyomi レイ dan kunyomi もど. Contoh: 戻る - Kembali.",
-    examples: ["戻る - Kembali", "戻す - Mengembalikan"],
+    examples: [
+      { word: "戻る", reading: "もどる", meaning: "Kembali" },
+      { word: "戻す", reading: "もどす", meaning: "Mengembalikan" },
+    ],
   },
   {
     char: "戻す",
@@ -8647,7 +9057,7 @@ const KANJI_DATA = [
     meaning: "Mengembalikan",
     explanation:
       "Kanji yang berarti 'mengembalikan', dibaca kunyomi もどす. Contoh: 戻す - Mengembalikan.",
-    examples: ["戻す - Mengembalikan"],
+    examples: [{ word: "戻す", reading: "もどす", meaning: "Mengembalikan" }],
   },
   {
     char: "帰",
@@ -8656,7 +9066,10 @@ const KANJI_DATA = [
     meaning: "Pulang",
     explanation:
       "Kanji yang berarti 'pulang', dibaca onyomi キ dan kunyomi かえ. Contoh: 帰る - Pulang.",
-    examples: ["帰る - Pulang", "帰国 - Pulang ke negara"],
+    examples: [
+      { word: "帰る", reading: "かえる", meaning: "Pulang" },
+      { word: "帰国", reading: "きこく", meaning: "Pulang ke negara" },
+    ],
   },
   {
     char: "歩",
@@ -8665,7 +9078,10 @@ const KANJI_DATA = [
     meaning: "Berjalan",
     explanation:
       "Kanji yang berarti 'berjalan', dibaca onyomi ホ dan kunyomi ある. Contoh: 歩く - Berjalan.",
-    examples: ["歩く - Berjalan", "歩道 - Trotoar"],
+    examples: [
+      { word: "歩く", reading: "あるく", meaning: "Berjalan" },
+      { word: "歩道", reading: "ほどう", meaning: "Trotoar" },
+    ],
   },
   {
     char: "走",
@@ -8674,7 +9090,10 @@ const KANJI_DATA = [
     meaning: "Berlari",
     explanation:
       "Kanji yang berarti 'berlari', dibaca onyomi ソウ dan kunyomi はし. Contoh: 走る - Berlari.",
-    examples: ["走る - Berlari", "走行 - Berlari"],
+    examples: [
+      { word: "走る", reading: "はしる", meaning: "Berlari" },
+      { word: "走行", reading: "そうこう", meaning: "Berlari" },
+    ],
   },
   {
     char: "飛",
@@ -8683,7 +9102,10 @@ const KANJI_DATA = [
     meaning: "Terbang",
     explanation:
       "Kanji yang berarti 'terbang', dibaca onyomi ヒ dan kunyomi と. Contoh: 飛ぶ - Terbang.",
-    examples: ["飛ぶ - Terbang", "飛行機 - Pesawat"],
+    examples: [
+      { word: "飛ぶ", reading: "とぶ", meaning: "Terbang" },
+      { word: "飛行機", reading: "ひこうき", meaning: "Pesawat" },
+    ],
   },
   {
     char: "乗",
@@ -8692,7 +9114,10 @@ const KANJI_DATA = [
     meaning: "Naik",
     explanation:
       "Kanji yang berarti 'naik', dibaca onyomi ジョウ dan kunyomi の. Contoh: 乗る - Naik.",
-    examples: ["乗る - Naik", "乗客 - Penumpang"],
+    examples: [
+      { word: "乗る", reading: "のる", meaning: "Naik" },
+      { word: "乗客", reading: "じょうきゃく", meaning: "Penumpang" },
+    ],
   },
   {
     char: "降",
@@ -8701,7 +9126,10 @@ const KANJI_DATA = [
     meaning: "Turun",
     explanation:
       "Kanji yang berarti 'turun', dibaca onyomi コウ dan kunyomi お. Contoh: 降りる - Turun.",
-    examples: ["降りる - Turun", "降る - Hujan turun"],
+    examples: [
+      { word: "降りる", reading: "おりる", meaning: "Turun" },
+      { word: "降る", reading: "ふる", meaning: "Hujan turun" },
+    ],
   },
   {
     char: "転",
@@ -8710,7 +9138,10 @@ const KANJI_DATA = [
     meaning: "Jatuh",
     explanation:
       "Kanji yang berarti 'jatuh', dibaca onyomi テン dan kunyomi ころ. Contoh: 転ぶ - Jatuh.",
-    examples: ["転ぶ - Jatuh", "転勤 - Pindah tugas"],
+    examples: [
+      { word: "転ぶ", reading: "ころぶ", meaning: "Jatuh" },
+      { word: "転勤", reading: "てんきん", meaning: "Pindah tugas" },
+    ],
   },
   {
     char: "転ぶ",
@@ -8719,7 +9150,7 @@ const KANJI_DATA = [
     meaning: "Jatuh tersandung",
     explanation:
       "Kanji yang berarti 'jatuh tersandung', dibaca kunyomi ころぶ. Contoh: 転ぶ - Jatuh.",
-    examples: ["転ぶ - Jatuh"],
+    examples: [{ word: "転ぶ", reading: "ころぶ", meaning: "Jatuh" }],
   },
   {
     char: "泣",
@@ -8728,7 +9159,10 @@ const KANJI_DATA = [
     meaning: "Menangis",
     explanation:
       "Kanji yang berarti 'menangis', dibaca onyomi キュウ dan kunyomi な. Contoh: 泣く - Menangis.",
-    examples: ["泣く - Menangis", "泣き声 - Suara tangisan"],
+    examples: [
+      { word: "泣く", reading: "なく", meaning: "Menangis" },
+      { word: "泣き声", reading: "なきごえ", meaning: "Suara tangisan" },
+    ],
   },
   {
     char: "笑",
@@ -8737,7 +9171,10 @@ const KANJI_DATA = [
     meaning: "Tertawa",
     explanation:
       "Kanji yang berarti 'tertawa', dibaca onyomi ショウ dan kunyomi わら. Contoh: 笑う - Tertawa.",
-    examples: ["笑う - Tertawa", "笑い声 - Suara tawa"],
+    examples: [
+      { word: "笑う", reading: "わらう", meaning: "Tertawa" },
+      { word: "笑い声", reading: "わらいごえ", meaning: "Suara tawa" },
+    ],
   },
   {
     char: "歌",
@@ -8746,7 +9183,10 @@ const KANJI_DATA = [
     meaning: "Menyanyi",
     explanation:
       "Kanji yang berarti 'menyanyi', dibaca onyomi カ dan kunyomi うた. Contoh: 歌う - Menyanyi.",
-    examples: ["歌う - Menyanyi", "歌 - Lagu"],
+    examples: [
+      { word: "歌う", reading: "うたう", meaning: "Menyanyi" },
+      { word: "歌", reading: "うた", meaning: "Lagu" },
+    ],
   },
   {
     char: "急",
@@ -8755,7 +9195,10 @@ const KANJI_DATA = [
     meaning: "Tergesa-gesa",
     explanation:
       "Kanji yang berarti 'tergesa-gesa', dibaca onyomi キュウ dan kunyomi いそ. Contoh: 急ぐ - Terburu-buru.",
-    examples: ["急ぐ - Terburu-buru", "急に - Tiba-tiba"],
+    examples: [
+      { word: "急ぐ", reading: "いそぐ", meaning: "Terburu-buru" },
+      { word: "急に", reading: "きゅうに", meaning: "Tiba-tiba" },
+    ],
   },
   {
     char: "注",
@@ -8764,7 +9207,10 @@ const KANJI_DATA = [
     meaning: "Menuang/Memperhatikan",
     explanation:
       "Kanji yang berarti 'menuang/memperhatikan', dibaca onyomi チュウ dan kunyomi そそ. Contoh: 注意 - Perhatian.",
-    examples: ["注意 - Perhatian", "注文 - Pesanan"],
+    examples: [
+      { word: "注意", reading: "ちゅうい", meaning: "Perhatian" },
+      { word: "注文", reading: "ちゅうもん", meaning: "Pesanan" },
+    ],
   },
   {
     char: "意",
@@ -8773,7 +9219,10 @@ const KANJI_DATA = [
     meaning: "Niat/Maksud",
     explanation:
       "Kanji yang berarti 'niat/maksud', dibaca onyomi イ. Contoh: 注意 - Perhatian.",
-    examples: ["注意 - Perhatian", "意見 - Pendapat"],
+    examples: [
+      { word: "注意", reading: "ちゅうい", meaning: "Perhatian" },
+      { word: "意見", reading: "いけん", meaning: "Pendapat" },
+    ],
   },
   {
     char: "活",
@@ -8782,7 +9231,10 @@ const KANJI_DATA = [
     meaning: "Hidup/Aktif",
     explanation:
       "Kanji yang berarti 'hidup/aktif', dibaca onyomi カツ dan kunyomi い. Contoh: 生活 - Kehidupan.",
-    examples: ["生活 - Kehidupan", "活動 - Kegiatan"],
+    examples: [
+      { word: "生活", reading: "せいかつ", meaning: "Kehidupan" },
+      { word: "活動", reading: "かつどう", meaning: "Kegiatan" },
+    ],
   },
   {
     char: "問",
@@ -8791,7 +9243,10 @@ const KANJI_DATA = [
     meaning: "Pertanyaan",
     explanation:
       "Kanji yang berarti 'pertanyaan', dibaca onyomi モン dan kunyomi と. Contoh: 問題 - Masalah.",
-    examples: ["問題 - Masalah", "質問 - Pertanyaan"],
+    examples: [
+      { word: "問題", reading: "もんだい", meaning: "Masalah" },
+      { word: "質問", reading: "しつもん", meaning: "Pertanyaan" },
+    ],
   },
   {
     char: "題",
@@ -8800,7 +9255,10 @@ const KANJI_DATA = [
     meaning: "Topik",
     explanation:
       "Kanji yang berarti 'topik', dibaca onyomi ダイ. Contoh: 問題 - Masalah.",
-    examples: ["問題 - Masalah", "宿題 - PR"],
+    examples: [
+      { word: "問題", reading: "もんだい", meaning: "Masalah" },
+      { word: "宿題", reading: "しゅくだい", meaning: "PR" },
+    ],
   },
   {
     char: "答",
@@ -8809,7 +9267,10 @@ const KANJI_DATA = [
     meaning: "Jawaban",
     explanation:
       "Kanji yang berarti 'jawaban', dibaca onyomi トウ dan kunyomi こた. Contoh: 答える - Menjawab.",
-    examples: ["答える - Menjawab", "答え - Jawaban"],
+    examples: [
+      { word: "答える", reading: "こたえる", meaning: "Menjawab" },
+      { word: "答え", reading: "こたえ", meaning: "Jawaban" },
+    ],
   },
   {
     char: "練",
@@ -8818,7 +9279,10 @@ const KANJI_DATA = [
     meaning: "Berlatih",
     explanation:
       "Kanji yang berarti 'berlatih', dibaca onyomi レン dan kunyomi ね. Contoh: 練習 - Latihan.",
-    examples: ["練習 - Latihan", "練る - Melatih"],
+    examples: [
+      { word: "練習", reading: "れんしゅう", meaning: "Latihan" },
+      { word: "練る", reading: "ねる", meaning: "Melatih" },
+    ],
   },
   {
     char: "習",
@@ -8827,7 +9291,10 @@ const KANJI_DATA = [
     meaning: "Belajar",
     explanation:
       "Kanji yang berarti 'belajar', dibaca onyomi シュウ dan kunyomi なら. Contoh: 習う - Belajar dari.",
-    examples: ["習う - Belajar dari", "練習 - Latihan"],
+    examples: [
+      { word: "習う", reading: "ならう", meaning: "Belajar dari" },
+      { word: "練習", reading: "れんしゅう", meaning: "Latihan" },
+    ],
   },
   {
     char: "試",
@@ -8836,7 +9303,10 @@ const KANJI_DATA = [
     meaning: "Mencoba/Ujian",
     explanation:
       "Kanji yang berarti 'mencoba/ujian', dibaca onyomi シ dan kunyomi こころ. Contoh: 試験 - Ujian.",
-    examples: ["試験 - Ujian", "試す - Mencoba"],
+    examples: [
+      { word: "試験", reading: "しけん", meaning: "Ujian" },
+      { word: "試す", reading: "ためす", meaning: "Mencoba" },
+    ],
   },
   {
     char: "験",
@@ -8845,7 +9315,10 @@ const KANJI_DATA = [
     meaning: "Ujian/Pengalaman",
     explanation:
       "Kanji yang berarti 'ujian/pengalaman', dibaca onyomi ケン. Contoh: 試験 - Ujian.",
-    examples: ["試験 - Ujian", "経験 - Pengalaman"],
+    examples: [
+      { word: "試験", reading: "しけん", meaning: "Ujian" },
+      { word: "経験", reading: "けいけん", meaning: "Pengalaman" },
+    ],
   },
   {
     char: "合",
@@ -8854,7 +9327,10 @@ const KANJI_DATA = [
     meaning: "Cocok/Bergabung",
     explanation:
       "Kanji yang berarti 'cocok/bergabung', dibaca onyomi ゴウ dan kunyomi あ. Contoh: 合う - Cocok.",
-    examples: ["合う - Cocok", "合格 - Lulus"],
+    examples: [
+      { word: "合う", reading: "あう", meaning: "Cocok" },
+      { word: "合格", reading: "ごうかく", meaning: "Lulus" },
+    ],
   },
   {
     char: "格",
@@ -8863,7 +9339,10 @@ const KANJI_DATA = [
     meaning: "Status/Level",
     explanation:
       "Kanji yang berarti 'status/level', dibaca onyomi カク. Contoh: 合格 - Lulus.",
-    examples: ["合格 - Lulus", "価格 - Harga"],
+    examples: [
+      { word: "合格", reading: "ごうかく", meaning: "Lulus" },
+      { word: "価格", reading: "かかく", meaning: "Harga" },
+    ],
   },
   {
     char: "化",
@@ -8872,7 +9351,10 @@ const KANJI_DATA = [
     meaning: "Berubah",
     explanation:
       "Kanji yang berarti 'berubah', dibaca onyomi カ dan kunyomi ば. Contoh: 変化 - Perubahan.",
-    examples: ["変化 - Perubahan", "文化 - Budaya"],
+    examples: [
+      { word: "変化", reading: "へんか", meaning: "Perubahan" },
+      { word: "文化", reading: "ぶんか", meaning: "Budaya" },
+    ],
   },
   {
     char: "文",
@@ -8881,7 +9363,10 @@ const KANJI_DATA = [
     meaning: "Tulisan/Kalimat",
     explanation:
       "Kanji yang berarti 'tulisan/kalimat', dibaca onyomi ブン dan kunyomi ふみ. Contoh: 文化 - Budaya.",
-    examples: ["文化 - Budaya", "文章 - Kalimat"],
+    examples: [
+      { word: "文化", reading: "ぶんか", meaning: "Budaya" },
+      { word: "文章", reading: "ぶんしょう", meaning: "Kalimat" },
+    ],
   },
   {
     char: "法",
@@ -8890,7 +9375,10 @@ const KANJI_DATA = [
     meaning: "Hukum/Cara",
     explanation:
       "Kanji yang berarti 'hukum/cara', dibaca onyomi ホウ. Contoh: 方法 - Cara.",
-    examples: ["方法 - Cara", "文法 - Tata bahasa"],
+    examples: [
+      { word: "方法", reading: "ほうほう", meaning: "Cara" },
+      { word: "文法", reading: "ぶんぽう", meaning: "Tata bahasa" },
+    ],
   },
   {
     char: "方",
@@ -8899,7 +9387,10 @@ const KANJI_DATA = [
     meaning: "Arah/Cara",
     explanation:
       "Kanji yang berarti 'arah/cara', dibaca onyomi ホウ dan kunyomi かた. Contoh: 方法 - Cara.",
-    examples: ["方法 - Cara", "方向 - Arah"],
+    examples: [
+      { word: "方法", reading: "ほうほう", meaning: "Cara" },
+      { word: "方向", reading: "ほうこう", meaning: "Arah" },
+    ],
   },
   {
     char: "向",
@@ -8908,7 +9399,10 @@ const KANJI_DATA = [
     meaning: "Menghadap",
     explanation:
       "Kanji yang berarti 'menghadap', dibaca onyomi コウ dan kunyomi む. Contoh: 方向 - Arah.",
-    examples: ["方向 - Arah", "向かう - Menuju"],
+    examples: [
+      { word: "方向", reading: "ほうこう", meaning: "Arah" },
+      { word: "向かう", reading: "むかう", meaning: "Menuju" },
+    ],
   },
   {
     char: "交",
@@ -8917,7 +9411,10 @@ const KANJI_DATA = [
     meaning: "Bergaul/Bersilang",
     explanation:
       "Kanji yang berarti 'bergaul/bersilang', dibaca onyomi コウ dan kunyomi まじ. Contoh: 交通 - Lalu lintas.",
-    examples: ["交通 - Lalu lintas", "交換 - Pertukaran"],
+    examples: [
+      { word: "交通", reading: "こうつう", meaning: "Lalu lintas" },
+      { word: "交換", reading: "こうかん", meaning: "Pertukaran" },
+    ],
   },
   {
     char: "通",
@@ -8926,7 +9423,10 @@ const KANJI_DATA = [
     meaning: "Lewat/Menembus",
     explanation:
       "Kanji yang berarti 'lewat/menembus', dibaca onyomi ツウ dan kunyomi とお. Contoh: 交通 - Lalu lintas.",
-    examples: ["交通 - Lalu lintas", "通う - Pergi rutin"],
+    examples: [
+      { word: "交通", reading: "こうつう", meaning: "Lalu lintas" },
+      { word: "通う", reading: "かよう", meaning: "Pergi rutin" },
+    ],
   },
   {
     char: "速",
@@ -8935,7 +9435,10 @@ const KANJI_DATA = [
     meaning: "Cepat",
     explanation:
       "Kanji yang berarti 'cepat', dibaca onyomi ソク dan kunyomi はや. Contoh: 速い - Cepat.",
-    examples: ["速い - Cepat", "速度 - Kecepatan"],
+    examples: [
+      { word: "速い", reading: "はやい", meaning: "Cepat" },
+      { word: "速度", reading: "そくど", meaning: "Kecepatan" },
+    ],
   },
   {
     char: "遅",
@@ -8944,7 +9447,10 @@ const KANJI_DATA = [
     meaning: "Lambat/Terlambat",
     explanation:
       "Kanji yang berarti 'lambat/terlambat', dibaca onyomi チ dan kunyomi おそ. Contoh: 遅い - Lambat.",
-    examples: ["遅い - Lambat", "遅れる - Terlambat"],
+    examples: [
+      { word: "遅い", reading: "おそい", meaning: "Lambat" },
+      { word: "遅れる", reading: "おくれる", meaning: "Terlambat" },
+    ],
   },
   {
     char: "止",
@@ -8953,7 +9459,10 @@ const KANJI_DATA = [
     meaning: "Berhenti",
     explanation:
       "Kanji yang berarti 'berhenti', dibaca onyomi シ dan kunyomi と. Contoh: 止まる - Berhenti.",
-    examples: ["止まる - Berhenti", "止める - Menghentikan"],
+    examples: [
+      { word: "止まる", reading: "とまる", meaning: "Berhenti" },
+      { word: "止める", reading: "とめる", meaning: "Menghentikan" },
+    ],
   },
   {
     char: "運",
@@ -8962,7 +9471,10 @@ const KANJI_DATA = [
     meaning: "Membawa/Nasib",
     explanation:
       "Kanji yang berarti 'membawa/nasib', dibaca onyomi ウン dan kunyomi はこ. Contoh: 運動 - Olahraga.",
-    examples: ["運動 - Olahraga", "運転 - Mengemudi"],
+    examples: [
+      { word: "運動", reading: "うんどう", meaning: "Olahraga" },
+      { word: "運転", reading: "うんてん", meaning: "Mengemudi" },
+    ],
   },
   {
     char: "動",
@@ -8971,7 +9483,10 @@ const KANJI_DATA = [
     meaning: "Bergerak",
     explanation:
       "Kanji yang berarti 'bergerak', dibaca onyomi ドウ dan kunyomi うご. Contoh: 運動 - Olahraga.",
-    examples: ["運動 - Olahraga", "動く - Bergerak"],
+    examples: [
+      { word: "運動", reading: "うんどう", meaning: "Olahraga" },
+      { word: "動く", reading: "うごく", meaning: "Bergerak" },
+    ],
   },
   {
     char: "重",
@@ -8980,7 +9495,10 @@ const KANJI_DATA = [
     meaning: "Berat/Penting",
     explanation:
       "Kanji yang berarti 'berat/penting', dibaca onyomi ジュウ dan kunyomi おも. Contoh: 重い - Berat.",
-    examples: ["重い - Berat", "重要 - Penting"],
+    examples: [
+      { word: "重い", reading: "おもい", meaning: "Berat" },
+      { word: "重要", reading: "じゅうよう", meaning: "Penting" },
+    ],
   },
   {
     char: "軽",
@@ -8989,7 +9507,10 @@ const KANJI_DATA = [
     meaning: "Ringan",
     explanation:
       "Kanji yang berarti 'ringan', dibaca onyomi ケイ dan kunyomi かる. Contoh: 軽い - Ringan.",
-    examples: ["軽い - Ringan", "軽減 - Pengurangan"],
+    examples: [
+      { word: "軽い", reading: "かるい", meaning: "Ringan" },
+      { word: "軽減", reading: "けいげん", meaning: "Pengurangan" },
+    ],
   },
   {
     char: "広",
@@ -8998,7 +9519,10 @@ const KANJI_DATA = [
     meaning: "Luas",
     explanation:
       "Kanji yang berarti 'luas', dibaca onyomi コウ dan kunyomi ひろ. Contoh: 広い - Luas.",
-    examples: ["広い - Luas", "広場 - Lapangan"],
+    examples: [
+      { word: "広い", reading: "ひろい", meaning: "Luas" },
+      { word: "広場", reading: "ひろば", meaning: "Lapangan" },
+    ],
   },
   {
     char: "深",
@@ -9007,7 +9531,10 @@ const KANJI_DATA = [
     meaning: "Dalam",
     explanation:
       "Kanji yang berarti 'dalam', dibaca onyomi シン dan kunyomi ふか. Contoh: 深い - Dalam.",
-    examples: ["深い - Dalam", "深夜 - Tengah malam"],
+    examples: [
+      { word: "深い", reading: "ふかい", meaning: "Dalam" },
+      { word: "深夜", reading: "しんや", meaning: "Tengah malam" },
+    ],
   },
   {
     char: "浅",
@@ -9016,7 +9543,10 @@ const KANJI_DATA = [
     meaning: "Dangkal",
     explanation:
       "Kanji yang berarti 'dangkal', dibaca onyomi セン dan kunyomi あさ. Contoh: 浅い - Dangkal.",
-    examples: ["浅い - Dangkal", "浅草 - Asakusa"],
+    examples: [
+      { word: "浅い", reading: "あさい", meaning: "Dangkal" },
+      { word: "浅草", reading: "あさくさ", meaning: "Asakusa" },
+    ],
   },
   {
     char: "太",
@@ -9025,7 +9555,10 @@ const KANJI_DATA = [
     meaning: "Gemuk/Tebal",
     explanation:
       "Kanji yang berarti 'gemuk/tebal', dibaca onyomi タイ dan kunyomi ふと. Contoh: 太い - Tebal.",
-    examples: ["太い - Tebal", "太る - Gemuk"],
+    examples: [
+      { word: "太い", reading: "ふとい", meaning: "Tebal" },
+      { word: "太る", reading: "ふとる", meaning: "Gemuk" },
+    ],
   },
   {
     char: "細",
@@ -9034,7 +9567,10 @@ const KANJI_DATA = [
     meaning: "Tipis/Halus",
     explanation:
       "Kanji yang berarti 'tipis/halus', dibaca onyomi サイ dan kunyomi ほそ. Contoh: 細い - Tipis.",
-    examples: ["細い - Tipis", "細かい - Rinci"],
+    examples: [
+      { word: "細い", reading: "ほそい", meaning: "Tipis" },
+      { word: "細かい", reading: "こまかい", meaning: "Rinci" },
+    ],
   },
   {
     char: "熱",
@@ -9043,7 +9579,10 @@ const KANJI_DATA = [
     meaning: "Panas",
     explanation:
       "Kanji yang berarti 'panas', dibaca onyomi ネツ dan kunyomi あつ. Contoh: 熱い - Panas.",
-    examples: ["熱い - Panas", "熱心 - Bersemangat"],
+    examples: [
+      { word: "熱い", reading: "あつい", meaning: "Panas" },
+      { word: "熱心", reading: "ねっしん", meaning: "Bersemangat" },
+    ],
   },
   {
     char: "冷",
@@ -9052,7 +9591,10 @@ const KANJI_DATA = [
     meaning: "Dingin",
     explanation:
       "Kanji yang berarti 'dingin', dibaca onyomi レイ dan kunyomi つめ. Contoh: 冷たい - Dingin.",
-    examples: ["冷たい - Dingin", "冷める - Menjadi dingin"],
+    examples: [
+      { word: "冷たい", reading: "つめたい", meaning: "Dingin" },
+      { word: "冷める", reading: "さめる", meaning: "Menjadi dingin" },
+    ],
   },
   {
     char: "暖",
@@ -9061,7 +9603,10 @@ const KANJI_DATA = [
     meaning: "Hangat",
     explanation:
       "Kanji yang berarti 'hangat', dibaca onyomi ダン dan kunyomi あたた. Contoh: 暖かい - Hangat.",
-    examples: ["暖かい - Hangat", "暖房 - Pemanas"],
+    examples: [
+      { word: "暖かい", reading: "あたたかい", meaning: "Hangat" },
+      { word: "暖房", reading: "だんぼう", meaning: "Pemanas" },
+    ],
   },
   {
     char: "涼",
@@ -9070,7 +9615,10 @@ const KANJI_DATA = [
     meaning: "Sejuk",
     explanation:
       "Kanji yang berarti 'sejuk', dibaca onyomi リョウ dan kunyomi すず. Contoh: 涼しい - Sejuk.",
-    examples: ["涼しい - Sejuk", "涼む - Berteduh"],
+    examples: [
+      { word: "涼しい", reading: "すずしい", meaning: "Sejuk" },
+      { word: "涼む", reading: "すずむ", meaning: "Berteduh" },
+    ],
   },
   {
     char: "痛",
@@ -9079,7 +9627,10 @@ const KANJI_DATA = [
     meaning: "Sakit",
     explanation:
       "Kanji yang berarti 'sakit', dibaca onyomi ツウ dan kunyomi いた. Contoh: 痛い - Sakit.",
-    examples: ["痛い - Sakit", "頭痛 - Sakit kepala"],
+    examples: [
+      { word: "痛い", reading: "いたい", meaning: "Sakit" },
+      { word: "頭痛", reading: "ずつう", meaning: "Sakit kepala" },
+    ],
   },
   {
     char: "悲",
@@ -9088,7 +9639,10 @@ const KANJI_DATA = [
     meaning: "Sedih",
     explanation:
       "Kanji yang berarti 'sedih', dibaca onyomi ヒ dan kunyomi かな. Contoh: 悲しい - Sedih.",
-    examples: ["悲しい - Sedih", "悲劇 - Tragedi"],
+    examples: [
+      { word: "悲しい", reading: "かなしい", meaning: "Sedih" },
+      { word: "悲劇", reading: "ひげき", meaning: "Tragedi" },
+    ],
   },
   {
     char: "喜",
@@ -9097,7 +9651,10 @@ const KANJI_DATA = [
     meaning: "Senang",
     explanation:
       "Kanji yang berarti 'senang', dibaca onyomi キ dan kunyomi よろこ. Contoh: 喜ぶ - Bergembira.",
-    examples: ["喜ぶ - Bergembira", "喜び - Kegembiraan"],
+    examples: [
+      { word: "喜ぶ", reading: "よろこぶ", meaning: "Bergembira" },
+      { word: "喜び", reading: "よろこび", meaning: "Kegembiraan" },
+    ],
   },
   {
     char: "怒",
@@ -9106,7 +9663,10 @@ const KANJI_DATA = [
     meaning: "Marah",
     explanation:
       "Kanji yang berarti 'marah', dibaca onyomi ド dan kunyomi おこ. Contoh: 怒る - Marah.",
-    examples: ["怒る - Marah", "怒り - Kemarahan"],
+    examples: [
+      { word: "怒る", reading: "おこる", meaning: "Marah" },
+      { word: "怒り", reading: "いかり", meaning: "Kemarahan" },
+    ],
   },
   {
     char: "驚",
@@ -9115,7 +9675,10 @@ const KANJI_DATA = [
     meaning: "Terkejut",
     explanation:
       "Kanji yang berarti 'terkejut', dibaca onyomi キョウ dan kunyomi おどろ. Contoh: 驚く - Terkejut.",
-    examples: ["驚く - Terkejut", "驚き - Kejutan"],
+    examples: [
+      { word: "驚く", reading: "おどろく", meaning: "Terkejut" },
+      { word: "驚き", reading: "おどろき", meaning: "Kejutan" },
+    ],
   },
   {
     char: "困",
@@ -9124,7 +9687,10 @@ const KANJI_DATA = [
     meaning: "Kesulitan",
     explanation:
       "Kanji yang berarti 'kesulitan', dibaca onyomi コン dan kunyomi こま. Contoh: 困る - Kesulitan.",
-    examples: ["困る - Kesulitan", "困難 - Kesulitan"],
+    examples: [
+      { word: "困る", reading: "こまる", meaning: "Kesulitan" },
+      { word: "困難", reading: "こんなん", meaning: "Kesulitan" },
+    ],
   },
   {
     char: "忘",
@@ -9133,7 +9699,10 @@ const KANJI_DATA = [
     meaning: "Lupa",
     explanation:
       "Kanji yang berarti 'lupa', dibaca onyomi ボウ dan kunyomi わす. Contoh: 忘れる - Lupa.",
-    examples: ["忘れる - Lupa", "忘れ物 - Barang ketinggalan"],
+    examples: [
+      { word: "忘れる", reading: "わすれる", meaning: "Lupa" },
+      { word: "忘れ物", reading: "わすれもの", meaning: "Barang ketinggalan" },
+    ],
   },
   {
     char: "覚",
@@ -9142,7 +9711,10 @@ const KANJI_DATA = [
     meaning: "Ingat",
     explanation:
       "Kanji yang berarti 'ingat', dibaca onyomi カク dan kunyomi おぼ. Contoh: 覚える - Mengingat.",
-    examples: ["覚える - Mengingat", "目覚める - Terbangun"],
+    examples: [
+      { word: "覚える", reading: "おぼえる", meaning: "Mengingat" },
+      { word: "目覚める", reading: "めざめる", meaning: "Terbangun" },
+    ],
   },
   {
     char: "決",
@@ -9151,7 +9723,10 @@ const KANJI_DATA = [
     meaning: "Memutuskan",
     explanation:
       "Kanji yang berarti 'memutuskan', dibaca onyomi ケツ dan kunyomi き. Contoh: 決める - Memutuskan.",
-    examples: ["決める - Memutuskan", "決まる - Diputuskan"],
+    examples: [
+      { word: "決める", reading: "きめる", meaning: "Memutuskan" },
+      { word: "決まる", reading: "きまる", meaning: "Diputuskan" },
+    ],
   },
   {
     char: "選",
@@ -9160,7 +9735,10 @@ const KANJI_DATA = [
     meaning: "Memilih",
     explanation:
       "Kanji yang berarti 'memilih', dibaca onyomi セン dan kunyomi えら. Contoh: 選ぶ - Memilih.",
-    examples: ["選ぶ - Memilih", "選択 - Pilihan"],
+    examples: [
+      { word: "選ぶ", reading: "えらぶ", meaning: "Memilih" },
+      { word: "選択", reading: "せんたく", meaning: "Pilihan" },
+    ],
   },
   {
     char: "集",
@@ -9169,7 +9747,10 @@ const KANJI_DATA = [
     meaning: "Mengumpulkan",
     explanation:
       "Kanji yang berarti 'mengumpulkan', dibaca onyomi シュウ dan kunyomi あつ. Contoh: 集める - Mengumpulkan.",
-    examples: ["集める - Mengumpulkan", "集まる - Berkumpul"],
+    examples: [
+      { word: "集める", reading: "あつめる", meaning: "Mengumpulkan" },
+      { word: "集まる", reading: "あつまる", meaning: "Berkumpul" },
+    ],
   },
   {
     char: "配",
@@ -9178,7 +9759,10 @@ const KANJI_DATA = [
     meaning: "Membagi/Khawatir",
     explanation:
       "Kanji yang berarti 'membagi/khawatir', dibaca onyomi ハイ dan kunyomi くば. Contoh: 心配 - Khawatir.",
-    examples: ["心配 - Khawatir", "配る - Membagi"],
+    examples: [
+      { word: "心配", reading: "しんぱい", meaning: "Khawatir" },
+      { word: "配る", reading: "くばる", meaning: "Membagi" },
+    ],
   },
   {
     char: "紹",
@@ -9187,7 +9771,9 @@ const KANJI_DATA = [
     meaning: "Memperkenalkan",
     explanation:
       "Kanji yang berarti 'memperkenalkan', dibaca onyomi ショウ. Contoh: 紹介 - Memperkenalkan.",
-    examples: ["紹介 - Memperkenalkan"],
+    examples: [
+      { word: "紹介", reading: "しょうかい", meaning: "Memperkenalkan" },
+    ],
   },
   {
     char: "介",
@@ -9196,7 +9782,10 @@ const KANJI_DATA = [
     meaning: "Antara/Memperkenalkan",
     explanation:
       "Kanji yang berarti 'antara/memperkenalkan', dibaca onyomi カイ. Contoh: 紹介 - Memperkenalkan.",
-    examples: ["紹介 - Memperkenalkan", "介護 - Perawatan"],
+    examples: [
+      { word: "紹介", reading: "しょうかい", meaning: "Memperkenalkan" },
+      { word: "介護", reading: "かいご", meaning: "Perawatan" },
+    ],
   },
   {
     char: "説",
@@ -9205,7 +9794,10 @@ const KANJI_DATA = [
     meaning: "Menjelaskan",
     explanation:
       "Kanji yang berarti 'menjelaskan', dibaca onyomi セツ dan kunyomi と. Contoh: 説明 - Penjelasan.",
-    examples: ["説明 - Penjelasan", "小説 - Novel"],
+    examples: [
+      { word: "説明", reading: "せつめい", meaning: "Penjelasan" },
+      { word: "小説", reading: "しょうせつ", meaning: "Novel" },
+    ],
   },
   {
     char: "明",
@@ -9214,7 +9806,10 @@ const KANJI_DATA = [
     meaning: "Terang/Jelas",
     explanation:
       "Kanji yang berarti 'terang/jelas', dibaca onyomi メイ dan kunyomi あか. Contoh: 説明 - Penjelasan.",
-    examples: ["説明 - Penjelasan", "明るい - Cerah"],
+    examples: [
+      { word: "説明", reading: "せつめい", meaning: "Penjelasan" },
+      { word: "明るい", reading: "あかるい", meaning: "Cerah" },
+    ],
   },
   {
     char: "準",
@@ -9223,7 +9818,10 @@ const KANJI_DATA = [
     meaning: "Standar/Persiapan",
     explanation:
       "Kanji yang berarti 'standar/persiapan', dibaca onyomi ジュン. Contoh: 準備 - Persiapan.",
-    examples: ["準備 - Persiapan", "標準 - Standar"],
+    examples: [
+      { word: "準備", reading: "じゅんび", meaning: "Persiapan" },
+      { word: "標準", reading: "ひょうじゅん", meaning: "Standar" },
+    ],
   },
   {
     char: "備",
@@ -9232,7 +9830,10 @@ const KANJI_DATA = [
     meaning: "Mempersiapkan",
     explanation:
       "Kanji yang berarti 'mempersiapkan', dibaca onyomi ビ dan kunyomi そな. Contoh: 準備 - Persiapan.",
-    examples: ["準備 - Persiapan", "設備 - Fasilitas"],
+    examples: [
+      { word: "準備", reading: "じゅんび", meaning: "Persiapan" },
+      { word: "設備", reading: "せつび", meaning: "Fasilitas" },
+    ],
   },
   {
     char: "参",
@@ -9241,7 +9842,10 @@ const KANJI_DATA = [
     meaning: "Menghadiri",
     explanation:
       "Kanji yang berarti 'menghadiri', dibaca onyomi サン dan kunyomi まい. Contoh: 参加 - Berpartisipasi.",
-    examples: ["参加 - Berpartisipasi", "参る - Menghadiri"],
+    examples: [
+      { word: "参加", reading: "さんか", meaning: "Berpartisipasi" },
+      { word: "参る", reading: "まいる", meaning: "Menghadiri" },
+    ],
   },
   {
     char: "加",
@@ -9250,7 +9854,10 @@ const KANJI_DATA = [
     meaning: "Menambah",
     explanation:
       "Kanji yang berarti 'menambah', dibaca onyomi カ dan kunyomi くわ. Contoh: 参加 - Berpartisipasi.",
-    examples: ["参加 - Berpartisipasi", "加える - Menambahkan"],
+    examples: [
+      { word: "参加", reading: "さんか", meaning: "Berpartisipasi" },
+      { word: "加える", reading: "くわえる", meaning: "Menambahkan" },
+    ],
   },
   {
     char: "成",
@@ -9259,7 +9866,10 @@ const KANJI_DATA = [
     meaning: "Berhasil",
     explanation:
       "Kanji yang berarti 'berhasil', dibaca onyomi セイ dan kunyomi な. Contoh: 成功 - Sukses.",
-    examples: ["成功 - Sukses", "完成 - Selesai"],
+    examples: [
+      { word: "成功", reading: "せいこう", meaning: "Sukses" },
+      { word: "完成", reading: "かんせい", meaning: "Selesai" },
+    ],
   },
   {
     char: "功",
@@ -9268,7 +9878,10 @@ const KANJI_DATA = [
     meaning: "Keberhasilan",
     explanation:
       "Kanji yang berarti 'keberhasilan', dibaca onyomi コウ. Contoh: 成功 - Sukses.",
-    examples: ["成功 - Sukses", "功績 - Jasa"],
+    examples: [
+      { word: "成功", reading: "せいこう", meaning: "Sukses" },
+      { word: "功績", reading: "こうせき", meaning: "Jasa" },
+    ],
   },
   {
     char: "失",
@@ -9277,7 +9890,10 @@ const KANJI_DATA = [
     meaning: "Kehilangan",
     explanation:
       "Kanji yang berarti 'kehilangan', dibaca onyomi シツ dan kunyomi うしな. Contoh: 失敗 - Kegagalan.",
-    examples: ["失敗 - Kegagalan", "失う - Kehilangan"],
+    examples: [
+      { word: "失敗", reading: "しっぱい", meaning: "Kegagalan" },
+      { word: "失う", reading: "うしなう", meaning: "Kehilangan" },
+    ],
   },
   {
     char: "敗",
@@ -9286,7 +9902,10 @@ const KANJI_DATA = [
     meaning: "Kalah",
     explanation:
       "Kanji yang berarti 'kalah', dibaca onyomi ハイ dan kunyomi やぶ. Contoh: 失敗 - Kegagalan.",
-    examples: ["失敗 - Kegagalan", "敗れる - Kalah"],
+    examples: [
+      { word: "失敗", reading: "しっぱい", meaning: "Kegagalan" },
+      { word: "敗れる", reading: "やぶれる", meaning: "Kalah" },
+    ],
   },
   {
     char: "理",
@@ -9295,7 +9914,10 @@ const KANJI_DATA = [
     meaning: "Logika/Alasan",
     explanation:
       "Kanji yang berarti 'logika/alasan', dibaca onyomi リ. Contoh: 理由 - Alasan.",
-    examples: ["理由 - Alasan", "料理 - Masakan"],
+    examples: [
+      { word: "理由", reading: "りゆう", meaning: "Alasan" },
+      { word: "料理", reading: "りょうり", meaning: "Masakan" },
+    ],
   },
   {
     char: "由",
@@ -9304,7 +9926,10 @@ const KANJI_DATA = [
     meaning: "Sebab/Alasan",
     explanation:
       "Kanji yang berarti 'sebab/alasan', dibaca onyomi ユウ dan kunyomi よし. Contoh: 理由 - Alasan.",
-    examples: ["理由 - Alasan", "自由 - Kebebasan"],
+    examples: [
+      { word: "理由", reading: "りゆう", meaning: "Alasan" },
+      { word: "自由", reading: "じゆう", meaning: "Kebebasan" },
+    ],
   },
   {
     char: "関",
@@ -9313,7 +9938,10 @@ const KANJI_DATA = [
     meaning: "Hubungan",
     explanation:
       "Kanji yang berarti 'hubungan', dibaca onyomi カン dan kunyomi せき. Contoh: 関係 - Hubungan.",
-    examples: ["関係 - Hubungan", "関心 - Kepedulian"],
+    examples: [
+      { word: "関係", reading: "かんけい", meaning: "Hubungan" },
+      { word: "関心", reading: "かんしん", meaning: "Kepedulian" },
+    ],
   },
   {
     char: "係",
@@ -9322,7 +9950,10 @@ const KANJI_DATA = [
     meaning: "Hubungan/Petugas",
     explanation:
       "Kanji yang berarti 'hubungan/petugas', dibaca onyomi ケイ dan kunyomi かかり. Contoh: 関係 - Hubungan.",
-    examples: ["関係 - Hubungan", "係員 - Petugas"],
+    examples: [
+      { word: "関係", reading: "かんけい", meaning: "Hubungan" },
+      { word: "係員", reading: "かかりいん", meaning: "Petugas" },
+    ],
   },
   {
     char: "夢",
@@ -9331,7 +9962,10 @@ const KANJI_DATA = [
     meaning: "Mimpi",
     explanation:
       "Kanji yang berarti 'mimpi', dibaca onyomi ム dan kunyomi ゆめ. Contoh: 夢を見る - Bermimpi.",
-    examples: ["夢を見る - Bermimpi", "夢中 - Tergila-gila"],
+    examples: [
+      { word: "夢を見る", reading: "ゆめをみる", meaning: "Bermimpi" },
+      { word: "夢中", reading: "むちゅう", meaning: "Tergila-gila" },
+    ],
   },
   {
     char: "感",
@@ -9340,7 +9974,10 @@ const KANJI_DATA = [
     meaning: "Perasaan",
     explanation:
       "Kanji yang berarti 'perasaan', dibaca onyomi カン. Contoh: 感じる - Merasakan.",
-    examples: ["感じる - Merasakan", "感謝 - Terima kasih"],
+    examples: [
+      { word: "感じる", reading: "かんじる", meaning: "Merasakan" },
+      { word: "感謝", reading: "かんしゃ", meaning: "Terima kasih" },
+    ],
   },
   {
     char: "謝",
@@ -9349,7 +9986,10 @@ const KANJI_DATA = [
     meaning: "Meminta maaf/Berterima kasih",
     explanation:
       "Kanji yang berarti 'meminta maaf/berterima kasih', dibaca onyomi シャ dan kunyomi あやま. Contoh: 感謝 - Terima kasih.",
-    examples: ["感謝 - Terima kasih", "謝る - Meminta maaf"],
+    examples: [
+      { word: "感謝", reading: "かんしゃ", meaning: "Terima kasih" },
+      { word: "謝る", reading: "あやまる", meaning: "Meminta maaf" },
+    ],
   },
   {
     char: "信",
@@ -9358,7 +9998,10 @@ const KANJI_DATA = [
     meaning: "Kepercayaan",
     explanation:
       "Kanji yang berarti 'kepercayaan', dibaca onyomi シン. Contoh: 信じる - Percaya.",
-    examples: ["信じる - Percaya", "自信 - Kepercayaan diri"],
+    examples: [
+      { word: "信じる", reading: "しんじる", meaning: "Percaya" },
+      { word: "自信", reading: "じしん", meaning: "Kepercayaan diri" },
+    ],
   },
   {
     char: "頑",
@@ -9367,7 +10010,10 @@ const KANJI_DATA = [
     meaning: "Tekun",
     explanation:
       "Kanji yang berarti 'tekun', dibaca onyomi ガン. Contoh: 頑張る - Berusaha keras.",
-    examples: ["頑張る - Berusaha keras", "頑固 - Keras kepala"],
+    examples: [
+      { word: "頑張る", reading: "がんばる", meaning: "Berusaha keras" },
+      { word: "頑固", reading: "がんこ", meaning: "Keras kepala" },
+    ],
   },
   {
     char: "張",
@@ -9376,7 +10022,10 @@ const KANJI_DATA = [
     meaning: "Membentang",
     explanation:
       "Kanji yang berarti 'membentang', dibaca onyomi チョウ dan kunyomi は. Contoh: 頑張る - Berusaha keras.",
-    examples: ["頑張る - Berusaha keras", "張る - Membentang"],
+    examples: [
+      { word: "頑張る", reading: "がんばる", meaning: "Berusaha keras" },
+      { word: "張る", reading: "はる", meaning: "Membentang" },
+    ],
   },
   {
     char: "諦",
@@ -9385,7 +10034,10 @@ const KANJI_DATA = [
     meaning: "Menyerah",
     explanation:
       "Kanji yang berarti 'menyerah', dibaca onyomi テイ dan kunyomi あきら. Contoh: 諦める - Menyerah.",
-    examples: ["諦める - Menyerah", "諦め - Keputusasaan"],
+    examples: [
+      { word: "諦める", reading: "あきらめる", meaning: "Menyerah" },
+      { word: "諦め", reading: "あきらめ", meaning: "Keputusasaan" },
+    ],
   },
   {
     char: "触",
@@ -9394,7 +10046,10 @@ const KANJI_DATA = [
     meaning: "Menyentuh",
     explanation:
       "Kanji yang berarti 'menyentuh', dibaca onyomi ショク dan kunyomi さわ. Contoh: 触る - Menyentuh.",
-    examples: ["触る - Menyentuh", "接触 - Kontak"],
+    examples: [
+      { word: "触る", reading: "さわる", meaning: "Menyentuh" },
+      { word: "接触", reading: "せっしょく", meaning: "Kontak" },
+    ],
   },
   {
     char: "描",
@@ -9403,7 +10058,10 @@ const KANJI_DATA = [
     meaning: "Menggambar",
     explanation:
       "Kanji yang berarti 'menggambar', dibaca onyomi ビョウ dan kunyomi えが. Contoh: 描く - Menggambar.",
-    examples: ["描く - Menggambar", "描写 - Deskripsi"],
+    examples: [
+      { word: "描く", reading: "えがく", meaning: "Menggambar" },
+      { word: "描写", reading: "びょうしゃ", meaning: "Deskripsi" },
+    ],
   },
   {
     char: "泳",
@@ -9412,7 +10070,10 @@ const KANJI_DATA = [
     meaning: "Berenang",
     explanation:
       "Kanji yang berarti 'berenang', dibaca onyomi エイ dan kunyomi およ. Contoh: 泳ぐ - Berenang.",
-    examples: ["泳ぐ - Berenang", "水泳 - Renang"],
+    examples: [
+      { word: "泳ぐ", reading: "およぐ", meaning: "Berenang" },
+      { word: "水泳", reading: "すいえい", meaning: "Renang" },
+    ],
   },
   {
     char: "踏",
@@ -9421,7 +10082,10 @@ const KANJI_DATA = [
     meaning: "Menginjak",
     explanation:
       "Kanji yang berarti 'menginjak', dibaca onyomi トウ dan kunyomi ふ. Contoh: 踏む - Menginjak.",
-    examples: ["踏む - Menginjak", "踏まえる - Berdasarkan"],
+    examples: [
+      { word: "踏む", reading: "ふむ", meaning: "Menginjak" },
+      { word: "踏まえる", reading: "ふまえる", meaning: "Berdasarkan" },
+    ],
   },
   {
     char: "磨",
@@ -9430,7 +10094,10 @@ const KANJI_DATA = [
     meaning: "Menggosok/Memoles",
     explanation:
       "Kanji yang berarti 'menggosok/memoles', dibaca onyomi マ dan kunyomi みが. Contoh: 磨く - Menggosok.",
-    examples: ["磨く - Menggosok", "歯磨き - Sikat gigi"],
+    examples: [
+      { word: "磨く", reading: "みがく", meaning: "Menggosok" },
+      { word: "歯磨き", reading: "はみがき", meaning: "Sikat gigi" },
+    ],
   },
   {
     char: "浴",
@@ -9439,7 +10106,10 @@ const KANJI_DATA = [
     meaning: "Mandi",
     explanation:
       "Kanji yang berarti 'mandi', dibaca onyomi ヨク dan kunyomi あ. Contoh: 浴びる - Mandi shower.",
-    examples: ["浴びる - Mandi shower", "入浴 - Mandi"],
+    examples: [
+      { word: "浴びる", reading: "あびる", meaning: "Mandi shower" },
+      { word: "入浴", reading: "にゅうよく", meaning: "Mandi" },
+    ],
   },
   {
     char: "脱",
@@ -9448,7 +10118,10 @@ const KANJI_DATA = [
     meaning: "Melepas",
     explanation:
       "Kanji yang berarti 'melepas', dibaca onyomi ダツ dan kunyomi ぬ. Contoh: 脱ぐ - Melepas baju.",
-    examples: ["脱ぐ - Melepas baju", "脱出 - Melarikan diri"],
+    examples: [
+      { word: "脱ぐ", reading: "ぬぐ", meaning: "Melepas baju" },
+      { word: "脱出", reading: "だっしゅつ", meaning: "Melarikan diri" },
+    ],
   },
   {
     char: "着",
@@ -9457,7 +10130,10 @@ const KANJI_DATA = [
     meaning: "Memakai/Tiba",
     explanation:
       "Kanji yang berarti 'memakai/tiba', dibaca onyomi チャク dan kunyomi き. Contoh: 着る - Memakai baju.",
-    examples: ["着る - Memakai baju", "到着 - Tiba"],
+    examples: [
+      { word: "着る", reading: "きる", meaning: "Memakai baju" },
+      { word: "到着", reading: "とうちゃく", meaning: "Tiba" },
+    ],
   },
   {
     char: "若",
@@ -9466,7 +10142,10 @@ const KANJI_DATA = [
     meaning: "Muda",
     explanation:
       "Kanji yang berarti 'muda', dibaca onyomi ジャク dan kunyomi わか. Contoh: 若い - Muda.",
-    examples: ["若い - Muda", "若者 - Anak muda"],
+    examples: [
+      { word: "若い", reading: "わかい", meaning: "Muda" },
+      { word: "若者", reading: "わかもの", meaning: "Anak muda" },
+    ],
   },
   {
     char: "角",
@@ -9475,7 +10154,10 @@ const KANJI_DATA = [
     meaning: "Sudut",
     explanation:
       "Kanji yang berarti 'sudut', dibaca onyomi カク dan kunyomi かど. Contoh: 角 - Sudut.",
-    examples: ["角 - Sudut", "三角 - Segitiga"],
+    examples: [
+      { word: "角", reading: "かど", meaning: "Sudut" },
+      { word: "三角", reading: "さんかく", meaning: "Segitiga" },
+    ],
   },
   {
     char: "線",
@@ -9484,7 +10166,10 @@ const KANJI_DATA = [
     meaning: "Garis",
     explanation:
       "Kanji yang berarti 'garis', dibaca onyomi セン dan kunyomi すじ. Contoh: 線 - Garis.",
-    examples: ["線 - Garis", "新幹線 - Shinkansen"],
+    examples: [
+      { word: "線", reading: "せん", meaning: "Garis" },
+      { word: "新幹線", reading: "しんかんせん", meaning: "Shinkansen" },
+    ],
   },
   {
     char: "点",
@@ -9493,7 +10178,10 @@ const KANJI_DATA = [
     meaning: "Titik/Nilai",
     explanation:
       "Kanji yang berarti 'titik/nilai', dibaca onyomi テン. Contoh: 点数 - Nilai.",
-    examples: ["点数 - Nilai", "満点 - Nilai penuh"],
+    examples: [
+      { word: "点数", reading: "てんすう", meaning: "Nilai" },
+      { word: "満点", reading: "まんてん", meaning: "Nilai penuh" },
+    ],
   },
   {
     char: "数",
@@ -9502,7 +10190,10 @@ const KANJI_DATA = [
     meaning: "Angka/Jumlah",
     explanation:
       "Kanji yang berarti 'angka/jumlah', dibaca onyomi スウ dan kunyomi かず. Contoh: 数える - Menghitung.",
-    examples: ["数える - Menghitung", "数学 - Matematika"],
+    examples: [
+      { word: "数える", reading: "かぞえる", meaning: "Menghitung" },
+      { word: "数学", reading: "すうがく", meaning: "Matematika" },
+    ],
   },
   {
     char: "計",
@@ -9511,7 +10202,10 @@ const KANJI_DATA = [
     meaning: "Menghitung/Rencana",
     explanation:
       "Kanji yang berarti 'menghitung/rencana', dibaca onyomi ケイ dan kunyomi はか. Contoh: 計算 - Perhitungan.",
-    examples: ["計算 - Perhitungan", "時計 - Jam"],
+    examples: [
+      { word: "計算", reading: "けいさん", meaning: "Perhitungan" },
+      { word: "時計", reading: "とけい", meaning: "Jam" },
+    ],
   },
   {
     char: "算",
@@ -9520,7 +10214,10 @@ const KANJI_DATA = [
     meaning: "Menghitung",
     explanation:
       "Kanji yang berarti 'menghitung', dibaca onyomi サン. Contoh: 計算 - Perhitungan.",
-    examples: ["計算 - Perhitungan", "算数 - Aritmatika"],
+    examples: [
+      { word: "計算", reading: "けいさん", meaning: "Perhitungan" },
+      { word: "算数", reading: "さんすう", meaning: "Aritmatika" },
+    ],
   },
   {
     char: "図",
@@ -9529,7 +10226,10 @@ const KANJI_DATA = [
     meaning: "Gambar/Diagram",
     explanation:
       "Kanji yang berarti 'gambar/diagram', dibaca onyomi ズ dan kunyomi はか. Contoh: 地図 - Peta.",
-    examples: ["地図 - Peta", "図書館 - Perpustakaan"],
+    examples: [
+      { word: "地図", reading: "ちず", meaning: "Peta" },
+      { word: "図書館", reading: "としょかん", meaning: "Perpustakaan" },
+    ],
   },
   {
     char: "画",
@@ -9538,7 +10238,10 @@ const KANJI_DATA = [
     meaning: "Gambar",
     explanation:
       "Kanji yang berarti 'gambar', dibaca onyomi ガ dan kunyomi えが. Contoh: 映画 - Film.",
-    examples: ["映画 - Film", "絵画 - Lukisan"],
+    examples: [
+      { word: "映画", reading: "えいが", meaning: "Film" },
+      { word: "絵画", reading: "かいが", meaning: "Lukisan" },
+    ],
   },
   {
     char: "写",
@@ -9547,7 +10250,10 @@ const KANJI_DATA = [
     meaning: "Menyalin/Foto",
     explanation:
       "Kanji yang berarti 'menyalin/foto', dibaca onyomi シャ dan kunyomi うつ. Contoh: 写真 - Foto.",
-    examples: ["写真 - Foto", "写す - Menyalin"],
+    examples: [
+      { word: "写真", reading: "しゃしん", meaning: "Foto" },
+      { word: "写す", reading: "うつす", meaning: "Menyalin" },
+    ],
   },
   {
     char: "映",
@@ -9556,7 +10262,10 @@ const KANJI_DATA = [
     meaning: "Memantul/Memproyeksikan",
     explanation:
       "Kanji yang berarti 'memantul/memproyeksikan', dibaca onyomi エイ dan kunyomi うつ. Contoh: 映画 - Film.",
-    examples: ["映画 - Film", "映る - Terpantul"],
+    examples: [
+      { word: "映画", reading: "えいが", meaning: "Film" },
+      { word: "映る", reading: "うつる", meaning: "Terpantul" },
+    ],
   },
   {
     char: "育",
@@ -9565,7 +10274,10 @@ const KANJI_DATA = [
     meaning: "Mendidik/Tumbuh",
     explanation:
       "Kanji yang berarti 'mendidik/tumbuh', dibaca onyomi イク dan kunyomi そだ. Contoh: 教育 - Pendidikan.",
-    examples: ["教育 - Pendidikan", "育てる - Membesarkan"],
+    examples: [
+      { word: "教育", reading: "きょういく", meaning: "Pendidikan" },
+      { word: "育てる", reading: "そだてる", meaning: "Membesarkan" },
+    ],
   },
   {
     char: "育てる",
@@ -9574,7 +10286,13 @@ const KANJI_DATA = [
     meaning: "Membesarkan",
     explanation:
       "Kanji yang berarti 'membesarkan', dibaca kunyomi そだてる. Contoh: 子供を育てる - Membesarkan anak.",
-    examples: ["子供を育てる - Membesarkan anak"],
+    examples: [
+      {
+        word: "子供を育てる",
+        reading: "こどもをそだてる",
+        meaning: "Membesarkan anak",
+      },
+    ],
   },
   {
     char: "結",
@@ -9583,7 +10301,10 @@ const KANJI_DATA = [
     meaning: "Mengikat/Hasil",
     explanation:
       "Kanji yang berarti 'mengikat/hasil', dibaca onyomi ケツ dan kunyomi むす. Contoh: 結果 - Hasil.",
-    examples: ["結果 - Hasil", "結婚 - Pernikahan"],
+    examples: [
+      { word: "結果", reading: "けっか", meaning: "Hasil" },
+      { word: "結婚", reading: "けっこん", meaning: "Pernikahan" },
+    ],
   },
   {
     char: "婚",
@@ -9592,7 +10313,10 @@ const KANJI_DATA = [
     meaning: "Pernikahan",
     explanation:
       "Kanji yang berarti 'pernikahan', dibaca onyomi コン. Contoh: 結婚 - Pernikahan.",
-    examples: ["結婚 - Pernikahan", "離婚 - Perceraian"],
+    examples: [
+      { word: "結婚", reading: "けっこん", meaning: "Pernikahan" },
+      { word: "離婚", reading: "りこん", meaning: "Perceraian" },
+    ],
   },
   {
     char: "離",
@@ -9601,7 +10325,10 @@ const KANJI_DATA = [
     meaning: "Memisahkan/Berjauhan",
     explanation:
       "Kanji yang berarti 'memisahkan/berjauhan', dibaca onyomi リ dan kunyomi はな. Contoh: 離れる - Menjauh.",
-    examples: ["離れる - Menjauh", "離婚 - Perceraian"],
+    examples: [
+      { word: "離れる", reading: "はなれる", meaning: "Menjauh" },
+      { word: "離婚", reading: "りこん", meaning: "Perceraian" },
+    ],
   },
   {
     char: "別",
@@ -9610,7 +10337,10 @@ const KANJI_DATA = [
     meaning: "Berpisah/Berbeda",
     explanation:
       "Kanji yang berarti 'berpisah/berbeda', dibaca onyomi ベツ dan kunyomi わか. Contoh: 別れる - Berpisah.",
-    examples: ["別れる - Berpisah", "特別 - Istimewa"],
+    examples: [
+      { word: "別れる", reading: "わかれる", meaning: "Berpisah" },
+      { word: "特別", reading: "とくべつ", meaning: "Istimewa" },
+    ],
   },
   {
     char: "断",
@@ -9619,7 +10349,10 @@ const KANJI_DATA = [
     meaning: "Menolak/Memutus",
     explanation:
       "Kanji yang berarti 'menolak/memutus', dibaca onyomi ダン dan kunyomi ことわ. Contoh: 断る - Menolak.",
-    examples: ["断る - Menolak", "判断 - Keputusan"],
+    examples: [
+      { word: "断る", reading: "ことわる", meaning: "Menolak" },
+      { word: "判断", reading: "はんだん", meaning: "Keputusan" },
+    ],
   },
   {
     char: "慣",
@@ -9628,7 +10361,10 @@ const KANJI_DATA = [
     meaning: "Terbiasa",
     explanation:
       "Kanji yang berarti 'terbiasa', dibaca onyomi カン dan kunyomi な. Contoh: 慣れる - Terbiasa.",
-    examples: ["慣れる - Terbiasa", "習慣 - Kebiasaan"],
+    examples: [
+      { word: "慣れる", reading: "なれる", meaning: "Terbiasa" },
+      { word: "習慣", reading: "しゅうかん", meaning: "Kebiasaan" },
+    ],
   },
   {
     char: "迎",
@@ -9637,7 +10373,10 @@ const KANJI_DATA = [
     meaning: "Menjemput",
     explanation:
       "Kanji yang berarti 'menjemput', dibaca onyomi ゲイ dan kunyomi むか. Contoh: 迎える - Menjemput.",
-    examples: ["迎える - Menjemput", "歓迎 - Sambutan"],
+    examples: [
+      { word: "迎える", reading: "むかえる", meaning: "Menjemput" },
+      { word: "歓迎", reading: "かんげい", meaning: "Sambutan" },
+    ],
   },
   {
     char: "貸",
@@ -9646,7 +10385,10 @@ const KANJI_DATA = [
     meaning: "Meminjamkan",
     explanation:
       "Kanji yang berarti 'meminjamkan', dibaca onyomi タイ dan kunyomi か. Contoh: 貸す - Meminjamkan.",
-    examples: ["貸す - Meminjamkan", "貸し出し - Peminjaman"],
+    examples: [
+      { word: "貸す", reading: "かす", meaning: "Meminjamkan" },
+      { word: "貸し出し", reading: "かしだし", meaning: "Peminjaman" },
+    ],
   },
   {
     char: "片",
@@ -9655,7 +10397,10 @@ const KANJI_DATA = [
     meaning: "Satu sisi",
     explanation:
       "Kanji yang berarti 'satu sisi', dibaca onyomi ヘン dan kunyomi かた. Contoh: 片付ける - Membereskan.",
-    examples: ["片付ける - Membereskan", "片方 - Satu sisi"],
+    examples: [
+      { word: "片付ける", reading: "かたづける", meaning: "Membereskan" },
+      { word: "片方", reading: "かたほう", meaning: "Satu sisi" },
+    ],
   },
 ];
 
@@ -10854,14 +11599,44 @@ function renderVocab() {
 
   const container = document.getElementById("vocab-list");
   if (!container) return;
+
+  const countEl = document.getElementById("vocab-count");
+  if (countEl) countEl.innerText = `${filtered.length} kata`;
+
+  const typeLabel = {
+    verb: "動詞",
+    "adj-i": "イ形容詞",
+    "adj-na": "ナ形容詞",
+    noun: "名詞",
+    adv: "副詞",
+  };
+  const typeColor = {
+    verb: "#7209b7",
+    "adj-i": "#f72585",
+    "adj-na": "#4361ee",
+    noun: "#06d6a0",
+    adv: "#ffd166",
+  };
+
   container.innerHTML = filtered
     .map(
       (v) => `
     <div class="vocab-card ${
       progress.learnedVocab.includes(v.jp) ? "learned" : ""
     }">
-      <div class="vocab-jp">${v.jp}</div>
-      <div class="vocab-reading">${v.reading}</div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;">
+        <div>
+          <div class="vocab-jp">${v.jp}</div>
+          <div class="vocab-reading">${v.reading}</div>
+        </div>
+        <span style="font-size:0.65rem;padding:0.15rem 0.5rem;border-radius:6px;background:${
+          typeColor[v.type] || "#333"
+        }22;color:${typeColor[v.type] || "#aaa"};border:1px solid ${
+        typeColor[v.type] || "#333"
+      }44;white-space:nowrap;flex-shrink:0;">${
+        typeLabel[v.type] || v.type
+      }</span>
+      </div>
       <div class="vocab-meaning">${v.meaning}</div>
       <div class="vocab-example" style="font-size:0.75rem;color:#888;margin-top:0.5rem;">例: ${
         v.example
@@ -10899,9 +11674,18 @@ function renderKanji() {
           ? `<div class="kanji-explanation" style="font-size:0.8rem;line-height:1.5;margin-top:0.4rem;">${k.explanation}</div>`
           : ""
       }
-      <div style="font-size:0.7rem;color:#888;margin-top:0.3rem;">${k.examples.join(
-        ", ",
-      )}</div>
+      <div class="kanji-examples" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.4rem;">
+        ${k.examples
+          .map(
+            (ex) => `
+          <div style="display:flex;align-items:baseline;gap:0.4rem;flex-wrap:wrap;">
+            <ruby style="font-size:0.95rem;color:var(--text);">${ex.word}<rt style="font-size:0.55em;color:var(--accent3);font-weight:400;">${ex.reading}</rt></ruby>
+            <span style="font-size:0.78rem;color:#888;">— ${ex.meaning}</span>
+          </div>
+        `,
+          )
+          .join("")}
+      </div>
       <button class="btn-learn" onclick="toggleLearn('kanji','${k.char}')">
         ${progress.learnedKanji.includes(k.char) ? "✓ Sudah" : "+ Tandai"}
       </button>
@@ -10968,6 +11752,11 @@ function toggleLearn(type, id) {
   else arr.splice(idx, 1);
 
   localStorage.setItem("n4_progress", JSON.stringify(progress));
+  if (type === "vocab" || type === "kanji" || type === "grammar") {
+    import("./firebase.config.js")
+      .then(({ syncProgressStats }) => syncProgressStats())
+      .catch((e) => console.error("Gagal sync statistik:", e));
+  }
   renderVocab();
   renderKanji();
   renderGrammar();

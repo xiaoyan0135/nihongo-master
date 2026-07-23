@@ -2,8 +2,16 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (
+        localStorage.getItem("lang_setup_done") !== "true" &&
+        !location.pathname.endsWith("bahasa.html")
+      ) {
+        location.replace("bahasa.html");
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profil | Nihongo Master</title>
+    <title data-i18n="profile_pageTitle">Profil | Nihongo Master</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,7 +24,7 @@
   <body>
     <header>
       <div class="header-decoration left">🎌</div>
-      <h1>NIHONGO MASTER</h1>
+      <h1 data-protected="true">NIHONGO MASTER</h1>
       <div class="header-decoration right">🇯🇵</div>
     </header>
 
@@ -24,46 +32,48 @@
       <div class="profile-header">
         <div class="avatar-container">
           <div class="avatar" id="avatar">👤</div>
-          <button id="changePhotoBtn" class="avatar-btn">📷 Ganti</button>
+          <button id="changePhotoBtn" class="avatar-btn" data-i18n="profile_changePhotoBtn">📷 Ganti</button>
         </div>
-        <h2 id="userName">Memuat...</h2>
-        <p id="userEmail">memuat@email.com</p>
+        <h2 id="userName" data-i18n="loadingText">Memuat...</h2>
+        <p id="userEmail" data-i18n="loadingText">Memuat...</p>
       </div>
 
       <div class="premium-status-card" id="premiumCard">
         <div class="premium-badge" id="premiumBadge">⭐ Member</div>
         <div class="premium-expiry">
-          Status: <span id="premiumStatus">Memuat...</span>
+          <span data-i18n="profile_statusLabel">Status:</span>
+          <span id="premiumStatus" data-i18n="loadingText">Memuat...</span>
         </div>
         <div class="premium-expiry" id="expiryContainer" style="display: none">
-          Berakhir: <span id="expiryDate"></span>
+          <span data-i18n="profile_expiryLabel">Berakhir:</span>
+          <span id="expiryDate"></span>
         </div>
         <div class="days-left" id="daysLeft"></div>
-        <button id="renewBtn" class="renew-btn">🔄 Perpanjang Premium</button>
+        <button id="renewBtn" class="renew-btn" data-i18n="profile_renewBtn">🔄 Perpanjang Premium</button>
       </div>
 
       <div class="stats-section">
-        <h3>📊 Statistik Belajar</h3>
+        <h3 data-i18n="profile_statsTitle">📊 Statistik Belajar</h3>
         <div class="stat-item">
-          <span>📚 Kosakata:</span>
+          <span data-i18n="profile_statVocabLabel">📚 Kosakata:</span>
           <span id="totalVocab">0</span>
         </div>
         <div class="stat-item">
-          <span>📖 Kanji:</span>
+          <span data-i18n="profile_statKanjiLabel">📖 Kanji:</span>
           <span id="totalKanji">0</span>
         </div>
         <div class="stat-item">
-          <span>🎯 Quiz:</span>
+          <span data-i18n="profile_statQuizLabel">🎯 Quiz:</span>
           <span id="quizCompleted">0</span>
         </div>
         <div class="stat-item">
-          <span>🔥 Hari Berturut:</span>
+          <span data-i18n="profile_statStreakLabel">🔥 Hari Berturut:</span>
           <span id="streak">0 hari</span>
         </div>
       </div>
 
       <div class="progress-section">
-        <h3>📈 Progress JLPT</h3>
+        <h3 data-i18n="profile_progressTitle">📈 Progress JLPT</h3>
         <div class="progress-item">
           <div class="progress-label">N5</div>
           <div class="progress-bar">
@@ -93,22 +103,22 @@
       </div>
 
       <div class="backup-section">
-        <h3>💾 Backup & Restore</h3>
-        <button id="exportBtn" class="backup-btn">📤 Export Progress</button>
+        <h3 data-i18n="profile_backupTitle">💾 Backup & Restore</h3>
+        <button id="exportBtn" class="backup-btn" data-i18n="exportLabel">📤 Export Progress</button>
         <input
           type="file"
           id="importFile"
           accept=".json"
           style="display: none"
         />
-        <button id="importBtn" class="backup-btn">📥 Import Progress</button>
+        <button id="importBtn" class="backup-btn" data-i18n="importLabel">📥 Import Progress</button>
       </div>
 
-      <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+      <button id="logoutBtn" class="logout-btn" data-i18n="logoutBtn">🚪 Logout</button>
     </div>
 
     <footer>
-      <p>© 2026 Nihongo Master | 日本語を楽しく学ぼう</p>
+      <p data-i18n="footer_text">© 2026 Nihongo Master | 日本語を楽しく学ぼう</p>
     </footer>
 
     <script type="module" src="profile.js"></script>

@@ -2,8 +2,16 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (
+        localStorage.getItem("lang_setup_done") !== "true" &&
+        !location.pathname.endsWith("bahasa.html")
+      ) {
+        location.replace("bahasa.html");
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Riwayat Pembayaran - Nihongo Master</title>
+    <title data-i18n="riw_pageTitle">Riwayat Pembayaran - Nihongo Master</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,26 +23,26 @@
   </head>
   <body>
     <header>
-      <a href="upgrade.html" class="back">← Kembali</a>
-      <h1>RIWAYAT</h1>
+      <a href="upgrade.html" class="back" data-i18n="back">← Kembali</a>
+      <h1 data-i18n="riw_headerTitle">RIWAYAT</h1>
       <div>📄</div>
     </header>
 
     <main>
       <div class="upgrade-container">
-        <h2 class="upgrade-title" style="font-size: 1.3rem">
+        <h2 class="upgrade-title" style="font-size: 1.3rem" data-i18n="riw_title">
           Riwayat Pembayaran
         </h2>
-        <p class="upgrade-subtitle">Semua transaksi Premium kamu</p>
+        <p class="upgrade-subtitle" data-i18n="riw_subtitle">Semua transaksi Premium kamu</p>
 
-        <div id="historyStatus" class="history-status">Memuat riwayat...</div>
+        <div id="historyStatus" class="history-status" data-i18n="riw_loadingText">Memuat riwayat...</div>
 
         <div id="historyList" class="history-list"></div>
       </div>
     </main>
 
     <footer>
-      <p>© 2026 Nihongo Master | 日本語を楽しく学ぼう</p>
+      <p data-i18n="footer_text">© 2026 Nihongo Master | 日本語を楽しく学ぼう</p>
     </footer>
 
     <script type="module" src="riwayat.js"></script>

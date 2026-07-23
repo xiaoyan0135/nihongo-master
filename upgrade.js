@@ -205,8 +205,24 @@ function getSelectedPlan() {
   return checked ? checked.value : "monthly";
 }
 
-function renderPremiumStatus(statusDiv, premiumExpiry) {
+function renderPremiumStatus(statusDiv, premiumExpiry, isAdmin = false) {
   const t = getT();
+
+  if (isAdmin) {
+    // Akun admin: akses Premium berasal dari custom claim "admin", bukan
+    // dari pembelian Google Play, jadi tidak ada premiumExpiry untuk
+    // ditampilkan. Fallback string dipakai kalau key belum ada di
+    // translations.js untuk bahasa yang aktif.
+    const adminLabel =
+      t.upg_adminAccess || "🎉 Akses Premium Admin — aktif tanpa batas waktu";
+    statusDiv.innerHTML = `
+  <div class="already-premium">
+    ${adminLabel}
+  </div>
+`;
+    return;
+  }
+
   statusDiv.innerHTML = `
   <div class="already-premium">
     ${t.upg_alreadyPremium}<br>
@@ -224,12 +240,22 @@ function showPremiumUi({
   manageBtn,
   historyLink,
   premiumExpiry,
+  isAdmin = false,
 }) {
-  renderPremiumStatus(statusDiv, premiumExpiry);
+  renderPremiumStatus(statusDiv, premiumExpiry, isAdmin);
 
   upgradeBtn.style.display = "none";
   const planSelector = document.getElementById("planSelector");
   if (planSelector) planSelector.style.display = "none";
+
+  if (isAdmin) {
+    // Admin tidak punya langganan Google Play sungguhan untuk dikelola,
+    // jadi sembunyikan tombol "Kelola Langganan" & link riwayat pembayaran
+    // supaya tidak membingungkan / membuka halaman kelola yang kosong.
+    manageBtn.style.display = "none";
+    historyLink.style.display = "none";
+    return;
+  }
 
   manageBtn.style.display = "";
   manageBtn.onclick = handleManageClick;
@@ -322,6 +348,26 @@ async function handleUpgradeClick(event) {
   }
 }
 
+/**
+ * Cek custom claim "admin" pada ID token Firebase Auth user yang sedang
+ * login. Claim ini di-set oleh Cloud Function `syncAdminPremiumClaim`
+ * setiap kali dokumen admins/{uid} dibuat/dihapus di Firestore — lihat
+ * functions/index.js.
+ *
+ * forceRefresh=true dipakai supaya perubahan status admin terbaru langsung
+ * kebaca, bukan token lama yang sudah di-cache browser (token biasa cuma
+ * refresh otomatis tiap ~1 jam atau saat login ulang).
+ */
+async function checkIsAdminClaim(user) {
+  try {
+    const tokenResult = await user.getIdTokenResult(true);
+    return Boolean(tokenResult.claims?.admin);
+  } catch (error) {
+    console.error("Gagal memeriksa status admin:", error);
+    return false;
+  }
+}
+
 async function handleManageClick(event) {
   const t = getT();
   const btn = event.currentTarget;
@@ -389,6 +435,27 @@ onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
     statusDiv.innerHTML = t.upg_statusLoginRequired;
+    return;
+  }
+
+  // Admin dicek lebih dulu: kalau akun punya custom claim "admin", langsung
+  // kasih akses Premium penuh tanpa perlu cek data pembelian sama sekali.
+  // Ini sengaja TIDAK menyentuh/menulis field isPremium atau premiumExpiry
+  // di Firestore, supaya tidak pernah bentrok dengan data langganan Google
+  // Play asli milik akun tsb (kalau suatu saat admin juga pernah bayar).
+  const isAdmin = await checkIsAdminClaim(user);
+  console.log("DEBUG uid:", user.uid, "isAdmin:", isAdmin);
+  if (isAdmin) {
+    appState.isPremium = true;
+    appState.isAuthReady = true;
+    showPremiumUi({
+      statusDiv,
+      upgradeBtn,
+      manageBtn,
+      historyLink,
+      premiumExpiry: null,
+      isAdmin: true,
+    });
     return;
   }
 

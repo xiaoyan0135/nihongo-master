@@ -16,6 +16,7 @@ import {
   getDoc,
   getDocs,
   updateDoc,
+  deleteDoc,
   query,
   where,
   orderBy,
@@ -65,7 +66,7 @@ const ADMIN_PAYPAY_INFO = {
   configured: true, // ganti jadi true setelah field di bawah diisi data asli
   accountName: "サリフ",
   qrImageUrl:
-    "https://firebasestorage.googleapis.com/v0/b/nihongo-master-91287.firebasestorage.app/o/17835989345711232237644388398390.jpg?alt=media&token=a34571a3-6f4b-4d6a-ad50-1b6ea132dade", // URL gambar kode QR PayPay (dari menu Terima di app PayPay)
+    "https://firebasestorage.googleapis.com/v0/b/nihongo-master-91287.firebasestorage.app/o/17846897684671118160589712501969.jpg?alt=media&token=4d425db4-eeac-4d5b-adb1-a8c289dbeb68", // URL gambar kode QR PayPay (dari menu Terima di app PayPay)
 };
 
 // Nomor e-wallet admin (GoPay/OVO/DANA/ShopeePay/dll).
@@ -859,6 +860,9 @@ async function renderAdminPanel() {
               ? `<button class="btn-confirm-payment" onclick="window.markOrderRegistered('${order.id}')">🎉 Tandai Sudah Didaftarkan</button>`
               : ""
           }
+          <button class="btn-delete-order" onclick="window.deleteOrder('${
+            order.id
+          }')" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;">🗑️ Hapus</button>
         </div>
       </div>
     `,
@@ -895,6 +899,23 @@ window.markOrderRegistered = async function (orderId) {
   } catch (error) {
     console.error("Gagal update status:", error);
     showNotif("❌ Gagal update status.", true);
+  }
+};
+
+// -------- Aksi admin: hapus data pendaftar --------
+window.deleteOrder = async function (orderId) {
+  const confirmed = confirm(
+    "⚠️ Yakin ingin menghapus data pendaftar ini secara permanen?\n\nTindakan ini tidak bisa dibatalkan.",
+  );
+  if (!confirmed) return;
+
+  try {
+    await deleteDoc(doc(db, ORDERS_COLLECTION, orderId));
+    showNotif("🗑️ Data pendaftar berhasil dihapus.");
+    renderAdminPanel();
+  } catch (error) {
+    console.error("Gagal menghapus data pendaftar:", error);
+    showNotif("❌ Gagal menghapus data pendaftar.", true);
   }
 };
 

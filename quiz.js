@@ -1,9 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   QUIZ.JS — Sistem Quiz JLPT Lengkap (30 Soal Random per Level)
+   QUIZ.JS — Sistem Quiz JLPT Lengkap (30 Soal Random per Level, Multi-bahasa)
    ═══════════════════════════════════════════════════════════════════════════ */
+
+import { getTranslation, getCurrentLang, applyTranslations } from "./translations.js";
 
 const TOTAL_QUESTIONS = 30;
 const TIME_PER_QUESTION = 20;
+const SCORE_PER_QUESTION = 10;
 
 // State
 let selectedCategory = null;
@@ -20,6 +23,66 @@ let history = JSON.parse(localStorage.getItem("quizHistory") || "[]");
 
 // DOM Elements
 const $ = (id) => document.getElementById(id);
+
+// ==================== I18N HELPERS ====================
+// Bank soal (quiz-data.js) kini punya terjemahan penuh untuk semua 10 bahasa
+// yang didukung translations.js, jadi tidak perlu fallback lagi.
+function getQuizDataLang() {
+  return getCurrentLang();
+}
+
+function tpl(key, vars) {
+  let str = getTranslation(key);
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replace(`{${k}}`, v);
+  }
+  return str;
+}
+
+function getCategoryName(cat) {
+  return getTranslation(`quiz_cat_${cat}`) || cat;
+}
+
+function getCategoryShortName(cat) {
+  return getTranslation(`quiz_cat_short_${cat}`) || cat;
+}
+
+// Ambil teks pilihan jawaban sesuai bahasa data (id/en).
+// Kanji/Grammar/Reading: choices berupa array Jepang (universal, tidak berubah).
+// Vocab: choices berupa objek {id:[...], en:[...]}.
+function getChoices(q) {
+  if (Array.isArray(q.choices)) return q.choices;
+  return q.choices[getQuizDataLang()] || q.choices.en;
+}
+
+// Ambil teks instruksi soal.
+// Reading: q.text sudah bahasa Jepang (bagian dari materi ujian, universal).
+// Vocab/Kanji/Grammar: q.textKey merujuk ke key i18n.
+function getQuestionText(q) {
+  if (q.text) return q.text;
+  if (q.textKey) return getTranslation(q.textKey);
+  return "";
+}
+
+// Ambil teks pembahasan (detail).
+// Vocab tidak punya field detail tersimpan -> di-generate otomatis dari jp+reading+jawaban benar.
+// Kanji/Grammar/Reading: detail berupa objek {id, en}.
+function getDetail(q, choices) {
+  if (q.detail) {
+    return q.detail[getQuizDataLang()] || q.detail.en;
+  }
+  const readingPart = q.reading ? ` (${q.reading})` : "";
+  return `${q.jp}${readingPart} = ${choices[q.answer]}`;
+}
+
+// Locale untuk format tanggal riwayat quiz
+const DATE_LOCALES = {
+  id: "id-ID", en: "en-US", ja: "ja-JP", zh: "zh-CN", ko: "ko-KR",
+  vi: "vi-VN", my: "my-MM", ne: "ne-NP", ru: "ru-RU", si: "si-LK",
+};
+function getDateLocale() {
+  return DATE_LOCALES[getCurrentLang()] || "en-US";
+}
 
 // Helper: Acak soal
 function getRandomQuestions(pool, count) {
@@ -43,9 +106,10 @@ function showScreen(screenId) {
 // Update statistik kategori
 function updateCategoryStats() {
   const categories = ["vocab", "kanji", "grammar", "reading"];
+  const unit = getTranslation("quiz_questionUnit");
   categories.forEach((cat) => {
     const statEl = $(`stat-${cat}`);
-    if (statEl) statEl.textContent = `${TOTAL_QUESTIONS} soal (JLPT)`;
+    if (statEl) statEl.textContent = `${TOTAL_QUESTIONS} ${unit} (JLPT)`;
   });
 }
 
@@ -81,7 +145,7 @@ function startQuiz() {
   const pool = QUESTIONS[selectedCategory]?.[selectedLevel];
   if (!pool || pool.length === 0) {
     alert(
-      `Maaf, soal untuk ${selectedCategory} level ${selectedLevel} belum tersedia.`,
+      tpl("quiz_notAvailable", { cat: selectedCategory, lvl: selectedLevel }),
     );
     return;
   }
@@ -94,17 +158,10 @@ function startQuiz() {
   wrong = 0;
   answers = [];
 
-  const categoryNames = {
-    vocab: "Kosakata",
-    kanji: "Kanji",
-    grammar: "Grammar",
-    reading: "Reading",
-  };
-  $("quizCatBadge").textContent =
-    categoryNames[selectedCategory] || selectedCategory;
+  $("quizCatBadge").textContent = getCategoryName(selectedCategory);
   $("quizLvlBadge").textContent = selectedLevel;
   $("quizCounter").textContent = `1 / ${currentQuestions.length}`;
-  $("headerScore").textContent = "0 pt";
+  $("headerScore").textContent = `0 ${getTranslation("quiz_ptUnit")}`;
 
   showScreen("screenQuiz");
   loadQuestion();
@@ -118,13 +175,15 @@ function loadQuestion() {
   }
 
   const q = currentQuestions[currentIndex];
+  const choices = getChoices(q);
+
   $("quizCounter").textContent =
     `${currentIndex + 1} / ${currentQuestions.length}`;
   $("progressFill").style.width =
     `${(currentIndex / currentQuestions.length) * 100}%`;
   $("questionJp").textContent = q.jp;
   $("questionReading").textContent = q.reading || "";
-  $("questionText").textContent = q.text;
+  $("questionText").textContent = getQuestionText(q);
 
   // Acak pilihan
   const indices = [0, 1, 2, 3];
@@ -141,9 +200,9 @@ function loadQuestion() {
   indices.forEach((origIdx, newIdx) => {
     const btn = document.createElement("button");
     btn.className = "choice-btn";
-    btn.innerHTML = `<span class="choice-prefix">${prefixes[newIdx]}</span>${q.choices[origIdx]}`;
+    btn.innerHTML = `<span class="choice-prefix">${prefixes[newIdx]}</span>${choices[origIdx]}`;
     btn.dataset.correct = newIdx === correctNew ? "1" : "0";
-    btn.onclick = () => handleAnswer(btn, q);
+    btn.onclick = () => handleAnswer(btn, q, choices);
     grid.appendChild(btn);
   });
 
@@ -185,28 +244,29 @@ function updateTimerDisplay() {
 function timeoutAnswer() {
   disableChoices();
   const q = currentQuestions[currentIndex];
+  const choices = getChoices(q);
   const correctBtn = document.querySelector('.choice-btn[data-correct="1"]');
   if (correctBtn) correctBtn.classList.add("correct");
   answers.push({
     correct: false,
-    userAnswer: "Waktu habis",
-    correctAnswer: q.choices[q.answer],
+    userAnswer: getTranslation("quiz_timeUp"),
+    correctAnswer: choices[q.answer],
   });
   wrong++;
-  showFeedback(false, q, "⏰ Waktu habis!");
+  showFeedback(false, q, choices, getTranslation("quiz_timeUpFeedback"));
 }
 
 // Handle jawaban
-function handleAnswer(btn, q) {
+function handleAnswer(btn, q, choices) {
   if (timerInterval) clearInterval(timerInterval);
   disableChoices();
   const isCorrect = btn.dataset.correct === "1";
 
   if (isCorrect) {
     btn.classList.add("correct");
-    score += 10;
+    score += SCORE_PER_QUESTION;
     correct++;
-    $("headerScore").textContent = `${score} pt`;
+    $("headerScore").textContent = `${score} ${getTranslation("quiz_ptUnit")}`;
     $("headerScore").classList.add("bump");
     setTimeout(() => $("headerScore").classList.remove("bump"), 300);
   } else {
@@ -220,9 +280,9 @@ function handleAnswer(btn, q) {
   answers.push({
     correct: isCorrect,
     userAnswer: selectedText,
-    correctAnswer: q.choices[q.answer],
+    correctAnswer: choices[q.answer],
   });
-  showFeedback(isCorrect, q);
+  showFeedback(isCorrect, q, choices);
 }
 
 function disableChoices() {
@@ -231,7 +291,7 @@ function disableChoices() {
     .forEach((btn) => (btn.disabled = true));
 }
 
-function showFeedback(isCorrect, q, overrideMsg = "") {
+function showFeedback(isCorrect, q, choices, overrideMsg = "") {
   const fb = $("feedbackBox");
   fb.classList.remove("correct-fb", "wrong-fb");
   fb.classList.add(isCorrect ? "correct-fb" : "wrong-fb", "show");
@@ -239,10 +299,15 @@ function showFeedback(isCorrect, q, overrideMsg = "") {
   icon.textContent = isCorrect ? "✓" : "✗";
   icon.className = `feedback-icon ${isCorrect ? "correct" : "wrong"}`;
   $("feedbackMsg").textContent =
-    overrideMsg || (isCorrect ? "🎉 Benar!" : "😅 Salah!");
-  $("feedbackDetail").textContent = q.detail || "";
+    overrideMsg ||
+    (isCorrect
+      ? getTranslation("quiz_correctFeedback")
+      : getTranslation("quiz_wrongFeedback"));
+  $("feedbackDetail").textContent = getDetail(q, choices);
   const isLast = currentIndex === currentQuestions.length - 1;
-  $("nextBtn").textContent = isLast ? "Lihat Hasil →" : "Soal Berikutnya →";
+  $("nextBtn").textContent = isLast
+    ? getTranslation("quiz_seeResultBtn")
+    : getTranslation("quiz_nextBtn");
 }
 
 // Next
@@ -271,30 +336,29 @@ function showResult() {
           : "💪";
   const title =
     accuracy === 100
-      ? "Sempurna!"
+      ? getTranslation("quiz_resultPerfect")
       : accuracy >= 80
-        ? "Luar Biasa!"
+        ? getTranslation("quiz_resultExcellent")
         : accuracy >= 60
-          ? "Bagus!"
-          : "Terus Berlatih!";
+          ? getTranslation("quiz_resultGood")
+          : getTranslation("quiz_resultKeepPracticing");
 
   $("resultBadge").textContent = badge;
   $("resultTitle").textContent = title;
 
-  const categoryNames = {
-    vocab: "Kosakata",
-    kanji: "Kanji",
-    grammar: "Grammar",
-    reading: "Reading",
-  };
-  $("resultSub").textContent =
-    `Kategori: ${categoryNames[selectedCategory] || selectedCategory} · ${selectedLevel} · ${currentQuestions.length} soal`;
+  $("resultSub").textContent = tpl("quiz_resultSub", {
+    cat: getCategoryName(selectedCategory),
+    lvl: selectedLevel,
+    n: currentQuestions.length,
+  });
   $("statScore").textContent = score;
   $("statCorrect").textContent = correct;
   $("statWrong").textContent = wrong;
   $("statAccuracy").textContent = `${accuracy}%`;
 
   // Review
+  const answerLabel = getTranslation("quiz_answerLabel");
+  const correctAnswerLabel = getTranslation("quiz_correctAnswerLabel");
   const reviewList = $("reviewList");
   reviewList.innerHTML = "";
   answers.forEach((a, i) => {
@@ -305,7 +369,7 @@ function showResult() {
       <div class="review-dot">${a.correct ? "✓" : "✗"}</div>
       <div>
         <div class="review-q">${q.jp} ${q.reading ? `(${q.reading})` : ""}</div>
-        <div class="review-ans">${!a.correct ? `<span class="wrong-ans">Jawaban: ${a.userAnswer || "-"}</span><br>` : ""}Jawaban benar: <span>${a.correctAnswer}</span></div>
+        <div class="review-ans">${!a.correct ? `<span class="wrong-ans">${answerLabel} ${a.userAnswer || "-"}</span><br>` : ""}${correctAnswerLabel} <span>${a.correctAnswer}</span></div>
       </div>
     `;
     reviewList.appendChild(div);
@@ -313,7 +377,7 @@ function showResult() {
 
   // History
   const entry = {
-    date: new Date().toLocaleDateString("id-ID"),
+    date: new Date().toLocaleDateString(getDateLocale()),
     time: new Date().toLocaleTimeString(),
     cat: selectedCategory,
     lvl: selectedLevel,
@@ -329,13 +393,10 @@ function showResult() {
   const historyList = $("historyList");
   historyList.innerHTML = "";
   history.slice(0, 10).forEach((h) => {
-    const short =
-      { vocab: "Kosa", kanji: "Kanji", grammar: "Tata", reading: "Baca" }[
-        h.cat
-      ] || h.cat;
+    const short = getCategoryShortName(h.cat);
     const div = document.createElement("div");
     div.className = "history-item";
-    div.innerHTML = `<span class="history-meta">${h.date} · ${short} ${h.lvl}</span><span class="history-score">${h.score} pt (${h.correct}/${h.total})</span>`;
+    div.innerHTML = `<span class="history-meta">${h.date} · ${short} ${h.lvl}</span><span class="history-score">${h.score} ${getTranslation("quiz_ptUnit")} (${h.correct}/${h.total})</span>`;
     historyList.appendChild(div);
   });
 
@@ -347,8 +408,24 @@ $("retryBtn").addEventListener("click", startQuiz);
 $("backCatBtn").addEventListener("click", () => showScreen("screenCategory"));
 $("startBtn").addEventListener("click", startQuiz);
 
+// Isi teks panel info & skor header yang butuh nilai dinamis (angka)
+function updateStaticTexts() {
+  $("headerScore").textContent = `0 ${getTranslation("quiz_ptUnit")}`;
+  $("infoQuestionsPerQuiz").textContent = tpl("quiz_infoQuestionsPerQuiz", {
+    n: TOTAL_QUESTIONS,
+  });
+  $("infoTimePerQuestion").textContent = tpl("quiz_infoTimePerQuestion", {
+    n: TIME_PER_QUESTION,
+  });
+  $("infoScorePerQuestion").textContent = tpl("quiz_infoScorePerQuestion", {
+    n: SCORE_PER_QUESTION,
+  });
+}
+
 // Init
 function init() {
+  applyTranslations();
+  updateStaticTexts();
   initCategorySelection();
   initLevelSelection();
   updateCategoryStats();

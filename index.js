@@ -70,14 +70,23 @@ function setDailyQuote() {
  * STATISTIK
  * ---------
  * Diambil dari dokumen user di Firestore (field: vocabCount, kanjiCount,
- * quizCount, streakCount). Kalau belum login atau field belum ada, tampilkan
- * 0 — jangan biarkan halaman gagal render gara-gara data statistik kosong.
+ * bunpouCount, streakCount). Kalau belum login atau field belum ada,
+ * tampilkan 0 — jangan biarkan halaman gagal render gara-gara data
+ * statistik kosong.
+ *
+ * CATATAN MIGRASI: field ini sebelumnya bernama "quizCount". User lama
+ * mungkin masih punya "quizCount" tersimpan di Firestore tapi belum punya
+ * "bunpouCount" (karena halaman penulisnya belum di-update untuk memakai
+ * nama field baru). Makanya di sini fallback ke quizCount kalau
+ * bunpouCount belum ada, supaya angka lama user tidak mendadak hilang.
+ * Fallback ini bisa dihapus nanti setelah semua halaman penulis statistik
+ * dipastikan sudah pindah ke bunpouCount.
  */
 function renderStats(stats) {
   const map = {
     "stat-vocab": stats.vocabCount ?? 0,
     "stat-kanji": stats.kanjiCount ?? 0,
-    "stat-quiz": stats.quizCount ?? 0,
+    "stat-quiz": stats.bunpouCount ?? stats.quizCount ?? 0,
     "stat-streak": stats.streakCount ?? 0,
   };
   for (const [id, value] of Object.entries(map)) {

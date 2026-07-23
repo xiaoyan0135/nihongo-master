@@ -8,8 +8,12 @@ import {
   onAuthStateChanged,
   signOut,
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { applyTranslations, getTranslation } from "./translations.js";
 
 let currentUser = null;
+
+// Terapkan terjemahan untuk semua elemen statis (data-i18n) segera saat load.
+applyTranslations();
 
 // Load profil
 onAuthStateChanged(auth, async (user) => {
@@ -26,7 +30,8 @@ async function loadProfile(userId) {
   if (!userData) return;
 
   // Set nama dan email
-  document.getElementById("userName").textContent = userData.name || "Pengguna";
+  document.getElementById("userName").textContent =
+    userData.name || getTranslation("profile_defaultName");
   document.getElementById("userEmail").textContent = currentUser.email;
 
   // Cek premium status dari server (Cloud Function checkPremiumStatus
@@ -45,9 +50,10 @@ async function loadProfile(userId) {
   const renewBtn = document.getElementById("renewBtn");
 
   if (isPremium && premiumExpiry) {
-    premiumBadge.innerHTML = "⭐ Premium Member ⭐";
+    premiumBadge.innerHTML = getTranslation("premiumMember");
     premiumBadge.style.background = "linear-gradient(135deg, #ffd700, #ffb347)";
-    document.getElementById("premiumStatus").textContent = "✅ Aktif";
+    document.getElementById("premiumStatus").textContent =
+      getTranslation("profile_statusActive");
 
     const expiryDate = new Date(premiumExpiry);
     const daysLeft = Math.ceil(
@@ -57,15 +63,17 @@ async function loadProfile(userId) {
     expiryContainer.style.display = "block";
     document.getElementById("expiryDate").textContent =
       expiryDate.toLocaleDateString("id-ID");
-    daysLeftDiv.textContent = `⏰ ${daysLeft} hari tersisa`;
+    daysLeftDiv.textContent = getTranslation(
+      "profile_daysLeftTemplate",
+    ).replace("{n}", daysLeft);
     daysLeftDiv.style.color = daysLeft < 7 ? "var(--red)" : "var(--yellow)";
   } else {
-    premiumBadge.innerHTML = "⭐ Member (Free)";
+    premiumBadge.innerHTML = getTranslation("freeMember");
     premiumBadge.style.background = "#ccc";
-    document.getElementById("premiumStatus").textContent = "❌ Tidak Aktif";
+    document.getElementById("premiumStatus").textContent =
+      getTranslation("profile_statusInactive");
     expiryContainer.style.display = "none";
-    daysLeftDiv.innerHTML =
-      '<span style="color:#999;">🔒 Upgrade untuk akses N3, N2, N1</span>';
+    daysLeftDiv.innerHTML = `<span style="color:#999;">${getTranslation("profile_upgradeLockMsg")}</span>`;
   }
 
   // Tombol renew
@@ -75,11 +83,12 @@ async function loadProfile(userId) {
 
   // Load statistik
   const progress = userData.progress || {};
+  const daysUnit = getTranslation("profile_daysUnit");
   document.getElementById("totalVocab").textContent = progress.vocabulary || 0;
   document.getElementById("totalKanji").textContent = progress.kanji || 0;
   document.getElementById("quizCompleted").textContent = progress.quiz || 0;
   document.getElementById("streak").textContent =
-    `${progress.streak || 0} hari`;
+    `${progress.streak || 0} ${daysUnit}`;
 
   // Progress JLPT
   const n5Progress = progress.n5?.completed || 0;
@@ -106,7 +115,9 @@ async function loadProfile(userId) {
       .querySelector(".premium-lock-label").style.display = "none";
   } else {
     document.getElementById("n3Progress").style.width = "0%";
-    document.getElementById("n3Progress").textContent = "🔒 Premium";
+    document.getElementById("n3Progress").textContent = getTranslation(
+      "profile_premiumLockedText",
+    );
     document.getElementById("n3Progress").style.background = "#999";
   }
 }
@@ -123,7 +134,7 @@ document.getElementById("exportBtn")?.addEventListener("click", async () => {
   a.download = `nihongo-backup-${new Date().toISOString()}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  alert("Progress berhasil diekspor!");
+  alert(getTranslation("profile_exportSuccessAlert"));
 });
 
 // Import progress
@@ -140,10 +151,10 @@ document.getElementById("importFile")?.addEventListener("change", async (e) => {
     try {
       const progress = JSON.parse(event.target.result);
       await updateUserData(currentUser.uid, { progress });
-      alert("Progress berhasil di-restore!");
+      alert(getTranslation("profile_importSuccessAlert"));
       window.location.reload();
     } catch (error) {
-      alert("File tidak valid!");
+      alert(getTranslation("profile_importInvalidAlert"));
     }
   };
   reader.readAsText(file);

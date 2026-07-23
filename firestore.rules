@@ -40,9 +40,11 @@ service cloud.firestore {
     // hanya boleh baca/buat pesanan miliknya sendiri (dan hanya boleh
     // mengubahnya sendiri selagi masih "pending", mis. edit data sebelum
     // bayar) — tidak bisa melihat atau mengubah pesanan customer lain.
-    // Admin (lihat isAdmin()) boleh baca semua pesanan dan mengubah status
-    // pembayaran/pendaftaran. Tidak ada yang boleh menghapus pesanan
-    // (dipakai sebagai jejak transaksi).
+    // Admin (lihat isAdmin()) boleh baca semua pesanan, mengubah status
+    // pembayaran/pendaftaran, dan menghapus pesanan (mis. data testing/salah
+    // input/duplikat). Customer sendiri tidak pernah boleh menghapus
+    // pesanannya (tetap terjaga sebagai jejak transaksi selama admin belum
+    // menghapusnya).
     match /jlptOrders/{orderId} {
       allow read: if request.auth != null &&
         (resource.data.uid == request.auth.uid || isAdmin());
@@ -58,7 +60,7 @@ service cloud.firestore {
           request.resource.data.uid == resource.data.uid &&
           request.resource.data.paymentStatus == 'pending');
 
-      allow delete: if false;
+      allow delete: if isAdmin();
     }
 
     match /users/{userId} {

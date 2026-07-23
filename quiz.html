@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JLPT Master Quiz — Persiapan Ujian Bahasa Jepang</title>
+    <title data-i18n="quiz_pageTitle">JLPT Master Quiz — Persiapan Ujian Bahasa Jepang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,69 +14,69 @@
   </head>
   <body>
     <header class="app-header">
-      <a href="index.html" class="back-btn">← Kembali</a>
-      <h1 class="app-title">QUIZ</h1>
+      <a href="index.html" class="back-btn" data-i18n="back">← Kembali</a>
+      <h1 class="app-title" data-i18n="quiz_headerTitle">QUIZ</h1>
       <div class="header-score" id="headerScore">0 pt</div>
     </header>
 
     <!-- SCREEN KATEGORI -->
     <main id="screenCategory" class="screen active">
       <div class="screen-inner">
-        <p class="screen-label">Pilih kategori</p>
-        <h2 class="screen-heading">Mau latihan apa?</h2>
+        <p class="screen-label" data-i18n="quiz_screenLabelCategory">Pilih kategori</p>
+        <h2 class="screen-heading" data-i18n="quiz_screenHeading">Mau latihan apa?</h2>
 
         <div class="category-grid">
           <button class="cat-btn" data-cat="vocab">
             <span class="cat-icon">📖</span>
-            <span class="cat-name">Kosakata</span>
+            <span class="cat-name" data-i18n="quiz_cat_vocab">Kosakata</span>
             <span class="cat-sub">語彙</span>
             <span class="cat-stats" id="stat-vocab">30 soal</span>
           </button>
           <button class="cat-btn" data-cat="kanji">
             <span class="cat-icon">漢</span>
-            <span class="cat-name">Kanji</span>
+            <span class="cat-name" data-i18n="quiz_cat_kanji">Kanji</span>
             <span class="cat-sub">漢字</span>
             <span class="cat-stats" id="stat-kanji">30 soal</span>
           </button>
           <button class="cat-btn" data-cat="grammar">
             <span class="cat-icon">📝</span>
-            <span class="cat-name">Grammar</span>
+            <span class="cat-name" data-i18n="quiz_cat_grammar">Grammar</span>
             <span class="cat-sub">文法</span>
             <span class="cat-stats" id="stat-grammar">30 soal</span>
           </button>
           <button class="cat-btn" data-cat="reading">
             <span class="cat-icon">📚</span>
-            <span class="cat-name">Reading</span>
+            <span class="cat-name" data-i18n="quiz_cat_reading">Reading</span>
             <span class="cat-sub">読解</span>
             <span class="cat-stats" id="stat-reading">30 soal</span>
           </button>
         </div>
 
-        <p class="screen-label" style="margin-top: 2rem">Pilih level JLPT</p>
+        <p class="screen-label" style="margin-top: 2rem" data-i18n="quiz_screenLabelLevel">Pilih level JLPT</p>
         <div class="level-row">
-          <button class="lvl-btn active" data-lvl="N5">N5 (Pemula)</button>
-          <button class="lvl-btn" data-lvl="N4">N4 (Dasar)</button>
-          <button class="lvl-btn" data-lvl="N3">N3 (Menengah)</button>
-          <button class="lvl-btn" data-lvl="N2">N2 (Lanjut)</button>
-          <button class="lvl-btn" data-lvl="N1">N1 (Mahir)</button>
+          <button class="lvl-btn active" data-lvl="N5" data-i18n="quiz_lvl_n5">N5 (Pemula)</button>
+          <button class="lvl-btn" data-lvl="N4" data-i18n="quiz_lvl_n4">N4 (Dasar)</button>
+          <button class="lvl-btn" data-lvl="N3" data-i18n="quiz_lvl_n3">N3 (Menengah)</button>
+          <button class="lvl-btn" data-lvl="N2" data-i18n="quiz_lvl_n2">N2 (Lanjut)</button>
+          <button class="lvl-btn" data-lvl="N1" data-i18n="quiz_lvl_n1">N1 (Mahir)</button>
         </div>
 
         <div class="quiz-info-panel">
           <div class="info-item">
             <span class="info-icon">📊</span>
-            <span class="info-text">30 soal per quiz</span>
+            <span class="info-text" id="infoQuestionsPerQuiz">30 soal per quiz</span>
           </div>
           <div class="info-item">
             <span class="info-icon">⏱️</span>
-            <span class="info-text">20 detik per soal</span>
+            <span class="info-text" id="infoTimePerQuestion">20 detik per soal</span>
           </div>
           <div class="info-item">
             <span class="info-icon">🏆</span>
-            <span class="info-text">Skor: 10pt/soal</span>
+            <span class="info-text" id="infoScorePerQuestion">Skor: 10pt/soal</span>
           </div>
         </div>
 
-        <button class="start-btn" id="startBtn" disabled>Mulai Quiz →</button>
+        <button class="start-btn" id="startBtn" disabled data-i18n="quiz_startBtn">Mulai Quiz →</button>
       </div>
     </main>
 
@@ -131,44 +131,44 @@
         <div class="result-stats">
           <div class="stat-box">
             <div class="stat-num" id="statScore">0</div>
-            <div class="stat-label">Skor</div>
+            <div class="stat-label" data-i18n="quiz_resultStatScore">Skor</div>
           </div>
           <div class="stat-box correct">
             <div class="stat-num" id="statCorrect">0</div>
-            <div class="stat-label">Benar</div>
+            <div class="stat-label" data-i18n="quiz_resultStatCorrect">Benar</div>
           </div>
           <div class="stat-box wrong">
             <div class="stat-num" id="statWrong">0</div>
-            <div class="stat-label">Salah</div>
+            <div class="stat-label" data-i18n="quiz_resultStatWrong">Salah</div>
           </div>
           <div class="stat-box accuracy">
             <div class="stat-num" id="statAccuracy">0%</div>
-            <div class="stat-label">Akurasi</div>
+            <div class="stat-label" data-i18n="quiz_resultStatAccuracy">Akurasi</div>
           </div>
         </div>
 
         <div class="result-actions">
-          <button class="action-btn primary" id="retryBtn">
+          <button class="action-btn primary" id="retryBtn" data-i18n="quiz_retryBtn">
             🔄 Ulangi Quiz
           </button>
-          <button class="action-btn secondary" id="backCatBtn">
+          <button class="action-btn secondary" id="backCatBtn" data-i18n="quiz_backCatBtn">
             📂 Pilih Kategori
           </button>
         </div>
 
         <div class="review-section">
-          <h3 class="review-heading">📋 Pembahasan Jawaban</h3>
+          <h3 class="review-heading" data-i18n="quiz_reviewHeading">📋 Pembahasan Jawaban</h3>
           <div id="reviewList"></div>
         </div>
 
         <div class="review-section">
-          <h3 class="review-heading">🕓 Riwayat Quiz</h3>
+          <h3 class="review-heading" data-i18n="quiz_historyHeading">🕓 Riwayat Quiz</h3>
           <div id="historyList"></div>
         </div>
       </div>
     </main>
 
     <script src="quiz-data.js"></script>
-    <script src="quiz.js"></script>
+    <script type="module" src="quiz.js"></script>
   </body>
 </html>

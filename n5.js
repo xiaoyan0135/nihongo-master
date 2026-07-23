@@ -7275,7 +7275,7 @@ const KANJI_DATA = [
       zh: '数字"一"，最简单的汉字之一，由一条横线构成。常用于计数、日期（一日=1号）以及"一番"（第一/最）等词语。',
       ko: "숫자 '하나', 가장 단순한 한자 중 하나로 가로선 하나로 이루어져 있다. 숫자 세기, 날짜(一日=1일), 一番(1번/가장) 같은 단어에 자주 쓰인다.",
     },
-    examples: ["一つ - Satu"],
+    examples: [{ word: "一つ", reading: "ひとつ", meaning: "Satu" }],
   },
   {
     char: "二",
@@ -7298,7 +7298,7 @@ const KANJI_DATA = [
       zh: '数字"二"，写作两条横线。出现在许多数字词中，如二月（2月）和二人（两个人）。',
       ko: "숫자 '둘', 가로선 두 개로 그려진다. 二月(2월), 二人(두 사람) 등 많은 숫자 단어에 나타난다.",
     },
-    examples: ["二つ - Dua"],
+    examples: [{ word: "二つ", reading: "ふたつ", meaning: "Dua" }],
   },
   {
     char: "三",
@@ -7321,7 +7321,7 @@ const KANJI_DATA = [
       zh: '数字"三"，写作三条横线，延续了一和二的规律。用于三月（3月）和三つ（三个）等词。',
       ko: "숫자 '셋', 가로선 세 개로 그려지며 一과 二의 패턴을 이어간다. 三月(3월), 三つ(세 개) 등에 쓰인다.",
     },
-    examples: ["三つ - Tiga"],
+    examples: [{ word: "三つ", reading: "みっつ", meaning: "Tiga" }],
   },
   {
     char: "四",
@@ -7344,7 +7344,7 @@ const KANJI_DATA = [
       zh: '数字"四"。其音读（シ）与"死"字相似，因此日本人常用训读（よん）来避免不吉利的联想，例如房间号或楼层号。',
       ko: "숫자 '넷'. 음독(シ)이 死(죽음)와 비슷해서 일본인들은 방 번호나 층수 등에서 불길함을 피하려고 훈독(よん)을 자주 쓴다.",
     },
-    examples: ["四つ - Empat"],
+    examples: [{ word: "四つ", reading: "よっつ", meaning: "Empat" }],
   },
   {
     char: "五",
@@ -7367,7 +7367,7 @@ const KANJI_DATA = [
       zh: '数字"五"。常出现在五月（5月）和数数如五つ（五个）中。',
       ko: "숫자 '다섯'. 五月(5월), 五つ(다섯 개) 같은 곳에 자주 나타난다.",
     },
-    examples: ["五つ - Lima"],
+    examples: [{ word: "五つ", reading: "いつつ", meaning: "Lima" }],
   },
   {
     char: "六",
@@ -7390,7 +7390,7 @@ const KANJI_DATA = [
       zh: '数字"六"。用于六月（6月）和六時（六点）等词。',
       ko: "숫자 '여섯'. 六月(6월), 六時(여섯 시) 등에 쓰인다.",
     },
-    examples: ["六つ - Enam"],
+    examples: [{ word: "六つ", reading: "むっつ", meaning: "Enam" }],
   },
   {
     char: "七",
@@ -7413,7 +7413,7 @@ const KANJI_DATA = [
       zh: '数字"七"，根据语境有两种常见音读シチ和ナナ（例如七月读作しちがつ，但七つ读作ななつ）。',
       ko: "숫자 '일곱', 문맥에 따라 シチ와 ナナ 두 가지 흔한 음독이 있다(예: 七月은 しちがつ, 七つ는 ななつ).",
     },
-    examples: ["七つ - Tujuh"],
+    examples: [{ word: "七つ", reading: "ななつ", meaning: "Tujuh" }],
   },
   {
     char: "八",
@@ -7436,7 +7436,7 @@ const KANJI_DATA = [
       zh: '数字"八"。汉字形状向下展开，像两条张开的线，有时因其"不断扩展"的形状而被认为吉利。',
       ko: "숫자 '여덟'. 한자 모양이 아래로 갈수록 넓어지는 두 선처럼 생겨서, '계속 확장/번창'하는 모양 때문에 행운과 연관되기도 한다.",
     },
-    examples: ["八つ - Delapan"],
+    examples: [{ word: "八つ", reading: "やっつ", meaning: "Delapan" }],
   },
   {
     char: "九",
@@ -7459,7 +7459,7 @@ const KANJI_DATA = [
       zh: '数字"九"。其音读（キュウ）与"苦"字相似，因此在某些语境中会避免使用，与四的情况类似。',
       ko: "숫자 '아홉'. 음독(キュウ)이 苦(고통)와 비슷해서 四의 경우처럼 특정 상황에서 피하기도 한다.",
     },
-    examples: ["九つ - Sembilan"],
+    examples: [{ word: "九つ", reading: "ここのつ", meaning: "Sembilan" }],
   },
   {
     char: "十",
@@ -7482,7 +7482,7 @@ const KANJI_DATA = [
       zh: '数字"十"，写作垂直和水平交叉的线（像加号）。是二十等十位数的基础。',
       ko: "숫자 '열', 수직선과 수평선이 교차하는 모양(더하기 기호처럼)으로 그려진다. 二十(스물) 같은 십 단위 숫자의 기본이 된다.",
     },
-    examples: ["十 - Sepuluh"],
+    examples: [{ word: "十", reading: "とお", meaning: "Sepuluh" }],
   },
   {
     char: "日",
@@ -7505,7 +7505,7 @@ const KANJI_DATA = [
       zh: '意为"日"或"太阳"。这个汉字非常常用：用于日期中的"日"（一日、二日等），是日本（字面意思"太阳的起源"）的一部分，也表示"太阳"本身。',
       ko: "'날' 또는 '해(태양)'를 의미한다. 이 한자는 매우 자주 쓰인다: 날짜의 '일'(一日, 二日 등), 日本(일본, 문자 그대로 '해가 뜨는 곳')의 일부, 그리고 '태양' 자체로도 쓰인다.",
     },
-    examples: ["毎日 - Setiap hari"],
+    examples: [{ word: "毎日", reading: "まいにち", meaning: "Setiap hari" }],
   },
   {
     char: "月",
@@ -7528,7 +7528,7 @@ const KANJI_DATA = [
       zh: '意为"月"，既指天体也指日历中的时间单位（月份）。用于月份名称（一月=1月）和星期一（月曜日）。',
       ko: "천체로서의 '달'과 달력의 시간 단위(월) 둘 다를 의미한다. 월 이름(一月=1월)과 월요일(月曜日)에 쓰인다.",
     },
-    examples: ["月曜日 - Senin"],
+    examples: [{ word: "月曜日", reading: "げつようび", meaning: "Senin" }],
   },
   {
     char: "火",
@@ -7551,7 +7551,7 @@ const KANJI_DATA = [
       zh: '意为"火"。汉字形状像燃烧的火焰。用于星期二（火曜日），因为在中日占星术中，星期二与火元素相关。',
       ko: "'불'을 의미한다. 한자 모양이 타오르는 불꽃을 닮았다. 중국-일본 점성술에서 화요일이 불의 기운과 연결되어 화요일(火曜日)에 쓰인다.",
     },
-    examples: ["火曜日 - Selasa"],
+    examples: [{ word: "火曜日", reading: "かようび", meaning: "Selasa" }],
   },
   {
     char: "水",
@@ -7574,7 +7574,7 @@ const KANJI_DATA = [
       zh: '意为"水"。其形状像流水。用于星期三（水曜日）以及许多与水相关的词，如水泳（游泳）。',
       ko: "'물'을 의미한다. 모양이 흐르는 물을 닮았다. 수요일(水曜日)과 水泳(수영) 같은 물 관련 단어에 쓰인다.",
     },
-    examples: ["水曜日 - Rabu"],
+    examples: [{ word: "水曜日", reading: "すいようび", meaning: "Rabu" }],
   },
   {
     char: "木",
@@ -7597,7 +7597,7 @@ const KANJI_DATA = [
       zh: '意为"树"或"木材"。其形状像带枝的树干。用于星期四（木曜日）。',
       ko: "'나무' 또는 '목재'를 의미한다. 모양이 가지가 있는 나무줄기를 닮았다. 목요일(木曜日)에 쓰인다.",
     },
-    examples: ["木曜日 - Kamis"],
+    examples: [{ word: "木曜日", reading: "もくようび", meaning: "Kamis" }],
   },
   {
     char: "金",
@@ -7620,7 +7620,7 @@ const KANJI_DATA = [
       zh: '意为"金"或泛指"钱/金属"。用于星期五（金曜日）和お金（钱）等词。',
       ko: "'금' 또는 일반적으로 '돈/금속'을 의미한다. 금요일(金曜日)과 お金(돈) 같은 단어에 쓰인다.",
     },
-    examples: ["金曜日 - Jumat"],
+    examples: [{ word: "金曜日", reading: "きんようび", meaning: "Jumat" }],
   },
   {
     char: "土",
@@ -7643,7 +7643,7 @@ const KANJI_DATA = [
       zh: '意为"土"或"地"。用于星期六（土曜日，字面意思"土之日"）。',
       ko: "'흙' 또는 '땅'을 의미한다. 토요일(土曜日, 문자 그대로 '흙의 날')에 쓰인다.",
     },
-    examples: ["土曜日 - Sabtu"],
+    examples: [{ word: "土曜日", reading: "どようび", meaning: "Sabtu" }],
   },
   {
     char: "今",
@@ -7666,7 +7666,7 @@ const KANJI_DATA = [
       zh: '意为"现在"。常与其他时间词组合，如今日（今天）、今週（这周）和今年（今年）。',
       ko: "'지금'을 의미한다. 今日(오늘), 今週(이번 주), 今年(올해) 등 다른 시간 단어와 자주 결합된다.",
     },
-    examples: ["今日 - Hari ini"],
+    examples: [{ word: "今日", reading: "きょう", meaning: "Hari ini" }],
   },
   {
     char: "先",
@@ -7689,7 +7689,7 @@ const KANJI_DATA = [
       zh: '意为"以前/在先（时间）"。常用于表示过去的时期，如先週（上周）和先月（上个月），以及先生（老师，字面意思"先出生/先教导的人"）。',
       ko: "'이전/먼저/앞(시간)'을 의미한다. 先週(지난주), 先月(지난달)처럼 지나간 기간을 가리킬 때, 그리고 先生(선생님, 문자 그대로 '먼저 태어난/가르친 사람')에 자주 쓰인다.",
     },
-    examples: ["先週 - Minggu lalu"],
+    examples: [{ word: "先週", reading: "せんしゅう", meaning: "Minggu lalu" }],
   },
   {
     char: "上",
@@ -7712,7 +7712,7 @@ const KANJI_DATA = [
       zh: '意为"上"。其形状像从基准线向上指的符号。用于上手（擅长）和屋上（屋顶）等词。',
       ko: "'위'를 의미한다. 모양이 기준선에서 위로 향하는 기호를 닮았다. 上手(능숙함), 屋上(옥상) 같은 단어에 쓰인다.",
     },
-    examples: ["上 - Atas"],
+    examples: [{ word: "上", reading: "うえ", meaning: "Atas" }],
   },
   {
     char: "下",
@@ -7735,7 +7735,7 @@ const KANJI_DATA = [
       zh: '意为"下"，与上相反。其形状从基准线向下指。用于下手（不擅长）和地下（地下）等词。',
       ko: "'아래'를 의미하며 上의 반대다. 모양이 기준선에서 아래로 향한다. 下手(서투름), 地下(지하) 같은 단어에 쓰인다.",
     },
-    examples: ["下 - Bawah"],
+    examples: [{ word: "下", reading: "した", meaning: "Bawah" }],
   },
   {
     char: "中",
@@ -7758,7 +7758,7 @@ const KANJI_DATA = [
       zh: '意为"中"或"里面"。其形状描绘一条竖线恰好穿过方框的正中央。用于中国和一日中（一整天）等词。',
       ko: "'가운데' 또는 '안'을 의미한다. 모양은 상자 정중앙을 관통하는 수직선을 나타낸다. 中国(중국), 一日中(하루 종일) 같은 단어에 쓰인다.",
     },
-    examples: ["中 - Tengah"],
+    examples: [{ word: "中", reading: "なか", meaning: "Tengah" }],
   },
   {
     char: "大",
@@ -7781,7 +7781,7 @@ const KANJI_DATA = [
       zh: '意为"大"。其形状像一个人张开双臂尽量伸展的样子。用于大学（大学）和大好き（非常喜欢）等词。',
       ko: "'큰'을 의미한다. 모양이 두 팔을 최대한 벌린 사람을 닮았다. 大学(대학), 大好き(아주 좋아함) 같은 단어에 쓰인다.",
     },
-    examples: ["大きい - Besar"],
+    examples: [{ word: "大きい", reading: "おおきい", meaning: "Besar" }],
   },
   {
     char: "小",
@@ -7804,7 +7804,7 @@ const KANJI_DATA = [
       zh: '意为"小"，与大相反。用于小学校（小学）和小さい（小，作为形容词）等词。',
       ko: "'작은'을 의미하며 大의 반대다. 小学校(초등학교), 小さい(작다, 형용사) 같은 단어에 쓰인다.",
     },
-    examples: ["小さい - Kecil"],
+    examples: [{ word: "小さい", reading: "ちいさい", meaning: "Kecil" }],
   },
   {
     char: "人",
@@ -7827,7 +7827,9 @@ const KANJI_DATA = [
       zh: '意为"人"。其形状像人行走时的两条腿。用作数人的量词（如三人=三个人）以及日本人（日本人）等词中。',
       ko: "'사람'을 의미한다. 모양이 걷고 있는 사람의 두 다리를 닮았다. 사람을 세는 단위(예: 三人=세 사람)와 日本人(일본인) 같은 단어에 쓰인다.",
     },
-    examples: ["日本人 - Orang Jepang"],
+    examples: [
+      { word: "日本人", reading: "にほんじん", meaning: "Orang Jepang" },
+    ],
   },
   {
     char: "子",
@@ -7850,7 +7852,7 @@ const KANJI_DATA = [
       zh: '意为"孩子"。其形状像被包裹的婴儿。用于子供（孩子们）以及作为女性名字的后缀（如花子）。',
       ko: "'아이'를 의미한다. 모양이 포대기에 싸인 아기를 닮았다. 子供(아이들)과 여자 이름 끝에 붙는 접미사(예: 花子)로 쓰인다.",
     },
-    examples: ["子供 - Anak"],
+    examples: [{ word: "子供", reading: "こども", meaning: "Anak" }],
   },
   {
     char: "女",
@@ -7873,7 +7875,7 @@ const KANJI_DATA = [
       zh: '意为"女性"。汉字形状源自女性形象的图画。用于女性（女性，正式）和彼女（她/女朋友）等词。',
       ko: "'여자'를 의미한다. 한자 모양은 여성의 형상을 그린 것에서 유래했다. 女性(여성, 격식체), 彼女(그녀/여자친구) 같은 단어에 쓰인다.",
     },
-    examples: ["女 - Perempuan"],
+    examples: [{ word: "女", reading: "おんな", meaning: "Perempuan" }],
   },
   {
     char: "男",
@@ -7896,7 +7898,7 @@ const KANJI_DATA = [
       zh: '意为"男性"。这个汉字由田（稻田）和力（力量）组成，象征在田里用力劳作的人。用于男性（男性，正式）等词。',
       ko: "'남자'를 의미한다. 이 한자는 田(논)과 力(힘)이 합쳐진 것으로, 힘을 써서 논에서 일하는 사람을 상징한다. 男性(남성, 격식체) 같은 단어에 쓰인다.",
     },
-    examples: ["男 - Laki"],
+    examples: [{ word: "男", reading: "おとこ", meaning: "Laki" }],
   },
   {
     char: "父",
@@ -7919,7 +7921,7 @@ const KANJI_DATA = [
       zh: '意为"父亲"。单独用作お父さん（父亲，礼貌称呼）或父（向他人谈起自己父亲时）。',
       ko: "'아버지'를 의미한다. お父さん(아버지, 정중한 호칭) 또는 父(다른 사람에게 자기 아버지 얘기를 할 때)로 쓰인다.",
     },
-    examples: ["父 - Ayah"],
+    examples: [{ word: "父", reading: "ちち", meaning: "Ayah" }],
   },
   {
     char: "母",
@@ -7942,7 +7944,7 @@ const KANJI_DATA = [
       zh: '意为"母亲"。用作お母さん（母亲，礼貌称呼）或母（向他人谈起自己母亲时）。',
       ko: "'어머니'를 의미한다. お母さん(어머니, 정중한 호칭) 또는 母(다른 사람에게 자기 어머니 얘기를 할 때)로 쓰인다.",
     },
-    examples: ["母 - Ibu"],
+    examples: [{ word: "母", reading: "はは", meaning: "Ibu" }],
   },
   {
     char: "百",
@@ -7965,7 +7967,7 @@ const KANJI_DATA = [
       zh: '数字"百"。与其他数字组合构成百位数，如三百（三百）。',
       ko: "숫자 '백'. 다른 숫자와 결합해 백 단위를 만든다, 예: 三百(삼백).",
     },
-    examples: ["百円 - Seratus yen"],
+    examples: [{ word: "百円", reading: "ひゃくえん", meaning: "Seratus yen" }],
   },
   {
     char: "千",
@@ -7988,7 +7990,7 @@ const KANJI_DATA = [
       zh: '数字"千"。与其他数字组合构成千位数，如三千（三千）。注意某些组合中的音变，如三千（さんぜん）。',
       ko: "숫자 '천'. 다른 숫자와 결합해 천 단위를 만든다, 예: 三千(삼천). 三千(さんぜん)처럼 일부 결합에서 음이 변하는 것에 주의.",
     },
-    examples: ["千円 - Seribu yen"],
+    examples: [{ word: "千円", reading: "せんえん", meaning: "Seribu yen" }],
   },
   {
     char: "万",
@@ -8011,7 +8013,9 @@ const KANJI_DATA = [
       zh: '数字"万"。与以千为基础的数字系统不同，日语用"万"作为大数字的基本单位，如一万（10,000）。',
       ko: "숫자 '만'. 천을 기준으로 하는 한국어/인도네시아어 숫자 체계와 달리, 일본어는 큰 숫자의 기본 단위로 万을 쓴다, 예: 一万(10,000).",
     },
-    examples: ["一万円 - Sepuluh ribu yen"],
+    examples: [
+      { word: "一万円", reading: "いちまんえん", meaning: "Sepuluh ribu yen" },
+    ],
   },
   {
     char: "円",
@@ -8034,7 +8038,7 @@ const KANJI_DATA = [
       zh: '意为日本货币"円"（日元），在某些语境中也可指"圆形"。总是出现在价格数字之后，如千円（一千日元）。',
       ko: "일본 화폐 '엔'을 의미하며, 문맥에 따라 '원(동그라미)'을 의미하기도 한다. 가격 숫자 뒤에 항상 나타난다, 예: 千円(천 엔).",
     },
-    examples: ["百円 - Seratus yen"],
+    examples: [{ word: "百円", reading: "ひゃくえん", meaning: "Seratus yen" }],
   },
   {
     char: "年",
@@ -8057,7 +8061,7 @@ const KANJI_DATA = [
       zh: '意为"年"。用于今年（今年）、去年（去年）以及表示年龄，如二十年（二十年）。',
       ko: "'년/해'를 의미한다. 今年(올해), 去年(작년) 그리고 二十年(20년)처럼 나이를 나타낼 때 쓰인다.",
     },
-    examples: ["今年 - Tahun ini"],
+    examples: [{ word: "今年", reading: "ことし", meaning: "Tahun ini" }],
   },
   {
     char: "時",
@@ -8080,7 +8084,7 @@ const KANJI_DATA = [
       zh: '意为"点/时间"。用于表示钟点，如三時（三点），以及時間（时间/时长）等词。',
       ko: "'시/시간'을 의미한다. 三時(세 시)처럼 시각을 나타내거나 時間(시간) 같은 단어에 쓰인다.",
     },
-    examples: ["三時 - Jam tiga"],
+    examples: [{ word: "三時", reading: "さんじ", meaning: "Jam tiga" }],
   },
   {
     char: "分",
@@ -8103,7 +8107,7 @@ const KANJI_DATA = [
       zh: '意为"分钟"，但根据语境也可指"分/部分"。用于时间表达如三十分（三十分钟）以及自分（自己）等词。',
       ko: "'분'을 의미하지만 문맥에 따라 '나누다/부분'을 뜻하기도 한다. 三十分(30분) 같은 시간 표현과 自分(자기 자신) 같은 단어에 쓰인다.",
     },
-    examples: ["五分 - Lima menit"],
+    examples: [{ word: "五分", reading: "ごふん", meaning: "Lima menit" }],
   },
   {
     char: "半",
@@ -8126,7 +8130,9 @@ const KANJI_DATA = [
       zh: '意为"半"。常用在钟点后表示"过半点"，如三時半（三点半）。',
       ko: "'절반'을 의미한다. 시각 뒤에 자주 붙어 '~시 반'을 나타낸다, 예: 三時半(세 시 반/3시 30분).",
     },
-    examples: ["三時半 - Jam setengah empat"],
+    examples: [
+      { word: "三時半", reading: "さんじはん", meaning: "Jam setengah empat" },
+    ],
   },
   {
     char: "週",
@@ -8149,7 +8155,7 @@ const KANJI_DATA = [
       zh: '意为"周（时间单位）"。用于今週（这周）、来週（下周）和週末（周末）等词。',
       ko: "'주(시간 단위)'를 의미한다. 今週(이번 주), 来週(다음 주), 週末(주말) 같은 단어에 쓰인다.",
     },
-    examples: ["今週 - Minggu ini"],
+    examples: [{ word: "今週", reading: "こんしゅう", meaning: "Minggu ini" }],
   },
   {
     char: "間",
@@ -8172,7 +8178,7 @@ const KANJI_DATA = [
       zh: '意为"之间"，或表示一段时间/范围。用于時間（时间）、間に合う（赶得上/来得及）和人間（人类）等词。',
       ko: "'사이/간격' 또는 기간/범위를 나타낸다. 時間(시간), 間に合う(시간에 맞추다), 人間(인간) 같은 단어에 쓰인다.",
     },
-    examples: ["時間 - Waktu"],
+    examples: [{ word: "時間", reading: "じかん", meaning: "Waktu" }],
   },
   {
     char: "後",
@@ -8195,7 +8201,7 @@ const KANJI_DATA = [
       zh: '意为"之后/后面"。用于午後（下午，字面意思"正午之后"）和後で（稍后）等词。',
       ko: "'뒤/이후'를 의미한다. 午後(오후, 문자 그대로 '정오 이후'), 後で(나중에) 같은 단어에 쓰인다.",
     },
-    examples: ["午後 - Sore"],
+    examples: [{ word: "午後", reading: "ごご", meaning: "Sore" }],
   },
   {
     char: "前",
@@ -8218,7 +8224,7 @@ const KANJI_DATA = [
       zh: '意为"之前/前面"，与後相反。用于午前（上午，"正午之前"）和名前（名字，字面意思"排在最前面的"）等词。',
       ko: "'앞/이전'을 의미하며 後의 반대다. 午前(오전, '정오 이전'), 名前(이름, 문자 그대로 '가장 앞에 오는 것') 같은 단어에 쓰인다.",
     },
-    examples: ["午前 - Pagi"],
+    examples: [{ word: "午前", reading: "ごぜん", meaning: "Pagi" }],
   },
   {
     char: "何",
@@ -8241,7 +8247,7 @@ const KANJI_DATA = [
       zh: '意为"什么"。非常常用的基本疑问词，如何ですか（这是什么？）和何時（几点）。',
       ko: "'무엇'을 의미한다. 何ですか(이게 뭐예요?), 何時(몇 시) 같이 매우 자주 쓰이는 기본 의문사다.",
     },
-    examples: ["何時 - Jam berapa"],
+    examples: [{ word: "何時", reading: "なんじ", meaning: "Jam berapa" }],
   },
   {
     char: "毎",
@@ -8264,7 +8270,7 @@ const KANJI_DATA = [
       zh: '意为"每"。总是与其他时间词组合，如毎日（每天）、毎週（每周）和毎年（每年）。',
       ko: "'매/마다'를 의미한다. 항상 다른 시간 단어와 결합된다, 예: 毎日(매일), 毎週(매주), 毎年(매년).",
     },
-    examples: ["毎日 - Setiap hari"],
+    examples: [{ word: "毎日", reading: "まいにち", meaning: "Setiap hari" }],
   },
   {
     char: "高",
@@ -8287,7 +8293,7 @@ const KANJI_DATA = [
       zh: '意为"高"（无论是位置还是价格：贵）。用于高い（高/贵）和高校（高中，"更高级"的学校）等词。',
       ko: "'높은'(위치와 가격 모두: 비싼)을 의미한다. 高い(높다/비싸다), 高校(고등학교, '더 높은 단계'의 학교) 같은 단어에 쓰인다.",
     },
-    examples: ["高い - Tinggi/mahal"],
+    examples: [{ word: "高い", reading: "たかい", meaning: "Tinggi/mahal" }],
   },
   {
     char: "安",
@@ -8310,7 +8316,7 @@ const KANJI_DATA = [
       zh: '根据语境意为"便宜"或"安全/安心"。用于安い（便宜）和安心（安心/放心）等词。',
       ko: "문맥에 따라 '저렴한' 또는 '안전한/편안한'을 의미한다. 安い(저렴하다), 安心(안심) 같은 단어에 쓰인다.",
     },
-    examples: ["安い - Murah"],
+    examples: [{ word: "安い", reading: "やすい", meaning: "Murah" }],
   },
   {
     char: "多",
@@ -8333,7 +8339,7 @@ const KANJI_DATA = [
       zh: '意为"多"。其形状像"夕"符号重复两次，象征重复/多的事物。用于多い（多，形容词）等词。',
       ko: "'많은'을 의미한다. 모양이 '저녁' 기호(夕)가 두 번 겹친 것처럼 보여, 반복되는/많은 것을 상징한다. 多い(많다, 형용사) 같은 단어에 쓰인다.",
     },
-    examples: ["多い - Banyak"],
+    examples: [{ word: "多い", reading: "おおい", meaning: "Banyak" }],
   },
   {
     char: "少",
@@ -8356,7 +8362,7 @@ const KANJI_DATA = [
       zh: '意为"少"，与多相反。用于少ない（少）和少し（一点，作为副词）等词。',
       ko: "'적은'을 의미하며 多의 반대다. 少ない(적다), 少し(조금, 부사) 같은 단어에 쓰인다.",
     },
-    examples: ["少し - Sedikit"],
+    examples: [{ word: "少し", reading: "すこし", meaning: "Sedikit" }],
   },
   {
     char: "長",
@@ -8379,7 +8385,7 @@ const KANJI_DATA = [
       zh: '意为"长"或"首领/领导"（如校長=校长）。用于長い（长，形容词）等词。',
       ko: "'긴' 또는 '우두머리/리더'(예: 校長=교장)를 의미한다. 長い(길다, 형용사) 같은 단어에 쓰인다.",
     },
-    examples: ["長い - Panjang"],
+    examples: [{ word: "長い", reading: "ながい", meaning: "Panjang" }],
   },
   {
     char: "新",
@@ -8402,7 +8408,7 @@ const KANJI_DATA = [
       zh: '意为"新"。用于新しい（新，形容词）和新聞（报纸，字面意思"新消息"）等词。',
       ko: "'새로운'을 의미한다. 新しい(새롭다, 형용사), 新聞(신문, 문자 그대로 '새 소식') 같은 단어에 쓰인다.",
     },
-    examples: ["新しい - Baru"],
+    examples: [{ word: "新しい", reading: "あたらしい", meaning: "Baru" }],
   },
   {
     char: "古",
@@ -8425,7 +8431,7 @@ const KANJI_DATA = [
       zh: '意为"旧（指物品）"，与新相反。用于古い（旧，形容词）和中古（二手）等词。',
       ko: "'오래된(물건에 대해)'을 의미하며 新의 반대다. 古い(오래되다, 형용사), 中古(중고) 같은 단어에 쓰인다.",
     },
-    examples: ["古い - Lama"],
+    examples: [{ word: "古い", reading: "ふるい", meaning: "Lama" }],
   },
   {
     char: "兄",
@@ -8448,7 +8454,7 @@ const KANJI_DATA = [
       zh: '意为"哥哥"。用作お兄さん（哥哥，礼貌称呼）或兄（向他人谈起自己哥哥时）。',
       ko: "'형/오빠'를 의미한다. お兄さん(형/오빠, 정중한 호칭) 또는 兄(다른 사람에게 자기 형 얘기를 할 때)로 쓰인다.",
     },
-    examples: ["兄 - Kakak laki-laki"],
+    examples: [{ word: "兄", reading: "あに", meaning: "Kakak laki-laki" }],
   },
   {
     char: "姉",
@@ -8471,7 +8477,7 @@ const KANJI_DATA = [
       zh: '意为"姐姐"。用作お姉さん（姐姐，礼貌称呼）或姉（向他人谈起自己姐姐时）。',
       ko: "'누나/언니'를 의미한다. お姉さん(누나/언니, 정중한 호칭) 또는 姉(다른 사람에게 자기 누나 얘기를 할 때)로 쓰인다.",
     },
-    examples: ["姉 - Kakak perempuan"],
+    examples: [{ word: "姉", reading: "あね", meaning: "Kakak perempuan" }],
   },
   {
     char: "弟",
@@ -8494,7 +8500,7 @@ const KANJI_DATA = [
       zh: '意为"弟弟"。总是不带お前缀使用，因为在语言习惯上弟弟被视为家中辈分较低，如弟さん（别人的弟弟）。',
       ko: "'남동생'을 의미한다. 가족 내 서열상 동생이 낮게 여겨지기 때문에 언제나 お 없이 쓰인다, 예: 弟さん(다른 사람의 남동생).",
     },
-    examples: ["弟 - Adik laki-laki"],
+    examples: [{ word: "弟", reading: "おとうと", meaning: "Adik laki-laki" }],
   },
   {
     char: "妹",
@@ -8517,7 +8523,7 @@ const KANJI_DATA = [
       zh: '意为"妹妹"。与弟一样，谈自己的妹妹时不带お前缀，如妹さん（别人的妹妹）。',
       ko: "'여동생'을 의미한다. 弟처럼 자기 동생에게는 お 없이 쓰인다, 예: 妹さん(다른 사람의 여동생).",
     },
-    examples: ["妹 - Adik perempuan"],
+    examples: [{ word: "妹", reading: "いもうと", meaning: "Adik perempuan" }],
   },
   {
     char: "友",
@@ -8540,7 +8546,7 @@ const KANJI_DATA = [
       zh: '意为"朋友"。几乎总是出现在友達（朋友）一词中。',
       ko: "'친구'를 의미한다. 거의 항상 友達(친구)라는 단어로 나타난다.",
     },
-    examples: ["友達 - Teman"],
+    examples: [{ word: "友達", reading: "ともだち", meaning: "Teman" }],
   },
   {
     char: "私",
@@ -8563,7 +8569,7 @@ const KANJI_DATA = [
       zh: '意为"我"。日语中最常见、最中性的第一人称代词，正式和随意场合都适用。',
       ko: "'나'를 의미한다. 일본어에서 가장 흔하고 중립적인 1인칭 대명사로, 격식과 비격식 상황 모두에 적합하다.",
     },
-    examples: ["私 - Saya"],
+    examples: [{ word: "私", reading: "わたし", meaning: "Saya" }],
   },
   {
     char: "校",
@@ -8586,7 +8592,7 @@ const KANJI_DATA = [
       zh: '意为"学校"。总是与其他汉字组合，如学校（学校）和高校（高中）。',
       ko: "'학교'를 의미한다. 항상 다른 한자와 결합된다, 예: 学校(학교), 高校(고등학교).",
     },
-    examples: ["学校 - Sekolah"],
+    examples: [{ word: "学校", reading: "がっこう", meaning: "Sekolah" }],
   },
   {
     char: "学",
@@ -8609,7 +8615,7 @@ const KANJI_DATA = [
       zh: '意为"学习/学问"。用于学校（学校）、学生（学生）和勉強する……但最常与生组合成学生。',
       ko: "'배움/학문'을 의미한다. 学校(학교), 学生(학생), 勉強する 등에 쓰이지만, 가장 흔히는 生과 함께 学生으로 나타난다.",
     },
-    examples: ["学生 - Siswa"],
+    examples: [{ word: "学生", reading: "がくせい", meaning: "Siswa" }],
   },
   {
     char: "生",
@@ -8632,7 +8638,7 @@ const KANJI_DATA = [
       zh: '基本意为"生命/出生"，但常作为学生（学生，字面意思"靠学习而生活的人"）和先生（老师）的一部分出现。也用于誕生日（生日）。',
       ko: "기본적으로 '생명/태어남'을 의미하지만, 学生(학생, 문자 그대로 '배우며 사는 사람')과 先生(선생님)의 일부로 자주 나타난다. 誕生日(생일)에도 쓰인다.",
     },
-    examples: ["先生 - Guru"],
+    examples: [{ word: "先生", reading: "せんせい", meaning: "Guru" }],
   },
   {
     char: "山",
@@ -8655,7 +8661,7 @@ const KANJI_DATA = [
       zh: '意为"山"。汉字形状像三座山峰。常作为日本地名的一部分出现。',
       ko: "'산'을 의미한다. 한자 모양이 세 개의 산봉우리를 닮았다. 일본 지명의 일부로 자주 나타난다.",
     },
-    examples: ["富士山 - Gunung Fuji"],
+    examples: [{ word: "富士山", reading: "ふじさん", meaning: "Gunung Fuji" }],
   },
   {
     char: "川",
@@ -8678,7 +8684,7 @@ const KANJI_DATA = [
       zh: '意为"河"。汉字形状像三条流动的水线，从上方看像一条河。',
       ko: "'강'을 의미한다. 한자 모양이 흐르는 물의 세 선을 닮아, 위에서 본 강처럼 보인다.",
     },
-    examples: ["川 - Sungai"],
+    examples: [{ word: "川", reading: "かわ", meaning: "Sungai" }],
   },
   {
     char: "天",
@@ -8701,7 +8707,7 @@ const KANJI_DATA = [
       zh: '基本意为"天空"，常出现在天気（天气，字面意思"天空的心情"）中。',
       ko: "기본적으로 '하늘'을 의미하며, 天気(날씨, 문자 그대로 '하늘의 기분')에 자주 나타난다.",
     },
-    examples: ["天気 - Cuaca"],
+    examples: [{ word: "天気", reading: "てんき", meaning: "Cuaca" }],
   },
   {
     char: "気",
@@ -8724,7 +8730,7 @@ const KANJI_DATA = [
       zh: '意为"空气/精神/感觉"。是非常常用的汉字，出现在许多词中，如天気（天气）、元気（健康/有活力）和気持ち（心情）。',
       ko: "'공기/기운/느낌'을 의미한다. 天気(날씨), 元気(건강함/활기참), 気持ち(기분) 등 매우 많은 단어에 쓰이는 매우 흔한 한자다.",
     },
-    examples: ["元気 - Sehat"],
+    examples: [{ word: "元気", reading: "げんき", meaning: "Sehat" }],
   },
   {
     char: "空",
@@ -8747,7 +8753,7 @@ const KANJI_DATA = [
       zh: '根据语境意为"天空/空的"。用于空（天空）和空港（机场，字面意思"天空港口"）等词。',
       ko: "문맥에 따라 '하늘' 또는 '비어 있음'을 의미한다. 空(하늘), 空港(공항, 문자 그대로 '하늘 항구') 같은 단어에 쓰인다.",
     },
-    examples: ["空 - Langit"],
+    examples: [{ word: "空", reading: "そら", meaning: "Langit" }],
   },
   {
     char: "海",
@@ -8770,7 +8776,7 @@ const KANJI_DATA = [
       zh: '意为"海"。常出现在地名和词语中，如海外（海外，字面意思"海的对面"）。',
       ko: "'바다'를 의미한다. 지명과 海外(해외, 문자 그대로 '바다 건너') 같은 단어에 자주 나타난다.",
     },
-    examples: ["海 - Laut"],
+    examples: [{ word: "海", reading: "うみ", meaning: "Laut" }],
   },
   {
     char: "道",
@@ -8793,7 +8799,7 @@ const KANJI_DATA = [
       zh: '意为"道路/路"，既指字面意义（马路）也指比喻意义（人生之路/教义），如柔道（柔道，"柔的道"）。',
       ko: "문자 그대로(도로)와 비유적으로(인생의 길/가르침) 둘 다 '길'을 의미한다, 예: 柔道(유도, '부드러운 길').",
     },
-    examples: ["道 - Jalan"],
+    examples: [{ word: "道", reading: "みち", meaning: "Jalan" }],
   },
   {
     char: "駅",
@@ -8816,7 +8822,7 @@ const KANJI_DATA = [
       zh: '意为"车站"。总是与地名组合表示车站名，如東京駅（东京站）。',
       ko: "'역'을 의미한다. 항상 지명과 결합해 역 이름을 나타낸다, 예: 東京駅(도쿄역).",
     },
-    examples: ["駅 - Stasiun"],
+    examples: [{ word: "駅", reading: "えき", meaning: "Stasiun" }],
   },
   {
     char: "車",
@@ -8839,7 +8845,9 @@ const KANJI_DATA = [
       zh: '意为"汽车/带轮车辆"。其形状像从上方看的车轮。用于電車（电车）和自転車（自行车）等词。',
       ko: "'자동차/바퀴 달린 탈것'을 의미한다. 모양이 위에서 본 차바퀴를 닮았다. 電車(전철), 自転車(자전거) 같은 단어에 쓰인다.",
     },
-    examples: ["電車 - Kereta listrik"],
+    examples: [
+      { word: "電車", reading: "でんしゃ", meaning: "Kereta listrik" },
+    ],
   },
   {
     char: "話",
@@ -8862,7 +8870,7 @@ const KANJI_DATA = [
       zh: '意为"说话/故事"。用于話す（说话）和電話（电话，字面意思"电力说话"）等词。',
       ko: "'말하기/이야기'를 의미한다. 話す(말하다), 電話(전화, 문자 그대로 '전기로 말하기') 같은 단어에 쓰인다.",
     },
-    examples: ["電話 - Telepon"],
+    examples: [{ word: "電話", reading: "でんわ", meaning: "Telepon" }],
   },
   {
     char: "言",
@@ -8885,7 +8893,7 @@ const KANJI_DATA = [
       zh: '意为"言语/说"。用于言う（说）和言葉（语言/话语）等词。',
       ko: "'말/말하다'를 의미한다. 言う(말하다), 言葉(언어/말) 같은 단어에 쓰인다.",
     },
-    examples: ["言葉 - Kata"],
+    examples: [{ word: "言葉", reading: "ことば", meaning: "Kata" }],
   },
   {
     char: "語",
@@ -8908,7 +8916,9 @@ const KANJI_DATA = [
       zh: '意为"语言"。总是出现在语言名称的末尾，如日本語（日语）和英語（英语）。',
       ko: "'언어'를 의미한다. 항상 언어 이름 끝에 나타난다, 예: 日本語(일본어), 英語(영어).",
     },
-    examples: ["日本語 - Bahasa Jepang"],
+    examples: [
+      { word: "日本語", reading: "にほんご", meaning: "Bahasa Jepang" },
+    ],
   },
   {
     char: "読",
@@ -8931,7 +8941,7 @@ const KANJI_DATA = [
       zh: '意为"读"。出现在読む（读）和読書（读书，作为一种活动/爱好）中。',
       ko: "'읽다'를 의미한다. 読む(읽다), 読書(독서, 취미/활동으로서) 에 나타난다.",
     },
-    examples: ["読む - Membaca"],
+    examples: [{ word: "読む", reading: "よむ", meaning: "Membaca" }],
   },
   {
     char: "書",
@@ -8954,7 +8964,7 @@ const KANJI_DATA = [
       zh: '意为"写/文字"。出现在書く（写）和辞書（词典，字面意思"文字记录"）中。',
       ko: "'쓰다/글'을 의미한다. 書く(쓰다), 辞書(사전, 문자 그대로 '말을 적은 것') 에 나타난다.",
     },
-    examples: ["書く - Menulis"],
+    examples: [{ word: "書く", reading: "かく", meaning: "Menulis" }],
   },
   {
     char: "聞",
@@ -8977,7 +8987,7 @@ const KANJI_DATA = [
       zh: '意为"听/问"。出现在聞く一词中，根据句子语境可以是"听"也可以是"问"。',
       ko: "'듣다/묻다'를 의미한다. 聞く라는 단어에 나타나며, 문맥에 따라 '듣다' 또는 '묻다'를 뜻한다.",
     },
-    examples: ["聞く - Mendengar"],
+    examples: [{ word: "聞く", reading: "きく", meaning: "Mendengar" }],
   },
   {
     char: "見",
@@ -9000,7 +9010,7 @@ const KANJI_DATA = [
       zh: '意为"看"。出现在見る（看）和見学（参观学习/观察）中。',
       ko: "'보다'를 의미한다. 見る(보다), 見学(견학/관찰)에 나타난다.",
     },
-    examples: ["見る - Melihat"],
+    examples: [{ word: "見る", reading: "みる", meaning: "Melihat" }],
   },
   {
     char: "食",
@@ -9023,7 +9033,7 @@ const KANJI_DATA = [
       zh: '意为"吃/食物"。出现在食べる（吃）和食事（一餐）中。',
       ko: "'먹다/음식'을 의미한다. 食べる(먹다), 食事(식사)에 나타난다.",
     },
-    examples: ["食べる - Makan"],
+    examples: [{ word: "食べる", reading: "たべる", meaning: "Makan" }],
   },
   {
     char: "飲",
@@ -9046,7 +9056,7 @@ const KANJI_DATA = [
       zh: '意为"喝"。几乎总是出现在飲む（喝）和飲み物（饮料）中。',
       ko: "'마시다'를 의미한다. 거의 항상 飲む(마시다), 飲み物(음료)에 나타난다.",
     },
-    examples: ["飲む - Minum"],
+    examples: [{ word: "飲む", reading: "のむ", meaning: "Minum" }],
   },
   {
     char: "買",
@@ -9069,7 +9079,7 @@ const KANJI_DATA = [
       zh: '意为"买"。出现在買う（买）和買い物（购物）中。',
       ko: "'사다'를 의미한다. 買う(사다), 買い物(쇼핑)에 나타난다.",
     },
-    examples: ["買う - Membeli"],
+    examples: [{ word: "買う", reading: "かう", meaning: "Membeli" }],
   },
   {
     char: "売",
@@ -9092,7 +9102,7 @@ const KANJI_DATA = [
       zh: '意为"卖"，与買相反。出现在売る（卖）和販売（销售）中。',
       ko: "'팔다'를 의미하며 買의 반대다. 売る(팔다), 販売(판매)에 나타난다.",
     },
-    examples: ["売る - Menjual"],
+    examples: [{ word: "売る", reading: "うる", meaning: "Menjual" }],
   },
   {
     char: "行",
@@ -9115,7 +9125,7 @@ const KANJI_DATA = [
       zh: '作为动词行く读时意为"去"，但在其他词中也可指"做/旅行"，如旅行（旅游/旅行）。',
       ko: "동사 行く로 읽을 때 '가다'를 의미하지만, 旅行(여행) 같은 다른 단어에서는 '하다/여행'을 의미하기도 한다.",
     },
-    examples: ["行く - Pergi"],
+    examples: [{ word: "行く", reading: "いく", meaning: "Pergi" }],
   },
   {
     char: "来",
@@ -9138,7 +9148,7 @@ const KANJI_DATA = [
       zh: '意为"来"。出现在来る（来）和来週（下周，字面意思"将要来的一周"）中。',
       ko: "'오다'를 의미한다. 来る(오다), 来週(다음 주, 문자 그대로 '오는 주')에 나타난다.",
     },
-    examples: ["来る - Datang"],
+    examples: [{ word: "来る", reading: "くる", meaning: "Datang" }],
   },
   {
     char: "帰",
@@ -9161,7 +9171,7 @@ const KANJI_DATA = [
       zh: '意为"回家"。几乎总是出现在帰る（回家）中。',
       ko: "'귀가하다'를 의미한다. 거의 항상 帰る(집에 돌아가다)에 나타난다.",
     },
-    examples: ["帰る - Pulang"],
+    examples: [{ word: "帰る", reading: "かえる", meaning: "Pulang" }],
   },
   {
     char: "入",
@@ -9184,7 +9194,7 @@ const KANJI_DATA = [
       zh: '意为"进入"。出现在入る（进入）和入り口（入口）中。',
       ko: "'들어가다'를 의미한다. 入る(들어가다), 入り口(입구)에 나타난다.",
     },
-    examples: ["入る - Masuk"],
+    examples: [{ word: "入る", reading: "はいる", meaning: "Masuk" }],
   },
   {
     char: "出",
@@ -9207,7 +9217,7 @@ const KANJI_DATA = [
       zh: '意为"出去"，与入相反。出现在出る（出去）和出口（出口）中。',
       ko: "'나가다'를 의미하며 入의 반대다. 出る(나가다), 出口(출구)에 나타난다.",
     },
-    examples: ["出る - Keluar"],
+    examples: [{ word: "出る", reading: "でる", meaning: "Keluar" }],
   },
   {
     char: "立",
@@ -9230,7 +9240,7 @@ const KANJI_DATA = [
       zh: '意为"站立"。其形状像一个人笔直站在地上。出现在立つ（站立）中。',
       ko: "'서다'를 의미한다. 모양이 땅 위에 똑바로 서 있는 사람을 닮았다. 立つ(서다)에 나타난다.",
     },
-    examples: ["立つ - Berdiri"],
+    examples: [{ word: "立つ", reading: "たつ", meaning: "Berdiri" }],
   },
   {
     char: "休",
@@ -9253,7 +9263,7 @@ const KANJI_DATA = [
       zh: '意为"休息/假日"。这个汉字由人（人）和木（树）组成，象征一个人靠在树下休息。出现在休む（休息）和休み（假期）中。',
       ko: "'휴식/휴일'을 의미한다. 이 한자는 人(사람)과 木(나무)가 합쳐진 것으로, 나무에 기대어 쉬는 사람을 상징한다. 休む(쉬다), 休み(휴가)에 나타난다.",
     },
-    examples: ["休む - Istirahat"],
+    examples: [{ word: "休む", reading: "やすむ", meaning: "Istirahat" }],
   },
   {
     char: "名",
@@ -9276,7 +9286,7 @@ const KANJI_DATA = [
       zh: '意为"名字"。出现在名前（名字）中，也作为正式的人数量词，如三名（三人）。',
       ko: "'이름'을 의미한다. 名前(이름)에 나타나며, 三名(세 명)처럼 격식 있는 사람 수 단위로도 쓰인다.",
     },
-    examples: ["名前 - Nama"],
+    examples: [{ word: "名前", reading: "なまえ", meaning: "Nama" }],
   },
   {
     char: "本",
@@ -9299,7 +9309,7 @@ const KANJI_DATA = [
       zh: '根据语境意为"书"或"起源/根本"。出现在本（书）和日本（日本，"太阳的起源"）中。',
       ko: "문맥에 따라 '책'이자 '기원/근본'을 의미한다. 本(책), 日本(일본, '해가 뜨는 근원')에 나타난다.",
     },
-    examples: ["本 - Buku"],
+    examples: [{ word: "本", reading: "ほん", meaning: "Buku" }],
   },
   {
     char: "外",
@@ -9322,7 +9332,7 @@ const KANJI_DATA = [
       zh: '意为"外面"。出现在外国（外国）和外に出る（出门）中。',
       ko: "'밖'을 의미한다. 外国(외국), 外に出る(밖으로 나가다)에 나타난다.",
     },
-    examples: ["外国 - Negara asing"],
+    examples: [{ word: "外国", reading: "がいこく", meaning: "Negara asing" }],
   },
   {
     char: "右",
@@ -9345,7 +9355,7 @@ const KANJI_DATA = [
       zh: '意为"右"。出现在右手（右手）中，也常用于指路，如右に曲がる（向右转）。',
       ko: "'오른쪽'을 의미한다. 右手(오른손)에 나타나며, 右に曲がる(오른쪽으로 돌다)처럼 방향을 안내할 때 자주 쓰인다.",
     },
-    examples: ["右 - Kanan"],
+    examples: [{ word: "右", reading: "みぎ", meaning: "Kanan" }],
   },
   {
     char: "左",
@@ -9368,7 +9378,7 @@ const KANJI_DATA = [
       zh: '意为"左"，与右相反。出现在左手（左手）和左に曲がる（向左转）中。',
       ko: "'왼쪽'을 의미하며 右의 반대다. 左手(왼손), 左に曲がる(왼쪽으로 돌다)에 나타난다.",
     },
-    examples: ["左 - Kiri"],
+    examples: [{ word: "左", reading: "ひだり", meaning: "Kiri" }],
   },
   {
     char: "東",
@@ -9391,7 +9401,7 @@ const KANJI_DATA = [
       zh: '意为"东"。出现在东京（东京，字面意思"东方的首都"）等地名中。',
       ko: "'동쪽'을 의미한다. 東京(도쿄, 문자 그대로 '동쪽 수도') 같은 지명에 나타난다.",
     },
-    examples: ["東京 - Tokyo"],
+    examples: [{ word: "東京", reading: "とうきょう", meaning: "Tokyo" }],
   },
   {
     char: "西",
@@ -9414,7 +9424,7 @@ const KANJI_DATA = [
       zh: '意为"西"。常与东、南、北一起出现在地名和方位词中。',
       ko: "'서쪽'을 의미한다. 東, 南, 北과 함께 지명과 방위어에 자주 나타난다.",
     },
-    examples: ["西 - Barat"],
+    examples: [{ word: "西", reading: "にし", meaning: "Barat" }],
   },
   {
     char: "南",
@@ -9437,7 +9447,7 @@ const KANJI_DATA = [
       zh: '意为"南"。常出现在地名和方位词中。',
       ko: "'남쪽'을 의미한다. 지명과 방위어에 자주 나타난다.",
     },
-    examples: ["南 - Selatan"],
+    examples: [{ word: "南", reading: "みなみ", meaning: "Selatan" }],
   },
   {
     char: "北",
@@ -9460,7 +9470,7 @@ const KANJI_DATA = [
       zh: '意为"北"。常出现在地名中，如北海道（北海道，"北方的海路"）。',
       ko: "'북쪽'을 의미한다. 北海道(홋카이도, '북쪽 바닷길') 같은 지명에 자주 나타난다.",
     },
-    examples: ["北 - Utara"],
+    examples: [{ word: "北", reading: "きた", meaning: "Utara" }],
   },
   {
     char: "花",
@@ -9483,7 +9493,10 @@ const KANJI_DATA = [
       zh: '意为"花"。这个汉字上部（艹）象征植物。出现在花見（赏樱，日本春天的传统活动）中。',
       ko: "'꽃'을 의미한다. 이 한자 윗부분(艹)은 식물을 상징한다. 花見(꽃놀이, 일본의 봄 전통)에 나타난다.",
     },
-    examples: ["花 - Bunga", "花火 - Kembang api"],
+    examples: [
+      { word: "花", reading: "はな", meaning: "Bunga" },
+      { word: "花火", reading: "はなび", meaning: "Kembang api" },
+    ],
   },
   {
     char: "雨",
@@ -9506,7 +9519,10 @@ const KANJI_DATA = [
       zh: '意为"雨"。汉字形状像从天空/云中落下的水滴。出现在雨が降る（下雨）中。',
       ko: "'비'를 의미한다. 한자 모양이 하늘/구름에서 떨어지는 물방울을 닮았다. 雨が降る(비가 내리다)에 나타난다.",
     },
-    examples: ["雨 - Hujan", "大雨 - Hujan lebat"],
+    examples: [
+      { word: "雨", reading: "あめ", meaning: "Hujan" },
+      { word: "大雨", reading: "おおあめ", meaning: "Hujan lebat" },
+    ],
   },
   {
     char: "雪",
@@ -9529,7 +9545,7 @@ const KANJI_DATA = [
       zh: '意为"雪"。由上方的雨部首构成，象征雨结冰变成雪。',
       ko: "'눈(雪)'을 의미한다. 위쪽의 雨(비) 부수로 이루어져, 비가 얼어 눈이 된 것을 상징한다.",
     },
-    examples: ["雪 - Salju"],
+    examples: [{ word: "雪", reading: "ゆき", meaning: "Salju" }],
   },
   {
     char: "風",
@@ -9552,7 +9568,10 @@ const KANJI_DATA = [
       zh: '意为"风"。出现在台風（台风）和風邪（感冒，字面意思"坏风"）中。',
       ko: "'바람'을 의미한다. 台風(태풍), 風邪(감기, 문자 그대로 '나쁜 바람')에 나타난다.",
     },
-    examples: ["風 - Angin", "台風 - Topan"],
+    examples: [
+      { word: "風", reading: "かぜ", meaning: "Angin" },
+      { word: "台風", reading: "たいふう", meaning: "Topan" },
+    ],
   },
   {
     char: "手",
@@ -9575,7 +9594,10 @@ const KANJI_DATA = [
       zh: '意为"手"。出现在许多词中，如上手（擅长）和下手（不擅长），字面意思是描述某种能力"高于/低于"手的水平。',
       ko: "'손'을 의미한다. 上手(능숙함), 下手(서투름) 같은 많은 단어에 나타나며, 이는 문자 그대로 능력이 '위/아래에 있는 손'을 묘사한다.",
     },
-    examples: ["手 - Tangan", "手紙 - Surat"],
+    examples: [
+      { word: "手", reading: "て", meaning: "Tangan" },
+      { word: "手紙", reading: "てがみ", meaning: "Surat" },
+    ],
   },
   {
     char: "目",
@@ -9598,7 +9620,10 @@ const KANJI_DATA = [
       zh: '意为"眼睛"。汉字形状像竖着画的眼睛。也用作表示顺序的后缀，如三日目（第三天）。',
       ko: "'눈(目)'을 의미한다. 한자 모양이 세로로 그려진 눈을 닮았다. 三日目(3일째)처럼 순서를 나타내는 접미사로도 쓰인다.",
     },
-    examples: ["目 - Mata", "目薬 - Obat mata"],
+    examples: [
+      { word: "目", reading: "め", meaning: "Mata" },
+      { word: "目薬", reading: "めぐすり", meaning: "Obat mata" },
+    ],
   },
   {
     char: "口",
@@ -9621,7 +9646,10 @@ const KANJI_DATA = [
       zh: '意为"嘴"。其形状像嘴/开口。出现在入り口（入口）和人口（人口，字面意思"人的嘴"）中。',
       ko: "'입'을 의미한다. 모양이 입/구멍을 닮았다. 入り口(입구), 人口(인구, 문자 그대로 '사람의 입')에 나타난다.",
     },
-    examples: ["口 - Mulut", "出口 - Pintu keluar"],
+    examples: [
+      { word: "口", reading: "くち", meaning: "Mulut" },
+      { word: "出口", reading: "でぐち", meaning: "Pintu keluar" },
+    ],
   },
   {
     char: "耳",
@@ -9644,7 +9672,7 @@ const KANJI_DATA = [
       zh: '意为"耳朵"。汉字形状源自人耳的图画。',
       ko: "'귀'를 의미한다. 한자 모양은 사람 귀 그림에서 유래했다.",
     },
-    examples: ["耳 - Telinga"],
+    examples: [{ word: "耳", reading: "みみ", meaning: "Telinga" }],
   },
   {
     char: "足",
@@ -9667,7 +9695,10 @@ const KANJI_DATA = [
       zh: '意为"脚/腿"，在其他词中也指"足够"。出现在足（脚/腿）和足りる（足够）中。',
       ko: "'발/다리'와 다른 단어에서는 '충분함'을 의미한다. 足(발/다리), 足りる(충분하다)에 나타난다.",
     },
-    examples: ["足 - Kaki", "足りる - Cukup"],
+    examples: [
+      { word: "足", reading: "あし", meaning: "Kaki" },
+      { word: "足りる", reading: "たりる", meaning: "Cukup" },
+    ],
   },
   {
     char: "頭",
@@ -9690,7 +9721,10 @@ const KANJI_DATA = [
       zh: '意为"头"。出现在頭がいい（聪明，字面意思"头脑好"）中。',
       ko: "'머리'를 의미한다. 頭がいい(똑똑하다, 문자 그대로 '머리가 좋다')에 나타난다.",
     },
-    examples: ["頭 - Kepala", "頭痛 - Sakit kepala"],
+    examples: [
+      { word: "頭", reading: "あたま", meaning: "Kepala" },
+      { word: "頭痛", reading: "ずつう", meaning: "Sakit kepala" },
+    ],
   },
   {
     char: "体",
@@ -9713,7 +9747,10 @@ const KANJI_DATA = [
       zh: '意为"身体"。出现在体育（体育，字面意思"身体教育"）中。',
       ko: "'몸'을 의미한다. 体育(체육, 문자 그대로 '몸 교육')에 나타난다.",
     },
-    examples: ["体 - Tubuh", "体育 - Olahraga"],
+    examples: [
+      { word: "体", reading: "からだ", meaning: "Tubuh" },
+      { word: "体育", reading: "たいいく", meaning: "Olahraga" },
+    ],
   },
   {
     char: "白",
@@ -9736,7 +9773,10 @@ const KANJI_DATA = [
       zh: '意为"白色"。出现在白い（白，形容词）和面白い（有趣，字面意思"白脸"，现已成为独立词汇）中。',
       ko: "'흰색'을 의미한다. 白い(하얗다, 형용사), 面白い(재미있다, 문자 그대로 '흰 얼굴'이었으나 지금은 독립된 단어)에 나타난다.",
     },
-    examples: ["白い - Putih", "白黒 - Hitam putih"],
+    examples: [
+      { word: "白い", reading: "しろい", meaning: "Putih" },
+      { word: "白黒", reading: "しろくろ", meaning: "Hitam putih" },
+    ],
   },
   {
     char: "黒",
@@ -9759,7 +9799,10 @@ const KANJI_DATA = [
       zh: '意为"黑色"。出现在黒い（黑，形容词）中。',
       ko: "'검은색'을 의미한다. 黒い(검다, 형용사)에 나타난다.",
     },
-    examples: ["黒い - Hitam", "黒板 - Papan tulis"],
+    examples: [
+      { word: "黒い", reading: "くろい", meaning: "Hitam" },
+      { word: "黒板", reading: "こくばん", meaning: "Papan tulis" },
+    ],
   },
   {
     char: "赤",
@@ -9782,7 +9825,10 @@ const KANJI_DATA = [
       zh: '意为"红色"。出现在赤い（红，形容词）和赤ちゃん（婴儿，因为新生儿脸色发红）中。',
       ko: "'빨간색'을 의미한다. 赤い(빨갛다, 형용사), 赤ちゃん(아기, 신생아 얼굴이 붉은빛을 띠기 때문)에 나타난다.",
     },
-    examples: ["赤い - Merah", "赤ちゃん - Bayi"],
+    examples: [
+      { word: "赤い", reading: "あかい", meaning: "Merah" },
+      { word: "赤ちゃん", reading: "あかちゃん", meaning: "Bayi" },
+    ],
   },
   {
     char: "青",
@@ -9805,7 +9851,10 @@ const KANJI_DATA = [
       zh: '意为"蓝色"（在传统语境中有时也涵盖绿色，如交通信号灯青信号）。出现在青い（蓝，形容词）中。',
       ko: "'파란색'을 의미한다(전통적 맥락에서는 초록색까지 포함하기도 함, 예: 신호등 青信号). 青い(파랗다, 형용사)에 나타난다.",
     },
-    examples: ["青い - Biru", "青空 - Langit biru"],
+    examples: [
+      { word: "青い", reading: "あおい", meaning: "Biru" },
+      { word: "青空", reading: "あおぞら", meaning: "Langit biru" },
+    ],
   },
   {
     char: "肉",
@@ -9828,7 +9877,10 @@ const KANJI_DATA = [
       zh: '意为"肉"。出现在牛肉（牛肉）和肉屋（肉店）中。',
       ko: "'고기'를 의미한다. 牛肉(소고기), 肉屋(정육점)에 나타난다.",
     },
-    examples: ["肉 - Daging", "牛肉 - Daging sapi"],
+    examples: [
+      { word: "肉", reading: "にく", meaning: "Daging" },
+      { word: "牛肉", reading: "ぎゅうにく", meaning: "Daging sapi" },
+    ],
   },
   {
     char: "魚",
@@ -9851,7 +9903,7 @@ const KANJI_DATA = [
       zh: '意为"鱼"。汉字形状像一条带鳍的完整鱼形。出现在魚屋（鱼店）中。',
       ko: "'물고기'를 의미한다. 한자 모양이 지느러미까지 갖춘 물고기 전체를 닮았다. 魚屋(생선 가게)에 나타난다.",
     },
-    examples: ["魚 - Ikan"],
+    examples: [{ word: "魚", reading: "さかな", meaning: "Ikan" }],
   },
   {
     char: "米",
@@ -9874,7 +9926,10 @@ const KANJI_DATA = [
       zh: '意为"米/生米"。汉字形状像米粒。也常作为"美国"（アメリカ）的缩写，用于米国等合成词中。',
       ko: "'쌀/생쌀'을 의미한다. 한자 모양이 쌀알을 닮았다. 米国처럼 '미국'(アメリカ)의 약자로도 자주 쓰인다.",
     },
-    examples: ["米 - Beras", "米国 - Amerika"],
+    examples: [
+      { word: "米", reading: "こめ", meaning: "Beras" },
+      { word: "米国", reading: "べいこく", meaning: "Amerika" },
+    ],
   },
   {
     char: "茶",
@@ -9897,7 +9952,10 @@ const KANJI_DATA = [
       zh: '意为"茶"。出现在お茶（茶，礼貌用语）和喫茶店（茶馆/咖啡馆）中。',
       ko: "'차(茶)'를 의미한다. お茶(차, 정중한 표현), 喫茶店(찻집/카페)에 나타난다.",
     },
-    examples: ["お茶 - Teh", "茶色 - Coklat"],
+    examples: [
+      { word: "お茶", reading: "おちゃ", meaning: "Teh" },
+      { word: "茶色", reading: "ちゃいろ", meaning: "Coklat" },
+    ],
   },
   {
     char: "店",
@@ -9920,7 +9978,10 @@ const KANJI_DATA = [
       zh: '意为"店铺"。出现在店員（店员）中，与商品名组合构成店名，虽然屋也常用于此（如花屋），但店也很常见，如喫茶店。',
       ko: "'가게'를 의미한다. 店員(점원)에 나타나며, 물건 종류와 결합해 가게 이름을 만든다. 屋도 흔히 쓰이지만(예: 花屋) 店도 喫茶店처럼 흔히 쓰인다.",
     },
-    examples: ["店 - Toko", "食堂 - Kantin"],
+    examples: [
+      { word: "店", reading: "みせ", meaning: "Toko" },
+      { word: "食堂", reading: "しょくどう", meaning: "Kantin" },
+    ],
   },
   {
     char: "国",
@@ -9943,7 +10004,10 @@ const KANJI_DATA = [
       zh: '意为"国家"。出现在外国（外国）和中国（中国，"中间的国家"）中。',
       ko: "'나라'를 의미한다. 外国(외국), 中国(중국, '가운데 나라')에 나타난다.",
     },
-    examples: ["国 - Negara", "外国 - Negara asing"],
+    examples: [
+      { word: "国", reading: "くに", meaning: "Negara" },
+      { word: "外国", reading: "がいこく", meaning: "Negara asing" },
+    ],
   },
   {
     char: "語",
@@ -9966,7 +10030,10 @@ const KANJI_DATA = [
       zh: '意为"语言"。总是出现在语言名称的末尾，如日本語（日语）和英語（英语）。',
       ko: "'언어'를 의미한다. 항상 언어 이름 끝에 나타난다, 예: 日本語(일본어), 英語(영어).",
     },
-    examples: ["日本語 - Bahasa Jepang", "英語 - Bahasa Inggris"],
+    examples: [
+      { word: "日本語", reading: "にほんご", meaning: "Bahasa Jepang" },
+      { word: "英語", reading: "えいご", meaning: "Bahasa Inggris" },
+    ],
   },
   {
     char: "電",
@@ -9989,7 +10056,10 @@ const KANJI_DATA = [
       zh: '意为"电"。出现在電気（电）和電話（电话）中。',
       ko: "'전기'를 의미한다. 電気(전기), 電話(전화)에 나타난다.",
     },
-    examples: ["電車 - Kereta", "電話 - Telepon"],
+    examples: [
+      { word: "電車", reading: "でんしゃ", meaning: "Kereta" },
+      { word: "電話", reading: "でんわ", meaning: "Telepon" },
+    ],
   },
   {
     char: "雑",
@@ -10012,7 +10082,7 @@ const KANJI_DATA = [
       zh: '意为"混合/各种各样"。常出现在雑誌（杂志，字面意思"混合笔记"）和複雑（复杂）中。',
       ko: "'혼합/다양함'을 의미한다. 雑誌(잡지, 문자 그대로 '섞인 기록'), 複雑(복잡함)에 자주 나타난다.",
     },
-    examples: ["雑誌 - Majalah"],
+    examples: [{ word: "雑誌", reading: "ざっし", meaning: "Majalah" }],
   },
   {
     char: "犬",
@@ -10035,7 +10105,7 @@ const KANJI_DATA = [
       zh: '意为"狗"。汉字形状源自简单的狗的图画。',
       ko: "'개'를 의미한다. 한자 모양은 간단한 개 그림에서 유래했다.",
     },
-    examples: ["犬 - Anjing"],
+    examples: [{ word: "犬", reading: "いぬ", meaning: "Anjing" }],
   },
   {
     char: "猫",
@@ -10058,7 +10128,7 @@ const KANJI_DATA = [
       zh: '意为"猫"。左边的部首（犭）表明这个汉字与动物（哺乳动物）有关。',
       ko: "'고양이'를 의미한다. 왼쪽 부수(犭)는 이 한자가 동물(포유류)과 관련 있음을 나타낸다.",
     },
-    examples: ["猫 - Kucing"],
+    examples: [{ word: "猫", reading: "ねこ", meaning: "Kucing" }],
   },
   {
     char: "鳥",
@@ -10081,7 +10151,7 @@ const KANJI_DATA = [
       zh: '意为"鸟"。汉字形状像一只带翅膀和尾巴的鸟。',
       ko: "'새'를 의미한다. 한자 모양이 날개와 꼬리를 갖춘 새를 닮았다.",
     },
-    examples: ["鳥 - Burung"],
+    examples: [{ word: "鳥", reading: "とり", meaning: "Burung" }],
   },
   {
     char: "牛",
@@ -10104,7 +10174,10 @@ const KANJI_DATA = [
       zh: '意为"牛"。汉字形状像从正面看的带角牛头。出现在牛肉（牛肉）和牛乳（牛奶）中。',
       ko: "'소'를 의미한다. 한자 모양이 정면에서 본 뿔 달린 소머리를 닮았다. 牛肉(소고기), 牛乳(우유)에 나타난다.",
     },
-    examples: ["牛肉 - Daging sapi", "牛乳 - Susu sapi"],
+    examples: [
+      { word: "牛肉", reading: "ぎゅうにく", meaning: "Daging sapi" },
+      { word: "牛乳", reading: "ぎゅうにゅう", meaning: "Susu sapi" },
+    ],
   },
   {
     char: "馬",
@@ -10127,7 +10200,7 @@ const KANJI_DATA = [
       zh: '意为"马"。其形状（尤其是传统字形）描绘了带鬃毛和四肢的马。',
       ko: "'말(馬)'을 의미한다. 모양(특히 전통 자형)이 갈기와 다리를 갖춘 말을 묘사한다.",
     },
-    examples: ["馬 - Kuda"],
+    examples: [{ word: "馬", reading: "うま", meaning: "Kuda" }],
   },
   {
     char: "広",
@@ -10150,7 +10223,10 @@ const KANJI_DATA = [
       zh: '意为"宽阔"。出现在広い（宽阔，形容词）和城市名広島（广岛，"宽阔的岛"）中。',
       ko: "'넓은'을 의미한다. 広い(넓다, 형용사), 도시명 広島(히로시마, '넓은 섬')에 나타난다.",
     },
-    examples: ["広い - Luas", "広場 - Alun-alun"],
+    examples: [
+      { word: "広い", reading: "ひろい", meaning: "Luas" },
+      { word: "広場", reading: "ひろば", meaning: "Alun-alun" },
+    ],
   },
   {
     char: "細",
@@ -10173,7 +10249,7 @@ const KANJI_DATA = [
       zh: '意为"细/纤细（用于细长形状）"。出现在細い（细/瘦，形容词）中。',
       ko: "'가는/얇은(길쭉한 모양에 대해)'을 의미한다. 細い(가늘다/마르다, 형용사)에 나타난다.",
     },
-    examples: ["細い - Tipis"],
+    examples: [{ word: "細い", reading: "ほそい", meaning: "Tipis" }],
   },
   {
     char: "太",
@@ -10196,7 +10272,10 @@ const KANJI_DATA = [
       zh: '意为"胖/粗"。出现在太い（胖/粗，形容词）中，与細い相反。',
       ko: "'뚱뚱한/굵은'을 의미한다. 細い의 반대인 太い(뚱뚱하다/굵다, 형용사)에 나타난다.",
     },
-    examples: ["太い - Tebal", "太る - Gemuk"],
+    examples: [
+      { word: "太い", reading: "ふとい", meaning: "Tebal" },
+      { word: "太る", reading: "ふとる", meaning: "Gemuk" },
+    ],
   },
   {
     char: "早",
@@ -10219,7 +10298,10 @@ const KANJI_DATA = [
       zh: '意为"快/早（时间）"。出现在早い（快/早，形容词）和早く（尽快）中。',
       ko: "'빠른/이른(시간)'을 의미한다. 早い(빠르다/이르다, 형용사), 早く(빨리)에 나타난다.",
     },
-    examples: ["早い - Cepat", "早起き - Bangun pagi"],
+    examples: [
+      { word: "早い", reading: "はやい", meaning: "Cepat" },
+      { word: "早起き", reading: "はやおき", meaning: "Bangun pagi" },
+    ],
   },
   {
     char: "強",
@@ -10242,7 +10324,10 @@ const KANJI_DATA = [
       zh: '意为"强"。出现在強い（强，形容词）和勉強（学习，字面意思"强迫自己努力"）中。',
       ko: "'강한'을 의미한다. 強い(강하다, 형용사), 勉強(공부, 문자 그대로 '스스로를 강하게 밀어붙임')에 나타난다.",
     },
-    examples: ["強い - Kuat", "勉強 - Belajar"],
+    examples: [
+      { word: "強い", reading: "つよい", meaning: "Kuat" },
+      { word: "勉強", reading: "べんきょう", meaning: "Belajar" },
+    ],
   },
   {
     char: "弱",
@@ -10265,7 +10350,7 @@ const KANJI_DATA = [
       zh: '意为"弱"，与強相反。出现在弱い（弱，形容词）中。',
       ko: "'약한'을 의미하며 強의 반대다. 弱い(약하다, 형용사)에 나타난다.",
     },
-    examples: ["弱い - Lemah"],
+    examples: [{ word: "弱い", reading: "よわい", meaning: "Lemah" }],
   },
   {
     char: "明",
@@ -10288,7 +10373,10 @@ const KANJI_DATA = [
       zh: '意为"明亮"。由日（太阳）和月（月亮）组成，象征光明。出现在明るい（明亮/开朗，形容词）中。',
       ko: "'밝은'을 의미한다. 日(해)와 月(달)이 합쳐져 빛을 상징한다. 明るい(밝다/명랑하다, 형용사)에 나타난다.",
     },
-    examples: ["明るい - Terang", "明日 - Besok"],
+    examples: [
+      { word: "明るい", reading: "あかるい", meaning: "Terang" },
+      { word: "明日", reading: "あした", meaning: "Besok" },
+    ],
   },
   {
     char: "暗",
@@ -10311,7 +10399,7 @@ const KANJI_DATA = [
       zh: '意为"暗"，与明相反。出现在暗い（暗，形容词）中。',
       ko: "'어두운'을 의미하며 明의 반대다. 暗い(어둡다, 형용사)에 나타난다.",
     },
-    examples: ["暗い - Gelap"],
+    examples: [{ word: "暗い", reading: "くらい", meaning: "Gelap" }],
   },
   {
     char: "近",
@@ -10334,7 +10422,10 @@ const KANJI_DATA = [
       zh: '意为"近"。出现在近い（近，形容词）和近く（附近）中。',
       ko: "'가까운'을 의미한다. 近い(가깝다, 형용사), 近く(근처)에 나타난다.",
     },
-    examples: ["近い - Dekat", "近所 - Lingkungan"],
+    examples: [
+      { word: "近い", reading: "ちかい", meaning: "Dekat" },
+      { word: "近所", reading: "きんじょ", meaning: "Lingkungan" },
+    ],
   },
   {
     char: "遠",
@@ -10357,7 +10448,10 @@ const KANJI_DATA = [
       zh: '意为"远"，与近相反。出现在遠い（远，形容词）中。',
       ko: "'먼'을 의미하며 近의 반대다. 遠い(멀다, 형용사)에 나타난다.",
     },
-    examples: ["遠い - Jauh", "遠足 - Piknik"],
+    examples: [
+      { word: "遠い", reading: "とおい", meaning: "Jauh" },
+      { word: "遠足", reading: "えんそく", meaning: "Piknik" },
+    ],
   },
   {
     char: "重",
@@ -10380,7 +10474,10 @@ const KANJI_DATA = [
       zh: '意为"重"。出现在重い（重，形容词）和重要（重要）中。',
       ko: "'무거운'을 의미한다. 重い(무겁다, 형용사), 重要(중요)에 나타난다.",
     },
-    examples: ["重い - Berat", "体重 - Berat badan"],
+    examples: [
+      { word: "重い", reading: "おもい", meaning: "Berat" },
+      { word: "体重", reading: "たいじゅう", meaning: "Berat badan" },
+    ],
   },
   {
     char: "軽",
@@ -10403,7 +10500,7 @@ const KANJI_DATA = [
       zh: '意为"轻"，与重相反。出现在軽い（轻，形容词）中。',
       ko: "'가벼운'을 의미하며 重의 반대다. 軽い(가볍다, 형용사)에 나타난다.",
     },
-    examples: ["軽い - Ringan"],
+    examples: [{ word: "軽い", reading: "かるい", meaning: "Ringan" }],
   },
   {
     char: "寒",
@@ -10426,7 +10523,10 @@ const KANJI_DATA = [
       zh: '意为"冷（气温/天气）"。出现在寒い（冷，形容词）中，专指天气（与指物体冷的冷たい不同）。',
       ko: "'추운(기온/날씨)'을 의미한다. 寒い(춥다, 형용사)에 나타나며, 특히 날씨에 쓰인다(차가운 물건에 쓰는 冷たい와는 다름).",
     },
-    examples: ["寒い - Dingin", "寒気 - Menggigil"],
+    examples: [
+      { word: "寒い", reading: "さむい", meaning: "Dingin" },
+      { word: "寒気", reading: "さむけ", meaning: "Menggigil" },
+    ],
   },
   {
     char: "暑",
@@ -10449,7 +10549,7 @@ const KANJI_DATA = [
       zh: '意为"热（气温/天气）"，与寒相反。出现在暑い（热，形容词）中。',
       ko: "'더운(기온/날씨)'을 의미하며 寒의 반대다. 暑い(덥다, 형용사)에 나타난다.",
     },
-    examples: ["暑い - Panas"],
+    examples: [{ word: "暑い", reading: "あつい", meaning: "Panas" }],
   },
   {
     char: "春",
@@ -10472,7 +10572,10 @@ const KANJI_DATA = [
       zh: '意为"春天"。出现在春休み（春假）中。',
       ko: "'봄'을 의미한다. 春休み(봄방학)에 나타난다.",
     },
-    examples: ["春 - Musim semi", "春休み - Liburan musim semi"],
+    examples: [
+      { word: "春", reading: "はる", meaning: "Musim semi" },
+      { word: "春休み", reading: "はるやすみ", meaning: "Liburan musim semi" },
+    ],
   },
   {
     char: "夏",
@@ -10495,7 +10598,10 @@ const KANJI_DATA = [
       zh: '意为"夏天"。出现在夏休み（暑假）中。',
       ko: "'여름'을 의미한다. 夏休み(여름방학)에 나타난다.",
     },
-    examples: ["夏 - Musim panas", "夏休み - Liburan musim panas"],
+    examples: [
+      { word: "夏", reading: "なつ", meaning: "Musim panas" },
+      { word: "夏休み", reading: "なつやすみ", meaning: "Liburan musim panas" },
+    ],
   },
   {
     char: "秋",
@@ -10518,7 +10624,7 @@ const KANJI_DATA = [
       zh: '意为"秋天"。出现在秋休み中，不过比其他季节的假期用得少。',
       ko: "'가을'을 의미한다. 秋休み에 나타나지만 다른 계절 방학보다는 덜 쓰인다.",
     },
-    examples: ["秋 - Musim gugur"],
+    examples: [{ word: "秋", reading: "あき", meaning: "Musim gugur" }],
   },
   {
     char: "冬",
@@ -10541,7 +10647,14 @@ const KANJI_DATA = [
       zh: '意为"冬天"。出现在冬休み（寒假）中。',
       ko: "'겨울'을 의미한다. 冬休み(겨울방학)에 나타난다.",
     },
-    examples: ["冬 - Musim dingin", "冬休み - Liburan musim dingin"],
+    examples: [
+      { word: "冬", reading: "ふゆ", meaning: "Musim dingin" },
+      {
+        word: "冬休み",
+        reading: "ふゆやすみ",
+        meaning: "Liburan musim dingin",
+      },
+    ],
   },
   {
     char: "曜",
@@ -10564,7 +10677,10 @@ const KANJI_DATA = [
       zh: '专门用于星期几的名称，总是与"日"及表示星期的汉字组合，如月曜日（星期一）、火曜日（星期二）。因出现在所有星期名称中，务必牢记。',
       ko: "요일 이름에만 쓰이며, 항상 요일 한자 + 日와 결합한다. 예: 月曜日(월요일), 火曜日(화요일). 모든 요일 이름에 나오므로 꼭 외워야 한다.",
     },
-    examples: ["月曜日 - Senin", "何曜日 - Hari apa"],
+    examples: [
+      { word: "月曜日", reading: "げつようび", meaning: "Senin" },
+      { word: "何曜日", reading: "なんようび", meaning: "Hari apa" },
+    ],
   },
   {
     char: "番",
@@ -10587,7 +10703,10 @@ const KANJI_DATA = [
       zh: '意为"号码"或"顺序"。常出现在番号（号码）和一番（第一/最）中。',
       ko: "'번호'나 '순서'를 의미한다. 番号(번호), 一番(1번/가장)에 자주 쓰인다.",
     },
-    examples: ["番号 - Nomor", "一番 - Paling/nomor satu"],
+    examples: [
+      { word: "番号", reading: "ばんごう", meaning: "Nomor" },
+      { word: "一番", reading: "いちばん", meaning: "Paling/nomor satu" },
+    ],
   },
   {
     char: "号",
@@ -10610,7 +10729,7 @@ const KANJI_DATA = [
       zh: '意为"号码"或"标记"。与番组合成番号（号码）。',
       ko: "'번호'나 '표시'를 의미한다. 番과 결합해 番号(번호)를 만든다.",
     },
-    examples: ["番号 - Nomor"],
+    examples: [{ word: "番号", reading: "ばんごう", meaning: "Nomor" }],
   },
   {
     char: "医",
@@ -10633,7 +10752,7 @@ const KANJI_DATA = [
       zh: '意为"医学"。与者组合成医者（医生）。',
       ko: "'의학'을 의미한다. 者와 결합해 医者(의사)를 만든다.",
     },
-    examples: ["医者 - Dokter"],
+    examples: [{ word: "医者", reading: "いしゃ", meaning: "Dokter" }],
   },
   {
     char: "者",
@@ -10656,7 +10775,7 @@ const KANJI_DATA = [
       zh: '意为做某事的"人"，常与其他词组合，如医者（医生）、若者（年轻人）。',
       ko: "무언가를 하는 '사람'을 의미하며, 医者(의사), 若者(젊은이)처럼 다른 말과 자주 결합한다.",
     },
-    examples: ["医者 - Dokter"],
+    examples: [{ word: "医者", reading: "いしゃ", meaning: "Dokter" }],
   },
   {
     char: "楽",
@@ -10679,7 +10798,10 @@ const KANJI_DATA = [
       zh: '有两个意思："愉快/容易"（楽しい—愉快）和"音乐"（音楽—音乐）。读音会因含义和搭配词不同而变化。',
       ko: "'즐거움/쉬움'(楽しい-즐겁다)과 '음악'(音楽-음악) 두 가지 뜻이 있다. 뜻과 결합어에 따라 읽는 법이 달라진다는 점에 유의.",
     },
-    examples: ["楽しい - Menyenangkan", "音楽 - Musik"],
+    examples: [
+      { word: "楽しい", reading: "たのしい", meaning: "Menyenangkan" },
+      { word: "音楽", reading: "おんがく", meaning: "Musik" },
+    ],
   },
   {
     char: "悲",
@@ -10702,7 +10824,7 @@ const KANJI_DATA = [
       zh: '意为"悲伤"，常用作悲しい（悲伤），是楽しい（愉快）的反义词。',
       ko: "'슬픔'을 의미하며, 楽しい(즐겁다)의 반대말인 悲しい(슬프다) 형태로 자주 쓰인다.",
     },
-    examples: ["悲しい - Sedih"],
+    examples: [{ word: "悲しい", reading: "かなしい", meaning: "Sedih" }],
   },
   {
     char: "旅",
@@ -10725,7 +10847,9 @@ const KANJI_DATA = [
       zh: '意为"旅行"。出现在旅行（旅行/出游）中，是假期最常用的词之一。',
       ko: "'여행'을 의미한다. 휴가철에 가장 자주 쓰이는 단어 중 하나인 旅行(여행)에 나타난다.",
     },
-    examples: ["旅行 - Bepergian/wisata"],
+    examples: [
+      { word: "旅行", reading: "りょこう", meaning: "Bepergian/wisata" },
+    ],
   },
   {
     char: "主",
@@ -10748,7 +10872,9 @@ const KANJI_DATA = [
       zh: '意为"主要"或"主人"。出现在主婦（家庭主妇）和主人（丈夫/主人）中。',
       ko: "'주된' 또는 '주인'을 의미한다. 主婦(주부), 主人(남편/주인)에 나타난다.",
     },
-    examples: ["主婦 - Ibu rumah tangga"],
+    examples: [
+      { word: "主婦", reading: "しゅふ", meaning: "Ibu rumah tangga" },
+    ],
   },
   {
     char: "員",
@@ -10771,7 +10897,10 @@ const KANJI_DATA = [
       zh: '意为"成员/职员"，总是接在职业词后面，如店員（店员）、会社員（公司职员）。',
       ko: "'구성원/직원'을 의미하며, 항상 직업 단어 뒤에 붙는다. 예: 店員(점원), 会社員(회사원).",
     },
-    examples: ["店員 - Pegawai toko", "会社員 - Karyawan"],
+    examples: [
+      { word: "店員", reading: "てんいん", meaning: "Pegawai toko" },
+      { word: "会社員", reading: "かいしゃいん", meaning: "Karyawan" },
+    ],
   },
   {
     char: "所",
@@ -10794,7 +10923,7 @@ const KANJI_DATA = [
       zh: '意为"地方"。出现在台所（厨房）和場所（地点）中。',
       ko: "'장소'를 의미한다. 台所(부엌), 場所(위치)에 나타난다.",
     },
-    examples: ["台所 - Dapur"],
+    examples: [{ word: "台所", reading: "だいどころ", meaning: "Dapur" }],
   },
   {
     char: "度",
@@ -10817,7 +10946,9 @@ const KANJI_DATA = [
       zh: '意为"度"（温度）或"次"（频率），如二十度（20度）、今度（这次/下次）。',
       ko: "'도'(온도) 또는 '번'(빈도)을 의미한다. 예: 二十度(20도), 今度(이번/다음번).",
     },
-    examples: ["今度 - Kali ini/lain kali"],
+    examples: [
+      { word: "今度", reading: "こんど", meaning: "Kali ini/lain kali" },
+    ],
   },
 ];
 
@@ -13288,14 +13419,40 @@ function renderVocab() {
 
   console.log(`📊 Menampilkan ${filtered.length} kosakata`);
 
+  const typeLabel = {
+    verb: "動詞",
+    "adj-i": "イ形容詞",
+    "adj-na": "ナ形容詞",
+    noun: "名詞",
+    adv: "副詞",
+  };
+  const typeColor = {
+    verb: "#7209b7",
+    "adj-i": "#f72585",
+    "adj-na": "#4361ee",
+    noun: "#06d6a0",
+    adv: "#ffd166",
+  };
+
   container.innerHTML = filtered
     .map(
       (v) => `
     <div class="vocab-card ${
       progress.learnedVocab.includes(v.jp) ? "learned" : ""
     }">
-      <div class="vocab-jp">${v.jp}</div>
-      <div class="vocab-reading">${v.reading}</div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;">
+        <div>
+          <div class="vocab-jp">${v.jp}</div>
+          <div class="vocab-reading">${v.reading}</div>
+        </div>
+        <span style="font-size:0.65rem;padding:0.15rem 0.5rem;border-radius:6px;background:${
+          typeColor[v.type] || "#333"
+        }22;color:${typeColor[v.type] || "#aaa"};border:1px solid ${
+        typeColor[v.type] || "#333"
+      }44;white-space:nowrap;flex-shrink:0;">${
+        typeLabel[v.type] || v.type
+      }</span>
+      </div>
       <div class="vocab-meaning">${pick(v.meaning)}</div>
       <div class="vocab-example">例: ${v.example}</div>
       <div class="vocab-example-trans">${pick(v.trans)}</div>
@@ -13347,7 +13504,18 @@ function renderKanji() {
             )}</div>`
           : ""
       }
-      <div class="kanji-examples">📝 ${k.examples.join(", ")}</div>
+      <div class="kanji-examples" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.4rem;">
+        ${k.examples
+          .map(
+            (ex) => `
+          <div style="display:flex;align-items:baseline;gap:0.4rem;flex-wrap:wrap;">
+            <ruby style="font-size:0.95rem;color:var(--text);">${ex.word}<rt style="font-size:0.55em;color:var(--accent3);font-weight:400;">${ex.reading}</rt></ruby>
+            <span style="font-size:0.78rem;color:#888;">— ${ex.meaning}</span>
+          </div>
+        `,
+          )
+          .join("")}
+      </div>
       <button class="btn-learn" onclick="toggleLearn('kanji','${k.char}')">
         ${progress.learnedKanji.includes(k.char) ? "✓ Sudah" : "+ Tandai"}
       </button>
@@ -13473,6 +13641,11 @@ function toggleLearn(type, id) {
   else arr.splice(idx, 1);
 
   saveProgress();
+  if (type === "vocab" || type === "kanji" || type === "grammar") {
+    import("./firebase.config.js")
+      .then(({ syncProgressStats }) => syncProgressStats())
+      .catch((e) => console.error("Gagal sync statistik:", e));
+  }
   renderVocab();
   renderKanji();
   renderGrammar();
