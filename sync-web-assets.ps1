@@ -4,11 +4,6 @@
 # supaya www/ SELALU sinkron dengan source code sebelum `npx cap sync android`.
 # Jalankan ini setiap kali habis edit/tambah halaman, sebelum build Android.
 #
-# upgrade.js SENGAJA dikecualikan dari copy biasa — dia butuh di-bundle dulu
-# (lihat npm run build:upgrade) karena mengimpor package npm murni
-# (@capgo/native-purchases) yang tidak bisa dimuat langsung dari CDN seperti
-# Firebase SDK.
-#
 # Pakai: buka PowerShell di folder project, lalu jalankan:
 #   .\sync-web-assets.ps1
 
@@ -37,19 +32,15 @@ $pages = @(
     "n3.css", "n3.html", "n3.js",
     "n4.css", "n4.html", "n4.js",
     "n5.css", "n5.html", "n5.js",
-    "premium-guard.js",
     "profile.css", "profile.html", "profile.js",
     "quiz-data.js",
     "quiz.css", "quiz.html", "quiz.js",
     "register.css", "register.html", "register.js",
-    "riwayat.css", "riwayat.html", "riwayat.js",
     "setting.css", "setting.html", "setting.js",
     "soal.css", "soal.html", "soal.js",
     "bahasa.css", "bahasa.html", "bahasa.js",
     "translations.js",
-    "firebase.config.js",
-    "upgrade.css", "upgrade.html"
-    # upgrade.js TIDAK ada di sini dengan sengaja — dibundle terpisah di bawah.
+    "firebase.config.js"
 )
 
 $copied = 0
@@ -68,8 +59,5 @@ foreach ($file in $pages) {
 
 Write-Host ""
 Write-Host "Selesai copy $copied halaman ($missing tidak ditemukan)." -ForegroundColor Green
-Write-Host "Sekarang bundle upgrade.js (butuh esbuild)..." -ForegroundColor Cyan
-npm run build:upgrade
-
 
 Write-Host "Lanjut: npx cap sync android"

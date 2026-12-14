@@ -38,20 +38,6 @@
         <p id="userEmail" data-i18n="loadingText">Memuat...</p>
       </div>
 
-      <div class="premium-status-card" id="premiumCard">
-        <div class="premium-badge" id="premiumBadge">⭐ Member</div>
-        <div class="premium-expiry">
-          <span data-i18n="profile_statusLabel">Status:</span>
-          <span id="premiumStatus" data-i18n="loadingText">Memuat...</span>
-        </div>
-        <div class="premium-expiry" id="expiryContainer" style="display: none">
-          <span data-i18n="profile_expiryLabel">Berakhir:</span>
-          <span id="expiryDate"></span>
-        </div>
-        <div class="days-left" id="daysLeft"></div>
-        <button id="renewBtn" class="renew-btn" data-i18n="profile_renewBtn">🔄 Perpanjang Premium</button>
-      </div>
-
       <div class="stats-section">
         <h3 data-i18n="profile_statsTitle">📊 Statistik Belajar</h3>
         <div class="stat-item">
@@ -91,10 +77,8 @@
           </div>
         </div>
         <div class="progress-item" id="n3Item">
-          <div class="progress-label">
-            N3 <span class="premium-lock-label">🔒</span>
-          </div>
-          <div class="progress-bar premium-locked-bar">
+          <div class="progress-label">N3</div>
+          <div class="progress-bar">
             <div class="progress-fill" id="n3Progress" style="width: 0%">
               0%
             </div>

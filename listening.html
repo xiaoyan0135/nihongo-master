@@ -453,10 +453,11 @@
         getTranslation,
         getCurrentLang,
         applyTranslations,
+        getQuizText,
       } from "./translations.js";
 
       // Ekspos ke global scope agar bisa dipakai oleh listening.js (non-module)
-      window.i18n = { getT, getTranslation, getCurrentLang };
+      window.i18n = { getT, getTranslation, getCurrentLang, getQuizText };
 
       // Terjemahkan elemen statis (data-i18n / data-i18n-placeholder / data-i18n-title)
       applyTranslations();

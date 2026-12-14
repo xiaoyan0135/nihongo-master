@@ -2,7 +2,6 @@ import {
   auth,
   getUserData,
   updateUserData,
-  checkPremiumStatus,
 } from "./firebase.config.js";
 import {
   onAuthStateChanged,
@@ -34,53 +33,6 @@ async function loadProfile(userId) {
     userData.name || getTranslation("profile_defaultName");
   document.getElementById("userEmail").textContent = currentUser.email;
 
-  // Cek premium status dari server (Cloud Function checkPremiumStatus
-  // memverifikasi LIVE ke Play Developer API). Fungsi ini TIDAK menerima
-  // parameter userId (pakai auth user yang sedang login di server) dan
-  // mengembalikan objek { isPremium, premiumExpiry } — bukan boolean.
-  const premiumStatus = await checkPremiumStatus();
-  const isPremium =
-    premiumStatus?.isPremium &&
-    premiumStatus?.premiumExpiry &&
-    new Date(premiumStatus.premiumExpiry) > new Date();
-  const premiumExpiry = premiumStatus?.premiumExpiry;
-  const premiumBadge = document.getElementById("premiumBadge");
-  const expiryContainer = document.getElementById("expiryContainer");
-  const daysLeftDiv = document.getElementById("daysLeft");
-  const renewBtn = document.getElementById("renewBtn");
-
-  if (isPremium && premiumExpiry) {
-    premiumBadge.innerHTML = getTranslation("premiumMember");
-    premiumBadge.style.background = "linear-gradient(135deg, #ffd700, #ffb347)";
-    document.getElementById("premiumStatus").textContent =
-      getTranslation("profile_statusActive");
-
-    const expiryDate = new Date(premiumExpiry);
-    const daysLeft = Math.ceil(
-      (expiryDate - new Date()) / (1000 * 60 * 60 * 24),
-    );
-
-    expiryContainer.style.display = "block";
-    document.getElementById("expiryDate").textContent =
-      expiryDate.toLocaleDateString("id-ID");
-    daysLeftDiv.textContent = getTranslation(
-      "profile_daysLeftTemplate",
-    ).replace("{n}", daysLeft);
-    daysLeftDiv.style.color = daysLeft < 7 ? "var(--red)" : "var(--yellow)";
-  } else {
-    premiumBadge.innerHTML = getTranslation("freeMember");
-    premiumBadge.style.background = "#ccc";
-    document.getElementById("premiumStatus").textContent =
-      getTranslation("profile_statusInactive");
-    expiryContainer.style.display = "none";
-    daysLeftDiv.innerHTML = `<span style="color:#999;">${getTranslation("profile_upgradeLockMsg")}</span>`;
-  }
-
-  // Tombol renew
-  renewBtn.onclick = () => {
-    window.location.href = "upgrade.html";
-  };
-
   // Load statistik
   const progress = userData.progress || {};
   const daysUnit = getTranslation("profile_daysUnit");
@@ -103,23 +55,12 @@ async function loadProfile(userId) {
   document.getElementById("n4Progress").style.width = `${n4Percent}%`;
   document.getElementById("n4Progress").textContent = `${n4Percent}%`;
 
-  // N3 hanya untuk premium
-  if (isPremium) {
-    const n3Progress = progress.n3?.completed || 0;
-    const n3Total = progress.n3?.total || 100;
-    const n3Percent = Math.round((n3Progress / n3Total) * 100);
-    document.getElementById("n3Progress").style.width = `${n3Percent}%`;
-    document.getElementById("n3Progress").textContent = `${n3Percent}%`;
-    document
-      .getElementById("n3Item")
-      .querySelector(".premium-lock-label").style.display = "none";
-  } else {
-    document.getElementById("n3Progress").style.width = "0%";
-    document.getElementById("n3Progress").textContent = getTranslation(
-      "profile_premiumLockedText",
-    );
-    document.getElementById("n3Progress").style.background = "#999";
-  }
+  // Progress N3 (gratis untuk semua pengguna)
+  const n3Progress = progress.n3?.completed || 0;
+  const n3Total = progress.n3?.total || 100;
+  const n3Percent = Math.round((n3Progress / n3Total) * 100);
+  document.getElementById("n3Progress").style.width = `${n3Percent}%`;
+  document.getElementById("n3Progress").textContent = `${n3Percent}%`;
 }
 
 // Export progress

@@ -50,17 +50,10 @@ function renderAuthSection(user, userData) {
     `;
     if (profileCard) profileCard.style.display = "none";
   } else {
-    const isPremium = userData?.isPremium || false;
-    const expiryDate = userData?.premiumExpiry
-      ? new Date(userData.premiumExpiry).toLocaleDateString()
-      : null;
-
     authSection.innerHTML = `
       <div class="user-info-card">
         <p><strong>👤 ${userData?.name || user.email?.split("@")[0] || "Pengguna"}</strong></p>
         <p class="user-email">📧 ${user.email}</p>
-        <p class="user-email">⭐ ${isPremium ? t.premiumMember : t.freeMember}</p>
-        ${isPremium && expiryDate ? `<p class="user-email">${t.premiumUntil} ${expiryDate}</p>` : ""}
         <div class="auth-buttons" style="margin-top: 1rem;">
           <button id="logoutBtn" class="auth-btn logout">${t.logoutBtn}</button>
         </div>
@@ -86,7 +79,6 @@ function displayProfile() {
   const nameEl = document.getElementById("display-name");
   const emailEl = document.getElementById("display-email");
   const levelEl = document.getElementById("display-level");
-  const premiumEl = document.getElementById("display-premium");
   const avatarEl = document.getElementById("avatar");
 
   if (nameEl)
@@ -94,12 +86,6 @@ function displayProfile() {
       currentUserData.name || currentUser?.email?.split("@")[0] || "Pengguna";
   if (emailEl) emailEl.textContent = currentUser?.email || "email@example.com";
   if (levelEl) levelEl.textContent = currentUserData.level || "JLPT N5 Learner";
-
-  if (premiumEl) {
-    const isPremium = currentUserData.isPremium || false;
-    premiumEl.innerHTML = isPremium ? t.premiumMember : t.freeMember;
-    if (isPremium) premiumEl.classList.add("premium-active");
-  }
 
   if (avatarEl && currentUserData.avatar) avatarEl.src = currentUserData.avatar;
 }
@@ -370,7 +356,7 @@ function applyStaticTranslations() {
   if (profileCardTitle) profileCardTitle.textContent = t.profileCardTitle;
 
   const labelEls = document.querySelectorAll("#profileCard .info-row label");
-  const labelKeys = ["labelName", "labelEmail", "labelLevel", "labelPremium"];
+  const labelKeys = ["labelName", "labelEmail", "labelLevel"];
   labelEls.forEach((el, i) => {
     if (t[labelKeys[i]]) el.textContent = t[labelKeys[i]];
   });
@@ -458,14 +444,6 @@ onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUserData = await getUserData(user.uid);
     if (!currentUserData) {
-      // CATATAN: sama seperti di register.js — isPremium & premiumExpiry
-      // SENGAJA tidak disertakan di objek yang dikirim ke Firestore, karena
-      // firestore.rules menolak write yang menyentuh field premium terkunci
-      // (lockedPremiumFields()), bahkan kalau nilainya false/null. Field itu
-      // cuma boleh diisi Cloud Function lewat Admin SDK. Di objek LOKAL
-      // (currentUserData) field ini tetap disertakan supaya kode lain yang
-      // membaca currentUserData?.isPremium tidak perlu berubah — undefined
-      // di Firestore tetap dianggap falsy sama seperti false.
       const newProfile = {
         name: user.email?.split("@")[0] || "Pengguna",
         email: user.email,
@@ -482,11 +460,7 @@ onAuthStateChanged(auth, async (user) => {
         },
       };
       await updateUserData(user.uid, newProfile);
-      currentUserData = {
-        ...newProfile,
-        isPremium: false,
-        premiumExpiry: null,
-      };
+      currentUserData = newProfile;
     }
   }
 

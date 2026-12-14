@@ -7,14 +7,38 @@
 // Pilih field multi-bahasa pada data konten (VOCAB_CATS, dst).
 // Menerima objek seperti { id: "...", en: "..." } ATAU string biasa (untuk
 // data yang belum dikonversi ke multi-bahasa), dan selalu mengembalikan string.
+// Terjemahkan judul soal JLPT ("もんだい1 — Soal 3") sesuai bahasa aktif.
+// もんだいN tetap (istilah Jepang universal), hanya kata "Soal"/"Question" yang diterjemahkan.
+function jlptTitle(rawTitle) {
+  if (!rawTitle) return "";
+  const m = rawTitle.match(/^(もんだい\d+)\s*—\s*.*?(\d+)\s*$/);
+  if (!m) return rawTitle;
+  return `${m[1]} — ${t("lst_soalWord")} ${m[2]}`;
+}
+
 function tl(field) {
   if (field == null) return "";
-  if (typeof field === "string") return field;
   const lang =
     window.i18n && window.i18n.getCurrentLang
       ? window.i18n.getCurrentLang()
       : "id";
-  return field[lang] || field.en || field.id || Object.values(field)[0] || "";
+  // Shared content-translation lookup (quiz texts live in translations.js,
+  // keyed by their Indonesian source string). Exposed via window.i18n.
+  const lookup =
+    window.i18n && window.i18n.getQuizText ? window.i18n.getQuizText : null;
+  if (typeof field === "string") {
+    return (lookup && lookup(field, lang)) || field;
+  }
+  // Prefer an inline translation if present; otherwise fall back to the shared
+  // map (matched on field.id), then en / id.
+  return (
+    field[lang] ||
+    (lookup && field.id && lookup(field.id, lang)) ||
+    field.en ||
+    field.id ||
+    Object.values(field)[0] ||
+    ""
+  );
 }
 
 function t(key, vars) {
@@ -20409,7 +20433,7 @@ const JLPT_DATA = {
         id: "n5_1",
         title: "もんだい1 — Soal 1",
         jp: "あしたは えいがを みに いきます。ともだちと いっしょに いきます。",
-        hint: "Besok pergi menonton film. Pergi bersama teman.",
+        hint: { id: "Besok pergi menonton film. Pergi bersama teman.", en: "Tomorrow, going to watch a movie. Going together with a friend.", ja: "明日は映画を見に行きます。友達と一緒に行きます。", zh: "明天去看电影。和朋友一起去。", ko: "내일 영화를 보러 갑니다. 친구와 함께 갑니다.", vi: "Ngày mai đi xem phim. Đi cùng với bạn.", my: "မနက်ဖြန် ရုပ်ရှင်ကြည့်ဖို့ သွားမယ်။ သူငယ်ချင်းနဲ့ အတူသွားမယ်။", ne: "भोलि चलचित्र हेर्न जान्छु। साथीसँग सँगै जान्छु।", ru: "Завтра иду смотреть фильм. Иду вместе с другом.", si: "හෙට චිත්‍රපටයක් බලන්න යනවා. යාළුවෙක් එක්ක එකට යනවා." },
         choices: [
           "あした ひとりで えいがを みる",
           "あした ともだちと えいがを みる",
@@ -20417,7 +20441,7 @@ const JLPT_DATA = {
           "あした うちで えいがを みる",
         ],
         answer: 1,
-        explanation: "ともだちと = dengan teman, いっしょに = bersama-sama",
+        explanation: { id: "ともだちと = dengan teman, いっしょに = bersama-sama", en: "ともだちと = with a friend, いっしょに = together", ja: "ともだちと＝友達と、いっしょに＝一緒に", zh: "ともだちと＝和朋友，いっしょに＝一起", ko: "ともだちと＝친구와, いっしょに＝함께", vi: "ともだちと = với bạn, いっしょに = cùng nhau", my: "ともだちと = သူငယ်ချင်းနဲ့, いっしょに = အတူတူ", ne: "ともだちと = साथीसँग, いっしょに = सँगै", ru: "ともだちと = с другом, いっしょに = вместе", si: "ともだちと = යාළුවා සමඟ, いっしょに = එකට" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20425,7 +20449,7 @@ const JLPT_DATA = {
         id: "n5_2",
         title: "もんだい1 — Soal 2",
         jp: "まいあさ 6じに おきます。そして、7じに あさごはんを たべます。",
-        hint: "Setiap pagi bangun jam 6. Lalu, jam 7 makan sarapan.",
+        hint: { id: "Setiap pagi bangun jam 6. Lalu, jam 7 makan sarapan.", en: "Wakes up at 6 every morning. Then eats breakfast at 7.", ja: "毎朝6時に起きます。そして、7時に朝ごはんを食べます。", zh: "每天早上6点起床。然后7点吃早饭。", ko: "매일 아침 6시에 일어납니다. 그리고 7시에 아침을 먹습니다.", vi: "Mỗi sáng thức dậy lúc 6 giờ. Sau đó ăn sáng lúc 7 giờ.", my: "နံနက်တိုင်း ၆ နာရီမှာ နိုးတယ်။ ပြီးတော့ ၇ နာရီမှာ မနက်စာစားတယ်။", ne: "हरेक बिहान ६ बजे उठ्छु। त्यसपछि ७ बजे बिहानको खाजा खान्छु।", ru: "Каждое утро встаю в 6. Затем в 7 завтракаю.", si: "හැම උදෙයම 6ට නැගිටිනවා. ඊට පස්සේ 7ට උදේ කෑම කනවා." },
         choices: [
           "6じに おきて、7じに あさごはんを たべる",
           "7じに おきて、6じに あさごはんを たべる",
@@ -20434,7 +20458,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "まいあさ = setiap pagi, おきます = bangun, あさごはん = sarapan",
+          { id: "まいあさ = setiap pagi, おきます = bangun, あさごはん = sarapan", en: "まいあさ = every morning, おきます = wake up, あさごはん = breakfast", ja: "まいあさ＝毎朝、おきます＝起きます、あさごはん＝朝ごはん", zh: "まいあさ＝每天早上，おきます＝起床，あさごはん＝早饭", ko: "まいあさ＝매일 아침, おきます＝일어나다, あさごはん＝아침밥", vi: "まいあさ = mỗi sáng, おきます = thức dậy, あさごはん = bữa sáng", my: "まいあさ = နံနက်တိုင်း, おきます = နိုးသည်, あさごはん = မနက်စာ", ne: "まいあさ = हरेक बिहान, おきます = उठ्नु, あさごはん = बिहानको खाना", ru: "まいあさ = каждое утро, おきます = вставать, あさごはん = завтрак", si: "まいあさ = හැම උදෙයම, おきます = නැගිටිනවා, あさごはん = උදේ කෑම" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20442,7 +20466,7 @@ const JLPT_DATA = {
         id: "n5_3",
         title: "もんだい1 — Soal 3",
         jp: "きょうは とても あついです。だから、プールに いきます。",
-        hint: "Hari ini sangat panas. Karena itu, pergi ke kolam renang.",
+        hint: { id: "Hari ini sangat panas. Karena itu, pergi ke kolam renang.", en: "Today is very hot. So, going to the swimming pool.", ja: "今日はとても暑いです。だから、プールに行きます。", zh: "今天非常热。所以去游泳池。", ko: "오늘은 매우 덥습니다. 그래서 수영장에 갑니다.", vi: "Hôm nay rất nóng. Vì vậy đi bơi.", my: "ဒီနေ့ အရမ်းပူတယ်။ ဒါကြောင့် ရေကူးကန်ကို သွားမယ်။", ne: "आज धेरै गर्मी छ। त्यसैले, पौडी पोखरीमा जान्छु।", ru: "Сегодня очень жарко. Поэтому иду в бассейн.", si: "අද ගොඩක් රස්නෙයි. ඒ නිසා පිහිනුම් තටාකයට යනවා." },
         choices: [
           "きょうは さむい",
           "きょうは あついので プールに いく",
@@ -20451,7 +20475,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "あつい = panas, だから = karena itu, プール = kolam renang",
+          { id: "あつい = panas, だから = karena itu, プール = kolam renang", en: "あつい = hot, だから = so/therefore, プール = swimming pool", ja: "あつい＝暑い、だから＝だから、プール＝プール", zh: "あつい＝热，だから＝所以，プール＝游泳池", ko: "あつい＝덥다, だから＝그래서, プール＝수영장", vi: "あつい = nóng, だから = vì vậy, プール = hồ bơi", my: "あつい = ပူသည်, だから = ဒါကြောင့်, プール = ရေကူးကန်", ne: "あつい = गर्मी, だから = त्यसैले, プール = पौडी पोखरी", ru: "あつい = жарко, だから = поэтому, プール = бассейн", si: "あつい = රස්නෙයි, だから = ඒ නිසා, プール = පිහිනුම් තටාකය" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20459,7 +20483,7 @@ const JLPT_DATA = {
         id: "n5_4",
         title: "もんだい1 — Soal 4",
         jp: "わたしの いえは えきの ちかくに あります。あるいて 5ふん です。",
-        hint: "Rumah saya dekat stasiun. 5 menit berjalan kaki.",
+        hint: { id: "Rumah saya dekat stasiun. 5 menit berjalan kaki.", en: "My house is near the station. A 5-minute walk.", ja: "私の家は駅の近くです。歩いて5分です。", zh: "我家离车站很近。步行5分钟。", ko: "우리 집은 역 근처입니다. 걸어서 5분입니다.", vi: "Nhà tôi gần ga. Đi bộ 5 phút.", my: "ကျွန်တော့်အိမ်က ဘူတာနားမှာပါ။ လမ်းလျှောက် ၅ မိနစ်ပါ။", ne: "मेरो घर स्टेसनको नजिक छ। हिँडेर ५ मिनेट लाग्छ।", ru: "Мой дом рядом со станцией. 5 минут пешком.", si: "මගේ ගෙදර දුම්රිය ස්ථානයට ළඟයි. පයින් විනාඩි 5යි." },
         choices: [
           "いえは えきから とおい",
           "いえは えきの ちかくに ある",
@@ -20468,7 +20492,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "ちかく = dekat, あるいて = berjalan kaki, 5ふん = 5 menit",
+          { id: "ちかく = dekat, あるいて = berjalan kaki, 5ふん = 5 menit", en: "ちかく = near, あるいて = on foot/walking, 5ふん = 5 minutes", ja: "ちかく＝近く、あるいて＝歩いて、5ふん＝5分", zh: "ちかく＝附近，あるいて＝步行，5ふん＝5分钟", ko: "ちかく＝근처, あるいて＝걸어서, 5ふん＝5분", vi: "ちかく = gần, あるいて = đi bộ, 5ふん = 5 phút", my: "ちかく = အနီး, あるいて = လမ်းလျှောက်၍, 5ふん = ၅ မိနစ်", ne: "ちかく = नजिक, あるいて = हिँडेर, 5ふん = ५ मिनेट", ru: "ちかく = рядом, あるいて = пешком, 5ふん = 5 минут", si: "ちかく = ළඟ, あるいて = පයින්, 5ふん = විනාඩි 5" },
         category: "transportasi",
         difficulty: 2,
       },
@@ -20476,7 +20500,7 @@ const JLPT_DATA = {
         id: "n5_5",
         title: "もんだい1 — Soal 5",
         jp: "この レストランは とても にぎやかです。でも、たべものは おいしいです。",
-        hint: "Restoran ini sangat ramai. Tapi makanannya enak.",
+        hint: { id: "Restoran ini sangat ramai. Tapi makanannya enak.", en: "This restaurant is very crowded. But the food is delicious.", ja: "このレストランはとてもにぎやかです。でも、食べ物はおいしいです。", zh: "这家餐厅非常热闹。但是食物很好吃。", ko: "이 레스토랑은 매우 붐빕니다. 하지만 음식은 맛있습니다.", vi: "Nhà hàng này rất đông đúc. Nhưng đồ ăn ngon.", my: "ဒီစားသောက်ဆိုင် အလွန်စည်ကားတယ်။ ဒါပေမယ့် အစားအစာ အရသာရှိတယ်။", ne: "यो रेस्टुरेन्ट धेरै भीडभाड छ। तर खाना मीठो छ।", ru: "В этом ресторане очень оживлённо. Но еда вкусная.", si: "මේ රෙස්ටොරන්ට ගොඩක් සෙනඟයි. ඒත් කෑම රසයි." },
         choices: [
           "レストランは しずかで たべものは まずい",
           "レストランは にぎやかで たべものは おいしい",
@@ -20484,7 +20508,7 @@ const JLPT_DATA = {
           "レストランは しずかで たべものは おいしい",
         ],
         answer: 1,
-        explanation: "にぎやか = ramai, たべもの = makanan, おいしい = enak",
+        explanation: { id: "にぎやか = ramai, たべもの = makanan, おいしい = enak", en: "にぎやか = lively/crowded, たべもの = food, おいしい = delicious", ja: "にぎやか＝賑やか、たべもの＝食べ物、おいしい＝おいしい", zh: "にぎやか＝热闹，たべもの＝食物，おいしい＝好吃", ko: "にぎやか＝북적임, たべもの＝음식, おいしい＝맛있다", vi: "にぎやか = nhộn nhịp, たべもの = đồ ăn, おいしい = ngon", my: "にぎやか = စည်ကားသည်, たべもの = အစားအစာ, おいしい = အရသာရှိသည်", ne: "にぎやか = भीडभाड, たべもの = खाना, おいしい = मीठो", ru: "にぎやか = оживлённо, たべもの = еда, おいしい = вкусно", si: "にぎやか = සෙනඟ, たべもの = කෑම, おいしい = රසයි" },
         category: "makanan",
         difficulty: 2,
       },
@@ -20496,7 +20520,7 @@ const JLPT_DATA = {
         id: "n5_6",
         title: "もんだい2 — Soal 1",
         jp: "A: すみません、いま なんじですか。B: 3じ 15ふんです。A: ありがとうございます。",
-        hint: "A: Permisi, sekarang jam berapa? B: Jam 3 lewat 15 menit. A: Terima kasih.",
+        hint: { id: "A: Permisi, sekarang jam berapa? B: Jam 3 lewat 15 menit. A: Terima kasih.", en: "A: Excuse me, what time is it now? B: It's 3:15. A: Thank you.", ja: "A：すみません、今何時ですか。B：3時15分です。A：ありがとうございます。", zh: "A：请问现在几点？B：3点15分。A：谢谢。", ko: "A: 실례합니다, 지금 몇 시입니까? B: 3시 15분입니다. A: 감사합니다.", vi: "A: Xin lỗi, bây giờ mấy giờ rồi? B: 3 giờ 15 phút. A: Cảm ơn.", my: "A: ဆောရီးလေ၊ အခု ဘယ်နှစ်နာရီလဲ။ B: ၃နာရီ ၁၅မိနစ်ပါ။ A: ကျေးဇူးတင်ပါတယ်။", ne: "A: माफ गर्नुहोस्, अहिले कति बज्यो? B: ३ बजेर १५ मिनेट भयो। A: धन्यवाद।", ru: "А: Извините, который сейчас час? Б: 3:15. А: Спасибо.", si: "A: සමාවෙන්න, දැන් වෙලාව කීයද? B: 3.15යි. A: ස්තූතියි." },
         choices: [
           "いま 2じ 15ふん だ",
           "いま 3じ 15ふん だ",
@@ -20504,7 +20528,7 @@ const JLPT_DATA = {
           "いま 3じ だ",
         ],
         answer: 1,
-        explanation: "なんじ = jam berapa, 3じ15ふん = jam 3 lewat 15 menit",
+        explanation: { id: "なんじ = jam berapa, 3じ15ふん = jam 3 lewat 15 menit", en: "なんじ = what time, 3じ15ふん = 3:15", ja: "なんじ＝何時、3じ15ふん＝3時15分", zh: "なんじ＝几点，3じ15ふん＝3点15分", ko: "なんじ＝몇 시, 3じ15ふん＝3시 15분", vi: "なんじ = mấy giờ, 3じ15ふん = 3 giờ 15 phút", my: "なんじ = ဘယ်နှစ်နာရီ, 3じ15ふん = ၃နာရီ ၁၅မိနစ်", ne: "なんじ = कति बजे, 3じ15ふん = ३ बजेर १५ मिनेट", ru: "なんじ = который час, 3じ15ふん = 3:15", si: "なんじ = කීයද, 3じ15ふん = 3.15" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20512,7 +20536,7 @@ const JLPT_DATA = {
         id: "n5_7",
         title: "もんだい2 — Soal 2",
         jp: "A: この ほんは たかいですか。B: いいえ、やすいです。500えんです。",
-        hint: "A: Apakah buku ini mahal? B: Tidak, murah. 500 yen.",
+        hint: { id: "A: Apakah buku ini mahal? B: Tidak, murah. 500 yen.", en: "A: Is this book expensive? B: No, it's cheap. 500 yen.", ja: "A：この本は高いですか。B：いいえ、安いです。500円です。", zh: "A：这本书贵吗？B：不，便宜。500日元。", ko: "A: 이 책은 비쌉니까? B: 아니요, 쌉니다. 500엔입니다.", vi: "A: Quyển sách này đắt không? B: Không, rẻ. 500 yên.", my: "A: ဒီစာအုပ် စျေးကြီးလား။ B: မကြီးဘူး၊ ဈေးပါပဲ။ ယန်း ၅၀၀ ပါ။", ne: "A: यो किताब महँगो हो? B: होइन, सस्तो छ। ५०० येन।", ru: "А: Эта книга дорогая? Б: Нет, дешёвая. 500 иен.", si: "A: මේ පොත මිල අධිකයිද? B: නෑ, ලාභයි. යෙන් 500යි." },
         choices: [
           "ほんは たかい",
           "ほんは やすい",
@@ -20520,7 +20544,7 @@ const JLPT_DATA = {
           "ほんは たかくないけど やすい",
         ],
         answer: 1,
-        explanation: "たかい = mahal, やすい = murah, 500えん = 500 yen",
+        explanation: { id: "たかい = mahal, やすい = murah, 500えん = 500 yen", en: "たかい = expensive, やすい = cheap, 500えん = 500 yen", ja: "たかい＝高い、やすい＝安い、500えん＝500円", zh: "たかい＝贵，やすい＝便宜，500えん＝500日元", ko: "たかい＝비싸다, やすい＝싸다, 500えん＝500엔", vi: "たかい = đắt, やすい = rẻ, 500えん = 500 yên", my: "たかい = စျေးကြီးသည်, やすい = စျေးသက်သာသည်, 500えん = ယန်း ၅၀၀", ne: "たかい = महँगो, やすい = सस्तो, 500えん = ५०० येन", ru: "たかい = дорого, やすい = дёшево, 500えん = 500 иен", si: "たかい = මිල අධිකයි, やすい = ලාභයි, 500えん = යෙන් 500" },
         category: "belanja",
         difficulty: 2,
       },
@@ -20528,7 +20552,7 @@ const JLPT_DATA = {
         id: "n5_8",
         title: "もんだい2 — Soal 3",
         jp: "A: きょうは なにを しますか。B: うちで べんきょうします。A: そうですか。",
-        hint: "A: Hari ini mau apa? B: Belajar di rumah. A: Begitu ya.",
+        hint: { id: "A: Hari ini mau apa? B: Belajar di rumah. A: Begitu ya.", en: "A: What are you doing today? B: Studying at home. A: I see.", ja: "A：今日は何をしますか。B：家で勉強します。A：そうですか。", zh: "A：今天做什么？B：在家学习。A：这样啊。", ko: "A: 오늘 뭐 해요? B: 집에서 공부해요. A: 그렇군요.", vi: "A: Hôm nay làm gì? B: Học ở nhà. A: Vậy à.", my: "A: ဒီနေ့ ဘာလုပ်မလဲ။ B: အိမ်မှာ စာလေ့လာမယ်။ A: ဟုတ်လား။", ne: "A: आज के गर्ने? B: घरमा पढ्ने। A: अच्छा।", ru: "А: Что делаешь сегодня? Б: Учусь дома. А: Понятно.", si: "A: අද මොකද කරන්නේ? B: ගෙදර පාඩම් කරනවා. A: එහෙමද." },
         choices: [
           "きょう がいしゃで はたらく",
           "きょう うちで べんきょうする",
@@ -20536,7 +20560,7 @@ const JLPT_DATA = {
           "きょう かいものに いく",
         ],
         answer: 1,
-        explanation: "なに = apa, うちで = di rumah, べんきょう = belajar",
+        explanation: { id: "なに = apa, うちで = di rumah, べんきょう = belajar", en: "なに = what, うちで = at home, べんきょう = study", ja: "なに＝何、うちで＝家で、べんきょう＝勉強", zh: "なに＝什么，うちで＝在家，べんきょう＝学习", ko: "なに＝무엇, うちで＝집에서, べんきょう＝공부", vi: "なに = gì, うちで = ở nhà, べんきょう = học tập", my: "なに = ဘာ, うちで = အိမ်မှာ, べんきょう = စာလေ့လာခြင်း", ne: "なに = के, うちで = घरमा, べんきょう = पढाइ", ru: "なに = что, うちで = дома, べんきょう = учёба", si: "なに = මොකද, うちで = ගෙදර, べんきょう = පාඩම්" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20544,7 +20568,7 @@ const JLPT_DATA = {
         id: "n5_9",
         title: "もんだい2 — Soal 4",
         jp: "A: この くつは あかくて きれいですね。B: そうですか。でも、ちいさいです。",
-        hint: "A: Sepatu ini merah dan cantik ya. B: Begitu ya. Tapi kecil.",
+        hint: { id: "A: Sepatu ini merah dan cantik ya. B: Begitu ya. Tapi kecil.", en: "A: These shoes are red and pretty. B: I see. But small.", ja: "A：この靴は赤くてきれいですね。B：そうですね。でも小さいです。", zh: "A：这双鞋是红色的，很漂亮呢。B：是啊。但是小了。", ko: "A: 이 신발은 빨갛고 예쁘네요. B: 그렇네요. 하지만 작아요.", vi: "A: Đôi giày này đỏ và đẹp nhỉ. B: Đúng vậy. Nhưng nhỏ.", my: "A: ဒီဖိနပ် အနီရောင်ဖြစ်ပြီး လှတယ်နော်။ B: ဟုတ်တယ်။ ဒါပေမယ့် ငယ်တယ်။", ne: "A: यो जुत्ता रातो र राम्रो छ नि। B: हो नि। तर सानो छ।", ru: "А: Эти туфли красные и красивые. Б: Да. Но маленькие.", si: "A: මේ සපත්තු රතුයි ලස්සනයි නේද. B: ඔව්. ඒත් පොඩියි." },
         choices: [
           "くつは あかくて おおきい",
           "くつは あおくて ちいさい",
@@ -20552,7 +20576,7 @@ const JLPT_DATA = {
           "くつは くろくて おおきい",
         ],
         answer: 2,
-        explanation: "あかい = merah, きれい = cantik, ちいさい = kecil",
+        explanation: { id: "あかい = merah, きれい = cantik, ちいさい = kecil", en: "あかい = red, きれい = pretty, ちいさい = small", ja: "あかい＝赤い、きれい＝きれい、ちいさい＝小さい", zh: "あかい＝红色，きれい＝漂亮，ちいさい＝小", ko: "あかい＝빨갛다, きれい＝예쁘다, ちいさい＝작다", vi: "あかい = đỏ, きれい = đẹp, ちいさい = nhỏ", my: "あかい = အနီရောင်, きれい = လှသည်, ちいさい = ငယ်သည်", ne: "あかい = रातो, きれい = राम्रो, ちいさい = सानो", ru: "あかい = красный, きれい = красивый, ちいさい = маленький", si: "あかい = රතු, きれい = ලස්සන, ちいさい = පොඩි" },
         category: "belanja",
         difficulty: 2,
       },
@@ -20560,7 +20584,7 @@ const JLPT_DATA = {
         id: "n5_10",
         title: "もんだい2 — Soal 5",
         jp: "A: あした なにを しますか。B: ともだちと こうえんに いきます。",
-        hint: "A: Besok mau apa? B: Pergi ke taman bersama teman.",
+        hint: { id: "A: Besok mau apa? B: Pergi ke taman bersama teman.", en: "A: What will you do tomorrow? B: Going to the park with a friend.", ja: "A：明日は何をしますか。B：友達と公園に行きます。", zh: "A：明天做什么？B：和朋友去公园。", ko: "A: 내일 뭐 해요? B: 친구와 공원에 가요.", vi: "A: Ngày mai làm gì? B: Đi công viên với bạn.", my: "A: မနက်ဖြန် ဘာလုပ်မလဲ။ B: သူငယ်ချင်းနဲ့ ပန်းခြံသွားမယ်။", ne: "A: भोलि के गर्ने? B: साथीसँग पार्कमा जाने।", ru: "А: Что будешь делать завтра? Б: Пойду в парк с другом.", si: "A: හෙට මොකද කරන්නේ? B: යාළුවෙක් එක්ක උද්‍යානයට යනවා." },
         choices: [
           "あした ひとりで こうえんに いく",
           "あした ともだちと こうえんに いく",
@@ -20569,7 +20593,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "あした = besok, ともだちと = dengan teman, こうえん = taman",
+          { id: "あした = besok, ともだちと = dengan teman, こうえん = taman", en: "あした = tomorrow, ともだちと = with a friend, こうえん = park", ja: "あした＝明日、ともだちと＝友達と、こうえん＝公園", zh: "あした＝明天，ともだちと＝和朋友，こうえん＝公园", ko: "あした＝내일, ともだちと＝친구와, こうえん＝공원", vi: "あした = ngày mai, ともだちと = với bạn, こうえん = công viên", my: "あした = မနက်ဖြန်, ともだちと = သူငယ်ချင်းနဲ့, こうえん = ပန်းခြံ", ne: "あした = भोलि, ともだちと = साथीसँग, こうえん = पार्क", ru: "あした = завтра, ともだちと = с другом, こうえん = парк", si: "あした = හෙට, ともだちと = යාළුවා සමඟ, こうえん = උද්‍යානය" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20581,7 +20605,7 @@ const JLPT_DATA = {
         id: "n5_11",
         title: "もんだい3 — Soal 1",
         jp: "まいあさ、7じに おきます。あさごはんを たべて、8じに がっこうに いきます。",
-        hint: "Setiap pagi, bangun jam 7. Makan sarapan, lalu jam 8 pergi ke sekolah.",
+        hint: { id: "Setiap pagi, bangun jam 7. Makan sarapan, lalu jam 8 pergi ke sekolah.", en: "Wakes up at 7 every morning. Eats breakfast, then goes to school at 8.", ja: "毎朝7時に起きます。朝ごはんを食べて、8時に学校に行きます。", zh: "每天早上7点起床。吃早饭后8点去学校。", ko: "매일 아침 7시에 일어납니다. 아침을 먹고 8시에 학교에 갑니다.", vi: "Mỗi sáng thức dậy lúc 7 giờ. Ăn sáng rồi 8 giờ đi học.", my: "နံနက်တိုင်း ၇နာရီမှာ နိုးတယ်။ မနက်စာစားပြီး ၈နာရီမှာ ကျောင်းသွားတယ်။", ne: "हरेक बिहान ७ बजे उठ्छु। बिहानको खाना खाएर ८ बजे स्कूल जान्छु।", ru: "Каждое утро встаю в 7. Завтракаю, затем в 8 иду в школу.", si: "හැම උදෙයම 7ට නැගිටිනවා. උදේ කෑම කාලා 8ට පාසලට යනවා." },
         choices: [
           "7じに おきて、あさごはんを たべて、8じに がっこうに いく",
           "8じに おきて、あさごはんを たべて、9じに がっこうに いく",
@@ -20590,7 +20614,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "まいあさ = setiap pagi, あさごはん = sarapan, がっこう = sekolah",
+          { id: "まいあさ = setiap pagi, あさごはん = sarapan, がっこう = sekolah", en: "まいあさ = every morning, あさごはん = breakfast, がっこう = school", ja: "まいあさ＝毎朝、あさごはん＝朝ごはん、がっこう＝学校", zh: "まいあさ＝每天早上，あさごはん＝早饭，がっこう＝学校", ko: "まいあさ＝매일 아침, あさごはん＝아침밥, がっこう＝학교", vi: "まいあさ = mỗi sáng, あさごはん = bữa sáng, がっこう = trường học", my: "まいあさ = နံနက်တိုင်း, あさごはん = မနက်စာ, がっこう = ကျောင်း", ne: "まいあさ = हरेक बिहान, あさごはん = बिहानको खाना, がっこう = स्कूल", ru: "まいあさ = каждое утро, あさごはん = завтрак, がっこう = школа", si: "まいあさ = හැම උදෙයම, あさごはん = උදේ කෑම, がっこう = පාසල" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20598,7 +20622,7 @@ const JLPT_DATA = {
         id: "n5_12",
         title: "もんだい3 — Soal 2",
         jp: "きょうは ともだちの たんじょうびです。だから、けーきを かいました。",
-        hint: "Hari ini ulang tahun teman. Karena itu, membeli kue.",
+        hint: { id: "Hari ini ulang tahun teman. Karena itu, membeli kue.", en: "Today is a friend's birthday. So, buying a cake.", ja: "今日は友達の誕生日です。だから、ケーキを買います。", zh: "今天是朋友的生日。所以买蛋糕。", ko: "오늘은 친구 생일입니다. 그래서 케이크를 삽니다.", vi: "Hôm nay là sinh nhật bạn. Vì vậy mua bánh kem.", my: "ဒီနေ့ သူငယ်ချင်း မွေးနေ့ပါ။ ဒါကြောင့် ကိတ်မုန့်ဝယ်မယ်။", ne: "आज साथीको जन्मदिन हो। त्यसैले, केक किन्छु।", ru: "Сегодня день рождения друга. Поэтому покупаю торт.", si: "අද යාළුවෙකුගේ උපන් දිනයයි. ඒ නිසා කේක් එකක් ගන්නවා." },
         choices: [
           "きょうは ともだちの たんじょうびで、けーきを かった",
           "きょうは ともだちの たんじょうびじゃない",
@@ -20607,7 +20631,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "たんじょうび = ulang tahun, だから = karena itu, けーき = kue",
+          { id: "たんじょうび = ulang tahun, だから = karena itu, けーき = kue", en: "たんじょうび = birthday, だから = so, けーき = cake", ja: "たんじょうび＝誕生日、だから＝だから、けーき＝ケーキ", zh: "たんじょうび＝生日，だから＝所以，けーき＝蛋糕", ko: "たんじょうび＝생일, だから＝그래서, けーき＝케이크", vi: "たんじょうび = sinh nhật, だから = vì vậy, けーき = bánh kem", my: "たんじょうび = မွေးနေ့, だから = ဒါကြောင့်, けーき = ကိတ်မုန့်", ne: "たんじょうび = जन्मदिन, だから = त्यसैले, けーき = केक", ru: "たんじょうび = день рождения, だから = поэтому, けーき = торт", si: "たんじょうび = උපන් දිනය, だから = ඒ නිසා, けーき = කේක්" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20615,7 +20639,7 @@ const JLPT_DATA = {
         id: "n5_13",
         title: "もんだい3 — Soal 3",
         jp: "あしたは にちようびです。だから、がっこうは やすみです。ともだちと あそびます。",
-        hint: "Besok hari Minggu. Karena itu, sekolah libur. Akan bermain dengan teman.",
+        hint: { id: "Besok hari Minggu. Karena itu, sekolah libur. Akan bermain dengan teman.", en: "Tomorrow is Sunday. So, school is off. Will play with friends.", ja: "明日は日曜日です。だから、学校は休みです。友達と遊びます。", zh: "明天是星期日。所以学校放假。和朋友一起玩。", ko: "내일은 일요일입니다. 그래서 학교는 쉽니다. 친구와 놉니다.", vi: "Ngày mai là Chủ nhật. Vì vậy nghỉ học. Sẽ chơi với bạn.", my: "မနက်ဖြန် တနင်္ဂနွေနေ့ပါ။ ဒါကြောင့် ကျောင်းပိတ်ပါတယ်။ သူငယ်ချင်းနဲ့ ကစားမယ်။", ne: "भोलि आइतबार हो। त्यसैले, स्कूल बिदा छ। साथीहरूसँग खेल्छु।", ru: "Завтра воскресенье. Поэтому в школе выходной. Буду играть с друзьями.", si: "හෙට ඉරිදායි. ඒ නිසා පාසල නෑ. යාළුවන් එක්ක සෙල්ලම් කරනවා." },
         choices: [
           "あした がっこうに いく",
           "あした がっこうが やすみで ともだちと あそぶ",
@@ -20623,7 +20647,7 @@ const JLPT_DATA = {
           "あした うちで ねる",
         ],
         answer: 1,
-        explanation: "にちようび = Minggu, やすみ = libur, あそぶ = bermain",
+        explanation: { id: "にちようび = Minggu, やすみ = libur, あそぶ = bermain", en: "にちようび = Sunday, やすみ = day off, あそぶ = to play", ja: "にちようび＝日曜日、やすみ＝休み、あそぶ＝遊ぶ", zh: "にちようび＝星期日，やすみ＝休息，あそぶ＝玩", ko: "にちようび＝일요일, やすみ＝휴일, あそぶ＝놀다", vi: "にちようび = Chủ nhật, やすみ = nghỉ, あそぶ = chơi", my: "にちようび = တနင်္ဂနွေနေ့, やすみ = ပိတ်ရက်, あそぶ = ကစားသည်", ne: "にちようび = आइतबार, やすみ = बिदा, あそぶ = खेल्नु", ru: "にちようび = воскресенье, やすみ = выходной, あそぶ = играть", si: "にちようび = ඉරිදා, やすみ = නිවාඩුව, あそぶ = සෙල්ලම් කරනවා" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20631,7 +20655,7 @@ const JLPT_DATA = {
         id: "n5_14",
         title: "もんだい3 — Soal 4",
         jp: "わたしは いま スーパーに います。くだものと やさいを かいます。",
-        hint: "Saya sekarang di supermarket. Membeli buah dan sayur.",
+        hint: { id: "Saya sekarang di supermarket. Membeli buah dan sayur.", en: "I'm at the supermarket now. Buying fruit and vegetables.", ja: "今、スーパーにいます。果物と野菜を買います。", zh: "我现在在超市。买水果和蔬菜。", ko: "지금 슈퍼마켓에 있습니다. 과일과 채소를 삽니다.", vi: "Bây giờ tôi đang ở siêu thị. Mua trái cây và rau.", my: "အခု စူပါမားကတ်မှာ ရှိတယ်။ သစ်သီးနဲ့ ဟင်းသီးဟင်းရွက် ဝယ်မယ်။", ne: "अहिले सुपरमार्केटमा छु। फलफूल र तरकारी किन्छु।", ru: "Сейчас я в супермаркете. Покупаю фрукты и овощи.", si: "දැන් සුපර්මාකට් එකේ ඉන්නවා. පළතුරු සහ එළවලු ගන්නවා." },
         choices: [
           "いま スーパーに いて、くだものと やさいを かう",
           "いま デパートに いて、くつを かう",
@@ -20639,7 +20663,7 @@ const JLPT_DATA = {
           "いま うちに いる",
         ],
         answer: 0,
-        explanation: "スーパー = supermarket, くだもの = buah, やさい = sayur",
+        explanation: { id: "スーパー = supermarket, くだもの = buah, やさい = sayur", en: "スーパー = supermarket, くだもの = fruit, やさい = vegetables", ja: "スーパー＝スーパー、くだもの＝果物、やさい＝野菜", zh: "スーパー＝超市，くだもの＝水果，やさい＝蔬菜", ko: "スーパー＝슈퍼마켓, くだもの＝과일, やさい＝채소", vi: "スーパー = siêu thị, くだもの = trái cây, やさい = rau", my: "スーパー = စူပါမားကတ်, くだもの = သစ်သီး, やさい = ဟင်းသီးဟင်းရွက်", ne: "スーパー = सुपरमार्केट, くだもの = फलफूल, やさい = तरकारी", ru: "スーパー = супермаркет, くだもの = фрукты, やさい = овощи", si: "スーパー = සුපර්මාකට්, くだもの = පළතුරු, やさい = එළවලු" },
         category: "belanja",
         difficulty: 2,
       },
@@ -20647,7 +20671,7 @@ const JLPT_DATA = {
         id: "n5_15",
         title: "もんだい3 — Soal 5",
         jp: "まいばん、9じに ねます。でも、きょうは しゅくだいが おおいので、10じに ねます。",
-        hint: "Setiap malam, tidur jam 9. Tapi hari ini PR banyak, jadi tidur jam 10.",
+        hint: { id: "Setiap malam, tidur jam 9. Tapi hari ini PR banyak, jadi tidur jam 10.", en: "Sleeps at 9 every night. But today lots of homework, so sleeps at 10.", ja: "毎晩9時に寝ます。でも今日は宿題が多いので、10時に寝ます。", zh: "每晚9点睡觉。但今天作业多，所以10点睡。", ko: "매일 밤 9시에 잡니다. 하지만 오늘은 숙제가 많아서 10시에 잡니다.", vi: "Mỗi tối ngủ lúc 9 giờ. Nhưng hôm nay bài tập nhiều nên ngủ lúc 10 giờ.", my: "ညတိုင်း ၉နာရီမှာ အိပ်တယ်။ ဒါပေမယ့် ဒီနေ့ အိမ်စာများလို့ ၁၀နာရီမှာ အိပ်မယ်။", ne: "हरेक राति ९ बजे सुत्छु। तर आज गृहकार्य धेरै भएकोले १० बजे सुत्छु।", ru: "Каждый вечер ложусь спать в 9. Но сегодня много домашки, поэтому лягу в 10.", si: "හැම රාත්‍රියක්ම 9ට නිදාගන්නවා. ඒත් අද වැඩිය ගෙදර වැඩ නිසා 10ට නිදාගන්නවා." },
         choices: [
           "まいばん 10じに ねる",
           "きょう 10じに ねる",
@@ -20655,7 +20679,7 @@ const JLPT_DATA = {
           "まいばん 9じに おきる",
         ],
         answer: 1,
-        explanation: "まいばん = setiap malam, ねます = tidur, しゅくだい = PR",
+        explanation: { id: "まいばん = setiap malam, ねます = tidur, しゅくだい = PR", en: "まいばん = every night, ねます = to sleep, しゅくだい = homework", ja: "まいばん＝毎晩、ねます＝寝ます、しゅくだい＝宿題", zh: "まいばん＝每晚，ねます＝睡觉，しゅくだい＝作业", ko: "まいばん＝매일 밤, ねます＝잡니다, しゅくだい＝숙제", vi: "まいばん = mỗi tối, ねます = đi ngủ, しゅくだい = bài tập về nhà", my: "まいばん = ညတိုင်း, ねます = အိပ်သည်, しゅくだい = အိမ်စာ", ne: "まいばん = हरेक राति, ねます = सुत्नु, しゅくだい = गृहकार्य", ru: "まいばん = каждый вечер, ねます = спать, しゅくだい = домашнее задание", si: "まいばん = හැම රාත්‍රියක්ම, ねます = නිදාගන්නවා, しゅくだい = ගෙදර වැඩ" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20667,7 +20691,7 @@ const JLPT_DATA = {
         id: "n5_16",
         title: "もんだい4 — Soal 1",
         jp: "A: すみません、えきは どこですか。B: まっすぐ いって、みぎに まがってください。A: ありがとうございます。",
-        hint: "A: Permisi, stasiun di mana? B: Jalan lurus, lalu belok kanan. A: Terima kasih.",
+        hint: { id: "A: Permisi, stasiun di mana? B: Jalan lurus, lalu belok kanan. A: Terima kasih.", en: "A: Excuse me, where's the station? B: Go straight, then turn right. A: Thank you.", ja: "A：すみません、駅はどこですか。B：まっすぐ行って、右に曲がってください。A：ありがとうございます。", zh: "A：请问车站在哪里？B：直走然后右转。A：谢谢。", ko: "A: 실례합니다, 역이 어디예요? B: 곧장 가서 오른쪽으로 도세요. A: 감사합니다.", vi: "A: Xin lỗi, ga ở đâu? B: Đi thẳng rồi rẽ phải. A: Cảm ơn.", my: "A: ဆောရီးလေ၊ ဘူတာက ဘယ်နားလဲ။ B: တည့်တည့်သွားပြီး ညာဘက်ကွေ့ပါ။ A: ကျေးဇူးတင်ပါတယ်။", ne: "A: माफ गर्नुहोस्, स्टेसन कहाँ छ? B: सिधा गएर दायाँ मोड्नुहोस्। A: धन्यवाद।", ru: "А: Извините, где станция? Б: Идите прямо, потом направо. А: Спасибо.", si: "A: සමාවෙන්න, ස්ටේෂන් එක කොහෙද? B: කෙළින්ම ගිහින් දකුණට හැරෙන්න. A: ස්තූතියි." },
         choices: [
           "えきは ひだりに ある",
           "まっすぐ いって みぎに まがる",
@@ -20675,7 +20699,7 @@ const JLPT_DATA = {
           "みぎに まがってから まっすぐ",
         ],
         answer: 1,
-        explanation: "まっすぐ = lurus, みぎ = kanan, まがる = belok",
+        explanation: { id: "まっすぐ = lurus, みぎ = kanan, まがる = belok", en: "まっすぐ = straight, みぎ = right, まがる = to turn", ja: "まっすぐ＝まっすぐ、みぎ＝右、まがる＝曲がる", zh: "まっすぐ＝直走，みぎ＝右边，まがる＝转弯", ko: "まっすぐ＝곧장, みぎ＝오른쪽, まがる＝돌다", vi: "まっすぐ = thẳng, みぎ = bên phải, まがる = rẽ", my: "まっすぐ = တည့်တည့်, みぎ = ညာဘက်, まがる = ကွေ့သည်", ne: "まっすぐ = सिधा, みぎ = दायाँ, まがる = मोड्नु", ru: "まっすぐ = прямо, みぎ = направо, まがる = поворачивать", si: "まっすぐ = කෙළින්ම, みぎ = දකුණ, まがる = හැරෙනවා" },
         category: "transportasi",
         difficulty: 2,
       },
@@ -20683,7 +20707,7 @@ const JLPT_DATA = {
         id: "n5_17",
         title: "もんだい4 — Soal 2",
         jp: "A: これは なんですか。B: それは にほんごの ほんです。A: そうですか。",
-        hint: "A: Ini apa? B: Itu buku bahasa Jepang. A: Begitu ya.",
+        hint: { id: "A: Ini apa? B: Itu buku bahasa Jepang. A: Begitu ya.", en: "A: What's this? B: That's a Japanese book. A: I see.", ja: "A：これは何ですか。B：それは日本語の本です。A：そうですか。", zh: "A：这是什么？B：那是日语书。A：这样啊。", ko: "A: 이것은 무엇입니까? B: 그것은 일본어 책입니다. A: 그렇군요.", vi: "A: Đây là gì? B: Đó là sách tiếng Nhật. A: Vậy à.", my: "A: ဒါ ဘာလဲ။ B: ဒါက ဂျပန်စာအုပ်ပါ။ A: ဟုတ်လား။", ne: "A: यो के हो? B: त्यो जापानी भाषाको किताब हो। A: अच्छा।", ru: "А: Что это? Б: Это учебник японского. А: Понятно.", si: "A: මේක මොකක්ද? B: ඒක ජපන් පොතක්. A: එහෙමද." },
         choices: [
           "これは えいごの ほん だ",
           "それは にほんごの ほん だ",
@@ -20691,7 +20715,7 @@ const JLPT_DATA = {
           "それは えいごの ほん だ",
         ],
         answer: 1,
-        explanation: "なん = apa, にほんご = bahasa Jepang, ほん = buku",
+        explanation: { id: "なん = apa, にほんご = bahasa Jepang, ほん = buku", en: "なん = what, にほんご = Japanese language, ほん = book", ja: "なん＝何、にほんご＝日本語、ほん＝本", zh: "なん＝什么，にほんご＝日语，ほん＝书", ko: "なん＝무엇, にほんご＝일본어, ほん＝책", vi: "なん = gì, にほんご = tiếng Nhật, ほん = sách", my: "なん = ဘာ, にほんご = ဂျပန်စာ, ほん = စာအုပ်", ne: "なん = के, にほんご = जापानी भाषा, ほん = किताब", ru: "なん = что, にほんご = японский язык, ほん = книга", si: "なん = මොකක්ද, にほんご = ජපන් භාෂාව, ほん = පොත" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20699,7 +20723,7 @@ const JLPT_DATA = {
         id: "n5_18",
         title: "もんだい4 — Soal 3",
         jp: "A: あの ひと は だれですか。B: わたしの せんせいです。A: ああ、そうですか。",
-        hint: "A: Orang itu siapa? B: Guru saya. A: Oh, begitu ya.",
+        hint: { id: "A: Orang itu siapa? B: Guru saya. A: Oh, begitu ya.", en: "A: Who is that person? B: My teacher. A: Oh, I see.", ja: "A：あの人は誰ですか。B：私の先生です。A：ああ、そうですか。", zh: "A：那个人是谁？B：是我的老师。A：哦，这样啊。", ko: "A: 저 사람은 누구예요? B: 제 선생님이에요. A: 아, 그렇군요.", vi: "A: Người đó là ai? B: Là giáo viên của tôi. A: À, vậy à.", my: "A: အဲဒီလူက ဘယ်သူလဲ။ B: ကျွန်တော့်ဆရာပါ။ A: အာ ဟုတ်လား။", ne: "A: त्यो मान्छे को हो? B: मेरो शिक्षक हो। A: ओहो, अच्छा।", ru: "А: Кто этот человек? Б: Это мой учитель. А: А, понятно.", si: "A: ඒ කවුද? B: මගේ ගුරුතුමා. A: ආ, එහෙමද." },
         choices: [
           "あの ひと は せんせい だ",
           "あの ひと は がくせい だ",
@@ -20707,7 +20731,7 @@ const JLPT_DATA = {
           "あの ひと は かぞく だ",
         ],
         answer: 0,
-        explanation: "だれ = siapa, せんせい = guru",
+        explanation: { id: "だれ = siapa, せんせい = guru", en: "だれ = who, せんせい = teacher", ja: "だれ＝誰、せんせい＝先生", zh: "だれ＝谁，せんせい＝老师", ko: "だれ＝누구, せんせい＝선생님", vi: "だれ = ai, せんせい = giáo viên", my: "だれ = ဘယ်သူ, せんせい = ဆရာ", ne: "だれ = को, せんせい = शिक्षक", ru: "だれ = кто, せんせい = учитель", si: "だれ = කවුද, せんせい = ගුරුතුමා" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20715,7 +20739,7 @@ const JLPT_DATA = {
         id: "n5_19",
         title: "もんだい4 — Soal 4",
         jp: "A: きょうは いい てんきですね。B: そうですね。さんぽに いきませんか。A: いいですね。いきましょう。",
-        hint: "A: Cuaca bagus ya hari ini. B: Ya. Mau pergi jalan-jalan? A: Bagus. Ayo pergi.",
+        hint: { id: "A: Cuaca bagus ya hari ini. B: Ya. Mau pergi jalan-jalan? A: Bagus. Ayo pergi.", en: "A: Nice weather today, isn't it? B: Yes. Want to go for a walk? A: Great. Let's go.", ja: "A：今日はいい天気ですね。B：はい。散歩に行きませんか。A：いいですね。行きましょう。", zh: "A：今天天气真好呢。B：是的。要去散步吗？A：好啊。走吧。", ko: "A: 오늘 날씨 좋네요. B: 네. 산책하러 갈까요? A: 좋아요. 갑시다.", vi: "A: Hôm nay thời tiết đẹp nhỉ. B: Vâng. Đi dạo không? A: Được đó. Đi thôi.", my: "A: ဒီနေ့ ရာသီဥတု ကောင်းတယ်နော်။ B: ဟုတ်ကဲ့။ ကျင်း တစ်ပတ်လှည့်ကြမလား။ A: ကောင်းတယ်။ သွားကြမယ်။", ne: "A: आज मौसम राम्रो छ नि। B: हो। घुम्न जाने? A: राम्रो। जाऔं।", ru: "А: Сегодня хорошая погода, правда? Б: Да. Пойдём гулять? А: Отлично. Пойдём.", si: "A: අද කාලගුණය හොඳයි නේද. B: ඔව්. ඇවිදින්න යමුද. A: හොඳයි. යමු." },
         choices: [
           "てんきが わるいので さんぽに いかない",
           "てんきが いいので さんぽに いく",
@@ -20724,7 +20748,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "てんき = cuaca, さんぽ = jalan-jalan, いきましょう = ayo pergi",
+          { id: "てんき = cuaca, さんぽ = jalan-jalan, いきましょう = ayo pergi", en: "てんき = weather, さんぽ = walk, いきましょう = let's go", ja: "てんき＝天気、さんぽ＝散歩、いきましょう＝行きましょう", zh: "てんき＝天气，さんぽ＝散步，いきましょう＝走吧", ko: "てんき＝날씨, さんぽ＝산책, いきましょう＝갑시다", vi: "てんき = thời tiết, さんぽ = đi dạo, いきましょう = đi thôi", my: "てんき = ရာသီဥတု, さんぽ = ကျင်းလှည့်ခြင်း, いきましょう = သွားကြမယ်", ne: "てんき = मौसम, さんぽ = हिँडडुल, いきましょう = जाऔं", ru: "てんき = погода, さんぽ = прогулка, いきましょう = пойдём", si: "てんき = කාලගුණය, さんぽ = ඇවිදීම, いきましょう = යමු" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20732,7 +20756,7 @@ const JLPT_DATA = {
         id: "n5_20",
         title: "もんだい4 — Soal 5",
         jp: "A: あした、ひまですか。B: いいえ、あしたは いそがしいです。A: そうですか。じゃあ、こんど また。",
-        hint: "A: Besok senggang? B: Tidak, besok sibuk. A: Begitu ya. Kalau begitu lain kali.",
+        hint: { id: "A: Besok senggang? B: Tidak, besok sibuk. A: Begitu ya. Kalau begitu lain kali.", en: "A: Free tomorrow? B: No, busy tomorrow. A: I see. Maybe next time.", ja: "A：明日は暇ですか。B：いいえ、明日は忙しいです。A：そうですか。じゃあ、今度。", zh: "A：明天有空吗？B：不，明天很忙。A：这样啊。那下次吧。", ko: "A: 내일 한가해요? B: 아니요, 내일 바빠요. A: 그렇군요. 그럼 다음에.", vi: "A: Ngày mai rảnh không? B: Không, mai bận. A: Vậy à. Vậy lần sau nhé.", my: "A: မနက်ဖြန် အားလား။ B: မအားဘူး၊ မနက်ဖြန် အလုပ်များတယ်။ A: ဟုတ်လား။ ဒါဆို နောက်တစ်ကြိမ်။", ne: "A: भोलि फुर्सद छ? B: छैन, भोलि व्यस्त छु। A: अच्छा। त्यसो भए फेरि कहिल्यै।", ru: "А: Завтра свободен? Б: Нет, завтра занят. А: Понятно. Тогда в другой раз.", si: "A: හෙට ෆ්‍රී ද? B: නෑ, හෙට කාර්යබහුලයි. A: එහෙමද. එහෙනම් ලඟදිම." },
         choices: [
           "あした ひまだ",
           "あした いそがしい",
@@ -20740,7 +20764,7 @@ const JLPT_DATA = {
           "あした べんきょうする",
         ],
         answer: 1,
-        explanation: "ひま = senggang, いそがしい = sibuk, こんど = lain kali",
+        explanation: { id: "ひま = senggang, いそがしい = sibuk, こんど = lain kali", en: "ひま = free time, いそがしい = busy, こんど = next time", ja: "ひま＝暇、いそがしい＝忙しい、こんど＝今度", zh: "ひま＝空闲，いそがしい＝忙碌，こんど＝下次", ko: "ひま＝한가함, いそがしい＝바쁨, こんど＝다음번", vi: "ひま = rảnh rỗi, いそがしい = bận rộn, こんど = lần sau", my: "ひま = အားချိန်, いそがしい = အလုပ်များသည်, こんど = နောက်တစ်ကြိမ်", ne: "ひま = फुर्सद, いそがしい = व्यस्त, こんど = अर्को पटक", ru: "ひま = свободное время, いそがしい = занятой, こんど = в следующий раз", si: "ひま = නිදහස් වේලාව, いそがしい = කාර්යබහුල, こんど = ලඟදිම" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20752,7 +20776,7 @@ const JLPT_DATA = {
         id: "n5_21",
         title: "もんだい5 — Soal 1",
         jp: "この くすりは いちにち 2かい、あさと ばんに のんで ください。",
-        hint: "Minum obat ini 2 kali sehari, pagi dan malam.",
+        hint: { id: "Minum obat ini 2 kali sehari, pagi dan malam.", en: "Take this medicine twice a day, morning and night.", ja: "この薬は1日2回、朝と晩に飲んでください。", zh: "这个药一天2次，早晚服用。", ko: "이 약은 하루 2번, 아침과 밤에 드세요.", vi: "Uống thuốc này 2 lần một ngày, sáng và tối.", my: "ဒီဆေးကို တစ်ရက် ၂ကြိမ်၊ မနက်နဲ့ ညမှာ သောက်ပါ။", ne: "यो औषधि दिनको २ पटक, बिहान र बेलुका खानुहोस्।", ru: "Принимайте это лекарство 2 раза в день, утром и вечером.", si: "මේ බෙහෙත දිනකට 2 වතාවක් උදේ සහ රාත්‍රියේ බොන්න." },
         choices: [
           "あさだけ のむ",
           "あさと ばんに のむ",
@@ -20761,7 +20785,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "くすり = obat, いちにち2かい = 2 kali sehari, あさとばん = pagi dan malam",
+          { id: "くすり = obat, いちにち2かい = 2 kali sehari, あさとばん = pagi dan malam", en: "くすり = medicine, いちにち2かい = twice a day, あさとばん = morning and night", ja: "くすり＝薬、いちにち2かい＝1日2回、あさとばん＝朝と晩", zh: "くすり＝药，いちにち2かい＝一天2次，あさとばん＝早晚", ko: "くすり＝약, いちにち2かい＝하루 2번, あさとばん＝아침과 밤", vi: "くすり = thuốc, いちにち2かい = 2 lần một ngày, あさとばん = sáng và tối", my: "くすり = ဆေး, いちにち2かい = တစ်ရက် ၂ကြိမ်, あさとばん = မနက်နဲ့ည", ne: "くすり = औषधि, いちにち2かい = दिनको २ पटक, あさとばん = बिहान र बेलुका", ru: "くすり = лекарство, いちにち2かい = 2 раза в день, あさとばん = утром и вечером", si: "くすり = බෙහෙත, いちにち2かい = දිනකට 2 වතාවක්, あさとばん = උදේ සහ රාත්‍රියේ" },
         category: "kehidupan",
         difficulty: 2,
       },
@@ -20769,7 +20793,7 @@ const JLPT_DATA = {
         id: "n5_22",
         title: "もんだい5 — Soal 2",
         jp: "この ほんは としょかんで かりることが できます。でも、2しゅうかん いないに かえしてください。",
-        hint: "Buku ini bisa dipinjam di perpustakaan. Tapi kembalikan dalam 2 minggu.",
+        hint: { id: "Buku ini bisa dipinjam di perpustakaan. Tapi kembalikan dalam 2 minggu.", en: "This book can be borrowed from the library. But return it within 2 weeks.", ja: "この本は図書館で借りられます。でも、2週間以内に返してください。", zh: "这本书可以在图书馆借。但请在2周内归还。", ko: "이 책은 도서관에서 빌릴 수 있습니다. 하지만 2주 이내에 반납하세요.", vi: "Sách này có thể mượn ở thư viện. Nhưng phải trả trong 2 tuần.", my: "ဒီစာအုပ်ကို စာကြည့်တိုက်မှာ ငှားလို့ရပါတယ်။ ဒါပေမယ့် ၂ပတ်အတွင်း ပြန်ပေးပါ။", ne: "यो किताब पुस्तकालयबाट लिन सकिन्छ। तर २ हप्ताभित्र फिर्ता गर्नुहोस्।", ru: "Эту книгу можно взять в библиотеке. Но верните её в течение 2 недель.", si: "මේ පොත පුස්තකාලයෙන් ණයට ගන්න පුළුවන්. ඒත් සති 2ක් ඇතුළත ආපහු දෙන්න." },
         choices: [
           "としょかんで ほんを かう",
           "ほんを 2しゅうかん かりられる",
@@ -20778,7 +20802,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "としょかん = perpustakaan, かりる = meminjam, 2しゅうかん = 2 minggu, かえす = mengembalikan",
+          { id: "としょかん = perpustakaan, かりる = meminjam, 2しゅうかん = 2 minggu, かえす = mengembalikan", en: "としょかん = library, かりる = to borrow, 2しゅうかん = 2 weeks, かえす = to return", ja: "としょかん＝図書館、かりる＝借りる、2しゅうかん＝2週間、かえす＝返す", zh: "としょかん＝图书馆，かりる＝借，2しゅうかん＝2周，かえす＝归还", ko: "としょかん＝도서관, かりる＝빌리다, 2しゅうかん＝2주, かえす＝반납하다", vi: "としょかん = thư viện, かりる = mượn, 2しゅうかん = 2 tuần, かえす = trả lại", my: "としょかん = စာကြည့်တိုက်, かりる = ငှားသည်, 2しゅうかん = ၂ပတ်, かえす = ပြန်ပေးသည်", ne: "としょかん = पुस्तकालय, かりる = लिनु, 2しゅうかん = २ हप्ता, かえす = फिर्ता गर्नु", ru: "としょかん = библиотека, かりる = брать, 2しゅうかん = 2 недели, かえす = вернуть", si: "としょかん = පුස්තකාලය, かりる = ණයට ගැනීම, 2しゅうかん = සති 2, かえす = ආපහු දීම" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20786,7 +20810,7 @@ const JLPT_DATA = {
         id: "n5_23",
         title: "もんだい5 — Soal 3",
         jp: "えきの まえで まって います。あかい くるまに のって います。",
-        hint: "Menunggu di depan stasiun. Saya naik mobil merah.",
+        hint: { id: "Menunggu di depan stasiun. Saya naik mobil merah.", en: "Waiting in front of the station. I'm riding in a red car.", ja: "駅の前で待っています。赤い車に乗っています。", zh: "在车站前等。乘坐红色的车。", ko: "역 앞에서 기다리고 있습니다. 빨간 차를 타고 있습니다.", vi: "Đang đợi trước ga. Tôi đang đi xe màu đỏ.", my: "ဘူတာရှေ့မှာ စောင့်နေတယ်။ အနီရောင်ကားနဲ့ လာနေတယ်။", ne: "स्टेसनको अगाडि पर्खिरहेको छु। रातो कारमा छु।", ru: "Жду перед станцией. Я в красной машине.", si: "ස්ටේෂන් ඉස්සරහ ඉන්නවා. රතු කාරයේ ඉන්නවා." },
         choices: [
           "あおい くるまに のっている",
           "あかい くるまに のっている",
@@ -20795,7 +20819,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "えきのまえ = depan stasiun, あかい = merah, くるま = mobil",
+          { id: "えきのまえ = depan stasiun, あかい = merah, くるま = mobil", en: "えきのまえ = in front of the station, あかい = red, くるま = car", ja: "えきのまえ＝駅の前、あかい＝赤い、くるま＝車", zh: "えきのまえ＝车站前，あかい＝红色，くるま＝车", ko: "えきのまえ＝역 앞, あかい＝빨간, くるま＝자동차", vi: "えきのまえ = trước ga, あかい = màu đỏ, くるま = xe hơi", my: "えきのまえ = ဘူတာရှေ့, あかい = အနီရောင်, くるま = ကား", ne: "えきのまえ = स्टेसनको अगाडि, あかい = रातो, くるま = कार", ru: "えきのまえ = перед станцией, あかい = красный, くるま = машина", si: "えきのまえ = ස්ටේෂන් ඉස්සරහ, あかい = රතු, くるま = කාරය" },
         category: "transportasi",
         difficulty: 2,
       },
@@ -20803,7 +20827,7 @@ const JLPT_DATA = {
         id: "n5_24",
         title: "もんだい5 — Soal 4",
         jp: "この しょくどうは 11じから 2じまで です。ひるごはんを たべられます。",
-        hint: "Kantin ini buka dari jam 11 sampai jam 2. Bisa makan siang.",
+        hint: { id: "Kantin ini buka dari jam 11 sampai jam 2. Bisa makan siang.", en: "This cafeteria is open from 11 to 2. You can have lunch.", ja: "この食堂は11時から2時まで開いています。昼ごはんが食べられます。", zh: "这家食堂从11点开到2点。可以吃午饭。", ko: "이 식당은 11시부터 2시까지 열려 있습니다. 점심을 먹을 수 있습니다.", vi: "Căn tin này mở từ 11 giờ đến 2 giờ. Có thể ăn trưa.", my: "ဒီစားသောက်ဆိုင် ၁၁နာရီကနေ ၂နာရီအထိ ဖွင့်ပါတယ်။ နေ့လယ်စာ စားလို့ရပါတယ်။", ne: "यो क्यान्टिन ११ बजेदेखि २ बजेसम्म खुला हुन्छ। दिउँसोको खाना खान सकिन्छ।", ru: "Эта столовая открыта с 11 до 2. Можно пообедать.", si: "මේ කැන්ටිම 11ට 2ට අතර විවෘතයි. දවල් කෑම කන්න පුළුවන්." },
         choices: [
           "あさごはんを たべられる",
           "ひるごはんを たべられる",
@@ -20812,7 +20836,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "しょくどう = kantin, 11じから2じまで = dari jam 11 sampai 2, ひるごはん = makan siang",
+          { id: "しょくどう = kantin, 11じから2じまで = dari jam 11 sampai 2, ひるごはん = makan siang", en: "しょくどう = cafeteria, 11じから2じまで = from 11 to 2, ひるごはん = lunch", ja: "しょくどう＝食堂、11じから2じまで＝11時から2時まで、ひるごはん＝昼ごはん", zh: "しょくどう＝食堂，11じから2じまで＝从11点到2点，ひるごはん＝午饭", ko: "しょくどう＝식당, 11じから2じまで＝11시부터 2시까지, ひるごはん＝점심", vi: "しょくどう = căn tin, 11じから2じまで = từ 11 đến 2 giờ, ひるごはん = bữa trưa", my: "しょくどう = စားသောက်ဆိုင်, 11じから2じまで = ၁၁နာရီကနေ ၂နာရီအထိ, ひるごはん = နေ့လယ်စာ", ne: "しょくどう = क्यान्टिन, 11じから2じまで = ११ बजेदेखि २ बजेसम्म, ひるごはん = दिउँसोको खाना", ru: "しょくどう = столовая, 11じから2じまで = с 11 до 2, ひるごはん = обед", si: "しょくどう = කැන්ටිම, 11じから2じまで = 11සිට 2දක්වා, ひるごはん = දවල් කෑම" },
         category: "makanan",
         difficulty: 2,
       },
@@ -20820,7 +20844,7 @@ const JLPT_DATA = {
         id: "n5_25",
         title: "もんだい5 — Soal 5",
         jp: "あしたの あさ 8じに がっこうの まえで あいましょう。おくれないで きて ください。",
-        hint: "Besok pagi jam 8 bertemu di depan sekolah. Tolong jangan terlambat.",
+        hint: { id: "Besok pagi jam 8 bertemu di depan sekolah. Tolong jangan terlambat.", en: "Meet in front of the school tomorrow at 8am. Please don't be late.", ja: "明日の朝8時に学校の前で会いましょう。遅れないでください。", zh: "明天早上8点在学校前见面。请不要迟到。", ko: "내일 아침 8시에 학교 앞에서 만납시다. 늦지 마세요.", vi: "Ngày mai sáng 8 giờ gặp trước trường. Đừng đến muộn nhé.", my: "မနက်ဖြန်နေ့ ၈နာရီမှာ ကျောင်းရှေ့ ချိန်းရအောင်။ နောက်မကျပါစေနဲ့။", ne: "भोलि बिहान ८ बजे स्कूलको अगाडि भेटौं। ढिलो नगर्नुहोस्।", ru: "Завтра в 8 утра встретимся перед школой. Пожалуйста, не опаздывай.", si: "හෙට උදේ 8ට පාසල ඉස්සරහ මුණගැහෙමු. පරක්කු වෙන්න එපා." },
         choices: [
           "あさ 8じに がっこうの まえで あう",
           "あさ 9じに がっこうの まえで あう",
@@ -20829,7 +20853,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "あさ = pagi, がっこうのまえ = depan sekolah, あいましょう = ayo bertemu, おくれないで = jangan terlambat",
+          { id: "あさ = pagi, がっこうのまえ = depan sekolah, あいましょう = ayo bertemu, おくれないで = jangan terlambat", en: "あさ = morning, がっこうのまえ = in front of the school, あいましょう = let's meet, おくれないで = don't be late", ja: "あさ＝朝、がっこうのまえ＝学校の前、あいましょう＝会いましょう、おくれないで＝遅れないで", zh: "あさ＝早上，がっこうのまえ＝学校前，あいましょう＝见面吧，おくれないで＝不要迟到", ko: "あさ＝아침, がっこうのまえ＝학교 앞, あいましょう＝만납시다, おくれないで＝늦지 마세요", vi: "あさ = buổi sáng, がっこうのまえ = trước trường, あいましょう = gặp nhau nhé, おくれないで = đừng đến muộn", my: "あさ = မနက်, がっこうのまえ = ကျောင်းရှေ့, あいましょう = ချိန်းရအောင်, おくれないで = နောက်မကျပါစေနဲ့", ne: "あさ = बिहान, がっこうのまえ = स्कूलको अगाडि, あいましょう = भेटौं, おくれないで = ढिलो नगर्नु", ru: "あさ = утро, がっこうのまえ = перед школой, あいましょう = встретимся, おくれないで = не опаздывай", si: "あさ = උදේ, がっこうのまえ = පාසල ඉස්සරහ, あいましょう = මුණගැහෙමු, おくれないで = පරක්කු වෙන්න එපා" },
         category: "sekolah",
         difficulty: 2,
       },
@@ -20846,7 +20870,7 @@ const JLPT_DATA = {
         id: "n4_1",
         title: "もんだい1 — Soal 1",
         jp: "明日の午後から雨が降るそうです。だから、傘を持って行った方がいいですよ。",
-        hint: "Kabarnya besok siang akan turun hujan. Makanya lebih baik bawa payung.",
+        hint: { id: "Kabarnya besok siang akan turun hujan. Makanya lebih baik bawa payung.", en: "It's said it will rain tomorrow afternoon. So it's better to bring an umbrella.", ja: "明日の午後は雨が降るそうです。だから、傘を持って行った方がいいです。", zh: "据说明天下午会下雨。所以最好带伞。", ko: "내일 오후에 비가 온다고 합니다. 그러니 우산을 가져가는 것이 좋습니다.", vi: "Nghe nói chiều mai sẽ mưa. Vì vậy nên mang theo ô.", my: "မနက်ဖြန် နေ့လယ်ပိုင်း မိုးရွာမယ်လို့ ကြားတယ်။ ဒါကြောင့် ထီးယူသွားတာ ကောင်းတယ်။", ne: "भोलि दिउँसो पानी पर्छ भन्छन्। त्यसैले छाता लिएर जानु राम्रो हुन्छ।", ru: "Говорят, завтра днём будет дождь. Поэтому лучше взять зонт.", si: "හෙට දවල් වැස්ස වගේ. ඒ නිසා කුඩයක් අරගෙන යනවා නම් හොඳයි." },
         choices: [
           "明日は晴れる",
           "明日は雨が降る",
@@ -20854,7 +20878,7 @@ const JLPT_DATA = {
           "午前中に雨が降る",
         ],
         answer: 1,
-        explanation: "午後 = siang, 雨が降る = turun hujan, 傘 = payung",
+        explanation: { id: "午後 = siang, 雨が降る = turun hujan, 傘 = payung", en: "午後 = afternoon, 雨が降る = to rain, 傘 = umbrella", ja: "午後＝午後、雨が降る＝雨が降る、傘＝傘", zh: "午後＝下午，雨が降る＝下雨，傘＝雨伞", ko: "午後＝오후, 雨が降る＝비가 오다, 傘＝우산", vi: "午後 = buổi chiều, 雨が降る = trời mưa, 傘 = ô/dù", my: "午後 = နေ့လယ်ပိုင်း, 雨が降る = မိုးရွာသည်, 傘 = ထီး", ne: "午後 = दिउँसो, 雨が降る = पानी पर्नु, 傘 = छाता", ru: "午後 = после полудня, 雨が降る = идёт дождь, 傘 = зонт", si: "午後 = දවල්, 雨が降る = වහිනවා, 傘 = කුඩය" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -20862,7 +20886,7 @@ const JLPT_DATA = {
         id: "n4_2",
         title: "もんだい1 — Soal 2",
         jp: "田中さんは来月の10日から一週間、会社を休んで海外旅行に行くそうです。",
-        hint: "Kabarnya Tanaka-san akan libur kerja selama seminggu mulai tanggal 10 bulan depan untuk pergi liburan ke luar negeri.",
+        hint: { id: "Kabarnya Tanaka-san akan libur kerja selama seminggu mulai tanggal 10 bulan depan untuk pergi liburan ke luar negeri.", en: "It's said Tanaka-san will take a week off work from the 10th of next month for an overseas trip.", ja: "田中さんは来月10日から一週間、海外旅行のために仕事を休むそうです。", zh: "据说田中先生下个月10号开始休假一周去海外旅行。", ko: "다나카 씨는 다음 달 10일부터 일주일간 해외여행을 위해 일을 쉰다고 합니다.", vi: "Nghe nói anh Tanaka sẽ nghỉ làm một tuần từ ngày 10 tháng sau để đi du lịch nước ngoài.", my: "တနာကစံက နောက်လ ၁၀ရက်နေ့ကနေ တစ်ပတ်လုံး နိုင်ငံခြားခရီးအတွက် အလုပ်ပိတ်မယ်လို့ ကြားတယ်။", ne: "तानाकाजी अर्को महिनाको १० तारेखदेखि एक हप्ता विदेश यात्राको लागि काम बिदा लिने रे।", ru: "Говорят, Танака возьмёт отпуск на неделю с 10 числа следующего месяца для поездки за границу.", si: "තනකා සාන් ලබන මාසේ 10 වෙනිදා ඉඳන් සතියක් විදේශ සංචාරයක් සඳහා නිවාඩු ගන්නවා කියලා ඇහුණා." },
         choices: [
           "田中さんは来月旅行に行く",
           "田中さんは来月仕事が忙しい",
@@ -20871,7 +20895,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "来月 = bulan depan, 一週間 = satu minggu, 海外旅行 = liburan ke luar negeri",
+          { id: "来月 = bulan depan, 一週間 = satu minggu, 海外旅行 = liburan ke luar negeri", en: "来月 = next month, 一週間 = one week, 海外旅行 = overseas trip", ja: "来月＝来月、一週間＝一週間、海外旅行＝海外旅行", zh: "来月＝下个月，一週間＝一周，海外旅行＝海外旅行", ko: "来月＝다음 달, 一週間＝일주일, 海外旅行＝해외여행", vi: "来月 = tháng sau, 一週間 = một tuần, 海外旅行 = du lịch nước ngoài", my: "来月 = နောက်လ, 一週間 = တစ်ပတ်, 海外旅行 = နိုင်ငံခြားခရီး", ne: "来月 = अर्को महिना, 一週間 = एक हप्ता, 海外旅行 = विदेश यात्रा", ru: "来月 = следующий месяц, 一週間 = одна неделя, 海外旅行 = поездка за границу", si: "来月 = ලබන මාසේ, 一週間 = සතියක්, 海外旅行 = විදේශ සංචාරය" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -20879,7 +20903,7 @@ const JLPT_DATA = {
         id: "n4_3",
         title: "もんだい1 — Soal 3",
         jp: "このレストランは、日曜日は休みです。でも、土曜日は午後10時まで営業しています。",
-        hint: "Restoran ini tutup pada hari Minggu. Tapi pada hari Sabtu buka sampai jam 10 malam.",
+        hint: { id: "Restoran ini tutup pada hari Minggu. Tapi pada hari Sabtu buka sampai jam 10 malam.", en: "This restaurant is closed on Sundays. But on Saturdays it's open until 10pm.", ja: "このレストランは日曜日は休みです。でも、土曜日は夜10時まで営業しています。", zh: "这家餐厅星期天休息。但星期六营业到晚上10点。", ko: "이 레스토랑은 일요일에는 쉽니다. 하지만 토요일에는 밤 10시까지 영업합니다.", vi: "Nhà hàng này nghỉ Chủ nhật. Nhưng thứ Bảy mở đến 10 giờ tối.", my: "ဒီစားသောက်ဆိုင် တနင်္ဂနွေနေ့ ပိတ်ပါတယ်။ ဒါပေမယ့် စနေနေ့ ည ၁၀နာရီအထိ ဖွင့်ပါတယ်။", ne: "यो रेस्टुरेन्ट आइतबार बन्द हुन्छ। तर शनिबार राति १० बजेसम्म खुला हुन्छ।", ru: "Этот ресторан закрыт по воскресеньям. Но по субботам он открыт до 22:00.", si: "මේ රෙස්ටොරන්ට ඉරිදා වහලා. ඒත් සෙනසුරාදා රාත්‍රී 10 වෙනකම් විවෘතයි." },
         choices: [
           "日曜日も営業している",
           "土曜日は午後10時まで営業している",
@@ -20888,7 +20912,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "日曜日 = Minggu, 休み = tutup, 土曜日 = Sabtu, 営業 = buka",
+          { id: "日曜日 = Minggu, 休み = tutup, 土曜日 = Sabtu, 営業 = buka", en: "日曜日 = Sunday, 休み = closed, 土曜日 = Saturday, 営業 = open for business", ja: "日曜日＝日曜日、休み＝休み、土曜日＝土曜日、営業＝営業", zh: "日曜日＝星期日，休み＝休息，土曜日＝星期六，営業＝营业", ko: "日曜日＝일요일, 休み＝휴무, 土曜日＝토요일, 営業＝영업", vi: "日曜日 = Chủ nhật, 休み = nghỉ, 土曜日 = thứ Bảy, 営業 = mở cửa", my: "日曜日 = တနင်္ဂနွေနေ့, 休み = ပိတ်ရက်, 土曜日 = စနေနေ့, 営業 = လုပ်ငန်းလည်ပတ်ခြင်း", ne: "日曜日 = आइतबार, 休み = बन्द, 土曜日 = शनिबार, 営業 = खुला", ru: "日曜日 = воскресенье, 休み = закрыто, 土曜日 = суббота, 営業 = работает", si: "日曜日 = ඉරිදා, 休み = වහලා, 土曜日 = සෙනසුරාදා, 営業 = විවෘත" },
         category: "makanan",
         difficulty: 3,
       },
@@ -20896,7 +20920,7 @@ const JLPT_DATA = {
         id: "n4_4",
         title: "もんだい1 — Soal 4",
         jp: "図書館で本を借りるときは、学生証が必要です。忘れないで持ってきてください。",
-        hint: "Saat meminjam buku di perpustakaan, kartu pelajar diperlukan. Tolong jangan lupa bawa.",
+        hint: { id: "Saat meminjam buku di perpustakaan, kartu pelajar diperlukan. Tolong jangan lupa bawa.", en: "When borrowing a book at the library, a student ID is needed. Please don't forget to bring it.", ja: "図書館で本を借りるとき、学生証が必要です。忘れずに持って来てください。", zh: "在图书馆借书时需要学生证。请别忘了带来。", ko: "도서관에서 책을 빌릴 때 학생증이 필요합니다. 잊지 말고 가져오세요.", vi: "Khi mượn sách ở thư viện, cần có thẻ sinh viên. Đừng quên mang theo.", my: "စာကြည့်တိုက်မှာ စာအုပ်ငှားတဲ့အခါ ကျောင်းသားကတ် လိုအပ်ပါတယ်။ မမေ့ဘဲ ယူလာပါ။", ne: "पुस्तकालयबाट किताब लिँदा विद्यार्थी परिचयपत्र चाहिन्छ। बिर्सनु नहोस्।", ru: "При получении книги в библиотеке нужен студенческий билет. Не забудьте взять его с собой.", si: "පුස්තකාලයෙන් පොතක් ණයට ගන්නකොට ශිෂ්‍ය හැඳුනුම්පත අවශ්‍යයි. අමතක නොකර ගෙනාවෙන්." },
         choices: [
           "本を借りるのに学生証が必要だ",
           "本を借りるのに学生証は必要ない",
@@ -20905,7 +20929,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "図書館 = perpustakaan, 借りる = meminjam, 学生証 = kartu pelajar, 必要 = diperlukan",
+          { id: "図書館 = perpustakaan, 借りる = meminjam, 学生証 = kartu pelajar, 必要 = diperlukan", en: "図書館 = library, 借りる = to borrow, 学生証 = student ID, 必要 = necessary", ja: "図書館＝図書館、借りる＝借りる、学生証＝学生証、必要＝必要", zh: "図書館＝图书馆，借りる＝借，学生証＝学生证，必要＝需要", ko: "図書館＝도서관, 借りる＝빌리다, 学生証＝학생증, 必要＝필요", vi: "図書館 = thư viện, 借りる = mượn, 学生証 = thẻ sinh viên, 必要 = cần thiết", my: "図書館 = စာကြည့်တိုက်, 借りる = ငှားသည်, 学生証 = ကျောင်းသားကတ်, 必要 = လိုအပ်သည်", ne: "図書館 = पुस्तकालय, 借りる = लिनु, 学生証 = विद्यार्थी परिचयपत्र, 必要 = आवश्यक", ru: "図書館 = библиотека, 借りる = брать, 学生証 = студенческий билет, 必要 = необходимо", si: "図書館 = පුස්තකාලය, 借りる = ණයට ගැනීම, 学生証 = ශිෂ්‍ය හැඳුනුම්පත, 必要 = අවශ්‍යයි" },
         category: "sekolah",
         difficulty: 3,
       },
@@ -20913,7 +20937,7 @@ const JLPT_DATA = {
         id: "n4_5",
         title: "もんだい1 — Soal 5",
         jp: "来週の火曜日、先生は出張でいません。だから、授業は休みになります。",
-        hint: "Selasa depan, guru tidak ada karena perjalanan dinas. Jadi, kelas diliburkan.",
+        hint: { id: "Selasa depan, guru tidak ada karena perjalanan dinas. Jadi, kelas diliburkan.", en: "Next Tuesday, the teacher is away on a business trip. So class is cancelled.", ja: "来週の火曜日、先生は出張でいません。だから、授業は休みです。", zh: "下周二，老师因出差不在。所以停课。", ko: "다음 주 화요일, 선생님은 출장으로 안 계십니다. 그래서 수업은 휴강입니다.", vi: "Thứ Ba tuần sau, giáo viên đi công tác vắng mặt. Vì vậy lớp nghỉ.", my: "လာမည့် အင်္ဂါနေ့ ဆရာက အလုပ်ကိစ္စနဲ့ မရှိဘူး။ ဒါကြောင့် သင်တန်း ပိတ်ပါတယ်။", ne: "आउने मंगलबार, शिक्षक व्यापारिक भ्रमणमा हुनुहुन्न। त्यसैले कक्षा बिदा हुन्छ।", ru: "В следующий вторник учителя не будет из-за командировки. Поэтому урок отменён.", si: "ලබන අඟහරුවාදා, ගුරුතුමා රැකියා චාරිකාවක යනවා. ඒ නිසා පන්තිය නෑ." },
         choices: [
           "火曜日も授業がある",
           "火曜日は授業が休みになる",
@@ -20922,7 +20946,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "火曜日 = Selasa, 出張 = perjalanan dinas, 授業 = kelas, 休み = libur",
+          { id: "火曜日 = Selasa, 出張 = perjalanan dinas, 授業 = kelas, 休み = libur", en: "火曜日 = Tuesday, 出張 = business trip, 授業 = class, 休み = cancelled/off", ja: "火曜日＝火曜日、出張＝出張、授業＝授業、休み＝休み", zh: "火曜日＝星期二，出張＝出差，授業＝上课，休み＝停课", ko: "火曜日＝화요일, 出張＝출장, 授業＝수업, 休み＝휴강", vi: "火曜日 = thứ Ba, 出張 = công tác, 授業 = tiết học, 休み = nghỉ", my: "火曜日 = အင်္ဂါနေ့, 出張 = အလုပ်ကိစ္စခရီး, 授業 = သင်တန်း, 休み = ပိတ်ရက်", ne: "火曜日 = मंगलबार, 出張 = व्यापारिक भ्रमण, 授業 = कक्षा, 休み = बिदा", ru: "火曜日 = вторник, 出張 = командировка, 授業 = урок, 休み = отменён", si: "火曜日 = අඟහරුවාදා, 出張 = රැකියා චාරිකාව, 授業 = පන්තිය, 休み = නෑ" },
         category: "sekolah",
         difficulty: 3,
       },
@@ -20934,7 +20958,7 @@ const JLPT_DATA = {
         id: "n4_6",
         title: "もんだい2 — Soal 1",
         jp: "A: すみません、この電車は新宿駅に止まりますか。B: いいえ、この電車は止まりません。次の電車に乗ってください。",
-        hint: "A: Permisi, apakah kereta ini berhenti di Stasiun Shinjuku? B: Tidak, kereta ini tidak berhenti. Silakan naik kereta berikutnya.",
+        hint: { id: "A: Permisi, apakah kereta ini berhenti di Stasiun Shinjuku? B: Tidak, kereta ini tidak berhenti. Silakan naik kereta berikutnya.", en: "A: Excuse me, does this train stop at Shinjuku Station? B: No, this train doesn't stop. Please take the next train.", ja: "A：すみません、この電車は新宿駅に止まりますか。B：いいえ、この電車は止まりません。次の電車に乗ってください。", zh: "A：请问这趟电车停新宿站吗？B：不，这趟不停。请搭下一班。", ko: "A: 실례합니다, 이 전철은 신주쿠역에 서나요? B: 아니요, 이 전철은 안 섭니다. 다음 전철을 타세요.", vi: "A: Xin lỗi, tàu này có dừng ở ga Shinjuku không? B: Không, tàu này không dừng. Hãy đi chuyến sau.", my: "A: ဆောရီးလေ၊ ဒီရထားက ရှင်ဂျူကူဘူတာမှာ ရပ်လား။ B: မရပ်ပါဘူး။ နောက်ရထားစီးပါ။", ne: "A: माफ गर्नुहोस्, यो रेल शिन्जुकु स्टेसनमा रोकिन्छ? B: होइन, यो रेल रोकिँदैन। अर्को रेल लिनुहोस्।", ru: "А: Извините, этот поезд останавливается на станции Синдзюку? Б: Нет, не останавливается. Садитесь на следующий.", si: "A: සමාවෙන්න, මේ දුම්රිය ෂින්ජුකු ස්ටේෂන් එකේ නවතිනවද? B: නෑ, මේක නොනවතී. ඊළඟ දුම්රියේ යන්න." },
         choices: [
           "この電車は新宿駅に止まる",
           "この電車は新宿駅に止まらない",
@@ -20942,7 +20966,7 @@ const JLPT_DATA = {
           "新宿駅には行けない",
         ],
         answer: 1,
-        explanation: "電車 = kereta, 止まります = berhenti, 次の = berikutnya",
+        explanation: { id: "電車 = kereta, 止まります = berhenti, 次の = berikutnya", en: "電車 = train, 止まります = to stop, 次の = next", ja: "電車＝電車、止まります＝止まります、次の＝次の", zh: "電車＝电车，止まります＝停，次の＝下一个", ko: "電車＝전철, 止まります＝서다, 次の＝다음", vi: "電車 = tàu điện, 止まります = dừng lại, 次の = tiếp theo", my: "電車 = ရထား, 止まります = ရပ်သည်, 次の = နောက်တစ်စီး", ne: "電車 = रेल, 止まります = रोकिनु, 次の = अर्को", ru: "電車 = поезд, 止まります = останавливается, 次の = следующий", si: "電車 = දුම්රිය, 止まります = නවතිනවා, 次の = ඊළඟ" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -20950,7 +20974,7 @@ const JLPT_DATA = {
         id: "n4_7",
         title: "もんだい2 — Soal 2",
         jp: "A: この薬は、食後に飲んでください。B: 1日に何回飲めばいいですか。A: 1日3回です。",
-        hint: "A: Minum obat ini setelah makan. B: Berapa kali sehari harus diminum? A: 3 kali sehari.",
+        hint: { id: "A: Minum obat ini setelah makan. B: Berapa kali sehari harus diminum? A: 3 kali sehari.", en: "A: Take this medicine after eating. B: How many times a day? A: 3 times a day.", ja: "A：この薬は食後に飲んでください。B：1日何回飲みますか。A：1日3回です。", zh: "A：这个药请饭后服用。B：一天吃几次？A：一天3次。", ko: "A: 이 약은 식후에 드세요. B: 하루 몇 번 먹어요? A: 하루 3번입니다.", vi: "A: Uống thuốc này sau khi ăn. B: Uống mấy lần một ngày? A: 3 lần một ngày.", my: "A: ဒီဆေးကို ထမင်းစားပြီးနောက် သောက်ပါ။ B: တစ်ရက်ကို ဘယ်နှစ်ကြိမ် သောက်ရမလဲ။ A: တစ်ရက် ၃ကြိမ်ပါ။", ne: "A: यो औषधि खाना खाएपछि खानुहोस्। B: दिनको कति पटक खाने? A: दिनको ३ पटक।", ru: "А: Принимайте это лекарство после еды. Б: Сколько раз в день? А: 3 раза в день.", si: "A: මේ බෙහෙත කෑමෙන් පස්සේ බොන්න. B: දවසකට කීවතාවක්ද? A: දවසකට 3 වතාවක්." },
         choices: [
           "薬は食前に飲む",
           "薬は食後に飲む",
@@ -20958,7 +20982,7 @@ const JLPT_DATA = {
           "薬は飲まなくていい",
         ],
         answer: 1,
-        explanation: "薬 = obat, 食後 = setelah makan, 1日3回 = 3 kali sehari",
+        explanation: { id: "薬 = obat, 食後 = setelah makan, 1日3回 = 3 kali sehari", en: "薬 = medicine, 食後 = after eating, 1日3回 = 3 times a day", ja: "薬＝薬、食後＝食後、1日3回＝1日3回", zh: "薬＝药，食後＝饭后，1日3回＝一天3次", ko: "薬＝약, 食後＝식후, 1日3回＝하루 3번", vi: "薬 = thuốc, 食後 = sau khi ăn, 1日3回 = 3 lần một ngày", my: "薬 = ဆေး, 食後 = ထမင်းစားပြီးနောက်, 1日3回 = တစ်ရက် ၃ကြိမ်", ne: "薬 = औषधि, 食後 = खाना खाएपछि, 1日3回 = दिनको ३ पटक", ru: "薬 = лекарство, 食後 = после еды, 1日3回 = 3 раза в день", si: "薬 = බෙහෙත, 食後 = කෑමෙන් පස්සේ, 1日3回 = දවසකට 3 වතාවක්" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -20966,7 +20990,7 @@ const JLPT_DATA = {
         id: "n4_8",
         title: "もんだい2 — Soal 3",
         jp: "A: このシャツ、サイズが大きすぎますね。B: じゃあ、小さいサイズはありますか。A: はい、こちらがMサイズです。",
-        hint: "A: Kemeja ini terlalu besar ya. B: Kalau begitu, ada ukuran lebih kecil? A: Ya, ini ukuran M.",
+        hint: { id: "A: Kemeja ini terlalu besar ya. B: Kalau begitu, ada ukuran lebih kecil? A: Ya, ini ukuran M.", en: "A: This shirt is too big. B: In that case, is there a smaller size? A: Yes, this is size M.", ja: "A：このシャツは大きすぎますね。B：それでは、小さいサイズはありますか。A：はい、これはMサイズです。", zh: "A：这件衬衫太大了。B：那有更小的尺码吗？A：有，这是M码。", ko: "A: 이 셔츠는 너무 커요. B: 그럼 더 작은 사이즈 있어요? A: 네, 이게 M사이즈예요.", vi: "A: Cái áo này quá to. B: Vậy có size nhỏ hơn không? A: Có, đây là size M.", my: "A: ဒီရှပ်ရှပ်က ကြီးလွန်းတယ်။ B: ဒါဆို ငယ်တဲ့ဆိုက်ရှိလား။ A: ရှိပါတယ်၊ ဒါ M ဆိုက်ပါ။", ne: "A: यो शर्ट धेरै ठूलो छ। B: त्यसो भए साना साइज छ? A: छ, यो M साइज हो।", ru: "А: Эта рубашка слишком большая. Б: Тогда есть размер поменьше? А: Да, вот размер M.", si: "A: මේ ෂර්ට් එක වැඩිය ලොකුයි. B: එහෙනම් පොඩි සයිස් එකක් තියෙනවද? A: ඔව්, මේක M සයිස්." },
         choices: [
           "Lサイズを探している",
           "Mサイズを試着している",
@@ -20975,7 +20999,7 @@ const JLPT_DATA = {
         ],
         answer: 3,
         explanation:
-          "シャツ = kemeja, サイズ = ukuran, 大きすぎる = terlalu besar, 小さい = lebih kecil",
+          { id: "シャツ = kemeja, サイズ = ukuran, 大きすぎる = terlalu besar, 小さい = lebih kecil", en: "シャツ = shirt, サイズ = size, 大きすぎる = too big, 小さい = smaller", ja: "シャツ＝シャツ、サイズ＝サイズ、大きすぎる＝大きすぎる、小さい＝小さい", zh: "シャツ＝衬衫，サイズ＝尺码，大きすぎる＝太大，小さい＝更小", ko: "シャツ＝셔츠, サイズ＝사이즈, 大きすぎる＝너무 크다, 小さい＝작다", vi: "シャツ = áo sơ mi, サイズ = kích cỡ, 大きすぎる = quá to, 小さい = nhỏ hơn", my: "シャツ = ရှပ်အင်္ကျီ, サイズ = ဆိုက်, 大きすぎる = ကြီးလွန်းသည်, 小さい = ငယ်သည်", ne: "シャツ = शर्ट, サイズ = साइज, 大きすぎる = धेरै ठूलो, 小さい = सानो", ru: "シャツ = рубашка, サイズ = размер, 大きすぎる = слишком большой, 小さい = меньше", si: "シャツ = ෂර්ට් එක, サイズ = සයිස්, 大きすぎる = වැඩිය ලොකුයි, 小さい = පොඩි" },
         category: "belanja",
         difficulty: 3,
       },
@@ -20983,7 +21007,7 @@ const JLPT_DATA = {
         id: "n4_9",
         title: "もんだい2 — Soal 4",
         jp: "A: 明日のパーティー、何時に始まりますか。B: 午後7時からです。A: じゃあ、6時半に家を出ます。",
-        hint: "A: Pesta besok mulai jam berapa? B: Mulai jam 7 malam. A: Kalau begitu, saya berangkat dari rumah jam 6.30.",
+        hint: { id: "A: Pesta besok mulai jam berapa? B: Mulai jam 7 malam. A: Kalau begitu, saya berangkat dari rumah jam 6.30.", en: "A: What time does tomorrow's party start? B: Starts at 7pm. A: Then I'll leave home at 6:30.", ja: "A：明日のパーティーは何時から始まりますか。B：午後7時からです。A：それでは、6時半に家を出ます。", zh: "A：明天的派对几点开始？B：晚上7点开始。A：那我6点半从家出发。", ko: "A: 내일 파티는 몇 시에 시작해요? B: 오후 7시부터예요. A: 그럼 6시 반에 집에서 출발할게요.", vi: "A: Tiệc ngày mai bắt đầu mấy giờ? B: Bắt đầu lúc 7 giờ tối. A: Vậy tôi sẽ rời nhà lúc 6 rưỡi.", my: "A: မနက်ဖြန် ပါတီက ဘယ်အချိန်စလဲ။ B: ညနေ ၇နာရီကစတယ်။ A: ဒါဆို ၆နာရီခွဲမှာ အိမ်ကထွက်မယ်။", ne: "A: भोलिको पार्टी कति बजे सुरु हुन्छ? B: बेलुका ७ बजेदेखि। A: त्यसो भए म ६.३० मा घरबाट निस्किन्छु।", ru: "А: Во сколько начинается завтрашняя вечеринка? Б: С 7 вечера. А: Тогда выйду из дома в 6:30.", si: "A: හෙට පාටියේ පටන් ගන්නේ කීයටද? B: රෑ 7ට ඉඳන්. A: එහෙනම් මම 6.30ට ගෙදරින් පිටත් වෙනවා." },
         choices: [
           "パーティーは午後6時からだ",
           "パーティーは午後7時からだ",
@@ -20992,7 +21016,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "パーティー = pesta, 何時 = jam berapa, 午後7時 = jam 7 malam",
+          { id: "パーティー = pesta, 何時 = jam berapa, 午後7時 = jam 7 malam", en: "パーティー = party, 何時 = what time, 午後7時 = 7pm", ja: "パーティー＝パーティー、何時＝何時、午後7時＝午後7時", zh: "パーティー＝派对，何時＝几点，午後7時＝晚上7点", ko: "パーティー＝파티, 何時＝몇 시, 午後7時＝오후 7시", vi: "パーティー = bữa tiệc, 何時 = mấy giờ, 午後7時 = 7 giờ tối", my: "パーティー = ပါတီ, 何時 = ဘယ်အချိန်, 午後7時 = ညနေ ၇နာရီ", ne: "パーティー = पार्टी, 何時 = कति बजे, 午後7時 = बेलुका ७ बजे", ru: "パーティー = вечеринка, 何時 = который час, 午後7時 = 7 вечера", si: "パーティー = පාටිය, 何時 = කීයටද, 午後7時 = රෑ 7ට" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -21000,7 +21024,7 @@ const JLPT_DATA = {
         id: "n4_10",
         title: "もんだい2 — Soal 5",
         jp: "A: この本、もう読み終わりましたか。B: いいえ、まだ半分しか読んでいません。A: じゃあ、来週までに終わらせてください。",
-        hint: "A: Apakah buku ini sudah selesai dibaca? B: Belum, baru setengah. A: Kalau begitu, selesaikan minggu depan.",
+        hint: { id: "A: Apakah buku ini sudah selesai dibaca? B: Belum, baru setengah. A: Kalau begitu, selesaikan minggu depan.", en: "A: Have you finished reading this book? B: Not yet, only halfway. A: Then finish it by next week.", ja: "A：この本はもう読み終わりましたか。B：まだです、半分だけです。A：それでは、来週までに終わらせてください。", zh: "A：这本书读完了吗？B：还没，只读了一半。A：那请下周之前读完。", ko: "A: 이 책 다 읽었어요? B: 아직요, 절반만요. A: 그럼 다음 주까지 끝내세요.", vi: "A: Đã đọc xong sách này chưa? B: Chưa, mới được nửa. A: Vậy hãy đọc xong trước tuần sau.", my: "A: ဒီစာအုပ် ဖတ်ပြီးပြီလား။ B: မပြီးသေးပါဘူး၊ တစ်ဝက်ပဲ။ A: ဒါဆို လာမည့်အပတ်အထိ ပြီးအောင်လုပ်ပါ။", ne: "A: यो किताब पढी सक्नुभयो? B: अझै छैन, आधा मात्र। A: त्यसो भए अर्को हप्तासम्म सक्नुहोस्।", ru: "А: Ты дочитал эту книгу? Б: Ещё нет, только половину. А: Тогда закончи к следующей неделе.", si: "A: මේ පොත කියවලා ඉවරද? B: තාම නෑ, බාගයයි. A: එහෙනම් ලබන සතිය වෙනකොට ඉවර කරන්න." },
         choices: [
           "本を全部読んだ",
           "本を半分だけ読んだ",
@@ -21009,7 +21033,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "読み終わりました = selesai membaca, 半分 = setengah, 終わらせる = menyelesaikan",
+          { id: "読み終わりました = selesai membaca, 半分 = setengah, 終わらせる = menyelesaikan", en: "読み終わりました = finished reading, 半分 = half, 終わらせる = to finish", ja: "読み終わりました＝読み終わりました、半分＝半分、終わらせる＝終わらせる", zh: "読み終わりました＝读完了，半分＝一半，終わらせる＝完成", ko: "読み終わりました＝다 읽었다, 半分＝절반, 終わらせる＝끝내다", vi: "読み終わりました = đã đọc xong, 半分 = một nửa, 終わらせる = hoàn thành", my: "読み終わりました = ဖတ်ပြီးပါပြီ, 半分 = တစ်ဝက်, 終わらせる = ပြီးအောင်လုပ်သည်", ne: "読み終わりました = पढी सकियो, 半分 = आधा, 終わらせる = सक्नु", ru: "読み終わりました = дочитал, 半分 = половина, 終わらせる = закончить", si: "読み終わりました = කියවලා ඉවරයි, 半分 = බාගය, 終わらせる = ඉවර කරනවා" },
         category: "sekolah",
         difficulty: 3,
       },
@@ -21021,7 +21045,7 @@ const JLPT_DATA = {
         id: "n4_11",
         title: "もんだい3 — Soal 1",
         jp: "日本では、電車の中で電話をかけてはいけません。また、優先席の近くでは、携帯電話の電源を切るか、マナーモードにすることが推奨されています。",
-        hint: "Di Jepang, tidak boleh menelepon di dalam kereta. Juga, di dekat kursi prioritas, disarankan untuk mematikan ponsel atau mengaktifkan mode senyap.",
+        hint: { id: "Di Jepang, tidak boleh menelepon di dalam kereta. Juga, di dekat kursi prioritas, disarankan untuk mematikan ponsel atau mengaktifkan mode senyap.", en: "In Japan, you can't make phone calls inside trains. Also, near priority seats, it's recommended to turn off phones or switch to silent mode.", ja: "日本では、電車の中で電話をかけてはいけません。また、優先席の近くでは、携帯電話の電源を切るかマナーモードにすることが勧められています。", zh: "在日本，不能在电车内打电话。另外，在优先座位附近，建议关闭手机电源或调成静音模式。", ko: "일본에서는 전철 안에서 전화를 걸면 안 됩니다. 또한 우선석 근처에서는 휴대폰 전원을 끄거나 매너모드로 하는 것이 권장됩니다.", vi: "Ở Nhật, không được gọi điện thoại trong tàu điện. Ngoài ra, gần ghế ưu tiên, nên tắt nguồn điện thoại hoặc để chế độ im lặng.", my: "ဂျပန်မှာ ရထားထဲမှာ ဖုန်းမခေါ်ရပါဘူး။ ပြီးတော့ ဦးစားပေးထိုင်ခုံနားမှာ ဖုန်းပိတ်ထားခြင်း (သို့) အသံတိတ်စနစ်ထားခြင်း အကြံပြုထားပါတယ်။", ne: "जापानमा, रेल भित्र फोन गर्न पाइँदैन। साथै, प्राथमिकता सिटको नजिक फोन बन्द गर्न वा साइलेन्ट मोडमा राख्न सिफारिस गरिन्छ।", ru: "В Японии нельзя разговаривать по телефону в поезде. Также рядом с приоритетными местами рекомендуется выключать телефон или ставить его на беззвучный режим.", si: "ජපානයේ, දුම්රියේ ඇතුළත දුරකථනයෙන් කතා කරන්න බෑ. ඒවගේම, ප්‍රමුඛතා ආසන ළඟ දුරකථනය නිවා දැමීම හෝ නිහඬ ප්‍රකාරයට දැමීම නිර්දේශ කරයි." },
         choices: [
           "電車の中で電話をかけてもいい",
           "優先席の近くで電話を使ってはいけない",
@@ -21030,7 +21054,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "電車 = kereta, 電話をかける = menelepon, 優先席 = kursi prioritas, マナーモード = mode senyap",
+          { id: "電車 = kereta, 電話をかける = menelepon, 優先席 = kursi prioritas, マナーモード = mode senyap", en: "電車 = train, 電話をかける = to make a phone call, 優先席 = priority seat, マナーモード = silent mode", ja: "電車＝電車、電話をかける＝電話をかける、優先席＝優先席、マナーモード＝マナーモード", zh: "電車＝电车，電話をかける＝打电话，優先席＝优先座位，マナーモード＝静音模式", ko: "電車＝전철, 電話をかける＝전화를 걸다, 優先席＝우선석, マナーモード＝매너모드", vi: "電車 = tàu điện, 電話をかける = gọi điện thoại, 優先席 = ghế ưu tiên, マナーモード = chế độ im lặng", my: "電車 = ရထား, 電話をかける = ဖုန်းခေါ်သည်, 優先席 = ဦးစားပေးထိုင်ခုံ, マナーモード = အသံတိတ်စနစ်", ne: "電車 = रेल, 電話をかける = फोन गर्नु, 優先席 = प्राथमिकता सिट, マナーモード = साइलेन्ट मोड", ru: "電車 = поезд, 電話をかける = звонить по телефону, 優先席 = приоритетное место, マナーモード = беззвучный режим", si: "電車 = දුම්රිය, 電話をかける = දුරකථනයෙන් කතා කිරීම, 優先席 = ප්‍රමුඛතා ආසනය, マナーモード = නිහඬ ප්‍රකාරය" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -21038,7 +21062,7 @@ const JLPT_DATA = {
         id: "n4_12",
         title: "もんだい3 — Soal 2",
         jp: "最近、コンビニでお弁当を買う人が増えています。忙しい人や一人暮らしの人が多く利用しています。値段も手頃で、種類も豊富なので人気があります。",
-        hint: "Akhir-akhir ini, orang yang membeli bento di convenience store meningkat. Banyak orang sibuk atau yang tinggal sendiri menggunakannya. Harganya terjangkau dan variasi juga banyak, jadi populer.",
+        hint: { id: "Akhir-akhir ini, orang yang membeli bento di convenience store meningkat. Banyak orang sibuk atau yang tinggal sendiri menggunakannya. Harganya terjangkau dan variasi juga banyak, jadi populer.", en: "Recently, more people are buying bento at convenience stores. Many busy or single people use it. It's affordable and has lots of variety, so it's popular.", ja: "最近、コンビニでお弁当を買う人が増えています。忙しい人や一人暮らしの人が多く利用しています。値段が手頃で種類も豊富なので、人気があります。", zh: "最近，在便利店买盒饭的人增多了。很多忙碌或独居的人在使用。价格实惠种类也丰富，所以很受欢迎。", ko: "최근 편의점에서 도시락을 사는 사람이 늘고 있습니다. 바쁜 사람이나 혼자 사는 사람이 많이 이용합니다. 가격이 저렴하고 종류도 다양해서 인기가 있습니다.", vi: "Gần đây, số người mua cơm hộp ở cửa hàng tiện lợi tăng lên. Nhiều người bận rộn hoặc sống một mình sử dụng. Giá cả phải chăng và đa dạng nên được ưa chuộng.", my: "မကြာသေးမီက စတိုးဆိုင်တွေမှာ ထမင်းဘူးဝယ်တဲ့သူများလာတယ်။ အလုပ်များသူများ (သို့) တစ်ယောက်တည်းနေသူများ အသုံးများတယ်။ ဈေးနှုန်းသင့်တင့်ပြီး အမျိုးအစားများလို့ လူကြိုက်များတယ်။", ne: "आजकल, कन्भिनिएन्स स्टोरमा बेन्तो किन्ने मान्छे बढेको छ। धेरै व्यस्त वा एक्लै बस्ने मानिसहरूले प्रयोग गर्छन्। मूल्य सस्तो र विविधता पनि धेरै भएकोले लोकप्रिय छ।", ru: "В последнее время всё больше людей покупают бэнто в комбини. Многие занятые или одинокие люди пользуются этим. Это доступно по цене и разнообразно, поэтому популярно.", si: "මෑතකදී, කන්වීනියන්ස් ස්ටෝරයෙන් බෙන්ටෝ ගන්නා අය වැඩි වෙනවා. කාර්යබහුල හෝ තනියම ජීවත් වන අය බොහෝ දෙනෙක් භාවිත කරනවා. මිල අඩුයි වර්ග ගොඩක් තියෙනවා, ඒ නිසා ජනප්‍රියයි." },
         choices: [
           "コンビニのお弁当は高くて人気がない",
           "コンビニのお弁当は安くて種類が豊富だ",
@@ -21047,7 +21071,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "コンビニ = convenience store, お弁当 = bento, 手頃 = terjangkau, 豊富 = banyak/variasi",
+          { id: "コンビニ = convenience store, お弁当 = bento, 手頃 = terjangkau, 豊富 = banyak/variasi", en: "コンビニ = convenience store, お弁当 = bento, 手頃 = affordable, 豊富 = abundant/varied", ja: "コンビニ＝コンビニ、お弁当＝お弁当、手頃＝手頃、豊富＝豊富", zh: "コンビニ＝便利店，お弁当＝盒饭，手頃＝实惠，豊富＝丰富", ko: "コンビニ＝편의점, お弁当＝도시락, 手頃＝저렴함, 豊富＝풍부함", vi: "コンビニ = cửa hàng tiện lợi, お弁当 = cơm hộp, 手頃 = phải chăng, 豊富 = phong phú", my: "コンビニ = အဆင်ပြေဆိုင်, お弁当 = ထမင်းဘူး, 手頃 = သင့်တင့်, 豊富 = ပေါများသည်", ne: "コンビニ = कन्भिनिएन्स स्टोर, お弁当 = बेन्तो, 手頃 = सस्तो, 豊富 = प्रशस्त", ru: "コンビニ = комбини, お弁当 = бэнто, 手頃 = доступный, 豊富 = разнообразный", si: "コンビニ = කන්වීනියන්ස් ස්ටෝරය, お弁当 = බෙන්ටෝ, 手頃 = මිල අඩුයි, 豊富 = විවිධාකාර" },
         category: "belanja",
         difficulty: 3,
       },
@@ -21055,7 +21079,7 @@ const JLPT_DATA = {
         id: "n4_13",
         title: "もんだい3 — Soal 3",
         jp: "私の町には、古いお寺や神社がたくさんあります。毎年、春にはお祭りが開かれて、多くの観光客が来ます。秋には紅葉もきれいです。",
-        hint: "Di kotaku, ada banyak kuil Buddha dan Shinto tua. Setiap tahun, di musim semi diadakan festival dan banyak turis datang. Di musim gugur, pemandangan daun merah juga indah.",
+        hint: { id: "Di kotaku, ada banyak kuil Buddha dan Shinto tua. Setiap tahun, di musim semi diadakan festival dan banyak turis datang. Di musim gugur, pemandangan daun merah juga indah.", en: "In my town there are many old Buddhist and Shinto temples. Every spring a festival is held and many tourists come. The autumn leaves are also beautiful.", ja: "私の町には古いお寺や神社がたくさんあります。毎年春にお祭りが開かれ、多くの観光客が来ます。秋には紅葉の景色も美しいです。", zh: "我的城镇有很多古老的佛寺和神社。每年春天举办祭典，许多游客前来。秋天红叶的景色也很美。", ko: "제 마을에는 오래된 절과 신사가 많습니다. 매년 봄에 축제가 열리고 많은 관광객이 옵니다. 가을에는 단풍 경치도 아름답습니다.", vi: "Ở thị trấn tôi có nhiều đền chùa cổ. Mỗi năm vào mùa xuân có lễ hội và nhiều du khách đến. Mùa thu cảnh lá đỏ cũng đẹp.", my: "ကျွန်တော့်မြို့မှာ ဗုဒ္ဓဘာသာဘုရားကျောင်းနဲ့ ရှင်တိုးကျောင်း အများကြီးရှိတယ်။ နှစ်စဉ် နွေဦးမှာ ပွဲတော်ကျင်းပပြီး ခရီးသွားများစွာလာကြတယ်။ ဆောင်းဦးမှာ အရွက်နီများ မြင်ကွင်းလည်း လှတယ်။", ne: "मेरो सहरमा धेरै पुराना बौद्ध र शिन्तो मन्दिरहरू छन्। हरेक वर्ष वसन्तमा चाड मनाइन्छ र धेरै पर्यटकहरू आउँछन्। शरदमा रातो पातको दृश्य पनि सुन्दर छ।", ru: "В моём городе много старых буддийских и синтоистских храмов. Каждую весну проводится фестиваль, и приезжает много туристов. Осенью красивы и виды красных листьев.", si: "මගේ නගරයේ පැරණි බෞද්ධ සහ ෂින්තෝ පන්සල් ගොඩක් තියෙනවා. හැම වසන්තයකම උත්සවයක් පවත්වනවා, සංචාරකයන් ගොඩක් එනවා. සරත් සමයේ රතු කොළවල දර්ශනයත් ලස්සනයි." },
         choices: [
           "町には新しい建物が多い",
           "町には古いお寺や神社が多い",
@@ -21064,7 +21088,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "お寺 = kuil Buddha, 神社 = kuil Shinto, お祭り = festival, 紅葉 = daun merah musim gugur",
+          { id: "お寺 = kuil Buddha, 神社 = kuil Shinto, お祭り = festival, 紅葉 = daun merah musim gugur", en: "お寺 = Buddhist temple, 神社 = Shinto shrine, お祭り = festival, 紅葉 = autumn leaves", ja: "お寺＝お寺、神社＝神社、お祭り＝お祭り、紅葉＝紅葉", zh: "お寺＝佛寺，神社＝神社，お祭り＝祭典，紅葉＝红叶", ko: "お寺＝절, 神社＝신사, お祭り＝축제, 紅葉＝단풍", vi: "お寺 = chùa, 神社 = đền thần đạo, お祭り = lễ hội, 紅葉 = lá đỏ mùa thu", my: "お寺 = ဗုဒ္ဓဘာသာဘုရားကျောင်း, 神社 = ရှင်တိုးကျောင်း, お祭り = ပွဲတော်, 紅葉 = ဆောင်းဦးအရွက်နီ", ne: "お寺 = बौद्ध मन्दिर, 神社 = शिन्तो मन्दिर, お祭り = चाड, 紅葉 = शरदको रातो पात", ru: "お寺 = буддийский храм, 神社 = синтоистское святилище, お祭り = фестиваль, 紅葉 = осенние листья", si: "お寺 = බෞද්ධ පන්සල, 神社 = ෂින්තෝ සිද්ධස්ථානය, お祭り = උත්සවය, 紅葉 = සරත් කොළ" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -21072,7 +21096,7 @@ const JLPT_DATA = {
         id: "n4_14",
         title: "もんだい3 — Soal 4",
         jp: "先週、友達と一緒に富士山に登りました。朝4時に起きて、6時に出発しました。天気が良くて、頂上からの景色はとてもきれいでした。",
-        hint: "Minggu lalu, saya naik Gunung Fuji bersama teman. Bangun jam 4 pagi, berangkat jam 6. Cuaca bagus dan pemandangan dari puncak sangat indah.",
+        hint: { id: "Minggu lalu, saya naik Gunung Fuji bersama teman. Bangun jam 4 pagi, berangkat jam 6. Cuaca bagus dan pemandangan dari puncak sangat indah.", en: "Last week I climbed Mt. Fuji with a friend. Woke up at 4am, left at 6. The weather was good and the view from the summit was beautiful.", ja: "先週、友達と富士山に登りました。朝4時に起きて、6時に出発しました。天気が良くて、頂上からの景色がとても美しかったです。", zh: "上周和朋友一起爬了富士山。早上4点起床，6点出发。天气很好，山顶的景色非常美丽。", ko: "지난주 친구와 후지산에 올랐습니다. 아침 4시에 일어나서 6시에 출발했습니다. 날씨가 좋아서 정상에서의 경치가 매우 아름다웠습니다.", vi: "Tuần trước tôi leo núi Phú Sĩ cùng bạn. Dậy lúc 4 giờ sáng, xuất phát lúc 6 giờ. Thời tiết đẹp và cảnh từ đỉnh núi rất đẹp.", my: "ပြီးခဲ့တဲ့အပတ်က သူငယ်ချင်းနဲ့ ဖူဂျီတောင်တက်ခဲ့တယ်။ မနက် ၄နာရီမှာနိုးပြီး ၆နာရီမှာ ထွက်ခဲ့တယ်။ ရာသီဥတု ကောင်းပြီး ထိပ်ကနေ မြင်ကွင်းက အလွန်လှတယ်။", ne: "गएको हप्ता साथीसँग फुजी पहाड चढें। बिहान ४ बजे उठेर ६ बजे निस्किएँ। मौसम राम्रो थियो र टुप्पोबाट देखिने दृश्य धेरै सुन्दर थियो।", ru: "На прошлой неделе я поднялся на гору Фудзи с другом. Встали в 4 утра, вышли в 6. Погода была хорошая, вид с вершины был прекрасен.", si: "ගිය සතියේ යාළුවෙක් එක්ක ෆුජි කන්දට නැගලා ගියා. උදේ 4ට නැගිට්ටා, 6ට පිටත් වුණා. කාලගුණය හොඳයි, මුදුනෙන් පේන දර්ශනය ගොඩක් ලස්සනයි." },
         choices: [
           "富士山に登らなかった",
           "天気が悪くて景色が見えなかった",
@@ -21081,7 +21105,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "先週 = minggu lalu, 富士山 = Gunung Fuji, 頂上 = puncak, 景色 = pemandangan",
+          { id: "先週 = minggu lalu, 富士山 = Gunung Fuji, 頂上 = puncak, 景色 = pemandangan", en: "先週 = last week, 富士山 = Mt. Fuji, 頂上 = summit, 景色 = scenery", ja: "先週＝先週、富士山＝富士山、頂上＝頂上、景色＝景色", zh: "先週＝上周，富士山＝富士山，頂上＝山顶，景色＝景色", ko: "先週＝지난주, 富士山＝후지산, 頂上＝정상, 景色＝경치", vi: "先週 = tuần trước, 富士山 = núi Phú Sĩ, 頂上 = đỉnh núi, 景色 = phong cảnh", my: "先週 = ပြီးခဲ့တဲ့အပတ်, 富士山 = ဖူဂျီတောင်, 頂上 = ထိပ်, 景色 = မြင်ကွင်း", ne: "先週 = गएको हप्ता, 富士山 = फुजी पहाड, 頂上 = टुप्पो, 景色 = दृश्य", ru: "先週 = на прошлой неделе, 富士山 = гора Фудзи, 頂上 = вершина, 景色 = пейзаж", si: "先週 = ගිය සතියේ, 富士山 = ෆුජි කන්ද, 頂上 = මුදුන, 景色 = දර්ශනය" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -21089,7 +21113,7 @@ const JLPT_DATA = {
         id: "n4_15",
         title: "もんだい3 — Soal 5",
         jp: "私の趣味は料理です。特に、イタリア料理が好きで、毎週末に新しいレシピを試しています。今月は、自分で作ったパスタに挑戦しました。",
-        hint: "Hobi saya memasak. Saya terutama suka masakan Italia, dan setiap akhir pekan mencoba resep baru. Bulan ini, saya mencoba membuat pasta sendiri.",
+        hint: { id: "Hobi saya memasak. Saya terutama suka masakan Italia, dan setiap akhir pekan mencoba resep baru. Bulan ini, saya mencoba membuat pasta sendiri.", en: "My hobby is cooking. I especially like Italian food, and try new recipes every weekend. This month I tried making pasta myself.", ja: "私の趣味は料理です。特にイタリア料理が好きで、毎週末新しいレシピに挑戦しています。今月は自分でパスタを作ってみました。", zh: "我的爱好是做饭。我特别喜欢意大利菜，每个周末都尝试新食谱。这个月我试着自己做了意面。", ko: "제 취미는 요리입니다. 특히 이탈리아 요리를 좋아해서 매주 주말마다 새로운 레시피에 도전합니다. 이번 달은 직접 파스타를 만들어 봤습니다.", vi: "Sở thích của tôi là nấu ăn. Tôi đặc biệt thích món Ý, và mỗi cuối tuần đều thử công thức mới. Tháng này tôi đã thử tự làm mì Ý.", my: "ကျွန်တော့်ဝါသနာက ချက်ပြုတ်ခြင်းပါ။ အထူးသဖြင့် အီတလီအစားအစာ ကြိုက်ပြီး အပတ်စဉ် စနေတနင်္ဂနွေတိုင်း ချက်ပြုတ်နည်းအသစ်တွေ စမ်းလုပ်ပါတယ်။ ဒီလ ကိုယ်တိုင် ပါစတာလုပ်ကြည့်ခဲ့ပါတယ်။", ne: "मेरो शौक खाना पकाउनु हो। मलाई विशेष गरी इटालियन खाना मन पर्छ, र हरेक हप्ताको अन्त्यमा नयाँ रेसिपी प्रयास गर्छु। यस महिना मैले आफैं पास्ता बनाउने प्रयास गरें।", ru: "Моё хобби — готовка. Мне особенно нравится итальянская кухня, каждые выходные я пробую новые рецепты. В этом месяце я сам приготовил пасту.", si: "මගේ විනෝදාංශය කෑම හදනවා. විශේෂයෙන් ඉතාලි කෑම මට ආසයි, හැම සති අන්තයකම නව රෙසිපි උත්සාහ කරනවා. මේ මාසේ මම ම පැස්ටා හදන්න උත්සාහ කළා." },
         choices: [
           "料理が趣味だ",
           "イタリア料理が嫌いだ",
@@ -21098,7 +21122,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "趣味 = hobi, 料理 = memasak, イタリア料理 = masakan Italia, レシピ = resep",
+          { id: "趣味 = hobi, 料理 = memasak, イタリア料理 = masakan Italia, レシピ = resep", en: "趣味 = hobby, 料理 = cooking, イタリア料理 = Italian food, レシピ = recipe", ja: "趣味＝趣味、料理＝料理、イタリア料理＝イタリア料理、レシピ＝レシピ", zh: "趣味＝爱好，料理＝做饭，イタリア料理＝意大利菜，レシピ＝食谱", ko: "趣味＝취미, 料理＝요리, イタリア料理＝이탈리아 요리, レシピ＝레시피", vi: "趣味 = sở thích, 料理 = nấu ăn, イタリア料理 = món Ý, レシピ = công thức", my: "趣味 = ဝါသနာ, 料理 = ချက်ပြုတ်ခြင်း, イタリア料理 = အီတလီအစားအစာ, レシピ = ချက်ပြုတ်နည်း", ne: "趣味 = शौक, 料理 = खाना पकाउनु, イタリア料理 = इटालियन खाना, レシピ = रेसिपी", ru: "趣味 = хобби, 料理 = готовка, イタリア料理 = итальянская кухня, レシピ = рецепт", si: "趣味 = විනෝදාංශය, 料理 = කෑම හැදීම, イタリア料理 = ඉතාලි කෑම, レシピ = රෙසිපිය" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -21109,7 +21133,7 @@ const JLPT_DATA = {
         id: "n4_16",
         title: "もんだい4 — Soal 1",
         jp: "A: すみません、この電車は京都駅に止まりますか。B: いいえ、この電車は止まりません。次の特急にお乗りください。",
-        hint: "A: Permisi, apakah kereta ini berhenti di Stasiun Kyoto? B: Tidak, kereta ini tidak berhenti. Silakan naik kereta ekspres berikutnya.",
+        hint: { id: "A: Permisi, apakah kereta ini berhenti di Stasiun Kyoto? B: Tidak, kereta ini tidak berhenti. Silakan naik kereta ekspres berikutnya.", en: "A: Excuse me, does this train stop at Kyoto Station? B: No, this train doesn't stop. Please take the next express train.", ja: "A：すみません、この電車は京都駅に止まりますか。B：いいえ、この電車は止まりません。次の特急に乗ってください。", zh: "A：请问这趟电车停京都站吗？B：不，这趟不停。请搭下一班特快。", ko: "A: 실례합니다, 이 전철은 교토역에 서나요? B: 아니요, 안 섭니다. 다음 특급을 타세요.", vi: "A: Xin lỗi, tàu này có dừng ở ga Kyoto không? B: Không, tàu này không dừng. Hãy đi chuyến tốc hành tiếp theo.", my: "A: ဆောရီးလေ၊ ဒီရထားက ကျိုတိုဘူတာမှာ ရပ်လား။ B: မရပ်ပါဘူး။ နောက် အမြန်ရထားစီးပါ။", ne: "A: माफ गर्नुहोस्, यो रेल क्योतो स्टेसनमा रोकिन्छ? B: होइन, रोकिँदैन। अर्को एक्सप्रेस रेल लिनुहोस्।", ru: "А: Извините, этот поезд останавливается на станции Киото? Б: Нет. Садитесь на следующий экспресс.", si: "A: සමාවෙන්න, මේ දුම්රිය කියෝතෝ ස්ටේෂන් එකේ නවතිනවද? B: නෑ. ඊළඟ එක්ස්ප්‍රස් දුම්රියේ යන්න." },
         choices: [
           "この電車は京都駅に止まる",
           "この電車は京都駅に止まらない",
@@ -21118,7 +21142,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "電車 = kereta, 止まります = berhenti, 特急 = kereta ekspres",
+          { id: "電車 = kereta, 止まります = berhenti, 特急 = kereta ekspres", en: "電車 = train, 止まります = to stop, 特急 = express train", ja: "電車＝電車、止まります＝止まります、特急＝特急", zh: "電車＝电车，止まります＝停，特急＝特快", ko: "電車＝전철, 止まります＝서다, 特急＝특급", vi: "電車 = tàu điện, 止まります = dừng lại, 特急 = tàu tốc hành", my: "電車 = ရထား, 止まります = ရပ်သည်, 特急 = အမြန်ရထား", ne: "電車 = रेल, 止まります = रोकिनु, 特急 = एक्सप्रेस रेल", ru: "電車 = поезд, 止まります = останавливается, 特急 = экспресс", si: "電車 = දුම්රිය, 止まります = නවතිනවා, 特急 = එක්ස්ප්‍රස්" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -21126,7 +21150,7 @@ const JLPT_DATA = {
         id: "n4_17",
         title: "もんだい4 — Soal 2",
         jp: "A: あのう、この近くに郵便局はありますか。B: はい、駅の前の交差点を左に曲がって、すぐ右側にありますよ。",
-        hint: "A: Permisi, apakah ada kantor pos di dekat sini? B: Ya, di persimpangan depan stasiun belok kiri, segera di sisi kanan.",
+        hint: { id: "A: Permisi, apakah ada kantor pos di dekat sini? B: Ya, di persimpangan depan stasiun belok kiri, segera di sisi kanan.", en: "A: Excuse me, is there a post office nearby? B: Yes, turn left at the intersection in front of the station, it's right on the right side.", ja: "A：すみません、この近くに郵便局はありますか。B：はい、駅前の交差点を左に曲がって、すぐ右側にあります。", zh: "A：请问这附近有邮局吗？B：有，在车站前的十字路口左转，马上右边就是。", ko: "A: 실례합니다, 이 근처에 우체국이 있나요? B: 네, 역 앞 교차로에서 왼쪽으로 돌면 바로 오른쪽에 있어요.", vi: "A: Xin lỗi, gần đây có bưu điện không? B: Có, rẽ trái ở ngã tư trước ga, ngay bên phải.", my: "A: ဆောရီးလေ၊ ဒီအနီးမှာ စာတိုက်ရှိလား။ B: ရှိပါတယ်၊ ဘူတာရှေ့ လမ်းဆုံမှာ ဘယ်ဘက်ကွေ့ပြီး ချက်ချင်း ညာဘက်မှာပါ။", ne: "A: माफ गर्नुहोस्, यहाँ नजिकै हुलाक छ? B: छ, स्टेसनको अगाडिको चोकबाट देब्रे मोडेर तुरुन्तै दायाँपट्टि छ।", ru: "А: Извините, здесь поблизости есть почта? Б: Да, поверните налево на перекрёстке перед станцией, сразу справа.", si: "A: සමාවෙන්න, මේ ළඟ තැපැල් කාර්යාලයක් තියෙනවද? B: ඔව්, ස්ටේෂන් ඉස්සරහ හංදියෙන් වමට හැරිලා දකුණට ම තියෙනවා." },
         choices: [
           "郵便局の場所を尋ねている",
           "銀行の場所を尋ねている",
@@ -21135,7 +21159,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "郵便局 = kantor pos, 交差点 = persimpangan, 右側 = sisi kanan",
+          { id: "郵便局 = kantor pos, 交差点 = persimpangan, 右側 = sisi kanan", en: "郵便局 = post office, 交差点 = intersection, 右側 = right side", ja: "郵便局＝郵便局、交差点＝交差点、右側＝右側", zh: "郵便局＝邮局，交差点＝十字路口，右側＝右边", ko: "郵便局＝우체국, 交差点＝교차로, 右側＝오른쪽", vi: "郵便局 = bưu điện, 交差点 = ngã tư, 右側 = bên phải", my: "郵便局 = စာတိုက်, 交差点 = လမ်းဆုံ, 右側 = ညာဘက်", ne: "郵便局 = हुलाक, 交差点 = चोक, 右側 = दायाँपट्टि", ru: "郵便局 = почта, 交差点 = перекрёсток, 右側 = правая сторона", si: "郵便局 = තැපැල් කාර්යාලය, 交差点 = හංදිය, 右側 = දකුණු පැත්ත" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -21143,7 +21167,7 @@ const JLPT_DATA = {
         id: "n4_18",
         title: "もんだい4 — Soal 3",
         jp: "A: この本は、図書館で借りることができますか。B: はい、できますよ。ただし、人気の本なので、予約が必要です。",
-        hint: "A: Bisakah buku ini dipinjam di perpustakaan? B: Ya, bisa. Tapi karena buku populer, perlu reservasi.",
+        hint: { id: "A: Bisakah buku ini dipinjam di perpustakaan? B: Ya, bisa. Tapi karena buku populer, perlu reservasi.", en: "A: Can this book be borrowed at the library? B: Yes, it can. But since it's popular, a reservation is needed.", ja: "A：この本は図書館で借りられますか。B：はい、借りられます。でも、人気の本なので予約が必要です。", zh: "A：这本书能在图书馆借吗？B：能。但因为是热门书，需要预约。", ko: "A: 이 책은 도서관에서 빌릴 수 있어요? B: 네, 빌릴 수 있어요. 하지만 인기 있는 책이라 예약이 필요해요.", vi: "A: Sách này có thể mượn ở thư viện không? B: Có, được. Nhưng vì là sách phổ biến nên cần đặt trước.", my: "A: ဒီစာအုပ်ကို စာကြည့်တိုက်မှာ ငှားလို့ရလား။ B: ရပါတယ်။ ဒါပေမယ့် လူကြိုက်များတဲ့ စာအုပ်ဖြစ်လို့ ကြိုတင်မှာယူဖို့ လိုပါတယ်။", ne: "A: यो किताब पुस्तकालयबाट लिन सकिन्छ? B: सकिन्छ। तर लोकप्रिय किताब भएकोले बुकिङ चाहिन्छ।", ru: "А: Эту книгу можно взять в библиотеке? Б: Да, можно. Но так как она популярна, нужна бронь.", si: "A: මේ පොත පුස්තකාලයෙන් ණයට ගන්න පුළුවන්ද? B: පුළුවන්. ඒත් ජනප්‍රිය පොතක් නිසා වෙන් කරගන්න ඕන." },
         choices: [
           "本は予約なしで借りられる",
           "本を借りるには予約が必要だ",
@@ -21151,7 +21175,7 @@ const JLPT_DATA = {
           "本は購入しなければならない",
         ],
         answer: 1,
-        explanation: "借りる = meminjam, 予約 = reservasi, 人気 = populer",
+        explanation: { id: "借りる = meminjam, 予約 = reservasi, 人気 = populer", en: "借りる = to borrow, 予約 = reservation, 人気 = popular", ja: "借りる＝借りる、予約＝予約、人気＝人気", zh: "借りる＝借，予約＝预约，人気＝热门", ko: "借りる＝빌리다, 予約＝예약, 人気＝인기", vi: "借りる = mượn, 予約 = đặt trước, 人気 = phổ biến", my: "借りる = ငှားသည်, 予約 = ကြိုတင်မှာယူသည်, 人気 = လူကြိုက်များသည်", ne: "借りる = लिनु, 予約 = बुकिङ, 人気 = लोकप्रिय", ru: "借りる = брать, 予約 = бронирование, 人気 = популярный", si: "借りる = ණයට ගැනීම, 予約 = වෙන් කරගැනීම, 人気 = ජනප්‍රිය" },
         category: "sekolah",
         difficulty: 3,
       },
@@ -21159,7 +21183,7 @@ const JLPT_DATA = {
         id: "n4_19",
         title: "もんだい4 — Soal 4",
         jp: "A: 来週の月曜日、都合はいかがですか。B: すみません、その日は別の予定が入っています。火曜日なら大丈夫です。",
-        hint: "A: Bagaimana jadwal Senin depan? B: Maaf, hari itu sudah ada rencana lain. Kalau Selasa tidak apa-apa.",
+        hint: { id: "A: Bagaimana jadwal Senin depan? B: Maaf, hari itu sudah ada rencana lain. Kalau Selasa tidak apa-apa.", en: "A: How's your schedule next Monday? B: Sorry, I already have plans that day. Tuesday would be fine.", ja: "A：来週の月曜日のご都合はいかがですか。B：すみません、その日はもう予定があります。火曜日なら大丈夫です。", zh: "A：下周一您方便吗？B：抱歉，那天已经有安排了。周二的话可以。", ko: "A: 다음 주 월요일 시간 괜찮으세요? B: 죄송해요, 그날은 이미 일정이 있어요. 화요일이면 괜찮아요.", vi: "A: Thứ Hai tuần sau anh/chị có rảnh không? B: Xin lỗi, hôm đó tôi đã có kế hoạch rồi. Thứ Ba thì được.", my: "A: လာမည့်တနင်္လာနေ့ အဆင်ပြေလား။ B: ဆောရီးလေ၊ အဲဒီနေ့ အစီအစဉ်ရှိပြီးသားပါ။ အင်္ဂါနေ့ဆို ရပါတယ်။", ne: "A: आउने सोमबार तपाईंको समय मिल्छ? B: माफ गर्नुहोस्, त्यो दिन पहिले नै योजना छ। मंगलबार भए ठीक हुन्छ।", ru: "А: Как насчёт следующего понедельника? Б: Извините, в тот день у меня уже есть планы. Вторник подойдёт.", si: "A: ලබන සඳුදා ඔබට හරියටද? B: සමාවෙන්න, ඒ දවසේ දැනටමත් වැඩසටහනක් තියෙනවා. අඟහරුවාදා නම් හොඳයි." },
         choices: [
           "月曜日は都合が良い",
           "月曜日は予定がある",
@@ -21167,7 +21191,7 @@ const JLPT_DATA = {
           "どちらも都合が悪い",
         ],
         answer: 1,
-        explanation: "都合 = jadwal, 予定 = rencana, 大丈夫 = tidak apa-apa",
+        explanation: { id: "都合 = jadwal, 予定 = rencana, 大丈夫 = tidak apa-apa", en: "都合 = schedule/convenience, 予定 = plans, 大丈夫 = fine/okay", ja: "都合＝都合、予定＝予定、大丈夫＝大丈夫", zh: "都合＝方便，予定＝安排，大丈夫＝没问题", ko: "都合＝사정, 予定＝일정, 大丈夫＝괜찮음", vi: "都合 = lịch trình, 予定 = kế hoạch, 大丈夫 = ổn", my: "都合 = အဆင်ပြေမှု, 予定 = အစီအစဉ်, 大丈夫 = ရပါတယ်", ne: "都合 = सुविधा, 予定 = योजना, 大丈夫 = ठीक छ", ru: "都合 = удобство, 予定 = планы, 大丈夫 = нормально", si: "都合 = පහසුව, 予定 = සැලසුම, 大丈夫 = හරි" },
         category: "kerja",
         difficulty: 3,
       },
@@ -21175,7 +21199,7 @@ const JLPT_DATA = {
         id: "n4_20",
         title: "もんだい4 — Soal 5",
         jp: "A: このレストランは、予約が必須ですか。B: いいえ、予約なしでも大丈夫ですが、週末は混むので、予約した方が確実ですよ。",
-        hint: "A: Apakah reservasi wajib di restoran ini? B: Tidak, tanpa reservasi juga tidak apa-apa, tapi akhir pekan ramai, jadi lebih aman reservasi.",
+        hint: { id: "A: Apakah reservasi wajib di restoran ini? B: Tidak, tanpa reservasi juga tidak apa-apa, tapi akhir pekan ramai, jadi lebih aman reservasi.", en: "A: Is a reservation required at this restaurant? B: No, it's fine without one, but weekends are crowded, so a reservation is safer.", ja: "A：このレストランは予約が必須ですか。B：いいえ、予約なしでも大丈夫ですが、週末は混むので予約した方が確実です。", zh: "A：这家餐厅一定要预约吗？B：不，不预约也可以，但周末很挤，预约更保险。", ko: "A: 이 레스토랑은 예약이 필수인가요? B: 아니요, 예약 없이도 괜찮지만 주말은 붐비니까 예약하는 게 확실해요.", vi: "A: Nhà hàng này có bắt buộc đặt chỗ không? B: Không, không đặt cũng được, nhưng cuối tuần đông nên đặt trước sẽ chắc chắn hơn.", my: "A: ဒီစားသောက်ဆိုင် ကြိုတင်မှာယူဖို့ မဖြစ်မနေလိုလား။ B: မလိုပါဘူး၊ မမှာဘဲလည်း ရပါတယ်၊ ဒါပေမယ့် စနေတနင်္ဂနွေ လူများတယ်၊ မှာထားရင် ပိုသေချာတယ်။", ne: "A: यो रेस्टुरेन्टमा बुकिङ अनिवार्य हो? B: होइन, बिना बुकिङ पनि ठीक छ, तर सप्ताहान्तमा भीड हुन्छ, त्यसैले बुकिङ गर्दा सुरक्षित हुन्छ।", ru: "А: В этом ресторане обязательно бронирование? Б: Нет, можно и без брони, но в выходные многолюдно, поэтому бронь надёжнее.", si: "A: මේ රෙස්ටොරන්ට් එකේ වෙන් කරගැනීම අනිවාර්යද? B: නෑ, වෙන් නොකළත් හරි, ඒත් සති අන්තයේ ගොඩක් සෙනඟ, ඒ නිසා වෙන් කරගත්තොත් තහවුරුයි." },
         choices: [
           "予約が必須だ",
           "予約なしでも大丈夫だ",
@@ -21184,7 +21208,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "予約 = reservasi, 必須 = wajib, 混む = ramai, 確実 = pasti/aman",
+          { id: "予約 = reservasi, 必須 = wajib, 混む = ramai, 確実 = pasti/aman", en: "予約 = reservation, 必須 = mandatory, 混む = crowded, 確実 = certain/safe", ja: "予約＝予約、必須＝必須、混む＝混む、確実＝確実", zh: "予約＝预约，必須＝必须，混む＝拥挤，確実＝确定", ko: "予約＝예약, 必須＝필수, 混む＝붐비다, 確実＝확실함", vi: "予約 = đặt chỗ, 必須 = bắt buộc, 混む = đông đúc, 確実 = chắc chắn", my: "予約 = ကြိုတင်မှာယူသည်, 必須 = မဖြစ်မနေလို, 混む = ကျပ်တည်းသည်, 確実 = သေချာသည်", ne: "予約 = बुकिङ, 必須 = अनिवार्य, 混む = भीडभाड, 確実 = पक्का", ru: "予約 = бронирование, 必須 = обязательно, 混む = многолюдно, 確実 = наверняка", si: "予約 = වෙන් කරගැනීම, 必須 = අනිවාර්ය, 混む = සෙනඟ, 確実 = තහවුරු" },
         category: "makanan",
         difficulty: 3,
       },
@@ -21196,7 +21220,7 @@ const JLPT_DATA = {
         id: "n4_21",
         title: "もんだい5 — Soal 1",
         jp: "この薬は、食後に1日3回、コップ1杯の水でお飲みください。飲み忘れた場合は、気づいた時にすぐにお飲みください。ただし、次の服用時間が近い場合は、飲まないでください。",
-        hint: "Minum obat ini 3 kali sehari setelah makan dengan segelas air. Jika lupa, segera minum saat ingat. Tapi jika sudah dekat dengan jadwal berikutnya, jangan diminum.",
+        hint: { id: "Minum obat ini 3 kali sehari setelah makan dengan segelas air. Jika lupa, segera minum saat ingat. Tapi jika sudah dekat dengan jadwal berikutnya, jangan diminum.", en: "Take this medicine 3 times a day after meals with a glass of water. If you forget, take it as soon as you remember. But if it's close to the next dose, don't take it.", ja: "この薬は1日3回、食後にコップ1杯の水で飲んでください。飲み忘れた場合は、気づいたときにすぐ飲んでください。でも、次の時間が近い場合は飲まないでください。", zh: "这个药一天3次，饭后用一杯水服用。如果忘记吃，想起来就立刻吃。但如果接近下次时间，就不要吃了。", ko: "이 약은 하루 3번, 식후에 물 한 컵과 함께 드세요. 잊고 못 드셨으면 생각날 때 바로 드세요. 하지만 다음 시간이 가까우면 드시지 마세요.", vi: "Uống thuốc này 3 lần một ngày, sau bữa ăn với một cốc nước. Nếu quên, hãy uống ngay khi nhớ ra. Nhưng nếu gần đến giờ tiếp theo thì đừng uống.", my: "ဒီဆေးကို တစ်ရက် ၃ကြိမ်၊ ထမင်းစားပြီးနောက် ရေတစ်ခွက်နဲ့ သောက်ပါ။ မေ့သွားရင် သတိရတာနဲ့ ချက်ချင်းသောက်ပါ။ ဒါပေမယ့် နောက်အချိန်နီးနေရင် မသောက်ပါနဲ့။", ne: "यो औषधि दिनको ३ पटक, खाना खाएपछि एक गिलास पानीसँग खानुहोस्। बिर्सनुभयो भने सम्झेको बेला तुरुन्तै खानुहोस्। तर अर्को समय नजिक भएमा नखानुहोस्।", ru: "Принимайте это лекарство 3 раза в день после еды, запивая стаканом воды. Если забыли — примите, как только вспомните. Но если время следующего приёма близко — не принимайте.", si: "මේ බෙහෙත දවසකට 3 වතාවක්, කෑමෙන් පස්සේ වතුර වීදුරුවක් සමඟ බොන්න. අමතක වුණොත් මතක් වූ ගමන් බොන්න. ඒත් ඊළඟ වේලාව ළඟයි නම් නොබොන්න." },
         choices: [
           "食前に飲む",
           "食後に1日3回飲む",
@@ -21205,7 +21229,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "食後 = setelah makan, 1日3回 = 3 kali sehari, 飲み忘れた = lupa minum",
+          { id: "食後 = setelah makan, 1日3回 = 3 kali sehari, 飲み忘れた = lupa minum", en: "食後 = after eating, 1日3回 = 3 times a day, 飲み忘れた = forgot to take it", ja: "食後＝食後、1日3回＝1日3回、飲み忘れた＝飲み忘れた", zh: "食後＝饭后，1日3回＝一天3次，飲み忘れた＝忘记吃", ko: "食後＝식후, 1日3回＝하루 3번, 飲み忘れた＝잊고 못 먹음", vi: "食後 = sau khi ăn, 1日3回 = 3 lần một ngày, 飲み忘れた = quên uống", my: "食後 = ထမင်းစားပြီးနောက်, 1日3回 = တစ်ရက် ၃ကြိမ်, 飲み忘れた = မေ့သွားသည်", ne: "食後 = खाना खाएपछि, 1日3回 = दिनको ३ पटक, 飲み忘れた = खान बिर्सनु", ru: "食後 = после еды, 1日3回 = 3 раза в день, 飲み忘れた = забыл принять", si: "食後 = කෑමෙන් පස්සේ, 1日3回 = දවසකට 3 වතාවක්, 飲み忘れた = බොන්න අමතක වුණා" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -21213,7 +21237,7 @@ const JLPT_DATA = {
         id: "n4_22",
         title: "もんだい5 — Soal 2",
         jp: "このバスは、午前7時から午後10時まで運行しています。最終バスは午後10時に出発しますので、お気をつけください。",
-        hint: "Bus ini beroperasi dari jam 7 pagi sampai jam 10 malam. Bus terakhir berangkat jam 10 malam, harap diperhatikan.",
+        hint: { id: "Bus ini beroperasi dari jam 7 pagi sampai jam 10 malam. Bus terakhir berangkat jam 10 malam, harap diperhatikan.", en: "This bus runs from 7am to 10pm. The last bus departs at 10pm, please take note.", ja: "このバスは朝7時から夜10時まで運行しています。最終バスは夜10時に出発しますので、ご注意ください。", zh: "这辆巴士从早上7点运行到晚上10点。末班车晚上10点发车，请注意。", ko: "이 버스는 아침 7시부터 밤 10시까지 운행합니다. 막차는 밤 10시에 출발하니 주의하세요.", vi: "Xe buýt này chạy từ 7 giờ sáng đến 10 giờ tối. Chuyến cuối khởi hành lúc 10 giờ tối, xin lưu ý.", my: "ဒီဘတ်စ်ကား နံနက် ၇နာရီကနေ ည ၁၀နာရီအထိ ပြေးဆွဲပါတယ်။ နောက်ဆုံးဘတ်စ်ကား ည ၁၀နာရီမှာ ထွက်ပါတယ်၊ သတိပြုပါ။", ne: "यो बस बिहान ७ बजेदेखि राति १० बजेसम्म चल्छ। अन्तिम बस राति १० बजे प्रस्थान गर्छ, ध्यान दिनुहोस्।", ru: "Этот автобус ходит с 7 утра до 22:00. Последний автобус отправляется в 22:00, обратите внимание.", si: "මේ බස් එක උදේ 7ට ඉඳන් රාත්‍රී 10ට දක්වා ධාවනය වෙනවා. අන්තිම බස් එක රාත්‍රී 10ට පිටත් වෙනවා, කරුණාකර සලකන්න." },
         choices: [
           "バスは午前7時から午後10時まで運行している",
           "最終バスは午後11時に出発する",
@@ -21222,7 +21246,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "運行 = beroperasi, 最終バス = bus terakhir, 出発 = berangkat",
+          { id: "運行 = beroperasi, 最終バス = bus terakhir, 出発 = berangkat", en: "運行 = operate/run, 最終バス = last bus, 出発 = depart", ja: "運行＝運行、最終バス＝最終バス、出発＝出発", zh: "運行＝运行，最終バス＝末班车，出発＝出发", ko: "運行＝운행, 最終バス＝막차, 出発＝출발", vi: "運行 = vận hành, 最終バス = chuyến cuối, 出発 = khởi hành", my: "運行 = ပြေးဆွဲသည်, 最終バス = နောက်ဆုံးဘတ်စ်, 出発 = ထွက်ခွာသည်", ne: "運行 = सञ्चालन, 最終バス = अन्तिम बस, 出発 = प्रस्थान", ru: "運行 = движение, 最終バス = последний автобус, 出発 = отправление", si: "運行 = ධාවනය, 最終バス = අන්තිම බස් එක, 出発 = පිටත්වීම" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -21230,7 +21254,7 @@ const JLPT_DATA = {
         id: "n4_23",
         title: "もんだい5 — Soal 3",
         jp: "この書類は、必ずご本人様がご記入の上、印鑑またはサインをお願いいたします。代理の方は、委任状をご持参ください。",
-        hint: "Dokumen ini harus diisi oleh orang yang bersangkutan, dengan stempel atau tanda tangan. Jika diwakilkan, harap bawa surat kuasa.",
+        hint: { id: "Dokumen ini harus diisi oleh orang yang bersangkutan, dengan stempel atau tanda tangan. Jika diwakilkan, harap bawa surat kuasa.", en: "This document must be filled out by the person concerned, with a seal or signature. If delegated, please bring a power of attorney.", ja: "この書類は本人が記入し、印鑑またはサインをしてください。代理の場合は委任状を持って来てください。", zh: "这份文件需要本人填写并盖章或签名。如果委托他人，请携带委托书。", ko: "이 서류는 본인이 작성하고 도장이나 서명을 해주세요. 대리인일 경우 위임장을 가져오세요.", vi: "Tài liệu này phải do chính người đó điền, có đóng dấu hoặc ký tên. Nếu ủy quyền, vui lòng mang theo giấy ủy quyền.", my: "ဒီစာရွက်ကို ကိုယ်တိုင်ဖြည့်ပြီး တံဆိပ်ခတ် (သို့) လက်မှတ်ရေးပါ။ ကိုယ်စားပြုရင် အစားထိုးလွှဲအပ်ချက်စာ ယူလာပါ။", ne: "यो कागजात सम्बन्धित व्यक्ति स्वयंले भर्नुपर्छ, छाप वा हस्ताक्षरसहित। प्रतिनिधि भएमा अख्तियारनामा ल्याउनुहोस्।", ru: "Этот документ должен заполнить сам заинтересованный человек, с печатью или подписью. При представительстве принесите доверенность.", si: "මේ ලේඛනය අදාළ පුද්ගලයා විසින්ම පුරවා මුද්‍රාව හෝ අත්සන තැබිය යුතුයි. නියෝජිතයෙකු නම් බලපත්‍රය ගෙනඑන්න." },
         choices: [
           "誰でも記入できる",
           "本人が記入して印鑑かサインが必要だ",
@@ -21239,7 +21263,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "本人 = orang yang bersangkutan, 印鑑 = stempel, サイン = tanda tangan, 委任状 = surat kuasa",
+          { id: "本人 = orang yang bersangkutan, 印鑑 = stempel, サイン = tanda tangan, 委任状 = surat kuasa", en: "本人 = the person concerned, 印鑑 = seal, サイン = signature, 委任状 = power of attorney", ja: "本人＝本人、印鑑＝印鑑、サイン＝サイン、委任状＝委任状", zh: "本人＝本人，印鑑＝印章，サイン＝签名，委任状＝委托书", ko: "本人＝본인, 印鑑＝도장, サイン＝서명, 委任状＝위임장", vi: "本人 = chính người đó, 印鑑 = con dấu, サイン = chữ ký, 委任状 = giấy ủy quyền", my: "本人 = ကိုယ်တိုင်, 印鑑 = တံဆိပ်, サイン = လက်မှတ်, 委任状 = အစားထိုးလွှဲအပ်ချက်စာ", ne: "本人 = सम्बन्धित व्यक्ति स्वयं, 印鑑 = छाप, サイン = हस्ताक्षर, 委任状 = अख्तियारनामा", ru: "本人 = сам заинтересованный, 印鑑 = печать, サイン = подпись, 委任状 = доверенность", si: "本人 = අදාළ පුද්ගලයා, 印鑑 = මුද්‍රාව, サイン = අත්සන, 委任状 = බලපත්‍රය" },
         category: "kerja",
         difficulty: 3,
       },
@@ -21247,7 +21271,7 @@ const JLPT_DATA = {
         id: "n4_24",
         title: "もんだい5 — Soal 4",
         jp: "このエレベーターは、毎月第1日曜日に点検を行います。点検日は終日利用できませんので、ご了承ください。",
-        hint: "Elevator ini diperiksa setiap hari Minggu pertama setiap bulan. Pada hari pemeriksaan tidak dapat digunakan sepanjang hari, mohon pengertian.",
+        hint: { id: "Elevator ini diperiksa setiap hari Minggu pertama setiap bulan. Pada hari pemeriksaan tidak dapat digunakan sepanjang hari, mohon pengertian.", en: "This elevator is inspected on the first Sunday of every month. On the inspection day it can't be used all day, please understand.", ja: "このエレベーターは毎月第1日曜日に点検されます。点検日は終日使用できませんので、ご了承ください。", zh: "这台电梯每月第一个星期日进行检查。检查当天全天不能使用，敬请谅解。", ko: "이 엘리베이터는 매달 첫째 주 일요일에 점검됩니다. 점검일에는 하루 종일 사용할 수 없으니 양해 바랍니다.", vi: "Thang máy này được kiểm tra vào Chủ nhật đầu tiên mỗi tháng. Ngày kiểm tra không thể sử dụng cả ngày, mong quý khách thông cảm.", my: "ဒီဓာတ်လှေကားကို လစဉ် ပထမတနင်္ဂနွေနေ့တိုင်း စစ်ဆေးပါတယ်။ စစ်ဆေးတဲ့နေ့မှာ တစ်နေ့လုံး သုံးလို့မရပါ၊ နားလည်ပေးပါ။", ne: "यो लिफ्ट हरेक महिनाको पहिलो आइतबार जाँच गरिन्छ। जाँच गर्ने दिन दिनभर प्रयोग गर्न सकिँदैन, बुझ्नुहोस्।", ru: "Этот лифт проверяется в первое воскресенье каждого месяца. В день проверки им нельзя пользоваться весь день, просим понять.", si: "මේ එලවේටරය හැම මාසෙකම පළමු ඉරිදා පරීක්ෂා කරනවා. පරීක්ෂණ දිනයේ මුළු දවසම භාවිත කරන්න බෑ, කරුණාකර තේරුම් ගන්න." },
         choices: [
           "エレベーターは毎日使える",
           "第1日曜日はエレベーターが使えない",
@@ -21256,7 +21280,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "点検 = pemeriksaan, 第1日曜日 = Minggu pertama, 終日 = sepanjang hari",
+          { id: "点検 = pemeriksaan, 第1日曜日 = Minggu pertama, 終日 = sepanjang hari", en: "点検 = inspection, 第1日曜日 = first Sunday, 終日 = all day", ja: "点検＝点検、第1日曜日＝第1日曜日、終日＝終日", zh: "点検＝检查，第1日曜日＝第一个星期日，終日＝全天", ko: "点検＝점검, 第1日曜日＝첫째 주 일요일, 終日＝하루 종일", vi: "点検 = kiểm tra, 第1日曜日 = Chủ nhật đầu tiên, 終日 = cả ngày", my: "点検 = စစ်ဆေးခြင်း, 第1日曜日 = ပထမတနင်္ဂနွေနေ့, 終日 = တစ်နေ့လုံး", ne: "点検 = जाँच, 第1日曜日 = पहिलो आइतबार, 終日 = दिनभर", ru: "点検 = проверка, 第1日曜日 = первое воскресенье, 終日 = весь день", si: "点検 = පරීක්ෂණය, 第1日曜日 = පළමු ඉරිදා, 終日 = මුළු දවසම" },
         category: "transportasi",
         difficulty: 3,
       },
@@ -21264,7 +21288,7 @@ const JLPT_DATA = {
         id: "n4_25",
         title: "もんだい5 — Soal 5",
         jp: "この公園では、ゴミを捨てる場合は、必ず決められた場所のゴミ箱に捨ててください。ペットボトルと缶は別のゴミ箱です。",
-        hint: "Di taman ini, jika membuang sampah, harus dibuang di tempat sampah yang telah ditentukan. Botol plastik dan kaleng di tempat sampah terpisah.",
+        hint: { id: "Di taman ini, jika membuang sampah, harus dibuang di tempat sampah yang telah ditentukan. Botol plastik dan kaleng di tempat sampah terpisah.", en: "In this park, if you throw away trash, it must be thrown in designated bins. Plastic bottles and cans go in separate bins.", ja: "この公園では、ゴミを捨てるときは決められた場所に捨ててください。ペットボトルと缶は別のゴミ箱にお願いします。", zh: "在这个公园，扔垃圾时必须扔在指定的地方。塑料瓶和罐子请放在不同的垃圾桶。", ko: "이 공원에서는 쓰레기를 버릴 때 정해진 곳에 버려주세요. 페트병과 캔은 다른 쓰레기통에 부탁드립니다.", vi: "Ở công viên này, khi vứt rác phải vứt vào nơi quy định. Chai nhựa và lon xin để vào thùng rác riêng.", my: "ဒီပန်းခြံမှာ အမှိုက်ပစ်တဲ့အခါ သတ်မှတ်ထားတဲ့နေရာမှာ ပစ်ပါ။ ပလတ်စတစ်ပုလင်းနဲ့ ဗူးတွေကို အမှိုက်ပုံးအခြားမှာ ထည့်ပါ။", ne: "यो पार्कमा, फोहोर फाल्दा तोकिएको ठाउँमा फाल्नुहोस्। प्लास्टिक बोतल र क्यान अलग फोहोर बाकसमा राख्नुहोस्।", ru: "В этом парке мусор нужно выбрасывать в специально отведённых местах. Пластиковые бутылки и банки — в отдельные урны.", si: "මේ උද්‍යානයේ, කුණු දමන කොට නියමිත ස්ථානවල දාන්න. ප්ලාස්ටික් බෝතල් සහ ටින් වෙනම කුණු බඳුනකට දාන්න." },
         choices: [
           "ゴミはどこに捨ててもいい",
           "決められた場所のゴミ箱に捨てる",
@@ -21273,7 +21297,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "ゴミ = sampah, 決められた場所 = tempat yang ditentukan, ゴミ箱 = tempat sampah",
+          { id: "ゴミ = sampah, 決められた場所 = tempat yang ditentukan, ゴミ箱 = tempat sampah", en: "ゴミ = trash, 決められた場所 = designated place, ゴミ箱 = trash bin", ja: "ゴミ＝ゴミ、決められた場所＝決められた場所、ゴミ箱＝ゴミ箱", zh: "ゴミ＝垃圾，決められた場所＝指定地点，ゴミ箱＝垃圾桶", ko: "ゴミ＝쓰레기, 決められた場所＝정해진 곳, ゴミ箱＝쓰레기통", vi: "ゴミ = rác, 決められた場所 = nơi quy định, ゴミ箱 = thùng rác", my: "ゴミ = အမှိုက်, 決められた場所 = သတ်မှတ်ထားတဲ့နေရာ, ゴミ箱 = အမှိုက်ပုံး", ne: "ゴミ = फोहोर, 決められた場所 = तोकिएको ठाउँ, ゴミ箱 = फोहोर बाकस", ru: "ゴミ = мусор, 決められた場所 = отведённое место, ゴミ箱 = урна", si: "ゴミ = කුණු, 決められた場所 = නියමිත ස්ථානය, ゴミ箱 = කුණු බඳුන" },
         category: "kehidupan",
         difficulty: 3,
       },
@@ -21290,7 +21314,7 @@ const JLPT_DATA = {
         id: "n3_1",
         title: "もんだい1 — Soal 1",
         jp: "今週末のコンサートは、予想以上の反響があり、前売り券が完売したそうです。当日券も若干枚数が用意されているとのことですが、早めに会場に来た方が良さそうです。",
-        hint: "Konser akhir pekan ini mendapat respons yang melebihi perkiraan dan tiket pra-penjualan habis. Dikatakan tiket hari juga disediakan dalam jumlah terbatas, tapi sebaiknya datang lebih awal ke tempat.",
+        hint: { id: "Konser akhir pekan ini mendapat respons yang melebihi perkiraan dan tiket pra-penjualan habis. Dikatakan tiket hari juga disediakan dalam jumlah terbatas, tapi sebaiknya datang lebih awal ke tempat.", en: "This weekend's concert got a response exceeding expectations and advance tickets sold out. Same-day tickets are said to be available in limited numbers, so it's best to arrive early.", ja: "今週末のコンサートは予想を上回る反響があり、前売り券は完売しました。当日券も限定数で用意されているそうですが、早めに会場に来た方がいいです。", zh: "本周末的音乐会反响超出预期，预售票已售罄。据说当日票也有限量供应，最好提早到场。", ko: "이번 주말 콘서트는 예상을 뛰어넘는 반응이 있어 예매권이 매진되었습니다. 당일권도 한정 수량으로 준비되어 있다고 하니 일찍 오시는 것이 좋습니다.", vi: "Buổi hòa nhạc cuối tuần này nhận được phản hồi vượt dự kiến và vé bán trước đã hết. Nghe nói vé trong ngày cũng có số lượng giới hạn, nên đến sớm thì tốt hơn.", my: "ဒီအပတ်စွန်း ဂီတပွဲက မျှော်လင့်ထားတာထက် ပိုကောင်းတဲ့ တုန့်ပြန်မှုရရှိပြီး ကြိုတင်လက်မှတ်တွေ ကုန်သွားပါပြီ။ အဲ့နေ့လက်မှတ်တွေလည်း အရေအတွက်ကန့်သတ်ထားတယ်လို့ ကြားရတယ်၊ စောစောလာတာ ပိုကောင်းတယ်။", ne: "यस सप्ताहान्तको कन्सर्टले अपेक्षाभन्दा बढी प्रतिक्रिया पायो र अग्रिम टिकट सकिए। सोही दिनको टिकट पनि सीमित मात्रामा उपलब्ध हुने भनिएको छ, त्यसैले चाँडै आउनु राम्रो हुन्छ।", ru: "На концерт в эти выходные отклик превзошёл ожидания, и предпродажные билеты закончились. Билеты в день концерта тоже, говорят, в ограниченном количестве, поэтому лучше приехать пораньше.", si: "මේ සති අන්තයේ පවත්වන ප්‍රසංගයට අපේක්ෂාවට වඩා ප්‍රතිචාරයක් ලැබී කලින් අලෙවි කරන ටිකට් ඉවරයි. දිනයේ ටිකට් සීමිත ප්‍රමාණයක් තියෙනවා කියලා කියනවා, ඉක්මනින් එනවා නම් හොඳයි." },
         choices: [
           "前売り券はまだ残っている",
           "当日券は確実に買える",
@@ -21299,7 +21323,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "前売り券 = tiket pra-penjualan, 完売 = habis terjual, 当日券 = tiket hari H",
+          { id: "前売り券 = tiket pra-penjualan, 完売 = habis terjual, 当日券 = tiket hari H", en: "前売り券 = advance ticket, 完売 = sold out, 当日券 = same-day ticket", ja: "前売り券＝前売り券、完売＝完売、当日券＝当日券", zh: "前売り券＝预售票，完売＝售罄，当日券＝当日票", ko: "前売り券＝예매권, 完売＝매진, 当日券＝당일권", vi: "前売り券 = vé bán trước, 完売 = bán hết, 当日券 = vé trong ngày", my: "前売り券 = ကြိုတင်လက်မှတ်, 完売 = ကုန်သွားသည်, 当日券 = အဲ့နေ့လက်မှတ်", ne: "前売り券 = अग्रिम टिकट, 完売 = सकिनु, 当日券 = सोही दिनको टिकट", ru: "前売り券 = предпродажный билет, 完売 = распродано, 当日券 = билет в день события", si: "前売り券 = කලින් ටිකට්, 完売 = ඉවරයි, 当日券 = දින ටිකට්" },
         category: "kehidupan",
         difficulty: 4,
       },
@@ -21307,7 +21331,7 @@ const JLPT_DATA = {
         id: "n3_2",
         title: "もんだい1 — Soal 2",
         jp: "田中さんは来月から海外勤務が決まったそうです。彼の送別会を今週の金曜日に行う予定ですが、皆さんの都合はいかがでしょうか。",
-        hint: "Kabarnya Tanaka-san sudah ditugaskan ke luar negeri mulai bulan depan. Kami berencana mengadakan acara perpisahan untuknya Jumat minggu ini, bagaimana dengan jadwal kalian?",
+        hint: { id: "Kabarnya Tanaka-san sudah ditugaskan ke luar negeri mulai bulan depan. Kami berencana mengadakan acara perpisahan untuknya Jumat minggu ini, bagaimana dengan jadwal kalian?", en: "It's said Tanaka-san has been assigned overseas starting next month. We're planning a farewell party for him this Friday, how's your schedule?", ja: "田中さんは来月から海外勤務になるそうです。今週の金曜日に送別会を開く予定ですが、皆さんのご都合はいかがですか。", zh: "据说田中先生下个月开始海外工作。我们计划这周五为他举办欢送会，大家方便吗？", ko: "다나카 씨는 다음 달부터 해외 근무를 하게 된다고 합니다. 이번 주 금요일에 송별회를 열 예정인데 여러분 시간 괜찮으세요?", vi: "Nghe nói anh Tanaka sẽ đi công tác nước ngoài từ tháng sau. Chúng tôi dự định tổ chức tiệc chia tay vào thứ Sáu tuần này, mọi người có rảnh không?", my: "တနာကစံက နောက်လကနေ နိုင်ငံခြားတာဝန်ထမ်းဆောင်ရမယ်လို့ ကြားတယ်။ ဒီအပတ် သောကြာနေ့မှာ နှုတ်ဆက်ပွဲ ကျင်းပဖို့ စီစဉ်ထားတယ်၊ ရဲ့ အားပါလား။", ne: "तानाकाजी अर्को महिनादेखि विदेशमा काम गर्ने भएका छन् रे। हामी यस शुक्रबार बिदाइ पार्टी गर्ने योजना बनाएका छौं, तपाईंहरूको समय मिल्छ?", ru: "Говорят, Танака переводят на работу за границу со следующего месяца. Мы планируем прощальную вечеринку в эту пятницу, как у вас со временем?", si: "තනකා සාන් ලබන මාසේ ඉඳන් විදේශ රැකියාවක් කරනවා කියලා ඇහුණා. මේ සිකුරාදා ඔහුට සමුගැනීමේ පාටියක් තියන්න හදනවා, ඔබලාට වේලාව හරියද?" },
         choices: [
           "田中さんは来月から海外勤務だ",
           "送別会は来月行う",
@@ -21316,7 +21340,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "海外勤務 = penugasan luar negeri, 送別会 = acara perpisahan, 都合 = jadwal/kondisi",
+          { id: "海外勤務 = penugasan luar negeri, 送別会 = acara perpisahan, 都合 = jadwal/kondisi", en: "海外勤務 = overseas assignment, 送別会 = farewell party, 都合 = schedule/convenience", ja: "海外勤務＝海外勤務、送別会＝送別会、都合＝都合", zh: "海外勤務＝海外工作，送別会＝欢送会，都合＝方便", ko: "海外勤務＝해외 근무, 送別会＝송별회, 都合＝사정", vi: "海外勤務 = công tác nước ngoài, 送別会 = tiệc chia tay, 都合 = lịch trình", my: "海外勤務 = နိုင်ငံခြားတာဝန်ထမ်းဆောင်ခြင်း, 送別会 = နှုတ်ဆက်ပွဲ, 都合 = အဆင်ပြေမှု", ne: "海外勤務 = विदेश काम, 送別会 = बिदाइ पार्टी, 都合 = सुविधा", ru: "海外勤務 = работа за границей, 送別会 = прощальная вечеринка, 都合 = удобство", si: "海外勤務 = විදේශ රැකියාව, 送別会 = සමුගැනීමේ පාටිය, 都合 = පහසුව" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21324,7 +21348,7 @@ const JLPT_DATA = {
         id: "n3_3",
         title: "もんだい1 — Soal 3",
         jp: "この地域では、来月から新しいゴミ分別ルールが導入されます。今までとは分別方法が変わりますので、市のホームページで確認するようにしてください。",
-        hint: "Di wilayah ini, aturan pemilahan sampah baru akan diberlakukan mulai bulan depan. Cara pemilahan berbeda dari sebelumnya, jadi harap cek di situs web kota.",
+        hint: { id: "Di wilayah ini, aturan pemilahan sampah baru akan diberlakukan mulai bulan depan. Cara pemilahan berbeda dari sebelumnya, jadi harap cek di situs web kota.", en: "New trash sorting rules will be enforced in this area starting next month. The sorting method differs from before, so please check the city website.", ja: "この地域では、来月からゴミ分別の新しいルールが導入されます。分別方法がこれまでと違うので、市のウェブサイトで確認してください。", zh: "本地区将从下月起实施新的垃圾分类规定。分类方法与以往不同，请在市政网站上确认。", ko: "이 지역에서는 다음 달부터 새로운 쓰레기 분리배출 규칙이 도입됩니다. 분리 방법이 이전과 다르니 시 웹사이트에서 확인해 주세요.", vi: "Khu vực này sẽ áp dụng quy định phân loại rác mới từ tháng sau. Cách phân loại khác trước, vui lòng kiểm tra trên trang web thành phố.", my: "ဒီဒေသမှာ နောက်လကနေ အမှိုက်ခွဲခြားစည်းမျဉ်းအသစ် စတင်အသုံးပြုပါမယ်။ ခွဲခြားနည်းက ယခင်ကနဲ့ မတူတော့ပါဘူး၊ မြို့တော် ဝက်ဘ်ဆိုက်မှာ စစ်ဆေးပါ။", ne: "यस क्षेत्रमा अर्को महिनादेखि नयाँ फोहोर छुट्याउने नियम लागू हुनेछ। छुट्याउने तरिका पहिलेभन्दा फरक भएकोले सहरको वेबसाइटमा जाँच गर्नुहोस्।", ru: "В этом районе с следующего месяца вводятся новые правила сортировки мусора. Способ сортировки отличается от прежнего, проверьте на сайте города.", si: "මේ ප්‍රදේශයේ ලබන මාසේ ඉඳන් අලුත් කුණු වර්ග කිරීමේ නීති ක්‍රියාත්මක වෙනවා. වර්ග කරන ක්‍රමය කලින් වගේ නෙවෙයි, නගර වෙබ් අඩවියෙන් පරීක්ෂා කරන්න." },
         choices: [
           "ゴミ分別ルールは変わらない",
           "新しいゴミ分別ルールが導入される",
@@ -21333,7 +21357,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "ゴミ分別 = pemilahan sampah, ルール = aturan, 導入 = diberlakukan, 確認 = cek",
+          { id: "ゴミ分別 = pemilahan sampah, ルール = aturan, 導入 = diberlakukan, 確認 = cek", en: "ゴミ分別 = trash sorting, ルール = rule, 導入 = enforced/introduced, 確認 = check", ja: "ゴミ分別＝ゴミ分別、ルール＝ルール、導入＝導入、確認＝確認", zh: "ゴミ分別＝垃圾分类，ルール＝规定，導入＝实施，確認＝确认", ko: "ゴミ分別＝쓰레기 분리, ルール＝규칙, 導入＝도입, 確認＝확인", vi: "ゴミ分別 = phân loại rác, ルール = quy định, 導入 = áp dụng, 確認 = kiểm tra", my: "ゴミ分別 = အမှိုက်ခွဲခြားခြင်း, ルール = စည်းမျဉ်း, 導入 = စတင်အသုံးပြုခြင်း, 確認 = စစ်ဆေးခြင်း", ne: "ゴミ分別 = फोहोर छुट्याउने, ルール = नियम, 導入 = लागू, 確認 = जाँच", ru: "ゴミ分別 = сортировка мусора, ルール = правило, 導入 = введение, 確認 = проверка", si: "ゴミ分別 = කුණු වර්ග කිරීම, ルール = නීතිය, 導入 = ක්‍රියාත්මක කිරීම, 確認 = පරීක්ෂාව" },
         category: "kehidupan",
         difficulty: 4,
       },
@@ -21341,7 +21365,7 @@ const JLPT_DATA = {
         id: "n3_4",
         title: "もんだい1 — Soal 4",
         jp: "昨日のニュースで、来年度から消費税がさらに引き上げられる可能性があると報じられていました。家計に与える影響が心配ですね。",
-        hint: "Di berita kemarin, diberitakan bahwa ada kemungkinan pajak konsumsi akan dinaikkan lagi mulai tahun depan. Saya khawatir tentang dampaknya pada anggaran rumah tangga.",
+        hint: { id: "Di berita kemarin, diberitakan bahwa ada kemungkinan pajak konsumsi akan dinaikkan lagi mulai tahun depan. Saya khawatir tentang dampaknya pada anggaran rumah tangga.", en: "Yesterday's news reported the consumption tax may be raised again starting next year. I'm worried about the effect on the household budget.", ja: "昨日のニュースで、来年から消費税がまた引き上げられる可能性があると報道されました。家計への影響が心配です。", zh: "昨天的新闻报道说，明年起消费税可能再次上调。我担心对家庭开支的影响。", ko: "어제 뉴스에서 내년부터 소비세가 또 인상될 가능성이 있다고 보도되었습니다. 가계에 미칠 영향이 걱정됩니다.", vi: "Bản tin hôm qua đưa tin thuế tiêu dùng có thể tăng lại từ năm sau. Tôi lo lắng về ảnh hưởng đến chi tiêu gia đình.", my: "မနေ့က သတင်းမှာ လာမည့်နှစ်ကနေ စားသုံးခွန်ကို ထပ်တိုးနိုင်ခြေရှိတယ်လို့ ဖော်ပြခဲ့ပါတယ်။ အိမ်ထောင်စု ကုန်ကျစရိတ်ကို ထိခိုက်မှာ စိုးရိမ်တယ်။", ne: "हिजोको समाचारमा अर्को वर्षदेखि उपभोग कर फेरि बढ्न सक्ने सम्भावना रहेको बताइयो। घरायसी बजेटमा पर्ने असरबारे चिन्तित छु।", ru: "Вчера в новостях сообщили, что налог на потребление может снова вырасти со следующего года. Я беспокоюсь о влиянии на семейный бюджет.", si: "ඊයේ ප්‍රවෘත්තියේ ලබන අවුරුද්දේ ඉඳන් පරිභෝජන බද්ද නැවත වැඩි කරන ඉඩක් තියෙනවා කියලා වාර්තා වුණා. ගෘහස්ථ වියදමට වන බලපෑම ගැන කනගාටුයි." },
         choices: [
           "消費税が引き下げられる",
           "消費税が引き上げられる可能性がある",
@@ -21350,7 +21374,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "消費税 = pajak konsumsi, 引き上げられる = dinaikkan, 可能性 = kemungkinan, 家計 = anggaran rumah tangga",
+          { id: "消費税 = pajak konsumsi, 引き上げられる = dinaikkan, 可能性 = kemungkinan, 家計 = anggaran rumah tangga", en: "消費税 = consumption tax, 引き上げられる = to be raised, 可能性 = possibility, 家計 = household budget", ja: "消費税＝消費税、引き上げられる＝引き上げられる、可能性＝可能性、家計＝家計", zh: "消費税＝消费税，引き上げられる＝被上调，可能性＝可能性，家計＝家庭开支", ko: "消費税＝소비세, 引き上げられる＝인상되다, 可能性＝가능성, 家計＝가계", vi: "消費税 = thuế tiêu dùng, 引き上げられる = bị tăng, 可能性 = khả năng, 家計 = ngân sách gia đình", my: "消費税 = စားသုံးခွန်, 引き上げられる = တိုးမြှင့်ခြင်းခံရသည်, 可能性 = ဖြစ်နိုင်ခြေ, 家計 = အိမ်ထောင်စုကုန်ကျစရိတ်", ne: "消費税 = उपभोग कर, 引き上げられる = बढाइनु, 可能性 = सम्भावना, 家計 = घरायसी बजेट", ru: "消費税 = налог на потребление, 引き上げられる = быть повышенным, 可能性 = вероятность, 家計 = семейный бюджет", si: "消費税 = පරිභෝජන බද්ද, 引き上げられる = වැඩි කිරීම, 可能性 = හැකියාව, 家計 = ගෘහස්ථ වියදම" },
         category: "kehidupan",
         difficulty: 4,
       },
@@ -21358,7 +21382,7 @@ const JLPT_DATA = {
         id: "n3_5",
         title: "もんだい1 — Soal 5",
         jp: "この図書館では、利用者の要望に応えて、土曜日の開館時間を延長することになりました。ただし、日曜日と祝日は今まで通り休館です。",
-        hint: "Perpustakaan ini akan memperpanjang jam buka pada hari Sabtu untuk menanggapi permintaan pengguna. Namun, hari Minggu dan hari libur tetap tutup seperti sebelumnya.",
+        hint: { id: "Perpustakaan ini akan memperpanjang jam buka pada hari Sabtu untuk menanggapi permintaan pengguna. Namun, hari Minggu dan hari libur tetap tutup seperti sebelumnya.", en: "This library will extend its Saturday hours to respond to user requests. However, Sundays and holidays remain closed as before.", ja: "この図書館は利用者の要望に応えて、土曜日の開館時間を延長します。でも、日曜日と祝日はこれまで通り休館です。", zh: "这家图书馆将根据用户需求延长周六开放时间。但周日和节假日仍照常闭馆。", ko: "이 도서관은 이용자 요청에 응해 토요일 개관 시간을 연장합니다. 하지만 일요일과 공휴일은 기존대로 휴관입니다.", vi: "Thư viện này sẽ kéo dài giờ mở cửa thứ Bảy để đáp ứng yêu cầu người dùng. Tuy nhiên, Chủ nhật và ngày lễ vẫn đóng cửa như trước.", my: "ဒီစာကြည့်တိုက်က အသုံးပြုသူတွေရဲ့ တောင်းဆိုချက်နဲ့အညီ စနေနေ့ ဖွင့်ချိန်ကို တိုးမယ်။ ဒါပေမယ့် တနင်္ဂနွေနဲ့ အားလပ်ရက်တွေမှာတော့ ယခင်အတိုင်း ပိတ်ပါတယ်။", ne: "यो पुस्तकालयले प्रयोगकर्ताको अनुरोधअनुसार शनिबारको खुल्ने समय बढाउनेछ। तर आइतबार र बिदाका दिनहरूमा पहिलेजस्तै बन्द रहनेछ।", ru: "Эта библиотека продлит часы работы по субботам в ответ на просьбы пользователей. Однако по воскресеньям и праздникам она, как и раньше, закрыта.", si: "මේ පුස්තකාලය පරිශීලකයන්ගේ ඉල්ලීම්වලට ප්‍රතිචාර වශයෙන් සෙනසුරාදා විවෘත වේලාව දික් කරනවා. ඒත් ඉරිදා සහ නිවාඩු දින කලින් වගේම වැහිලා තියෙනවා." },
         choices: [
           "土曜日の開館時間が延長される",
           "日曜日も開館する",
@@ -21367,7 +21391,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "利用者 = pengguna, 要望 = permintaan, 延長 = perpanjangan, 休館 = tutup",
+          { id: "利用者 = pengguna, 要望 = permintaan, 延長 = perpanjangan, 休館 = tutup", en: "利用者 = user, 要望 = request, 延長 = extension, 休館 = closed (library)", ja: "利用者＝利用者、要望＝要望、延長＝延長、休館＝休館", zh: "利用者＝使用者，要望＝要求，延長＝延长，休館＝闭馆", ko: "利用者＝이용자, 要望＝요청, 延長＝연장, 休館＝휴관", vi: "利用者 = người dùng, 要望 = yêu cầu, 延長 = kéo dài, 休館 = đóng cửa", my: "利用者 = အသုံးပြုသူ, 要望 = တောင်းဆိုချက်, 延長 = တိုးချဲ့ခြင်း, 休館 = ပိတ်ခြင်း", ne: "利用者 = प्रयोगकर्ता, 要望 = अनुरोध, 延長 = विस्तार, 休館 = बन्द", ru: "利用者 = пользователь, 要望 = просьба, 延長 = продление, 休館 = закрытие", si: "利用者 = පරිශීලකයා, 要望 = ඉල්ලීම, 延長 = දික් කිරීම, 休館 = වැසීම" },
         category: "sekolah",
         difficulty: 4,
       },
@@ -21379,7 +21403,7 @@ const JLPT_DATA = {
         id: "n3_6",
         title: "もんだい2 — Soal 1",
         jp: "A: 新しいパソコンを買おうと思っているんだけど、何かおすすめはある？ B: 用途によるね。ゲームがメインなら、グラフィックボードが強いモデルがいいよ。A: 主に仕事で使うから、軽くてバッテリーが長持ちするのがいいな。B: それなら、このモデルがぴったりだと思うよ。",
-        hint: "A: Aku mau beli komputer baru, ada rekomendasi? B: Tergantung kebutuhan. Kalau buat main game, model dengan kartu grafis kuat bagus. A: Aku pakai untuk kerja, yang ringan dan baterai tahan lama. B: Kalau begitu, model ini cocok.",
+        hint: { id: "A: Aku mau beli komputer baru, ada rekomendasi? B: Tergantung kebutuhan. Kalau buat main game, model dengan kartu grafis kuat bagus. A: Aku pakai untuk kerja, yang ringan dan baterai tahan lama. B: Kalau begitu, model ini cocok.", en: "A: I want to buy a new computer, any recommendations? B: Depends on the purpose. For gaming, one with a strong graphics card is good. A: I use it for work, something light with long battery life. B: Then this model suits you.", ja: "A：新しいパソコンを買いたいんですが、おすすめはありますか。B：用途によりますね。ゲームなら、グラフィックボードが強いモデルがいいです。A：私は仕事用で、軽くてバッテリーが長持ちするのがいいです。B：それなら、このモデルが合いますよ。", zh: "A：我想买台新电脑，有推荐吗？B：看用途。玩游戏的话，显卡强的机型比较好。A：我是工作用，想要轻便、续航长的。B：那这款适合你。", ko: "A: 새 컴퓨터를 사고 싶은데 추천 있어요? B: 용도에 따라 달라요. 게임용이면 그래픽카드 강한 모델이 좋아요. A: 저는 업무용이라 가볍고 배터리 오래가는 게 좋아요. B: 그럼 이 모델이 맞겠네요.", vi: "A: Tôi muốn mua máy tính mới, có gợi ý không? B: Tùy mục đích. Nếu chơi game thì loại card đồ họa mạnh tốt hơn. A: Tôi dùng để làm việc, muốn loại nhẹ và pin bền. B: Vậy thì mẫu này phù hợp.", my: "A: ကွန်ပျူတာအသစ် ဝယ်ချင်တယ်၊ အကြံပြုစရာရှိလား။ B: သုံးမယ့်ရည်ရွယ်ချက်ပေါ်မူတည်တယ်။ ဂိမ်းဆော့မယ်ဆို ဂရပ်ဖစ်ကတ် ကောင်းတဲ့မော်ဒယ်ကောင်းတယ်။ A: ကျွန်တော် အလုပ်သုံးအတွက်၊ ပေါ့ပြီး ဘက်ထရီရေရှည်ခံတာလိုတယ်။ B: ဒါဆို ဒီမော်ဒယ် ကိုက်ညီပါတယ်။", ne: "A: नयाँ कम्प्युटर किन्न चाहन्छु, कुनै सुझाव छ? B: प्रयोजनमा भर पर्छ। गेमिङका लागि, राम्रो ग्राफिक कार्ड भएको मोडेल राम्रो हुन्छ। A: मैले कामको लागि प्रयोग गर्छु, हल्का र ब्याट्री लामो चल्ने चाहिन्छ। B: त्यसो भए यो मोडेल उपयुक्त छ।", ru: "А: Хочу купить новый компьютер, есть рекомендации? Б: Зависит от цели. Для игр хороша модель с мощной видеокартой. А: Я использую для работы, нужен лёгкий с долгим временем автономной работы. Б: Тогда эта модель подойдёт.", si: "A: අලුත් පරිගණකයක් ගන්න ඕන, යෝජනාවක් තියෙනවද? B: භාවිතය අනුවයි. ගේම් සෙල්ලම් කරනවා නම් ග්‍රැෆික්ස් කාඩ් ශක්තිමත් මොඩලයක් හොඳයි. A: මම වැඩ සඳහා පාවිච්චි කරන්නේ, සැහැල්ලු, බැටරි වැඩි කාලයක් යන එකක් ඕන. B: එහෙනම් මේ මොඩලය ගැලපෙනවා." },
         choices: [
           "ゲーム用のパソコンをおすすめしている",
           "仕事用の軽いパソコンをおすすめしている",
@@ -21388,7 +21412,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "用途 = kegunaan, グラフィックボード = kartu grafis, バッテリー = baterai",
+          { id: "用途 = kegunaan, グラフィックボード = kartu grafis, バッテリー = baterai", en: "用途 = purpose, グラフィックボード = graphics card, バッテリー = battery", ja: "用途＝用途、グラフィックボード＝グラフィックボード、バッテリー＝バッテリー", zh: "用途＝用途，グラフィックボード＝显卡，バッテリー＝电池", ko: "用途＝용도, グラフィックボード＝그래픽카드, バッテリー＝배터리", vi: "用途 = mục đích sử dụng, グラフィックボード = card đồ họa, バッテリー = pin", my: "用途 = အသုံးပြုရည်ရွယ်ချက်, グラフィックボード = ဂရပ်ဖစ်ကတ်, バッテリー = ဘက်ထရီ", ne: "用途 = प्रयोजन, グラフィックボード = ग्राफिक कार्ड, バッテリー = ब्याट्री", ru: "用途 = назначение, グラフィックボード = видеокарта, バッテリー = аккумулятор", si: "用途 = භාවිතය, グラフィックボード = ග්‍රැෆික්ස් කාඩ්, バッテリー = බැටරිය" },
         category: "belanja",
         difficulty: 4,
       },
@@ -21396,7 +21420,7 @@ const JLPT_DATA = {
         id: "n3_7",
         title: "もんだい2 — Soal 2",
         jp: "A: 来月の旅行、どこに行くか決まった？ B: まだ迷ってるんだ。北海道か沖縄かで悩んでて。A: どちらもいいところだね。でも、今の季節なら北海道の方が涼しくて過ごしやすいかもしれないよ。",
-        hint: "A: Sudah putuskan ke mana liburan bulan depan? B: Masih bingung. Bingung antara Hokkaido atau Okinawa. A: Keduanya bagus. Tapi musim ini Hokkaido lebih sejuk dan nyaman mungkin.",
+        hint: { id: "A: Sudah putuskan ke mana liburan bulan depan? B: Masih bingung. Bingung antara Hokkaido atau Okinawa. A: Keduanya bagus. Tapi musim ini Hokkaido lebih sejuk dan nyaman mungkin.", en: "A: Decided where to go on vacation next month? B: Still unsure. Torn between Hokkaido or Okinawa. A: Both are great. But this season Hokkaido might be cooler and more comfortable.", ja: "A：来月の休みはどこに行くか決めましたか。B：まだ迷っています。北海道か沖縄か迷っています。A：どちらもいいですね。でも、この時期は北海道の方が涼しくて過ごしやすいかもしれません。", zh: "A：下个月的假期决定去哪里了吗？B：还在犹豫。在北海道和冲绳之间犹豫。A：两个都不错呢。不过这个季节北海道可能更凉快舒适。", ko: "A: 다음 달 휴가 어디로 갈지 정했어요? B: 아직 고민 중이에요. 홋카이도랑 오키나와 사이에서 고민이에요. A: 둘 다 좋죠. 근데 이 시기엔 홋카이도가 더 시원하고 지내기 좋을지도요.", vi: "A: Đã quyết định kỳ nghỉ tháng sau đi đâu chưa? B: Vẫn còn phân vân. Phân vân giữa Hokkaido hay Okinawa. A: Cả hai đều tốt. Nhưng mùa này Hokkaido có thể mát mẻ và dễ chịu hơn.", my: "A: နောက်လအားလပ်ရက် ဘယ်သွားမလဲ ဆုံးဖြတ်ပြီးပြီလား။ B: တွေးနေဆဲပါ။ ဟိုကိုက်ဒိုလား အိုကီနာဝါလား တွေးနေတယ်။ A: နှစ်ခုစလုံး ကောင်းတယ်။ ဒါပေမယ့် ဒီရာသီမှာ ဟိုကိုက်ဒို ပိုအေးပြီး နေရတာ ပိုကောင်းနိုင်တယ်။", ne: "A: अर्को महिनाको बिदा कहाँ जाने निर्णय गर्नुभयो? B: अझै अन्यौलमा छु। होक्काइडो कि ओकिनावा भनेर अन्यौलमा छु। A: दुवै राम्रो छन्। तर यस सिजनमा होक्काइडो चिसो र आरामदायी हुन सक्छ।", ru: "А: Решили, куда поедете в отпуск в следующем месяце? Б: Всё ещё сомневаюсь. Между Хоккайдо и Окинавой. А: Оба хороши. Но в это время года на Хоккайдо, наверное, прохладнее и комфортнее.", si: "A: ලබන මාසේ නිවාඩුවට කොහෙද යන්නේ කියලා තීරණය කළාද? B: තාම හිතාගන්න බෑ. හොකායිඩෝද ඔකිනාවාද කියලා හිතාගන්න බෑ. A: දෙකම හොඳයි. ඒත් මේ කාලේ හොකායිඩෝ ටිකක් සිසිල් සහ සුවපහසු වෙන්න පුළුවන්." },
         choices: [
           "北海道と沖縄のどちらにするか迷っている",
           "旅行に行かないことに決めた",
@@ -21405,7 +21429,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "迷っている = sedang bingung, 北海道 = Hokkaido, 沖縄 = Okinawa, 過ごしやすい = nyaman",
+          { id: "迷っている = sedang bingung, 北海道 = Hokkaido, 沖縄 = Okinawa, 過ごしやすい = nyaman", en: "迷っている = undecided, 北海道 = Hokkaido, 沖縄 = Okinawa, 過ごしやすい = comfortable to spend time in", ja: "迷っている＝迷っている、北海道＝北海道、沖縄＝沖縄、過ごしやすい＝過ごしやすい", zh: "迷っている＝犹豫，北海道＝北海道，沖縄＝冲绳，過ごしやすい＝舒适宜人", ko: "迷っている＝고민 중, 北海道＝홋카이도, 沖縄＝오키나와, 過ごしやすい＝지내기 좋음", vi: "迷っている = đang phân vân, 北海道 = Hokkaido, 沖縄 = Okinawa, 過ごしやすい = dễ chịu", my: "迷っている = ဆုံးဖြတ်ရခက်နေသည်, 北海道 = ဟိုကိုက်ဒို, 沖縄 = အိုကီနာဝါ, 過ごしやすい = နေထိုင်ရလွယ်ကူသည်", ne: "迷っている = अन्यौलमा, 北海道 = होक्काइडो, 沖縄 = ओकिनावा, 過ごしやすい = आरामदायी", ru: "迷っている = не могу решить, 北海道 = Хоккайдо, 沖縄 = Окинава, 過ごしやすい = комфортно находиться", si: "迷っている = හිතාගන්න බෑ, 北海道 = හොකායිඩෝ, 沖縄 = ඔකිනාවා, 過ごしやすい = සුවපහසුයි" },
         category: "transportasi",
         difficulty: 4,
       },
@@ -21413,7 +21437,7 @@ const JLPT_DATA = {
         id: "n3_8",
         title: "もんだい2 — Soal 3",
         jp: "A: 最近、夜遅くまで仕事が続いて疲れたよ。B: それは大変だね。たまには早く帰って休んだ方がいいよ。A: そうだね。今日は早く帰ろうかな。",
-        hint: "A: Akhir-akhir ini kerja sampai larut malam, lelah. B: Itu berat ya. Sekali-kali pulang lebih awal istirahat lebih baik. A: Ya. Hari ini pulang lebih awal deh.",
+        hint: { id: "A: Akhir-akhir ini kerja sampai larut malam, lelah. B: Itu berat ya. Sekali-kali pulang lebih awal istirahat lebih baik. A: Ya. Hari ini pulang lebih awal deh.", en: "A: I've been working late recently, tired. B: That's tough. Going home early for rest once in a while is better. A: Yeah. I'll go home early today.", ja: "A：最近夜遅くまで働いていて、疲れました。B：それは大変ですね。たまには早く帰って休んだ方がいいですよ。A：そうですね。今日は早く帰ります。", zh: "A：最近工作到很晚，累了。B：那真辛苦啊。偶尔早点回家休息比较好。A：是啊。今天早点回家吧。", ko: "A: 요즘 밤늦게까지 일해서 피곤해요. B: 힘드시겠어요. 가끔은 일찍 퇴근해서 쉬는 게 좋아요. A: 그러네요. 오늘은 일찍 갈게요.", vi: "A: Gần đây làm việc đến khuya, mệt quá. B: Vất vả nhỉ. Thỉnh thoảng về sớm nghỉ ngơi thì tốt hơn. A: Đúng vậy. Hôm nay về sớm vậy.", my: "A: မကြာသေးမီက ညနက်အထိ အလုပ်လုပ်နေရလို့ ပင်ပန်းတယ်။ B: အဲဒါ ခက်ခဲတာပဲနော်။ တစ်ခါတစ်လေ စောစောပြန်ပြီး နားရတာ ပိုကောင်းတယ်။ A: ဟုတ်တယ်။ ဒီနေ့ စောစောပြန်တော့မယ်။", ne: "A: हिजोआज राति ढिलोसम्म काम गरेर थाकें। B: त्यो त गाह्रो हुन्छ नि। कहिलेकाहीं चाँडै घर गएर आराम गर्नु राम्रो हुन्छ। A: हो नि। आज चाँडै घर जान्छु।", ru: "А: В последнее время работаю допоздна, устал. Б: Это тяжело. Иногда лучше уходить пораньше и отдыхать. А: Да. Сегодня пойду домой пораньше.", si: "A: මෑතක ඉඳන් රාත්‍රී ප්‍රමාද වෙනකම් වැඩ කරලා මහන්සියි. B: ඒක අමාරු වැඩක් නේද. ඉඳහිට ඉක්මනට ගෙදර ගිහින් විවේක ගන්න එක හොඳයි. A: ඔව්. අද ඉක්මනට ගෙදර යනවා." },
         choices: [
           "仕事が忙しくて疲れている",
           "仕事が暇で疲れている",
@@ -21422,7 +21446,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "夜遅く = larut malam, 疲れた = lelah, 休んだ方がいい = sebaiknya istirahat",
+          { id: "夜遅く = larut malam, 疲れた = lelah, 休んだ方がいい = sebaiknya istirahat", en: "夜遅く = late at night, 疲れた = tired, 休んだ方がいい = should rest", ja: "夜遅く＝夜遅く、疲れた＝疲れた、休んだ方がいい＝休んだ方がいい", zh: "夜遅く＝深夜，疲れた＝累了，休んだ方がいい＝最好休息", ko: "夜遅く＝밤늦게, 疲れた＝피곤하다, 休んだ方がいい＝쉬는 게 좋다", vi: "夜遅く = khuya, 疲れた = mệt, 休んだ方がいい = nên nghỉ ngơi", my: "夜遅く = ညနက်, 疲れた = ပင်ပန်းသည်, 休んだ方がいい = နားသင့်သည်", ne: "夜遅く = राति ढिलो, 疲れた = थाकेको, 休んだ方がいい = आराम गर्नु राम्रो", ru: "夜遅く = поздно ночью, 疲れた = устал, 休んだ方がいい = лучше отдохнуть", si: "夜遅く = රාත්‍රී ප්‍රමාද වී, 疲れた = මහන්සියි, 休んだ方がいい = විවේක ගැනීම හොඳයි" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21430,7 +21454,7 @@ const JLPT_DATA = {
         id: "n3_9",
         title: "もんだい2 — Soal 4",
         jp: "A: このレストラン、人気みたいだね。B: うん、予約しないと入れないらしいよ。A: じゃあ、来週の土曜日に予約しておこうか。B: そうしよう！",
-        hint: "A: Restoran ini sepertinya populer ya. B: Ya, katanya kalau tidak reservasi tidak bisa masuk. A: Kalau begitu, kita reservasi untuk Sabtu minggu depan yuk. B: Ayo!",
+        hint: { id: "A: Restoran ini sepertinya populer ya. B: Ya, katanya kalau tidak reservasi tidak bisa masuk. A: Kalau begitu, kita reservasi untuk Sabtu minggu depan yuk. B: Ayo!", en: "A: This restaurant seems popular. B: Yeah, they say you can't get in without a reservation. A: Then let's reserve for next Saturday. B: Let's do it!", ja: "A：このレストラン人気があるみたいですね。B：はい、予約しないと入れないそうですよ。A：それなら、来週の土曜日に予約しましょう。B：そうしましょう！", zh: "A：这家餐厅好像很受欢迎呢。B：是啊，听说不预约就进不去。A：那我们预约下周六吧。B：好的！", ko: "A: 이 레스토랑 인기 있는 것 같아요. B: 네, 예약 안 하면 못 들어간대요. A: 그럼 다음 주 토요일로 예약합시다. B: 그래요!", vi: "A: Nhà hàng này có vẻ nổi tiếng nhỉ. B: Ừ, nghe nói không đặt trước thì không vào được. A: Vậy đặt trước cho thứ Bảy tuần sau nhé. B: Đi thôi!", my: "A: ဒီစားသောက်ဆိုင် လူကြိုက်များတယ်ထင်တယ်နော်။ B: ဟုတ်တယ်၊ ကြိုမမှာရင် မဝင်ရဘူးလို့ ကြားတယ်။ A: ဒါဆို လာမည့်စနေနေ့ မှာလိုက်ကြရအောင်။ B: အဲဒါလုပ်ကြရအောင်!", ne: "A: यो रेस्टुरेन्ट लोकप्रिय जस्तो देखिन्छ नि। B: हो, बुकिङ नगरी छिर्न नपाइने रे। A: त्यसो भए अर्को शनिबारको लागि बुकिङ गरौं। B: गरौं!", ru: "А: Этот ресторан, кажется, популярен. Б: Да, говорят, без брони не попасть. А: Тогда забронируем на следующую субботу. Б: Давай!", si: "A: මේ රෙස්ටොරන්ට් එක ජනප්‍රියයි වගේ නේද. B: ඔව්, වෙන් නොකළොත් ඇතුල් වෙන්න බෑ කියලා ඇහුණා. A: එහෙනම් ලබන සෙනසුරාදාට වෙන් කරගමු. B: යමු!" },
         choices: [
           "予約なしでも入れる",
           "予約が必要だ",
@@ -21439,7 +21463,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "人気 = populer, 予約 = reservasi, 入れない = tidak bisa masuk",
+          { id: "人気 = populer, 予約 = reservasi, 入れない = tidak bisa masuk", en: "人気 = popular, 予約 = reservation, 入れない = can't enter", ja: "人気＝人気、予約＝予約、入れない＝入れない", zh: "人気＝受欢迎，予約＝预约，入れない＝进不去", ko: "人気＝인기, 予約＝예약, 入れない＝못 들어감", vi: "人気 = phổ biến, 予約 = đặt trước, 入れない = không vào được", my: "人気 = လူကြိုက်များသည်, 予約 = ကြိုတင်မှာယူသည်, 入れない = ဝင်လို့မရ", ne: "人気 = लोकप्रिय, 予約 = बुकिङ, 入れない = छिर्न नपाइने", ru: "人気 = популярность, 予約 = бронирование, 入れない = нельзя войти", si: "人気 = ජනප්‍රියත්වය, 予約 = වෙන් කිරීම, 入れない = ඇතුල් වෙන්න බෑ" },
         category: "makanan",
         difficulty: 4,
       },
@@ -21447,7 +21471,7 @@ const JLPT_DATA = {
         id: "n3_10",
         title: "もんだい2 — Soal 5",
         jp: "A: 来週の会議、資料はもう準備できた？ B: まだ半分くらいしかできてないんだ。A: じゃあ、明日までに終わらせよう。手伝うよ。B: 本当？助かるよ！",
-        hint: "A: Untuk rapat minggu depan, dokumen sudah siap? B: Baru setengah selesai. A: Kalau begitu, selesaikan besok. Aku bantu. B: Benarkah? Sangat membantu!",
+        hint: { id: "A: Untuk rapat minggu depan, dokumen sudah siap? B: Baru setengah selesai. A: Kalau begitu, selesaikan besok. Aku bantu. B: Benarkah? Sangat membantu!", en: "A: For next week's meeting, are the documents ready? B: Only half done. A: Then finish it tomorrow. I'll help. B: Really? That's a big help!", ja: "A：来週の会議の資料、準備できていますか。B：まだ半分しかできていません。A：それなら、明日までに終わらせましょう。手伝いますよ。B：本当ですか？とても助かります！", zh: "A：下周会议的资料准备好了吗？B：还只完成了一半。A：那明天前完成吧，我来帮忙。B：真的吗？太感谢了！", ko: "A: 다음 주 회의 자료 준비됐어요? B: 아직 절반밖에 못했어요. A: 그럼 내일까지 끝냅시다. 도와드릴게요. B: 정말요? 정말 큰 도움이 돼요!", vi: "A: Tài liệu cho cuộc họp tuần sau chuẩn bị xong chưa? B: Mới được nửa thôi. A: Vậy hãy hoàn thành vào ngày mai. Tôi sẽ giúp. B: Thật à? Giúp ích lắm!", my: "A: နောက်အပတ်အစည်းအဝေးအတွက် စာရွက်စာတမ်းတွေ အသင့်ဖြစ်ပြီလား။ B: တစ်ဝက်ပဲ ပြီးသေးတယ်။ A: ဒါဆို မနက်ဖြန်အထိ ပြီးအောင်လုပ်ကြရအောင်။ ကူညီပေးမယ်။ B: တကယ်လား။ အများကြီးအကူအညီရတယ်!", ne: "A: अर्को हप्ताको बैठकको लागि कागजातहरू तयार भयो? B: अझै आधा मात्र भयो। A: त्यसो भए भोलिसम्म सक्नुहोस्। म मद्दत गर्छु। B: साँच्चै? धेरै मद्दत हुन्छ!", ru: "А: Документы к совещанию на следующей неделе готовы? Б: Только наполовину. А: Тогда завтра закончим. Я помогу. Б: Правда? Это очень выручит!", si: "A: ලබන සතියේ රැස්වීම සඳහා ලේඛන සූදානම්ද? B: තාම බාගයයි ඉවර වුණේ. A: එහෙනම් හෙට වෙනකොට ඉවර කරමු. මම උදව් කරන්නම්. B: ඇත්තටම? ගොඩක් උදව් වෙනවා!" },
         choices: [
           "資料はすでに完成している",
           "資料は半分しかできていない",
@@ -21456,7 +21480,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "資料 = dokumen, 準備 = persiapan, 半分 = setengah, 手伝う = membantu",
+          { id: "資料 = dokumen, 準備 = persiapan, 半分 = setengah, 手伝う = membantu", en: "資料 = documents, 準備 = preparation, 半分 = half, 手伝う = to help", ja: "資料＝資料、準備＝準備、半分＝半分、手伝う＝手伝う", zh: "資料＝资料，準備＝准备，半分＝一半，手伝う＝帮忙", ko: "資料＝자료, 準備＝준비, 半分＝절반, 手伝う＝돕다", vi: "資料 = tài liệu, 準備 = chuẩn bị, 半分 = một nửa, 手伝う = giúp đỡ", my: "資料 = စာရွက်စာတမ်း, 準備 = ပြင်ဆင်ခြင်း, 半分 = တစ်ဝက်, 手伝う = ကူညီသည်", ne: "資料 = कागजात, 準備 = तयारी, 半分 = आधा, 手伝う = मद्दत गर्नु", ru: "資料 = документы, 準備 = подготовка, 半分 = половина, 手伝う = помогать", si: "資料 = ලේඛන, 準備 = සූදානම, 半分 = බාගය, 手伝う = උදව් කිරීම" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21468,7 +21492,7 @@ const JLPT_DATA = {
         id: "n3_11",
         title: "もんだい3 — Soal 1",
         jp: "最近、SNSの普及により、情報の伝わり方が大きく変わった。誰でも簡単に情報を発信できるようになった一方で、誤った情報が広まるリスクも増えている。情報を受け取る側も、正しい情報を見極める力が求められている。",
-        hint: "Akhir-akhir ini, dengan penyebaran SNS, cara informasi menyebar berubah secara drastis. Di satu sisi, siapa pun bisa dengan mudah menyebarkan informasi, tetapi di sisi lain, risiko penyebaran informasi yang salah juga meningkat. Penerima informasi juga dituntut kemampuan untuk membedakan informasi yang benar.",
+        hint: { id: "Akhir-akhir ini, dengan penyebaran SNS, cara informasi menyebar berubah secara drastis. Di satu sisi, siapa pun bisa dengan mudah menyebarkan informasi, tetapi di sisi lain, risiko penyebaran informasi yang salah juga meningkat. Penerima informasi juga dituntut kemampuan untuk membedakan informasi yang benar.", en: "Recently, with the spread of social media, how information spreads has changed drastically. On one hand, anyone can easily spread information, but on the other hand, the risk of spreading false information has also increased. Recipients of information are also required to have the ability to distinguish true information.", ja: "最近、SNSの普及により、情報の広がり方が大きく変わりました。一方で、誰でも簡単に情報を発信できますが、他方で、誤った情報が広まるリスクも高まっています。情報を受け取る側にも、正しい情報を見極める力が求められています。", zh: "最近，随着社交媒体的普及，信息传播方式发生了巨大变化。一方面，任何人都能轻松发布信息，但另一方面，错误信息传播的风险也在增加。信息接收者也需要具备辨别正确信息的能力。", ko: "최근 SNS 보급으로 정보가 퍼지는 방식이 크게 바뀌었습니다. 한편으로는 누구나 쉽게 정보를 발신할 수 있지만, 다른 한편으로는 잘못된 정보가 퍼질 위험도 높아지고 있습니다. 정보를 받는 쪽에도 올바른 정보를 가려내는 능력이 요구됩니다.", vi: "Gần đây, với sự phổ biến của mạng xã hội, cách thông tin lan truyền đã thay đổi lớn. Một mặt, ai cũng có thể dễ dàng phát tán thông tin, nhưng mặt khác, rủi ro lan truyền thông tin sai lệch cũng tăng lên. Người nhận thông tin cũng cần có khả năng phân biệt thông tin đúng.", my: "မကြာသေးမီက SNS ကျယ်ပြန့်လာမှုနဲ့အတူ သတင်းအချက်အလက် ပျံ့နှံ့ပုံ အလွန်ပြောင်းလဲသွားတယ်။ တစ်ဖက်မှာ လူတိုင်း အလွယ်တကူ သတင်းလွှင့်နိုင်ပေမယ့် နောက်တစ်ဖက်မှာ မမှန်ကန်တဲ့ သတင်းတွေ ပျံ့နှံ့နိုင်ခြေလည်း တိုးလာတယ်။ သတင်းလက်ခံသူတွေဘက်ကလည်း မှန်ကန်တဲ့ သတင်းကို ခွဲခြားနိုင်စွမ်း လိုအပ်တယ်။", ne: "आजकल, सामाजिक सञ्जालको फैलावटसँगै जानकारी फैलिने तरिका ठूलो परिवर्तन भएको छ। एकातिर, जो कोहीले पनि सजिलै जानकारी प्रसारण गर्न सक्छ, तर अर्कोतिर, गलत जानकारी फैलिने जोखिम पनि बढेको छ। जानकारी प्राप्त गर्नेहरूमा पनि सही जानकारी छुट्याउने क्षमता आवश्यक छ।", ru: "В последнее время с распространением соцсетей способ распространения информации сильно изменился. С одной стороны, каждый может легко распространять информацию, но с другой стороны, вырос и риск распространения ложной информации. От получателей информации также требуется умение отличать достоверную информацию.", si: "මෑතකදී, සමාජ මාධ්‍ය ව්‍යාප්ත වීමත් සමඟ තොරතුරු පැතිරෙන ආකාරය විශාල ලෙස වෙනස් වුණා. එක් අතකින්, ඕනෑම කෙනෙකුට පහසුවෙන් තොරතුරු බෙදාහැරිය හැකි වුවත්, අනෙක් අතින්, වැරදි තොරතුරු පැතිරීමේ අවදානමත් වැඩි වුණා. තොරතුරු ලබන අයටත් නිවැරදි තොරතුරු වෙන් කර හඳුනාගැනීමේ හැකියාව අවශ්‍යයි." },
         choices: [
           "SNSの普及で正しい情報だけが広がる",
           "SNSの普及で誤った情報が広まるリスクもある",
@@ -21477,7 +21501,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "SNS = media sosial, 普及 = penyebaran, 誤った情報 = informasi yang salah, 見極める = membedakan",
+          { id: "SNS = media sosial, 普及 = penyebaran, 誤った情報 = informasi yang salah, 見極める = membedakan", en: "SNS = social media, 普及 = spread/proliferation, 誤った情報 = false information, 見極める = to discern", ja: "SNS＝SNS、普及＝普及、誤った情報＝誤った情報、見極める＝見極める", zh: "SNS＝社交媒体，普及＝普及，誤った情報＝错误信息，見極める＝辨别", ko: "SNS＝SNS, 普及＝보급, 誤った情報＝잘못된 정보, 見極める＝가려내다", vi: "SNS = mạng xã hội, 普及 = phổ biến, 誤った情報 = thông tin sai lệch, 見極める = phân biệt", my: "SNS = လူမှုကွန်ရက်, 普及 = ကျယ်ပြန့်ခြင်း, 誤った情報 = မမှန်ကန်သောသတင်း, 見極める = ခွဲခြားနိုင်စွမ်း", ne: "SNS = सामाजिक सञ्जाल, 普及 = फैलावट, 誤った情報 = गलत जानकारी, 見極める = छुट्याउनु", ru: "SNS = соцсети, 普及 = распространение, 誤った情報 = ложная информация, 見極める = различать", si: "SNS = සමාජ මාධ්‍ය, 普及 = ව්‍යාප්තිය, 誤った情報 = වැරදි තොරතුරු, 見極める = හඳුනාගැනීම" },
         category: "kehidupan",
         difficulty: 4,
       },
@@ -21485,7 +21509,7 @@ const JLPT_DATA = {
         id: "n3_12",
         title: "もんだい3 — Soal 2",
         jp: "最近の調査によると、若者の読書離れが進んでいるという結果が出た。スマートフォンの普及により、活字に触れる機会が減ったことが原因の一つと考えられている。しかし、電子書籍の利用者は増加しており、読書の形が変わっているとも言える。",
-        hint: "Menurut survei terbaru, hasil menunjukkan bahwa generasi muda semakin menjauhi membaca. Salah satu penyebabnya dianggap karena berkurangnya kesempatan bersentuhan dengan teks cetak akibat penyebaran smartphone. Namun, pengguna e-book meningkat, sehingga bisa dikatakan bentuk membaca berubah.",
+        hint: { id: "Menurut survei terbaru, hasil menunjukkan bahwa generasi muda semakin menjauhi membaca. Salah satu penyebabnya dianggap karena berkurangnya kesempatan bersentuhan dengan teks cetak akibat penyebaran smartphone. Namun, pengguna e-book meningkat, sehingga bisa dikatakan bentuk membaca berubah.", en: "According to a recent survey, results show younger generations are reading less. One cause is thought to be fewer opportunities to engage with printed text due to smartphone spread. However, e-book users are increasing, so it could be said the form of reading is changing.", ja: "最近の調査によると、若い世代の読書離れが進んでいるという結果が出ています。原因の一つとして、スマートフォンの普及により活字に触れる機会が減っていることが考えられます。でも、電子書籍の利用者は増えているので、読書の形が変わっていると言えます。", zh: "根据最近的调查，结果显示年轻一代越来越远离阅读。原因之一被认为是智能手机的普及减少了接触印刷文字的机会。不过电子书用户在增加，可以说阅读的形式正在改变。", ko: "최근 조사에 따르면 젊은 세대의 독서 이탈이 진행되고 있다는 결과가 나왔습니다. 원인 중 하나로 스마트폰 보급으로 활자를 접할 기회가 줄어든 것을 들 수 있습니다. 하지만 전자책 이용자는 늘고 있어 독서의 형태가 변하고 있다고 할 수 있습니다.", vi: "Theo khảo sát gần đây, kết quả cho thấy thế hệ trẻ ngày càng xa rời việc đọc sách. Một nguyên nhân được cho là do sự phổ biến của điện thoại thông minh làm giảm cơ hội tiếp xúc với chữ in. Tuy nhiên, người dùng sách điện tử đang tăng lên, nên có thể nói hình thức đọc sách đang thay đổi.", my: "မကြာသေးမီက စစ်တမ်းအရ လူငယ်မျိုးဆက်များ စာဖတ်ခြင်းနဲ့ ဝေးလာနေတယ်လို့ ရလဒ်ထွက်ပါတယ်။ အကြောင်းရင်းတစ်ခုအနေနဲ့ စမတ်ဖုန်း ကျယ်ပြန့်လာမှုကြောင့် ပုံနှိပ်စာများနဲ့ ထိတွေ့ရသည့်အခွင့်အလမ်း လျော့နည်းလာတာ ဖြစ်နိုင်ပါတယ်။ ဒါပေမယ့် အီလက်ထရွန်နစ်စာအုပ် သုံးစွဲသူများ တိုးလာနေလို့ စာဖတ်ခြင်းပုံစံ ပြောင်းလဲနေတယ်လို့ ပြောလို့ရပါတယ်။", ne: "हालैको सर्वेक्षणअनुसार, युवा पुस्ता पठनबाट टाढा हुँदै गएको नतिजा देखिएको छ। एक कारणको रूपमा स्मार्टफोनको फैलावटले छापिएको लेखसँग सम्पर्क हुने अवसर घटेको मानिन्छ। तर, इ-पुस्तक प्रयोगकर्ता बढिरहेको छ, त्यसैले पठनको स्वरूप परिवर्तन भइरहेको भन्न सकिन्छ।", ru: "Согласно недавнему опросу, молодое поколение всё меньше читает. Одной из причин считается сокращение возможности соприкасаться с печатным текстом из-за распространения смартфонов. Однако число пользователей электронных книг растёт, поэтому можно сказать, что форма чтения меняется.", si: "මෑත සමීක්ෂණයකට අනුව, තරුණ පරම්පරාව කියවීමෙන් ඈත් වෙමින් යනවා කියලා ප්‍රතිඵල පෙන්වනවා. එකක් හේතුවක් ලෙස ස්මාර්ට් ෆෝන් ව්‍යාප්තිය නිසා මුද්‍රිත අකුරු සමඟ ගැටෙන අවස්ථා අඩු වීම සලකනවා. ඒත් විද්‍යුත් පොත් භාවිතා කරන අය වැඩි වෙනවා, ඒ නිසා කියවීමේ ස්වරූපය වෙනස් වෙනවා කිව හැකියි." },
         choices: [
           "若者の読書量が増えている",
           "スマートフォンの普及が読書離れの原因の一つだ",
@@ -21494,7 +21518,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "読書離れ = menjauhi membaca, スマートフォン = smartphone, 電子書籍 = e-book, 増加 = meningkat",
+          { id: "読書離れ = menjauhi membaca, スマートフォン = smartphone, 電子書籍 = e-book, 増加 = meningkat", en: "読書離れ = drifting away from reading, スマートフォン = smartphone, 電子書籍 = e-book, 増加 = increase", ja: "読書離れ＝読書離れ、スマートフォン＝スマートフォン、電子書籍＝電子書籍、増加＝増加", zh: "読書離れ＝远离阅读，スマートフォン＝智能手机，電子書籍＝电子书，増加＝增加", ko: "読書離れ＝독서 이탈, スマートフォン＝스마트폰, 電子書籍＝전자책, 増加＝증가", vi: "読書離れ = xa rời việc đọc, スマートフォン = điện thoại thông minh, 電子書籍 = sách điện tử, 増加 = tăng lên", my: "読書離れ = စာဖတ်ခြင်းနဲ့ဝေးခြင်း, スマートフォン = စမတ်ဖုန်း, 電子書籍 = အီလက်ထရွန်နစ်စာအုပ်, 増加 = တိုးလာခြင်း", ne: "読書離れ = पठनबाट टाढा, スマートフォン = स्मार्टफोन, 電子書籍 = इ-पुस्तक, 増加 = बढ्नु", ru: "読書離れ = отход от чтения, スマートフォン = смартфон, 電子書籍 = электронная книга, 増加 = увеличение", si: "読書離れ = කියවීමෙන් ඈත් වීම, スマートフォン = ස්මාර්ට් ෆෝන්, 電子書籍 = විද්‍යුත් පොත, 増加 = වැඩි වීම" },
         category: "sekolah",
         difficulty: 4,
       },
@@ -21502,7 +21526,7 @@ const JLPT_DATA = {
         id: "n3_13",
         title: "もんだい3 — Soal 3",
         jp: "日本では、少子化の影響で、学校の統廃合が進んでいる。子どもが減っているため、小規模な学校は近隣の学校と統合されることが多い。これにより、通学距離が長くなるという問題も発生している。",
-        hint: "Di Jepang, akibat penurunan jumlah anak, penggabungan dan penutupan sekolah sedang berlangsung. Sekolah kecil sering digabung dengan sekolah tetangga karena jumlah anak berkurang. Ini juga menimbulkan masalah jarak bersekolah menjadi lebih jauh.",
+        hint: { id: "Di Jepang, akibat penurunan jumlah anak, penggabungan dan penutupan sekolah sedang berlangsung. Sekolah kecil sering digabung dengan sekolah tetangga karena jumlah anak berkurang. Ini juga menimbulkan masalah jarak bersekolah menjadi lebih jauh.", en: "In Japan, due to the declining birth rate, school mergers and closures are ongoing. Small schools are often merged with neighboring ones as the number of children decreases. This also causes the problem of longer commuting distances to school.", ja: "日本では、少子化により、学校の統廃合が進んでいます。子どもの数が減っているため、小さな学校は隣の学校と合併されることが多いです。これにより、通学距離が長くなるという問題も生じています。", zh: "在日本，由于少子化，学校的合并与关闭正在推进。因为孩子数量减少，小学校常常与邻近学校合并。这也带来了上学距离变远的问题。", ko: "일본에서는 저출산으로 학교 통폐합이 진행되고 있습니다. 아이 수가 줄어들어 작은 학교는 인근 학교와 합병되는 경우가 많습니다. 이로 인해 통학 거리가 길어지는 문제도 생기고 있습니다.", vi: "Ở Nhật, do tỷ lệ sinh giảm, việc sáp nhập và đóng cửa trường học đang diễn ra. Vì số trẻ em giảm, trường nhỏ thường bị sáp nhập với trường lân cận. Điều này cũng gây ra vấn đề khoảng cách đi học xa hơn.", my: "ဂျပန်မှာ ကလေးမွေးဖွားနှုန်းကျဆင်းမှုကြောင့် ကျောင်းများ ပေါင်းစည်းခြင်းနဲ့ ပိတ်သိမ်းခြင်းတွေ ဖြစ်ပေါ်နေတယ်။ ကလေးအရေအတွက် လျော့နည်းသွားလို့ ကျောင်းငယ်များကို အနီးအနားကျောင်းနဲ့ ပေါင်းစည်းလေ့ရှိတယ်။ ဒါက ကျောင်းသွားရမည့်အကွာအဝေး ပိုဝေးသွားတဲ့ ပြဿနာလည်း ဖြစ်စေတယ်။", ne: "जापानमा, कम जन्मदरका कारण विद्यालयहरूको एकीकरण र बन्द हुने क्रम जारी छ। बालबालिकाको संख्या घटेकोले साना विद्यालयहरू प्रायः छिमेकी विद्यालयसँग गाभिन्छन्। यसले विद्यालय जाने दूरी लामो हुने समस्या पनि निम्त्याउँछ।", ru: "В Японии из-за снижения рождаемости продолжается слияние и закрытие школ. Из-за уменьшения числа детей маленькие школы часто объединяют с соседними. Это также создаёт проблему увеличения расстояния до школы.", si: "ජපානයේ, දරු ප්‍රසූතිය අඩුවීම හේතුවෙන් පාසල් ඒකාබද්ධ කිරීම සහ වැසීම සිදුවෙනවා. ළමයින් සංඛ්‍යාව අඩුවීම නිසා කුඩා පාසල් බොහෝවිට යාබද පාසල් සමඟ ඒකාබද්ධ වෙනවා. මෙය පාසල් යාමේ දුර වැඩි වීමේ ගැටලුවක්ද ඇති කරනවා." },
         choices: [
           "少子化で学校が増えている",
           "少子化で学校の統廃合が進んでいる",
@@ -21511,7 +21535,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "少子化 = penurunan kelahiran, 統廃合 = penggabungan dan penutupan, 通学距離 = jarak bersekolah",
+          { id: "少子化 = penurunan kelahiran, 統廃合 = penggabungan dan penutupan, 通学距離 = jarak bersekolah", en: "少子化 = declining birth rate, 統廃合 = merger and closure, 通学距離 = commuting distance to school", ja: "少子化＝少子化、統廃合＝統廃合、通学距離＝通学距離", zh: "少子化＝少子化，統廃合＝合并与关闭，通学距離＝上学距离", ko: "少子化＝저출산, 統廃合＝통폐합, 通学距離＝통학 거리", vi: "少子化 = tỷ lệ sinh giảm, 統廃合 = sáp nhập và đóng cửa, 通学距離 = khoảng cách đi học", my: "少子化 = ကလေးမွေးဖွားနှုန်းကျဆင်းခြင်း, 統廃合 = ပေါင်းစည်းခြင်းနှင့်ပိတ်သိမ်းခြင်း, 通学距離 = ကျောင်းသွားအကွာအဝေး", ne: "少子化 = कम जन्मदर, 統廃合 = एकीकरण र बन्द, 通学距離 = विद्यालय जाने दूरी", ru: "少子化 = снижение рождаемости, 統廃合 = слияние и закрытие, 通学距離 = расстояние до школы", si: "少子化 = දරු ප්‍රසූතිය අඩුවීම, 統廃合 = ඒකාබද්ධ කිරීම සහ වැසීම, 通学距離 = පාසල් යාමේ දුර" },
         category: "sekolah",
         difficulty: 4,
       },
@@ -21519,7 +21543,7 @@ const JLPT_DATA = {
         id: "n3_14",
         title: "もんだい3 — Soal 4",
         jp: "最近、コンビニエンスストアでは、キャッシュレス決済の導入が進んでいる。現金を持ち歩く必要がなくなり、支払いがスムーズになるというメリットがある。しかし、高齢者の中には、使い方がわからないという声もあり、対応が課題となっている。",
-        hint: "Akhir-akhir ini, di convenience store, penerapan pembayaran nontunai semakin maju. Ada keuntungan seperti tidak perlu membawa uang tunai dan pembayaran lebih lancar. Namun, ada juga suara dari lansia yang tidak tahu cara menggunakannya, sehingga penanganannya menjadi tantangan.",
+        hint: { id: "Akhir-akhir ini, di convenience store, penerapan pembayaran nontunai semakin maju. Ada keuntungan seperti tidak perlu membawa uang tunai dan pembayaran lebih lancar. Namun, ada juga suara dari lansia yang tidak tahu cara menggunakannya, sehingga penanganannya menjadi tantangan.", en: "Recently, the adoption of cashless payments is advancing in convenience stores. There are benefits like not needing to carry cash and smoother payments. However, there are also voices from elderly people who don't know how to use it, making handling this a challenge.", ja: "最近、コンビニでキャッシュレス決済の導入が進んでいます。現金を持ち歩かなくていい、支払いがスムーズになるなどの利点があります。でも、使い方がわからない高齢者からの声もあり、その対応が課題になっています。", zh: "最近，便利店的无现金支付普及正在推进。有不用带现金、支付更顺畅等优点。但也有不懂使用方法的老年人的声音，如何应对成为课题。", ko: "최근 편의점에서 캐시리스 결제 도입이 진행되고 있습니다. 현금을 들고 다니지 않아도 되고 결제가 원활해지는 등의 장점이 있습니다. 하지만 사용법을 모르는 고령자의 목소리도 있어 그 대응이 과제가 되고 있습니다.", vi: "Gần đây, việc áp dụng thanh toán không tiền mặt ở cửa hàng tiện lợi đang tiến triển. Có lợi ích như không cần mang tiền mặt, thanh toán trôi chảy hơn. Tuy nhiên, cũng có ý kiến từ người cao tuổi không biết cách sử dụng, khiến việc xử lý trở thành thách thức.", my: "မကြာသေးမီက စတိုးဆိုင်များမှာ ငွေသားမလိုအပ်တဲ့ငွေပေးချေမှု စတင်အသုံးပြုမှု တိုးလာနေတယ်။ ငွေသားမသယ်ဆောင်ရဘဲ ပေးချေမှုချောမွေ့တဲ့ အားသာချက်တွေ ရှိတယ်။ ဒါပေမယ့် အသုံးပြုနည်းမသိတဲ့ သက်ကြီးရွယ်အိုများရဲ့ အသံလည်းရှိလို့ အဲဒါကို ဘယ်လိုကိုင်တွယ်မလဲဆိုတာ စိန်ခေါ်မှုဖြစ်နေတယ်။", ne: "आजकल, कन्भिनिएन्स स्टोरहरूमा नगदरहित भुक्तानी प्रणालीको अपनाइ बढ्दै गएको छ। नगद बोक्नु नपर्ने, भुक्तानी सहज हुने जस्ता फाइदाहरू छन्। तर, प्रयोग गर्ने तरिका थाहा नभएका वृद्धहरूको आवाज पनि छ, त्यसको सम्बोधन चुनौती बनेको छ।", ru: "В последнее время в комбини всё активнее внедряют безналичные платежи. Есть преимущества — не нужно носить наличные, платежи проходят быстрее. Но есть и мнения пожилых людей, которые не знают, как этим пользоваться, и это создаёт проблему.", si: "මෑතකදී, කන්වීනියන්ස් ස්ටෝරවල මුදල් රහිත ගෙවීම් ක්‍රියාත්මක කිරීම ඉදිරියට යනවා. මුදල් රැගෙන යාමට අවශ්‍ය නොවීම, ගෙවීම් සුමට වීම වගේ වාසි තියෙනවා. ඒත් භාවිත කරන ආකාරය නොදන්නා වයෝවෘද්ධ පුද්ගලයන්ගේ අදහස්ද තියෙනවා, ඒක කළමනාකරණය කිරීම අභියෝගයක් වෙලා." },
         choices: [
           "キャッシュレス決済の導入が進んでいる",
           "高齢者はキャッシュレス決済を上手く使える",
@@ -21528,7 +21552,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "キャッシュレス決済 = pembayaran nontunai, 導入 = penerapan, 高齢者 = lansia, 課題 = tantangan",
+          { id: "キャッシュレス決済 = pembayaran nontunai, 導入 = penerapan, 高齢者 = lansia, 課題 = tantangan", en: "キャッシュレス決済 = cashless payment, 導入 = introduction, 高齢者 = elderly people, 課題 = challenge", ja: "キャッシュレス決済＝キャッシュレス決済、導入＝導入、高齢者＝高齢者、課題＝課題", zh: "キャッシュレス決済＝无现金支付，導入＝引进，高齢者＝老年人，課題＝课题", ko: "キャッシュレス決済＝캐시리스 결제, 導入＝도입, 高齢者＝고령자, 課題＝과제", vi: "キャッシュレス決済 = thanh toán không tiền mặt, 導入 = áp dụng, 高齢者 = người cao tuổi, 課題 = thách thức", my: "キャッシュレス決済 = ငွေသားမလိုအပ်တဲ့ငွေပေးချေမှု, 導入 = စတင်အသုံးပြုခြင်း, 高齢者 = သက်ကြီးရွယ်အို, 課題 = စိန်ခေါ်မှု", ne: "キャッシュレス決済 = नगदरहित भुक्तानी, 導入 = अपनाइ, 高齢者 = वृद्ध, 課題 = चुनौती", ru: "キャッシュレス決済 = безналичный расчёт, 導入 = внедрение, 高齢者 = пожилые люди, 課題 = проблема", si: "キャッシュレス決済 = මුදල් රහිත ගෙවීම, 導入 = ක්‍රියාත්මක කිරීම, 高齢者 = වයෝවෘද්ධයන්, 課題 = අභියෝගය" },
         category: "belanja",
         difficulty: 4,
       },
@@ -21536,7 +21560,7 @@ const JLPT_DATA = {
         id: "n3_15",
         title: "もんだい3 — Soal 5",
         jp: "外国人観光客が増加していることに伴い、観光地では多言語対応の必要性が高まっている。英語だけでなく、中国語や韓国語など、様々な言語に対応できるスタッフの育成が急務である。",
-        hint: "Seiring dengan meningkatnya wisatawan asing, kebutuhan akan dukungan multibahasa di tempat wisata semakin tinggi. Pelatihan staf yang dapat menangani berbagai bahasa seperti Cina, Korea, dan lainnya menjadi mendesak.",
+        hint: { id: "Seiring dengan meningkatnya wisatawan asing, kebutuhan akan dukungan multibahasa di tempat wisata semakin tinggi. Pelatihan staf yang dapat menangani berbagai bahasa seperti Cina, Korea, dan lainnya menjadi mendesak.", en: "With the increase in foreign tourists, the need for multilingual support at tourist spots is rising. Training staff who can handle various languages like Chinese, Korean, and others has become urgent.", ja: "外国人観光客の増加に伴い、観光地での多言語対応のニーズが高まっています。中国語や韓国語など様々な言語に対応できるスタッフの育成が急務となっています。", zh: "随着外国游客的增加，旅游景点对多语言服务的需求日益提高。培养能够应对中文、韩语等多种语言的工作人员成为当务之急。", ko: "외국인 관광객 증가에 따라 관광지에서의 다국어 대응 필요성이 높아지고 있습니다. 중국어나 한국어 등 다양한 언어에 대응할 수 있는 직원 양성이 시급한 과제가 되고 있습니다.", vi: "Cùng với sự gia tăng du khách nước ngoài, nhu cầu hỗ trợ đa ngôn ngữ tại các điểm du lịch ngày càng tăng. Việc đào tạo nhân viên có thể xử lý nhiều ngôn ngữ như tiếng Trung, tiếng Hàn trở nên cấp bách.", my: "နိုင်ငံခြားခရီးသွားများ တိုးလာသည်နှင့်အမျှ ခရီးသွားနေရာများမှာ ဘာသာစကားများစွာဖြင့် ဝန်ဆောင်ပေးရန် လိုအပ်ချက် တိုးလာနေတယ်။ တရုတ်၊ ကိုရီးယားစတဲ့ ဘာသာစကားအမျိုးမျိုးကို ကိုင်တွယ်နိုင်တဲ့ ဝန်ထမ်းများ လေ့ကျင့်ပေးခြင်းက အရေးပေါ်ကိစ္စဖြစ်နေတယ်။", ne: "विदेशी पर्यटकको वृद्धिसँगै पर्यटन क्षेत्रमा बहुभाषिक सहयोगको आवश्यकता बढिरहेको छ। चिनियाँ, कोरियाली जस्ता विभिन्न भाषा प्रयोग गर्न सक्ने कर्मचारी तयार गर्नु जरुरी बनेको छ।", ru: "С ростом числа иностранных туристов растёт потребность в многоязычной поддержке в туристических местах. Подготовка персонала, способного работать с разными языками, такими как китайский и корейский, стала неотложной задачей.", si: "විදේශීය සංචාරකයන් වැඩිවීමත් සමඟ සංචාරක ස්ථානවල බහුභාෂා සහාය අවශ්‍යතාව වැඩි වෙනවා. චීන, කොරියානු වගේ විවිධ භාෂා හැසිරවිය හැකි කාර්ය මණ්ඩලය පුහුණු කිරීම හදිසි කාරණයක් වී තියෙනවා." },
         choices: [
           "外国人観光客が減少している",
           "多言語対応の必要性が高まっている",
@@ -21545,7 +21569,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "外国人観光客 = wisatawan asing, 多言語対応 = dukungan multibahasa, 育成 = pelatihan/pengembangan",
+          { id: "外国人観光客 = wisatawan asing, 多言語対応 = dukungan multibahasa, 育成 = pelatihan/pengembangan", en: "外国人観光客 = foreign tourist, 多言語対応 = multilingual support, 育成 = training/development", ja: "外国人観光客＝外国人観光客、多言語対応＝多言語対応、育成＝育成", zh: "外国人観光客＝外国游客，多言語対応＝多语言应对，育成＝培养", ko: "外国人観光客＝외국인 관광객, 多言語対応＝다국어 대응, 育成＝양성", vi: "外国人観光客 = du khách nước ngoài, 多言語対応 = hỗ trợ đa ngôn ngữ, 育成 = đào tạo", my: "外国人観光客 = နိုင်ငံခြားခရီးသွား, 多言語対応 = ဘာသာစကားများစွာဖြင့်ဝန်ဆောင်မှု, 育成 = လေ့ကျင့်မွေးထုတ်ခြင်း", ne: "外国人観光客 = विदेशी पर्यटक, 多言語対応 = बहुभाषिक सहयोग, 育成 = तयारी/विकास", ru: "外国人観光客 = иностранный турист, 多言語対応 = многоязычная поддержка, 育成 = подготовка кадров", si: "外国人観光客 = විදේශීය සංචාරකයා, 多言語対応 = බහුභාෂා සහාය, 育成 = පුහුණු කිරීම" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21557,7 +21581,7 @@ const JLPT_DATA = {
         id: "n3_16",
         title: "もんだい4 — Soal 1",
         jp: "すみません、この電車は東京駅に止まりますか。いいえ、この電車は東京駅には止まりません。次の快速にお乗りください。",
-        hint: "Permisi, apakah kereta ini berhenti di Stasiun Tokyo? Tidak, kereta ini tidak berhenti di Stasiun Tokyo. Silakan naik kereta cepat berikutnya.",
+        hint: { id: "Permisi, apakah kereta ini berhenti di Stasiun Tokyo? Tidak, kereta ini tidak berhenti di Stasiun Tokyo. Silakan naik kereta cepat berikutnya.", en: "Excuse me, does this train stop at Tokyo Station? No, this train doesn't stop at Tokyo Station. Please take the next rapid train.", ja: "すみません、この電車は東京駅に止まりますか。いいえ、この電車は東京駅に止まりません。次の快速にお乗りください。", zh: "请问这趟电车停东京站吗？不，这趟电车不停东京站。请搭乘下一班快速。", ko: "실례합니다, 이 전철은 도쿄역에 서나요? 아니요, 이 전철은 도쿄역에 서지 않습니다. 다음 쾌속 열차를 타주세요.", vi: "Xin lỗi, tàu này có dừng ở ga Tokyo không? Không, tàu này không dừng ở ga Tokyo. Xin hãy đi chuyến tốc hành tiếp theo.", my: "ဆောရီးလေ၊ ဒီရထားက တိုကျိုဘူတာမှာ ရပ်လား။ မရပ်ပါဘူး၊ ဒီရထားက တိုကျိုဘူတာမှာ မရပ်ပါဘူး။ နောက် အမြန်ရထားစီးပါ။", ne: "माफ गर्नुहोस्, यो रेल टोकियो स्टेसनमा रोकिन्छ? होइन, यो रेल टोकियो स्टेसनमा रोकिँदैन। अर्को द्रुत रेल लिनुहोस्।", ru: "Извините, этот поезд останавливается на станции Токио? Нет, этот поезд не останавливается на станции Токио. Пожалуйста, садитесь на следующий скоростной поезд.", si: "සමාවෙන්න, මේ දුම්රිය ටෝකියෝ ස්ටේෂන් එකේ නවතිනවද? නෑ, මේ දුම්රිය ටෝකියෝ ස්ටේෂන් එකේ නොනවතී. කරුණාකර ඊළඟ වේගවත් දුම්රියේ යන්න." },
         choices: [
           "この電車は東京駅に止まる",
           "この電車は東京駅に止まらない",
@@ -21566,7 +21590,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "止まります = berhenti, 快速 = kereta cepat, お乗りください = silakan naik",
+          { id: "止まります = berhenti, 快速 = kereta cepat, お乗りください = silakan naik", en: "止まります = to stop, 快速 = rapid train, お乗りください = please board", ja: "止まります＝止まります、快速＝快速、お乗りください＝お乗りください", zh: "止まります＝停，快速＝快速列车，お乗りください＝请搭乘", ko: "止まります＝서다, 快速＝쾌속, お乗りください＝타주세요", vi: "止まります = dừng lại, 快速 = tàu tốc hành, お乗りください = xin hãy lên tàu", my: "止まります = ရပ်သည်, 快速 = အမြန်ရထား, お乗りください = ကျေးဇူးပြု၍ တက်ပါ", ne: "止まります = रोकिनु, 快速 = द्रुत रेल, お乗りください = चढ्नुहोस्", ru: "止まります = останавливается, 快速 = скоростной поезд, お乗りください = садитесь, пожалуйста", si: "止まります = නවතිනවා, 快速 = වේගවත් දුම්රිය, お乗りください = කරුණාකර නගින්න" },
         category: "transportasi",
         difficulty: 4,
       },
@@ -21574,7 +21598,7 @@ const JLPT_DATA = {
         id: "n3_17",
         title: "もんだい4 — Soal 2",
         jp: "あのう、この近くに郵便局はありますか。はい、駅の前の交差点を左に曲がって、すぐ右側にありますよ。",
-        hint: "Permisi, apakah ada kantor pos di dekat sini? Ya, di persimpangan depan stasiun belok kiri, segera di sisi kanan.",
+        hint: { id: "Permisi, apakah ada kantor pos di dekat sini? Ya, di persimpangan depan stasiun belok kiri, segera di sisi kanan.", en: "Excuse me, is there a post office nearby? Yes, turn left at the intersection in front of the station, it's right on the right side.", ja: "すみません、この近くに郵便局はありますか。はい、駅前の交差点を左に曲がって、すぐ右側にあります。", zh: "请问这附近有邮局吗？有，在车站前的十字路口左转，马上右边就是。", ko: "실례합니다, 이 근처에 우체국이 있나요? 네, 역 앞 교차로에서 왼쪽으로 돌면 바로 오른쪽에 있어요.", vi: "Xin lỗi, gần đây có bưu điện không? Có, rẽ trái ở ngã tư trước ga, ngay bên phải.", my: "ဆောရီးလေ၊ ဒီအနီးမှာ စာတိုက်ရှိလား။ ရှိပါတယ်၊ ဘူတာရှေ့ လမ်းဆုံမှာ ဘယ်ဘက်ကွေ့ပြီး ချက်ချင်း ညာဘက်မှာပါ။", ne: "माफ गर्नुहोस्, यहाँ नजिकै हुलाक छ? छ, स्टेसनको अगाडिको चोकबाट देब्रे मोडेर तुरुन्तै दायाँपट्टि छ।", ru: "Извините, здесь поблизости есть почта? Да, поверните налево на перекрёстке перед станцией, сразу справа.", si: "සමාවෙන්න, මේ ළඟ තැපැල් කාර්යාලයක් තියෙනවද? ඔව්, ස්ටේෂන් ඉස්සරහ හංදියෙන් වමට හැරිලා දකුණට ම තියෙනවා." },
         choices: [
           "郵便局の場所を尋ねている",
           "銀行の場所を尋ねている",
@@ -21583,7 +21607,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "郵便局 = kantor pos, 交差点 = persimpangan, 右側 = sisi kanan",
+          { id: "郵便局 = kantor pos, 交差点 = persimpangan, 右側 = sisi kanan", en: "郵便局 = post office, 交差点 = intersection, 右側 = right side", ja: "郵便局＝郵便局、交差点＝交差点、右側＝右側", zh: "郵便局＝邮局，交差点＝十字路口，右側＝右边", ko: "郵便局＝우체국, 交差点＝교차로, 右側＝오른쪽", vi: "郵便局 = bưu điện, 交差点 = ngã tư, 右側 = bên phải", my: "郵便局 = စာတိုက်, 交差点 = လမ်းဆုံ, 右側 = ညာဘက်", ne: "郵便局 = हुलाक, 交差点 = चोक, 右側 = दायाँपट्टि", ru: "郵便局 = почта, 交差点 = перекрёсток, 右側 = правая сторона", si: "郵便局 = තැපැල් කාර්යාලය, 交差点 = හංදිය, 右側 = දකුණු පැත්ත" },
         category: "transportasi",
         difficulty: 4,
       },
@@ -21591,7 +21615,7 @@ const JLPT_DATA = {
         id: "n3_18",
         title: "もんだい4 — Soal 3",
         jp: "この本は、図書館で借りることができますか。はい、できますよ。ただし、人気の本なので、予約が必要です。",
-        hint: "Bisakah buku ini dipinjam di perpustakaan? Ya, bisa. Tapi karena buku populer, perlu reservasi.",
+        hint: { id: "Bisakah buku ini dipinjam di perpustakaan? Ya, bisa. Tapi karena buku populer, perlu reservasi.", en: "Can this book be borrowed at the library? Yes, it can. But since it's popular, a reservation is needed.", ja: "この本は図書館で借りられますか。はい、借りられます。でも、人気の本なので予約が必要です。", zh: "这本书能在图书馆借吗？能。但因为是热门书，需要预约。", ko: "이 책은 도서관에서 빌릴 수 있어요? 네, 빌릴 수 있어요. 하지만 인기 있는 책이라 예약이 필요해요.", vi: "Sách này có thể mượn ở thư viện không? Có, được. Nhưng vì là sách phổ biến nên cần đặt trước.", my: "ဒီစာအုပ်ကို စာကြည့်တိုက်မှာ ငှားလို့ရလား။ ရပါတယ်။ ဒါပေမယ့် လူကြိုက်များတဲ့ စာအုပ်ဖြစ်လို့ ကြိုတင်မှာယူဖို့ လိုပါတယ်။", ne: "यो किताब पुस्तकालयबाट लिन सकिन्छ? सकिन्छ। तर लोकप्रिय किताब भएकोले बुकिङ चाहिन्छ।", ru: "Эту книгу можно взять в библиотеке? Да, можно. Но так как она популярна, нужна бронь.", si: "මේ පොත පුස්තකාලයෙන් ණයට ගන්න පුළුවන්ද? පුළුවන්. ඒත් ජනප්‍රිය පොතක් නිසා වෙන් කරගන්න ඕන." },
         choices: [
           "本は予約なしで借りられる",
           "本を借りるには予約が必要だ",
@@ -21599,7 +21623,7 @@ const JLPT_DATA = {
           "本は購入しなければならない",
         ],
         answer: 1,
-        explanation: "借りる = meminjam, 予約 = reservasi, 人気 = populer",
+        explanation: { id: "借りる = meminjam, 予約 = reservasi, 人気 = populer", en: "借りる = to borrow, 予約 = reservation, 人気 = popular", ja: "借りる＝借りる、予約＝予約、人気＝人気", zh: "借りる＝借，予約＝预约，人気＝热门", ko: "借りる＝빌리다, 予約＝예약, 人気＝인기", vi: "借りる = mượn, 予約 = đặt trước, 人気 = phổ biến", my: "借りる = ငှားသည်, 予約 = ကြိုတင်မှာယူသည်, 人気 = လူကြိုက်များသည်", ne: "借りる = लिनु, 予約 = बुकिङ, 人気 = लोकप्रिय", ru: "借りる = брать, 予約 = бронирование, 人気 = популярный", si: "借りる = ණයට ගැනීම, 予約 = වෙන් කරගැනීම, 人気 = ජනප්‍රිය" },
         category: "sekolah",
         difficulty: 4,
       },
@@ -21607,7 +21631,7 @@ const JLPT_DATA = {
         id: "n3_19",
         title: "もんだい4 — Soal 4",
         jp: "来週の月曜日、都合はいかがですか。すみません、その日は別の予定が入っています。火曜日なら大丈夫です。",
-        hint: "Bagaimana jadwal Senin depan? Maaf, hari itu sudah ada rencana lain. Kalau Selasa tidak apa-apa.",
+        hint: { id: "Bagaimana jadwal Senin depan? Maaf, hari itu sudah ada rencana lain. Kalau Selasa tidak apa-apa.", en: "How's your schedule next Monday? Sorry, I already have plans that day. Tuesday would be fine.", ja: "来週の月曜日のご都合はいかがですか。すみません、その日はもう予定があります。火曜日なら大丈夫です。", zh: "下周一您方便吗？抱歉，那天已经有安排了。周二的话可以。", ko: "다음 주 월요일 시간 괜찮으세요? 죄송해요, 그날은 이미 일정이 있어요. 화요일이면 괜찮아요.", vi: "Thứ Hai tuần sau anh/chị có rảnh không? Xin lỗi, hôm đó tôi đã có kế hoạch rồi. Thứ Ba thì được.", my: "လာမည့်တနင်္လာနေ့ အဆင်ပြေလား။ ဆောရီးလေ၊ အဲဒီနေ့ အစီအစဉ်ရှိပြီးသားပါ။ အင်္ဂါနေ့ဆို ရပါတယ်။", ne: "आउने सोमबार तपाईंको समय मिल्छ? माफ गर्नुहोस्, त्यो दिन पहिले नै योजना छ। मंगलबार भए ठीक हुन्छ।", ru: "Как насчёт следующего понедельника? Извините, в тот день у меня уже есть планы. Вторник подойдёт.", si: "ලබන සඳුදා ඔබට හරියටද? සමාවෙන්න, ඒ දවසේ දැනටමත් වැඩසටහනක් තියෙනවා. අඟහරුවාදා නම් හොඳයි." },
         choices: [
           "月曜日は都合が良い",
           "月曜日は予定がある",
@@ -21615,7 +21639,7 @@ const JLPT_DATA = {
           "どちらも都合が悪い",
         ],
         answer: 1,
-        explanation: "都合 = jadwal, 予定 = rencana, 大丈夫 = tidak apa-apa",
+        explanation: { id: "都合 = jadwal, 予定 = rencana, 大丈夫 = tidak apa-apa", en: "都合 = schedule/convenience, 予定 = plans, 大丈夫 = fine/okay", ja: "都合＝都合、予定＝予定、大丈夫＝大丈夫", zh: "都合＝方便，予定＝安排，大丈夫＝没问题", ko: "都合＝사정, 予定＝일정, 大丈夫＝괜찮음", vi: "都合 = lịch trình, 予定 = kế hoạch, 大丈夫 = ổn", my: "都合 = အဆင်ပြေမှု, 予定 = အစီအစဉ်, 大丈夫 = ရပါတယ်", ne: "都合 = सुविधा, 予定 = योजना, 大丈夫 = ठीक छ", ru: "都合 = удобство, 予定 = планы, 大丈夫 = нормально", si: "都合 = පහසුව, 予定 = සැලසුම, 大丈夫 = හරි" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21623,7 +21647,7 @@ const JLPT_DATA = {
         id: "n3_20",
         title: "もんだい4 — Soal 5",
         jp: "このレストランは、予約が必須ですか。いいえ、予約なしでも大丈夫ですが、週末は混むので、予約した方が確実ですよ。",
-        hint: "Apakah reservasi wajib di restoran ini? Tidak, tanpa reservasi juga tidak apa-apa, tapi akhir pekan ramai, jadi lebih aman reservasi.",
+        hint: { id: "Apakah reservasi wajib di restoran ini? Tidak, tanpa reservasi juga tidak apa-apa, tapi akhir pekan ramai, jadi lebih aman reservasi.", en: "Is a reservation required at this restaurant? No, it's fine without one, but weekends are crowded, so a reservation is safer.", ja: "このレストランは予約が必須ですか。いいえ、予約なしでも大丈夫ですが、週末は混むので予約した方が確実です。", zh: "这家餐厅一定要预约吗？不，不预约也可以，但周末很挤，预约更保险。", ko: "이 레스토랑은 예약이 필수인가요? 아니요, 예약 없이도 괜찮지만 주말은 붐비니까 예약하는 게 확실해요.", vi: "Nhà hàng này có bắt buộc đặt chỗ không? Không, không đặt cũng được, nhưng cuối tuần đông nên đặt trước sẽ chắc chắn hơn.", my: "ဒီစားသောက်ဆိုင် ကြိုတင်မှာယူဖို့ မဖြစ်မနေလိုလား။ မလိုပါဘူး၊ မမှာဘဲလည်း ရပါတယ်၊ ဒါပေမယ့် စနေတနင်္ဂနွေ လူများတယ်၊ မှာထားရင် ပိုသေချာတယ်။", ne: "यो रेस्टुरेन्टमा बुकिङ अनिवार्य हो? होइन, बिना बुकिङ पनि ठीक छ, तर सप्ताहान्तमा भीड हुन्छ, त्यसैले बुकिङ गर्दा सुरक्षित हुन्छ।", ru: "В этом ресторане обязательно бронирование? Нет, можно и без брони, но в выходные многолюдно, поэтому бронь надёжнее.", si: "මේ රෙස්ටොරන්ට් එකේ වෙන් කරගැනීම අනිවාර්යද? නෑ, වෙන් නොකළත් හරි, ඒත් සති අන්තයේ ගොඩක් සෙනඟ, ඒ නිසා වෙන් කරගත්තොත් තහවුරුයි." },
         choices: [
           "予約が必須だ",
           "予約なしでも大丈夫だ",
@@ -21632,7 +21656,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "予約 = reservasi, 必須 = wajib, 混む = ramai, 確実 = pasti/aman",
+          { id: "予約 = reservasi, 必須 = wajib, 混む = ramai, 確実 = pasti/aman", en: "予約 = reservation, 必須 = mandatory, 混む = crowded, 確実 = certain/safe", ja: "予約＝予約、必須＝必須、混む＝混む、確実＝確実", zh: "予約＝预约，必須＝必须，混む＝拥挤，確実＝确定", ko: "予約＝예약, 必須＝필수, 混む＝붐비다, 確実＝확실함", vi: "予約 = đặt chỗ, 必須 = bắt buộc, 混む = đông đúc, 確実 = chắc chắn", my: "予約 = ကြိုတင်မှာယူသည်, 必須 = မဖြစ်မနေလို, 混む = ကျပ်တည်းသည်, 確実 = သေချာသည်", ne: "予約 = बुकिङ, 必須 = अनिवार्य, 混む = भीडभाड, 確実 = पक्का", ru: "予約 = бронирование, 必須 = обязательно, 混む = многолюдно, 確実 = наверняка", si: "予約 = වෙන් කරගැනීම, 必須 = අනිවාර්ය, 混む = සෙනඟ, 確実 = තහවුරු" },
         category: "makanan",
         difficulty: 4,
       },
@@ -21643,7 +21667,7 @@ const JLPT_DATA = {
         id: "n3_21",
         title: "もんだい5 — Soal 1",
         jp: "この書類は、必ず黒のボールペンで記入してください。鉛筆や消せるペンは使用できません。また、訂正する場合は、修正テープを使わずに、二重線で消してください。",
-        hint: "Dokumen ini harus diisi dengan pulpen hitam. Pensil atau pulpen yang bisa dihapus tidak boleh digunakan. Juga, saat mengoreksi, jangan gunakan pita koreksi, tapi coret dengan dua garis.",
+        hint: { id: "Dokumen ini harus diisi dengan pulpen hitam. Pensil atau pulpen yang bisa dihapus tidak boleh digunakan. Juga, saat mengoreksi, jangan gunakan pita koreksi, tapi coret dengan dua garis.", en: "This document must be filled in black ballpoint pen. Pencils or erasable pens must not be used. Also, when correcting, don't use correction tape, but cross out with two lines.", ja: "この書類は黒のボールペンで記入してください。鉛筆や消せるボールペンは使用できません。また、修正する際は修正テープを使わず、二重線で消してください。", zh: "这份文件请用黑色圆珠笔填写。不能使用铅笔或可擦笔。另外，修正时请不要用修正带，用双线划掉。", ko: "이 서류는 검은색 볼펜으로 작성해 주세요. 연필이나 지워지는 볼펜은 사용할 수 없습니다. 또한 수정할 때는 수정테이프를 쓰지 말고 두 줄로 그어주세요.", vi: "Tài liệu này phải điền bằng bút bi đen. Không được dùng bút chì hay bút bi tẩy được. Ngoài ra, khi sửa, không dùng băng sửa lỗi mà gạch hai đường.", my: "ဒီစာရွက်ကို ခဲအနက်ဘောပင်နဲ့ ဖြည့်ပါ။ခဲဆံ့ (သို့) ဖျက်နိုင်တဲ့ဘောပင် အသုံးပြု၍မရပါ။ ပြင်ဆင်ချင်ရင် ပြင်ဆင်ခြင်းတိပ်မသုံးဘဲ လိုင်းနှစ်ကြောင်းနဲ့ ဖျက်ပါ။", ne: "यो कागजात कालो बल पेनले भर्नुहोस्। सिसाकलम वा मेटिने बल पेन प्रयोग गर्न पाइँदैन। साथै, सच्याउँदा सुधार टेप प्रयोग नगरी दुई रेखाले काट्नुहोस्।", ru: "Этот документ нужно заполнять чёрной шариковой ручкой. Карандаш или стираемую ручку использовать нельзя. Также при исправлении не используйте корректирующую ленту, зачёркивайте двумя линиями.", si: "මේ ලේඛනය කළු බෝල පෑනකින් පුරවන්න. පැන්සල හෝ මකන්න පුළුවන් පෑන් භාවිත කරන්න බෑ. ඒවගේම, නිවැරදි කරන විට නිවැරදි කිරීමේ ටේප් භාවිත නොකර, රේඛා දෙකකින් කපා දමන්න." },
         choices: [
           "鉛筆で記入してもよい",
           "黒のボールペンで記入する必要がある",
@@ -21652,7 +21676,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "書類 = dokumen, 黒のボールペン = pulpen hitam, 記入 = mengisi, 修正 = koreksi",
+          { id: "書類 = dokumen, 黒のボールペン = pulpen hitam, 記入 = mengisi, 修正 = koreksi", en: "書類 = document, 黒のボールペン = black ballpoint pen, 記入 = to fill in, 修正 = correction", ja: "書類＝書類、黒のボールペン＝黒のボールペン、記入＝記入、修正＝修正", zh: "書類＝文件，黒のボールペン＝黑色圆珠笔，記入＝填写，修正＝修正", ko: "書類＝서류, 黒のボールペン＝검은색 볼펜, 記入＝기입, 修正＝수정", vi: "書類 = tài liệu, 黒のボールペン = bút bi đen, 記入 = điền, 修正 = sửa chữa", my: "書類 = စာရွက်, 黒のボールペン = ခဲအနက်ဘောပင်, 記入 = ဖြည့်စွက်ခြင်း, 修正 = ပြင်ဆင်ခြင်း", ne: "書類 = कागजात, 黒のボールペン = कालो बल पेन, 記入 = भर्नु, 修正 = सुधार", ru: "書類 = документ, 黒のボールペン = чёрная шариковая ручка, 記入 = заполнение, 修正 = исправление", si: "書類 = ලේඛනය, 黒のボールペン = කළු බෝල පෑන, 記入 = පිරවීම, 修正 = නිවැරදි කිරීම" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21660,7 +21684,7 @@ const JLPT_DATA = {
         id: "n3_22",
         title: "もんだい5 — Soal 2",
         jp: "この商品をご使用になる前に、必ず取扱説明書をよくお読みください。特に、安全上の注意事項を守っていただくことが重要です。万一、異常が発生した場合は、すぐにご使用を中止し、お買い求めの店舗またはメーカーにご連絡ください。",
-        hint: "Sebelum menggunakan produk ini, pastikan baca buku petunjuk dengan seksama. Terutama penting untuk mematuhi peringatan keselamatan. Jika terjadi gangguan, segera hentikan penggunaan dan hubungi toko tempat membeli atau pabrikan.",
+        hint: { id: "Sebelum menggunakan produk ini, pastikan baca buku petunjuk dengan seksama. Terutama penting untuk mematuhi peringatan keselamatan. Jika terjadi gangguan, segera hentikan penggunaan dan hubungi toko tempat membeli atau pabrikan.", en: "Before using this product, make sure to read the manual carefully. It's especially important to follow the safety warnings. If something goes wrong, stop using it immediately and contact the store where you bought it or the manufacturer.", ja: "この製品を使用する前に、必ず取扱説明書をよく読んでください。特に安全上の注意事項を守ることが重要です。異常があった場合は、すぐに使用を中止し、購入した店舗またはメーカーに連絡してください。", zh: "使用本产品前，请务必仔细阅读说明书。尤其重要的是遵守安全注意事项。如有异常，请立即停止使用，并联系购买店铺或厂商。", ko: "이 제품을 사용하기 전에 반드시 취급설명서를 잘 읽어주세요. 특히 안전상의 주의사항을 지키는 것이 중요합니다. 이상이 있을 경우 즉시 사용을 중지하고 구입한 매장 또는 제조사에 연락해 주세요.", vi: "Trước khi sử dụng sản phẩm này, nhất định phải đọc kỹ hướng dẫn sử dụng. Đặc biệt quan trọng là tuân thủ các lưu ý an toàn. Nếu có bất thường, hãy ngừng sử dụng ngay và liên hệ cửa hàng đã mua hoặc nhà sản xuất.", my: "ဒီထုတ်ကုန်ကို မသုံးမီ လမ်းညွှန်စာအုပ်ကို သေချာဖတ်ပါ။ အထူးသဖြင့် ဘေးကင်းရေးသတိပေးချက်များကို လိုက်နာဖို့ အရေးကြီးပါတယ်။ ပုံမှန်မဟုတ်တာ တွေ့ရင် ချက်ချင်းအသုံးပြုမှု ရပ်ပြီး ဝယ်ယူတဲ့ဆိုင် (သို့) ကုန်ထုတ်လုပ်သူကို ဆက်သွယ်ပါ။", ne: "यो उत्पादन प्रयोग गर्नुअघि, अवश्य नियमावली राम्ररी पढ्नुहोस्। विशेष गरी सुरक्षा सावधानीहरू पालना गर्नु महत्त्वपूर्ण छ। असामान्यता भएमा, तुरुन्तै प्रयोग बन्द गरी किनेको पसल वा उत्पादकलाई सम्पर्क गर्नुहोस्।", ru: "Перед использованием этого продукта обязательно внимательно прочитайте инструкцию. Особенно важно соблюдать меры безопасности. При обнаружении неисправности немедленно прекратите использование и обратитесь в магазин покупки или к производителю.", si: "මේ නිෂ්පාදනය භාවිත කිරීමට පෙර, අනිවාර්යයෙන් උපදෙස් පොත හොඳින් කියවන්න. විශේෂයෙන් ආරක්ෂක අවවාද පිළිපැදීම වැදගත්. අසාමාන්‍යතාවක් තිබේ නම්, වහාම භාවිතය නවත්වා ගත් වෙළඳසැල හෝ නිෂ්පාදකයා අමතන්න." },
         choices: [
           "取扱説明書を読まなくてもよい",
           "安全上の注意事項を守る必要がある",
@@ -21669,7 +21693,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "取扱説明書 = buku petunjuk, 安全上の注意事項 = peringatan keselamatan, 異常 = gangguan",
+          { id: "取扱説明書 = buku petunjuk, 安全上の注意事項 = peringatan keselamatan, 異常 = gangguan", en: "取扱説明書 = instruction manual, 安全上の注意事項 = safety precautions, 異常 = malfunction", ja: "取扱説明書＝取扱説明書、安全上の注意事項＝安全上の注意事項、異常＝異常", zh: "取扱説明書＝说明书，安全上の注意事項＝安全注意事项，異常＝异常", ko: "取扱説明書＝취급설명서, 安全上の注意事項＝안전상의 주의사항, 異常＝이상", vi: "取扱説明書 = sách hướng dẫn, 安全上の注意事項 = lưu ý an toàn, 異常 = bất thường", my: "取扱説明書 = လမ်းညွှန်စာအုပ်, 安全上の注意事項 = ဘေးကင်းရေးသတိပေးချက်, 異常 = ပုံမှန်မဟုတ်ခြင်း", ne: "取扱説明書 = नियमावली, 安全上の注意事項 = सुरक्षा सावधानी, 異常 = असामान्यता", ru: "取扱説明書 = инструкция, 安全上の注意事項 = меры безопасности, 異常 = неисправность", si: "取扱説明書 = උපදෙස් පොත, 安全上の注意事項 = ආරක්ෂක අවවාද, 異常 = අසාමාන්‍යතාව" },
         category: "belanja",
         difficulty: 4,
       },
@@ -21677,7 +21701,7 @@ const JLPT_DATA = {
         id: "n3_23",
         title: "もんだい5 — Soal 3",
         jp: "このエレベーターは、毎月第3日曜日に点検を行います。点検日は午前9時から午後5時まで運休となります。ご不便をおかけしますが、隣の階段をご利用ください。",
-        hint: "Elevator ini diperiksa setiap hari Minggu ke-3 setiap bulan. Pada hari pemeriksaan, tidak beroperasi dari jam 9 pagi sampai jam 5 sore. Mohon maaf atas ketidaknyamanannya, gunakan tangga di sebelah.",
+        hint: { id: "Elevator ini diperiksa setiap hari Minggu ke-3 setiap bulan. Pada hari pemeriksaan, tidak beroperasi dari jam 9 pagi sampai jam 5 sore. Mohon maaf atas ketidaknyamanannya, gunakan tangga di sebelah.", en: "This elevator is inspected on the 3rd Sunday of every month. On inspection days it's out of service from 9am to 5pm. We apologize for the inconvenience, please use the stairs next door.", ja: "このエレベーターは毎月第3日曜日に点検されます。点検日は朝9時から夕方5時まで運休します。ご不便をおかけしますが、隣の階段をご利用ください。", zh: "这台电梯每月第三个星期日进行检查。检查当天从早上9点到下午5点停止运行。给您带来不便，请使用旁边的楼梯。", ko: "이 엘리베이터는 매달 셋째 주 일요일에 점검됩니다. 점검일에는 아침 9시부터 저녁 5시까지 운행이 중단됩니다. 불편을 드려 죄송하지만 옆 계단을 이용해 주세요.", vi: "Thang máy này được kiểm tra vào Chủ nhật thứ 3 mỗi tháng. Ngày kiểm tra sẽ ngừng hoạt động từ 9 giờ sáng đến 5 giờ chiều. Xin lỗi vì sự bất tiện, vui lòng sử dụng cầu thang bên cạnh.", my: "ဒီဓာတ်လှေကားကို လစဉ် တတိယမြောက်တနင်္ဂနွေနေ့တိုင်း စစ်ဆေးပါတယ်။ စစ်ဆေးတဲ့နေ့မှာ မနက် ၉နာရီကနေ ညနေ ၅နာရီအထိ ရပ်ထားပါတယ်။ အနှောင့်အယှက် ဖြစ်စေမှာ တောင်းပန်ပါတယ်၊ ဘေးက လှေကားကို သုံးပါ။", ne: "यो लिफ्ट हरेक महिनाको तेस्रो आइतबार जाँच गरिन्छ। जाँच गर्ने दिन बिहान ९ बजेदेखि साँझ ५ बजेसम्म बन्द रहन्छ। असुविधाको लागि माफी चाहन्छौं, छेउको सिँढी प्रयोग गर्नुहोस्।", ru: "Этот лифт проверяется в третье воскресенье каждого месяца. В день проверки он не работает с 9 утра до 5 вечера. Приносим извинения за неудобства, пожалуйста, воспользуйтесь соседней лестницей.", si: "මේ එලවේටරය හැම මාසෙකම තෙවන ඉරිදා පරීක්ෂා කරනවා. පරීක්ෂණ දිනයේ උදේ 9 සිට සවස 5 දක්වා ක්‍රියා විරහිතයි. අපහසුතාවයට කණගාටුයි, ළඟ පඩිපෙළ භාවිත කරන්න." },
         choices: [
           "エレベーターは毎日使える",
           "第3日曜日はエレベーターが使えない",
@@ -21686,7 +21710,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "点検 = pemeriksaan, 第3日曜日 = Minggu ke-3, 運休 = tidak beroperasi, 階段 = tangga",
+          { id: "点検 = pemeriksaan, 第3日曜日 = Minggu ke-3, 運休 = tidak beroperasi, 階段 = tangga", en: "点検 = inspection, 第3日曜日 = 3rd Sunday, 運休 = out of service, 階段 = stairs", ja: "点検＝点検、第3日曜日＝第3日曜日、運休＝運休、階段＝階段", zh: "点検＝检查，第3日曜日＝第三个星期日，運休＝停止运行，階段＝楼梯", ko: "点検＝점검, 第3日曜日＝셋째 주 일요일, 運休＝운행 중단, 階段＝계단", vi: "点検 = kiểm tra, 第3日曜日 = Chủ nhật thứ 3, 運休 = ngừng hoạt động, 階段 = cầu thang", my: "点検 = စစ်ဆေးခြင်း, 第3日曜日 = တတိယမြောက်တနင်္ဂနွေနေ့, 運休 = ရပ်ထားခြင်း, 階段 = လှေကား", ne: "点検 = जाँच, 第3日曜日 = तेस्रो आइतबार, 運休 = बन्द, 階段 = सिँढी", ru: "点検 = проверка, 第3日曜日 = третье воскресенье, 運休 = не работает, 階段 = лестница", si: "点検 = පරීක්ෂණය, 第3日曜日 = තෙවන ඉරිදා, 運休 = ක්‍රියා විරහිත, 階段 = පඩිපෙළ" },
         category: "transportasi",
         difficulty: 4,
       },
@@ -21694,7 +21718,7 @@ const JLPT_DATA = {
         id: "n3_24",
         title: "もんだい5 — Soal 4",
         jp: "この市民プールのご利用にあたっては、以下のルールを必ずお守りください。①水着とキャップの着用は必須です。②プールサイドでは走らないでください。③タトゥーがある方は、入場をお断りする場合があります。",
-        hint: "Saat menggunakan kolam renang umum ini, harap patuhi aturan berikut: ① Wajib memakai baju renang dan topi renang. ② Jangan berlari di tepi kolam. ③ Pengunjung dengan tato mungkin ditolak masuk.",
+        hint: { id: "Saat menggunakan kolam renang umum ini, harap patuhi aturan berikut: ① Wajib memakai baju renang dan topi renang. ② Jangan berlari di tepi kolam. ③ Pengunjung dengan tato mungkin ditolak masuk.", en: "When using this public swimming pool, please follow these rules: 1. Swimwear and swim caps are mandatory. 2. Don't run around the poolside. 3. Visitors with tattoos may be refused entry.", ja: "この市民プールを利用する際は、以下のルールを守ってください。①水着と水泳帽は必須です。②プールサイドを走らないでください。③タトゥーのある方は入場をお断りする場合があります。", zh: "使用本市民游泳池时，请遵守以下规则：①必须穿泳衣戴泳帽。②请勿在池边奔跑。③有纹身的客人可能会被拒绝入场。", ko: "이 시민 수영장을 이용할 때는 다음 규칙을 지켜주세요. ①수영복과 수영모는 필수입니다. ②풀사이드에서 뛰지 마세요. ③문신이 있는 분은 입장이 거절될 수 있습니다.", vi: "Khi sử dụng hồ bơi công cộng này, vui lòng tuân thủ các quy tắc sau: ① Bắt buộc mặc đồ bơi và đội mũ bơi. ② Không chạy quanh bờ hồ. ③ Khách có hình xăm có thể bị từ chối vào.", my: "ဒီမြို့ပိုင်ရေကူးကန်ကို သုံးတဲ့အခါ အောက်ပါစည်းမျဉ်းများကို လိုက်နာပါ။ ①ရေကူးဝတ်စုံနဲ့ ရေကူးဦးထုပ် မဖြစ်မနေရပါမယ်။ ②ရေကန်နားမှာ မပြေးပါနဲ့။ ③ဂွမ်းရုပ်ရှိသူများ ဝင်ခွင့်ငြင်းပယ်ခံရနိုင်ပါတယ်။", ne: "यो सार्वजनिक पौडी पोखरी प्रयोग गर्दा, कृपया निम्न नियमहरू पालना गर्नुहोस्: ① पौडी पोशाक र पौडी टोपी अनिवार्य छ। ② पोखरीको छेउमा नदौडनुहोस्। ③ ट्याटु भएका पाहुनाहरूलाई प्रवेश अस्वीकार गर्न सकिन्छ।", ru: "При использовании этого общественного бассейна соблюдайте следующие правила: ① Купальник и шапочка обязательны. ② Не бегайте у бортика бассейна. ③ Посетителям с татуировками может быть отказано во входе.", si: "මේ මහජන පිහිනුම් තටාකය භාවිත කරන විට, කරුණාකර පහත නීති පිළිපදින්න: ① පිහිනුම් ඇඳුම සහ තොප්පිය අනිවාර්යයි. ② තටාක අද්දර දුවන්න එපා. ③ පච්ච සලකුණු ඇති අයට ඇතුල් වීම ප්‍රතික්ෂේප විය හැක." },
         choices: [
           "水着は着用しなくてもよい",
           "プールサイドを走ってもよい",
@@ -21703,7 +21727,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "市民プール = kolam renang umum, 水着 = baju renang, タトゥー = tato, 入場 = masuk",
+          { id: "市民プール = kolam renang umum, 水着 = baju renang, タトゥー = tato, 入場 = masuk", en: "市民プール = public pool, 水着 = swimwear, タトゥー = tattoo, 入場 = entry", ja: "市民プール＝市民プール、水着＝水着、タトゥー＝タトゥー、入場＝入場", zh: "市民プール＝市民游泳池，水着＝泳衣，タトゥー＝纹身，入場＝入场", ko: "市民プール＝시민 수영장, 水着＝수영복, タトゥー＝문신, 入場＝입장", vi: "市民プール = hồ bơi công cộng, 水着 = đồ bơi, タトゥー = hình xăm, 入場 = vào cửa", my: "市民プール = မြို့ပိုင်ရေကူးကန်, 水着 = ရေကူးဝတ်စုံ, タトゥー = ဂွမ်းရုပ်, 入場 = ဝင်ခွင့်", ne: "市民プール = सार्वजनिक पौडी पोखरी, 水着 = पौडी पोशाक, タトゥー = ट्याटु, 入場 = प्रवेश", ru: "市民プール = общественный бассейн, 水着 = купальник, タトゥー = татуировка, 入場 = вход", si: "市民プール = මහජන පිහිනුම් තටාකය, 水着 = පිහිනුම් ඇඳුම, タトゥー = පච්ච සලකුණ, 入場 = ඇතුල්වීම" },
         category: "kehidupan",
         difficulty: 4,
       },
@@ -21711,7 +21735,7 @@ const JLPT_DATA = {
         id: "n3_25",
         title: "もんだい5 — Soal 5",
         jp: "このイベントに参加される方は、事前に公式ウェブサイトから参加登録をお願いいたします。登録期限は今月の末日までです。当日は、受付で登録完了メールの提示が必要となります。",
-        hint: "Peserta acara ini, harap mendaftar melalui situs web resmi sebelumnya. Batas pendaftaran sampai akhir bulan ini. Pada hari acara, perlu menunjukkan email konfirmasi pendaftaran di meja penerimaan.",
+        hint: { id: "Peserta acara ini, harap mendaftar melalui situs web resmi sebelumnya. Batas pendaftaran sampai akhir bulan ini. Pada hari acara, perlu menunjukkan email konfirmasi pendaftaran di meja penerimaan.", en: "Participants of this event must register through the official website beforehand. Registration deadline is the end of this month. On the event day, you need to show the registration confirmation email at the reception.", ja: "このイベントの参加者は、事前に公式ウェブサイトで登録してください。登録期限は今月末までです。当日は、受付で登録確認メールを提示する必要があります。", zh: "本活动的参与者请事先在官方网站上注册。注册截止日期为本月底。当天需要在接待处出示注册确认邮件。", ko: "이 이벤트 참가자는 사전에 공식 웹사이트에서 등록해 주세요. 등록 기한은 이번 달 말까지입니다. 당일에는 접수처에서 등록 확인 메일을 제시해야 합니다.", vi: "Người tham gia sự kiện này phải đăng ký trước trên trang web chính thức. Hạn đăng ký là cuối tháng này. Vào ngày sự kiện, cần xuất trình email xác nhận đăng ký tại quầy tiếp tân.", my: "ဒီအခမ်းအနားကို ပါဝင်မယ့်သူများ တရားဝင်ဝက်ဘ်ဆိုက်မှာ ကြိုတင်စာရင်းပေးသွင်းပါ။ စာရင်းပေးသွင်းရမည့်ရက်က ဒီလကုန်အထိပါ။ အဲ့နေ့မှာ ကြိုဆိုရေးတွင် စာရင်းသွင်းအတည်ပြုအီးမေးလ် ပြသရပါမယ်။", ne: "यो कार्यक्रमका सहभागीहरूले पहिले नै आधिकारिक वेबसाइटमा दर्ता गर्नुहोस्। दर्ताको अन्तिम समय यस महिनाको अन्त्यसम्म हो। कार्यक्रमको दिन, स्वागत कक्षमा दर्ता पुष्टि इमेल देखाउनुपर्छ।", ru: "Участники этого мероприятия должны зарегистрироваться заранее на официальном сайте. Срок регистрации — до конца этого месяца. В день мероприятия нужно предъявить письмо с подтверждением регистрации на стойке регистрации.", si: "මේ උත්සවයේ සහභාගිවන්නන් කලින් නිල වෙබ් අඩවියෙන් ලියාපදිංචි වන්න. ලියාපදිංචි කිරීමේ අවසන් දිනය මේ මාසේ අග දක්වායි. දිනයේ, පිළිගැනීමේ මේසයේදී ලියාපදිංචි තහවුරු කිරීමේ විද්‍යුත් තැපෑල පෙන්විය යුතුයි." },
         choices: [
           "参加登録は不要だ",
           "登録期限は来月までだ",
@@ -21720,7 +21744,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "イベント = acara, 参加登録 = pendaftaran peserta, 期限 = batas waktu, 提示 = menunjukkan",
+          { id: "イベント = acara, 参加登録 = pendaftaran peserta, 期限 = batas waktu, 提示 = menunjukkan", en: "イベント = event, 参加登録 = participant registration, 期限 = deadline, 提示 = to show/present", ja: "イベント＝イベント、参加登録＝参加登録、期限＝期限、提示＝提示", zh: "イベント＝活动，参加登録＝参加登记，期限＝期限，提示＝出示", ko: "イベント＝이벤트, 参加登録＝참가 등록, 期限＝기한, 提示＝제시", vi: "イベント = sự kiện, 参加登録 = đăng ký tham gia, 期限 = hạn chót, 提示 = xuất trình", my: "イベント = အခမ်းအနား, 参加登録 = ပါဝင်စာရင်းသွင်းခြင်း, 期限 = သတ်မှတ်ရက်, 提示 = ပြသခြင်း", ne: "イベント = कार्यक्रम, 参加登録 = सहभागी दर्ता, 期限 = अन्तिम समय, 提示 = देखाउनु", ru: "イベント = мероприятие, 参加登録 = регистрация участника, 期限 = срок, 提示 = предъявить", si: "イベント = උත්සවය, 参加登録 = සහභාගී ලියාපදිංචිය, 期限 = අවසන් දිනය, 提示 = පෙන්වීම" },
         category: "kehidupan",
         difficulty: 4,
       },
@@ -21737,7 +21761,7 @@ const JLPT_DATA = {
         id: "n2_1",
         title: "もんだい1 — Soal 1",
         jp: "昨年度の業績と比較して、今年度の売上高は約20％の増加を記録した。これは、主力製品の海外市場における需要が予想を上回ったこと、および為替変動が輸出に好影響をもたらしたことが主な要因として挙げられる。",
-        hint: "Dibandingkan kinerja tahun lalu, penjualan tahun ini mencatat peningkatan sekitar 20%. Hal ini disebabkan oleh permintaan produk utama di pasar luar negeri yang melebihi perkiraan dan fluktuasi nilai tukar yang berdampak positif pada ekspor.",
+        hint: { id: "Dibandingkan kinerja tahun lalu, penjualan tahun ini mencatat peningkatan sekitar 20%. Hal ini disebabkan oleh permintaan produk utama di pasar luar negeri yang melebihi perkiraan dan fluktuasi nilai tukar yang berdampak positif pada ekspor.", en: "Compared to last year's performance, this year's sales recorded an increase of about 20%. This is due to demand for key products in overseas markets exceeding expectations and exchange rate fluctuations having a positive impact on exports.", ja: "昨年度の実績と比べ、今年度の売上高は約20%の増加を記録しました。これは、海外市場における主力製品の需要が予想を上回ったことと、為替変動が輸出にプラスの影響を与えたことによるものです。", zh: "与去年业绩相比，今年销售额录得约20%的增长。这是由于海外市场主力产品需求超出预期，以及汇率波动对出口产生了积极影响。", ko: "작년 실적과 비교해 올해 매출은 약 20% 증가를 기록했습니다. 이는 해외 시장에서 주력 제품 수요가 예상을 웃돌았고, 환율 변동이 수출에 긍정적 영향을 준 것에 기인합니다.", vi: "So với thành tích năm ngoái, doanh thu năm nay ghi nhận mức tăng khoảng 20%. Điều này do nhu cầu sản phẩm chủ lực tại thị trường nước ngoài vượt dự kiến và biến động tỷ giá tác động tích cực đến xuất khẩu.", my: "ပြီးခဲ့တဲ့နှစ်ရဲ့ရလဒ်နဲ့ယှဉ်ရင် ဒီနှစ်ရောင်းအား ၂၀%ခန့် တိုးလာတာကို မှတ်တမ်းတင်ခဲ့ပါတယ်။ ဒါက နိုင်ငံခြားစျေးကွက်မှာ အဓိကထုတ်ကုန်တောင်းဆိုမှု မျှော်လင့်ထားတာထက်ပိုပြီး၊ ငွေလဲနှုန်းအပြောင်းအလဲက ပို့ကုန်ကို အပြုသဘောသက်ရောက်မှုပေးခဲ့လို့ ဖြစ်ပါတယ်။", ne: "गत वर्षको प्रदर्शनसँग तुलना गर्दा, यस वर्षको बिक्रीले लगभग २०% वृद्धि दर्ता गरेको छ। यो विदेशी बजारमा मुख्य उत्पादनको माग अपेक्षाभन्दा बढी भएको र विनिमय दरको उतारचढावले निर्यातमा सकारात्मक प्रभाव पारेकोले भएको हो।", ru: "По сравнению с прошлогодними показателями, продажи в этом году выросли примерно на 20%. Это связано с тем, что спрос на основную продукцию на зарубежных рынках превысил ожидания, а колебания валютного курса положительно повлияли на экспорт.", si: "පසුගිය අවුරුද්දේ කාර්ය සාධනයට සාපේක්ෂව, මේ අවුරුද්දේ විකුණුම් ආසන්න වශයෙන් 20%කින් වැඩි වීමක් වාර්තා විය. මෙයට හේතුව විදේශ වෙළඳපොළේ ප්‍රධාන නිෂ්පාදනවල ඉල්ලුම අපේක්ෂාවට වඩා වැඩි වීම සහ විනිමය අනුපාත උච්චාවචනයන් අපනයනයට ධනාත්මක බලපෑමක් කිරීමයි." },
         choices: [
           "売上高は前年比で約20%減少した",
           "売上高は前年比で約20%増加した",
@@ -21746,7 +21770,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "売上高 = penjualan, 増加 = peningkatan, 為替変動 = fluktuasi nilai tukar, 需要 = permintaan",
+          { id: "売上高 = penjualan, 増加 = peningkatan, 為替変動 = fluktuasi nilai tukar, 需要 = permintaan", en: "売上高 = sales revenue, 増加 = increase, 為替変動 = exchange rate fluctuation, 需要 = demand", ja: "売上高＝売上高、増加＝増加、為替変動＝為替変動、需要＝需要", zh: "売上高＝销售额，増加＝增加，為替変動＝汇率波动，需要＝需求", ko: "売上高＝매출액, 増加＝증가, 為替変動＝환율 변동, 需要＝수요", vi: "売上高 = doanh thu, 増加 = tăng, 為替変動 = biến động tỷ giá, 需要 = nhu cầu", my: "売上高 = ရောင်းအား, 増加 = တိုးလာခြင်း, 為替変動 = ငွေလဲနှုန်းအပြောင်းအလဲ, 需要 = တောင်းဆိုမှု", ne: "売上高 = बिक्री, 増加 = वृद्धि, 為替変動 = विनिमय दर उतारचढाव, 需要 = माग", ru: "売上高 = выручка, 増加 = увеличение, 為替変動 = колебания курса, 需要 = спрос", si: "売上高 = විකුණුම්, 増加 = වැඩිවීම, 為替変動 = විනිමය අනුපාත උච්චාවචනය, 需要 = ඉල්ලුම" },
         category: "kerja",
         difficulty: 4,
       },
@@ -21754,7 +21778,7 @@ const JLPT_DATA = {
         id: "n2_2",
         title: "もんだい1 — Soal 2",
         jp: "政府は、少子高齢化の進行に対応するため、労働力不足を補う施策として、外国人労働者の受け入れ拡大を推進している。しかしながら、これに伴う社会的コストや文化摩擦への懸念も根強い。",
-        hint: "Pemerintah mendorong perluasan penerimaan pekerja asing sebagai kebijakan untuk mengatasi kekurangan tenaga kerja akibat penuaan populasi dan penurunan kelahiran. Namun, kekhawatiran tentang biaya sosial dan gesekan budaya juga masih kuat.",
+        hint: { id: "Pemerintah mendorong perluasan penerimaan pekerja asing sebagai kebijakan untuk mengatasi kekurangan tenaga kerja akibat penuaan populasi dan penurunan kelahiran. Namun, kekhawatiran tentang biaya sosial dan gesekan budaya juga masih kuat.", en: "The government is promoting the expansion of accepting foreign workers as a policy to address labor shortages due to the aging and declining birthrate. However, concerns about social costs and cultural friction remain strong.", ja: "政府は少子高齢化による労働力不足に対応する政策として、外国人労働者の受け入れ拡大を推進しています。でも、社会的コストや文化的摩擦への懸念も根強くあります。", zh: "政府正在推动扩大接受外国劳动者，作为应对少子老龄化导致劳动力短缺的政策。但是，对社会成本和文化摩擦的担忧依然强烈。", ko: "정부는 저출산고령화로 인한 노동력 부족에 대응하는 정책으로 외국인 노동자 수용 확대를 추진하고 있습니다. 하지만 사회적 비용과 문화적 마찰에 대한 우려도 뿌리 깊습니다.", vi: "Chính phủ đang thúc đẩy mở rộng tiếp nhận lao động nước ngoài như một chính sách đối phó với tình trạng thiếu lao động do già hóa dân số và tỷ lệ sinh giảm. Tuy nhiên, lo ngại về chi phí xã hội và va chạm văn hóa vẫn còn sâu sắc.", my: "အစိုးရက ကလေးမွေးဖွားနှုန်းကျဆင်းပြီး သက်ကြီးရွယ်အိုများများပြားလာမှုကြောင့် လုပ်သားလိုအပ်ချက်ကို ဖြေရှင်းဖို့ မူဝါဒတစ်ခုအနေနဲ့ နိုင်ငံခြားလုပ်သားလက်ခံမှု တိုးချဲ့ဖို့ တွန်းအားပေးနေပါတယ်။ ဒါပေမယ့် လူမှုကုန်ကျစရိတ်နဲ့ ယဉ်ကျေးမှုပဋိပက္ခ စိုးရိမ်မှုများ ခိုင်မာစွာ ကျန်ရှိနေဆဲပါ။", ne: "सरकारले जनसंख्या वृद्धावस्था र कम जन्मदरका कारण श्रमशक्ति अभाव सम्बोधन गर्ने नीतिको रूपमा विदेशी कामदार स्वीकृति विस्तारलाई प्रवर्द्धन गरिरहेको छ। तर, सामाजिक लागत र सांस्कृतिक द्वन्द्वको चिन्ता पनि गहिरो छ।", ru: "Правительство продвигает расширение приёма иностранных рабочих как политику для решения нехватки рабочей силы из-за старения населения и снижения рождаемости. Однако опасения по поводу социальных издержек и культурных трений по-прежнему сильны.", si: "රජය දරු ප්‍රසූතිය අඩුවීම සහ වයෝවෘද්ධ ජනගහනය හේතුවෙන් ඇතිවන කම්කරු හිඟය විසඳීමේ ප්‍රතිපත්තියක් ලෙස විදේශීය කම්කරුවන් පිළිගැනීම පුළුල් කිරීම ප්‍රවර්ධනය කරයි. ඒත් සමාජ පිරිවැය සහ සංස්කෘතික ගැටුම් පිළිබඳ කනස්සල්ලද තදින්ම පවතී." },
         choices: [
           "外国人労働者の受け入れを制限している",
           "労働力不足を補うため外国人労働者を受け入れている",
@@ -21763,7 +21787,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "少子高齢化 = penuaan populasi dan penurunan kelahiran, 労働力不足 = kekurangan tenaga kerja, 受け入れ拡大 = perluasan penerimaan, 社会的コスト = biaya sosial",
+          { id: "少子高齢化 = penuaan populasi dan penurunan kelahiran, 労働力不足 = kekurangan tenaga kerja, 受け入れ拡大 = perluasan penerimaan, 社会的コスト = biaya sosial", en: "少子高齢化 = declining birthrate and aging population, 労働力不足 = labor shortage, 受け入れ拡大 = expansion of acceptance, 社会的コスト = social cost", ja: "少子高齢化＝少子高齢化、労働力不足＝労働力不足、受け入れ拡大＝受け入れ拡大、社会的コスト＝社会的コスト", zh: "少子高齢化＝少子老龄化，労働力不足＝劳动力短缺，受け入れ拡大＝扩大接受，社会的コスト＝社会成本", ko: "少子高齢化＝저출산고령화, 労働力不足＝노동력 부족, 受け入れ拡大＝수용 확대, 社会的コスト＝사회적 비용", vi: "少子高齢化 = già hóa dân số và tỷ lệ sinh giảm, 労働力不足 = thiếu lao động, 受け入れ拡大 = mở rộng tiếp nhận, 社会的コスト = chi phí xã hội", my: "少子高齢化 = ကလေးမွေးဖွားနှုန်းကျဆင်းမှုနှင့်သက်ကြီးရွယ်အိုများပြားလာမှု, 労働力不足 = လုပ်သားလိုအပ်ချက်, 受け入れ拡大 = လက်ခံမှုတိုးချဲ့ခြင်း, 社会的コスト = လူမှုကုန်ကျစရိတ်", ne: "少子高齢化 = कम जन्मदर र वृद्धावस्था, 労働力不足 = श्रमशक्ति अभाव, 受け入れ拡大 = स्वीकृति विस्तार, 社会的コスト = सामाजिक लागत", ru: "少子高齢化 = старение и снижение рождаемости, 労働力不足 = нехватка рабочей силы, 受け入れ拡大 = расширение приёма, 社会的コスト = социальные издержки", si: "少子高齢化 = දරු ප්‍රසූතිය අඩුවීම හා වයෝවෘද්ධ වීම, 労働力不足 = කම්කරු හිඟය, 受け入れ拡大 = පිළිගැනීම පුළුල් කිරීම, 社会的コスト = සමාජ පිරිවැය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21771,7 +21795,7 @@ const JLPT_DATA = {
         id: "n2_3",
         title: "もんだい1 — Soal 3",
         jp: "世界的なインフレーションの加速に伴い、国内の消費者物価指数は、前年同月比で3.5%上昇した。特にエネルギー価格と食料品価格の高騰が顕著であり、家計への負担が増大している状況である。",
-        hint: "Seiring dengan percepatan inflasi global, indeks harga konsumen domestik naik 3,5% dibandingkan bulan yang sama tahun lalu. Kenaikan harga energi dan makanan sangat terlihat, dan beban rumah tangga meningkat.",
+        hint: { id: "Seiring dengan percepatan inflasi global, indeks harga konsumen domestik naik 3,5% dibandingkan bulan yang sama tahun lalu. Kenaikan harga energi dan makanan sangat terlihat, dan beban rumah tangga meningkat.", en: "With accelerating global inflation, the domestic consumer price index rose 3.5% compared to the same month last year. The rise in energy and food prices is especially notable, increasing the burden on households.", ja: "世界的なインフレの加速に伴い、国内の消費者物価指数は前年同月比3.5%上昇しました。エネルギーと食品の価格高騰が特に顕著で、家計への負担が増加しています。", zh: "随着全球通胀加速，国内消费者物价指数比去年同月上涨3.5%。能源和食品价格上涨尤为明显，家庭负担增加。", ko: "세계적인 인플레이션 가속화에 따라 국내 소비자물가지수는 전년 동월 대비 3.5% 상승했습니다. 에너지와 식품 가격 급등이 특히 두드러져 가계 부담이 증가하고 있습니다.", vi: "Cùng với lạm phát toàn cầu tăng tốc, chỉ số giá tiêu dùng trong nước tăng 3,5% so với cùng kỳ năm ngoái. Giá năng lượng và thực phẩm tăng vọt đặc biệt rõ rệt, làm tăng gánh nặng cho hộ gia đình.", my: "ကမ္ဘာလုံးဆိုင်ရာ ငွေကြေးဖောင်းပွမှု အရှိန်မြင့်လာမှုနဲ့အတူ ပြည်တွင်းသုံးစွဲသူဈေးနှုန်းညွှန်းကိန်းက မနှစ်ကတစ်လအတွင်းနဲ့ယှဉ်ရင် ၃.၅% မြင့်တက်လာခဲ့ပါတယ်။ စွမ်းအင်နဲ့ အစားအစာဈေးနှုန်း မြင့်တက်မှု အထူးသိသာပြီး၊ အိမ်ထောင်စု ကုန်ကျစရိတ်ဝန်ထုပ်ဝန်ပိုး တိုးလာနေပါတယ်။", ne: "विश्वव्यापी मुद्रास्फीति तीव्र हुँदै जाँदा, आन्तरिक उपभोक्ता मूल्य सूचकांक गत वर्षको सोही महिनाको तुलनामा ३.५% बढ्यो। ऊर्जा र खाद्य मूल्यमा भएको तीव्र वृद्धि विशेष रूपमा देखिन्छ, र घरायसी बोझ बढिरहेको छ।", ru: "На фоне ускорения глобальной инфляции внутренний индекс потребительских цен вырос на 3,5% по сравнению с тем же месяцем прошлого года. Особенно заметен рост цен на энергоносители и продукты питания, что увеличивает нагрузку на семейный бюджет.", si: "ගෝලීය උද්ධමනය වේගවත් වීමත් සමඟ දේශීය පාරිභෝගික මිල දර්ශකය පසුගිය වසරේ එම මාසයට සාපේක්ෂව 3.5%කින් ඉහළ ගියේය. බලශක්ති සහ ආහාර මිල ඉහළ යාම විශේෂයෙන් කැපී පෙනේ, ගෘහස්ථ බර වැඩි වෙමින් පවතී." },
         choices: [
           "消費者物価指数が低下した",
           "エネルギー価格と食料品価格が上昇した",
@@ -21780,7 +21804,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "インフレーション = inflasi, 消費者物価指数 = indeks harga konsumen, 高騰 = kenaikan tajam, 家計への負担 = beban rumah tangga",
+          { id: "インフレーション = inflasi, 消費者物価指数 = indeks harga konsumen, 高騰 = kenaikan tajam, 家計への負担 = beban rumah tangga", en: "インフレーション = inflation, 消費者物価指数 = consumer price index, 高騰 = sharp rise, 家計への負担 = burden on households", ja: "インフレーション＝インフレーション、消費者物価指数＝消費者物価指数、高騰＝高騰、家計への負担＝家計への負担", zh: "インフレーション＝通货膨胀，消費者物価指数＝消费者物价指数，高騰＝暴涨，家計への負担＝家庭负担", ko: "インフレーション＝인플레이션, 消費者物価指数＝소비자물가지수, 高騰＝급등, 家計への負担＝가계 부담", vi: "インフレーション = lạm phát, 消費者物価指数 = chỉ số giá tiêu dùng, 高騰 = tăng vọt, 家計への負担 = gánh nặng gia đình", my: "インフレーション = ငွေကြေးဖောင်းပွမှု, 消費者物価指数 = သုံးစွဲသူဈေးနှုန်းညွှန်းကိန်း, 高騰 = ဈေးနှုန်းမြင့်တက်ခြင်း, 家計への負担 = အိမ်ထောင်စုဝန်ထုပ်ဝန်ပိုး", ne: "インフレーション = मुद्रास्फीति, 消費者物価指数 = उपभोक्ता मूल्य सूचकांक, 高騰 = तीव्र वृद्धि, 家計への負担 = घरायसी बोझ", ru: "インフレーション = инфляция, 消費者物価指数 = индекс потребительских цен, 高騰 = резкий рост, 家計への負担 = нагрузка на бюджет семьи", si: "インフレーション = උද්ධමනය, 消費者物価指数 = පාරිභෝගික මිල දර්ශකය, 高騰 = තියුණු ලෙස ඉහළ යාම, 家計への負担 = ගෘහස්ථ බර" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21788,7 +21812,7 @@ const JLPT_DATA = {
         id: "n2_4",
         title: "もんだい1 — Soal 4",
         jp: "当社は、来年度の経営戦略として、デジタルトランスフォーメーションを軸に掲げ、業務プロセスの効率化と新たな収益源の開拓を目指す。具体的には、AI技術の活用とクラウドサービスの全面導入を計画している。",
-        hint: "Perusahaan kami menetapkan transformasi digital sebagai inti strategi manajemen tahun depan, bertujuan untuk efisiensi proses bisnis dan pengembangan sumber pendapatan baru. Secara spesifik, merencanakan pemanfaatan teknologi AI dan implementasi penuh layanan cloud.",
+        hint: { id: "Perusahaan kami menetapkan transformasi digital sebagai inti strategi manajemen tahun depan, bertujuan untuk efisiensi proses bisnis dan pengembangan sumber pendapatan baru. Secara spesifik, merencanakan pemanfaatan teknologi AI dan implementasi penuh layanan cloud.", en: "Our company has set digital transformation as the core of next year's management strategy, aiming for business process efficiency and development of new revenue sources. Specifically, we plan to utilize AI technology and fully implement cloud services.", ja: "当社は来年度の経営戦略の柱としてデジタルトランスフォーメーションを掲げ、業務プロセスの効率化と新たな収益源の開拓を目指します。具体的には、AI技術の活用とクラウドサービスの全面導入を計画しています。", zh: "本公司将数字化转型作为明年经营战略的支柱，致力于业务流程效率化和开拓新的收益来源。具体而言，计划利用AI技术并全面引入云服务。", ko: "당사는 내년도 경영 전략의 핵심으로 디지털 트랜스포메이션을 내세우며, 업무 프로세스 효율화와 새로운 수익원 개척을 목표로 합니다. 구체적으로는 AI 기술 활용과 클라우드 서비스 전면 도입을 계획하고 있습니다.", vi: "Công ty chúng tôi đặt chuyển đổi số làm trụ cột chiến lược quản lý năm tới, hướng tới hiệu quả hóa quy trình kinh doanh và khai thác nguồn doanh thu mới. Cụ thể, chúng tôi dự định ứng dụng công nghệ AI và triển khai toàn diện dịch vụ đám mây.", my: "ကျွန်ုပ်တို့ကုမ္ပဏီက နောက်နှစ် စီမံခန့်ခွဲမှုဗျူဟာရဲ့ ဗဟိုအနေနဲ့ ဒစ်ဂျစ်တယ်အသွင်ပြောင်းမှုကို ချမှတ်ပြီး၊ လုပ်ငန်းစဉ်ထိရောက်မှုနဲ့ ဝင်ငွေရင်းမြစ်အသစ်ဖော်ထုတ်ခြင်းကို ရည်မှန်းပါတယ်။ တိကျစွာဆိုရင် AI နည်းပညာအသုံးပြုမှုနဲ့ cloud ဝန်ဆောင်မှု အပြည့်အဝထည့်သွင်းမှုကို စီစဉ်ထားပါတယ်။", ne: "हाम्रो कम्पनीले अर्को वर्षको व्यवस्थापन रणनीतिको आधारको रूपमा डिजिटल रूपान्तरणलाई राखेको छ, व्यापार प्रक्रिया दक्षता र नयाँ आम्दानी स्रोत विकासको लक्ष्य राखेको छ। विशेष गरी, AI प्रविधिको प्रयोग र क्लाउड सेवाको पूर्ण कार्यान्वयन योजना बनाइएको छ।", ru: "Наша компания ставит цифровую трансформацию в основу стратегии управления на следующий год, стремясь к оптимизации бизнес-процессов и развитию новых источников дохода. В частности, планируется использование технологий ИИ и полное внедрение облачных сервисов.", si: "අපගේ සමාගම ලබන වසරේ කළමනාකරණ උපාය මාර්ගයේ මූලික අංගය ලෙස ඩිජිටල් පරිවර්තනය ස්ථාපිත කර, ව්‍යාපාර ක්‍රියාවලි කාර්යක්ෂමතාව සහ නව ආදායම් මාර්ග සංවර්ධනය ඉලක්ක කරයි. විශේෂයෙන් AI තාක්ෂණය භාවිතය සහ cloud සේවා පූර්ණ ලෙස ක්‍රියාත්මක කිරීම සැලසුම් කර තිබේ." },
         choices: [
           "デジタルトランスフォーメーションを推進する",
           "業務プロセスの効率化は目指さない",
@@ -21797,7 +21821,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "経営戦略 = strategi manajemen, デジタルトランスフォーメーション = transformasi digital, 効率化 = efisiensi, 収益源 = sumber pendapatan",
+          { id: "経営戦略 = strategi manajemen, デジタルトランスフォーメーション = transformasi digital, 効率化 = efisiensi, 収益源 = sumber pendapatan", en: "経営戦略 = management strategy, デジタルトランスフォーメーション = digital transformation, 効率化 = efficiency improvement, 収益源 = revenue source", ja: "経営戦略＝経営戦略、デジタルトランスフォーメーション＝デジタルトランスフォーメーション、効率化＝効率化、収益源＝収益源", zh: "経営戦略＝经营战略，デジタルトランスフォーメーション＝数字化转型，効率化＝效率化，収益源＝收益来源", ko: "経営戦略＝경영 전략, デジタルトランスフォーメーション＝디지털 트랜스포메이션, 効率化＝효율화, 収益源＝수익원", vi: "経営戦略 = chiến lược quản lý, デジタルトランスフォーメーション = chuyển đổi số, 効率化 = hiệu quả hóa, 収益源 = nguồn doanh thu", my: "経営戦略 = စီမံခန့်ခွဲမှုဗျူဟာ, デジタルトランスフォーメーション = ဒစ်ဂျစ်တယ်အသွင်ပြောင်းမှု, 効率化 = ထိရောက်မှု, 収益源 = ဝင်ငွေရင်းမြစ်", ne: "経営戦略 = व्यवस्थापन रणनीति, デジタルトランスフォーメーション = डिजिटल रूपान्तरण, 効率化 = दक्षता, 収益源 = आम्दानी स्रोत", ru: "経営戦略 = стратегия управления, デジタルトランスフォーメーション = цифровая трансформация, 効率化 = повышение эффективности, 収益源 = источник дохода", si: "経営戦略 = කළමනාකරණ උපාය මාර්ගය, デジタルトランスフォーメーション = ඩිජිටල් පරිවර්තනය, 効率化 = කාර්යක්ෂමතාව, 収益源 = ආදායම් මාර්ගය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21805,7 +21829,7 @@ const JLPT_DATA = {
         id: "n2_5",
         title: "もんだい1 — Soal 5",
         jp: "気候変動の影響により、全国各地で異常気象が頻発している。特に、集中豪雨による河川の氾濫や土砂災害が深刻化しており、自治体は防災対策の見直しを迫られている。",
-        hint: "Akibat perubahan iklim, cuaca ekstrem sering terjadi di seluruh negeri. Khususnya, banjir sungai akibat hujan deras dan bencana tanah longsor semakin parah, memaksa pemerintah daerah untuk meninjau ulang langkah-langkah penanggulangan bencana.",
+        hint: { id: "Akibat perubahan iklim, cuaca ekstrem sering terjadi di seluruh negeri. Khususnya, banjir sungai akibat hujan deras dan bencana tanah longsor semakin parah, memaksa pemerintah daerah untuk meninjau ulang langkah-langkah penanggulangan bencana.", en: "Due to climate change, extreme weather is occurring frequently across the country. In particular, river flooding from heavy rain and landslide disasters are worsening, forcing local governments to review their disaster prevention measures.", ja: "気候変動により、全国各地で異常気象が頻発しています。特に、集中豪雨による河川の氾濫や土砂災害が深刻化し、自治体は防災対策の見直しを迫られています。", zh: "由于气候变化，全国各地极端天气频发。尤其是集中暴雨引发的河流泛滥和土砂灾害日益严重，地方政府被迫重新审视防灾措施。", ko: "기후 변화로 전국 각지에서 이상기후가 빈발하고 있습니다. 특히 집중호우로 인한 하천 범람과 토사재해가 심각해져 지자체는 방재 대책 재검토를 강요받고 있습니다.", vi: "Do biến đổi khí hậu, thời tiết cực đoan xảy ra thường xuyên trên khắp cả nước. Đặc biệt, lũ sông do mưa lớn và thiên tai sạt lở đất ngày càng nghiêm trọng, buộc chính quyền địa phương phải xem xét lại các biện pháp phòng chống thiên tai.", my: "ရာသီဥတုပြောင်းလဲမှုကြောင့် တနိုင်ငံလုံးမှာ ရာသီဥတုပုံမမှန်ဖြစ်မှုများ မကြာခဏဖြစ်ပေါ်နေပါတယ်။ အထူးသဖြင့် မိုးသည်းထန်စွာရွာခြင်းကြောင့် မြစ်ရေလျှံခြင်းနဲ့ မြေပြိုမှုဘေးအန္တရာယ်များ ပိုဆိုးလာပြီး၊ ဒေသအစိုးရများ ဘေးအန္တရာယ်ကာကွယ်ရေးအစီအမံများကို ပြန်လည်သုံးသပ်ရန် တွန်းအားပေးခံနေရပါတယ်။", ne: "जलवायु परिवर्तनका कारण देशभर असामान्य मौसम बारम्बार भइरहेको छ। विशेष गरी, अत्यधिक वर्षाका कारण नदीको बाढी र पहिरो प्रकोप गम्भीर बन्दै गएको छ, स्थानीय सरकारहरू विपद् व्यवस्थापन उपायहरू पुनरावलोकन गर्न बाध्य भएका छन्।", ru: "Из-за изменения климата по всей стране участились экстремальные погодные явления. В частности, наводнения рек из-за ливней и оползневые бедствия усугубляются, вынуждая местные власти пересматривать меры по предотвращению стихийных бедствий.", si: "දේශගුණික විපර්යාස හේතුවෙන් රට පුරා අන්ත කාලගුණික තත්ත්ව නිතර සිදුවෙයි. විශේෂයෙන්, තදබල වර්ෂාව හේතුවෙන් ගංගා ගං වතුර සහ නාය යාම් උග්‍ර වෙමින් පවතී, දේශීය ආණ්ඩු ආපදා වැළැක්වීමේ පියවර නැවත සලකා බැලීමට බල කෙරී තිබේ." },
         choices: [
           "異常気象の発生が減少している",
           "集中豪雨による災害が深刻化している",
@@ -21814,7 +21838,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "気候変動 = perubahan iklim, 異常気象 = cuaca ekstrem, 集中豪雨 = hujan deras, 氾濫 = banjir, 防災対策 = langkah penanggulangan bencana",
+          { id: "気候変動 = perubahan iklim, 異常気象 = cuaca ekstrem, 集中豪雨 = hujan deras, 氾濫 = banjir, 防災対策 = langkah penanggulangan bencana", en: "気候変動 = climate change, 異常気象 = extreme weather, 集中豪雨 = heavy localized rain, 氾濫 = flooding, 防災対策 = disaster prevention measures", ja: "気候変動＝気候変動、異常気象＝異常気象、集中豪雨＝集中豪雨、氾濫＝氾濫、防災対策＝防災対策", zh: "気候変動＝气候变化，異常気象＝极端天气，集中豪雨＝集中暴雨，氾濫＝泛滥，防災対策＝防灾措施", ko: "気候変動＝기후 변화, 異常気象＝이상기후, 集中豪雨＝집중호우, 氾濫＝범람, 防災対策＝방재 대책", vi: "気候変動 = biến đổi khí hậu, 異常気象 = thời tiết cực đoan, 集中豪雨 = mưa lớn cục bộ, 氾濫 = lũ lụt, 防災対策 = biện pháp phòng chống thiên tai", my: "気候変動 = ရာသီဥတုပြောင်းလဲမှု, 異常気象 = ရာသီဥတုပုံမမှန်ဖြစ်မှု, 集中豪雨 = မိုးသည်းထန်စွာရွာခြင်း, 氾濫 = ရေလျှံခြင်း, 防災対策 = ဘေးအန္တရာယ်ကာကွယ်ရေးအစီအမံ", ne: "気候変動 = जलवायु परिवर्तन, 異常気象 = असामान्य मौसम, 集中豪雨 = अत्यधिक वर्षा, 氾濫 = बाढी, 防災対策 = विपद् व्यवस्थापन उपाय", ru: "気候変動 = изменение климата, 異常気象 = экстремальная погода, 集中豪雨 = сильный ливень, 氾濫 = наводнение, 防災対策 = меры по предотвращению бедствий", si: "気候変動 = දේශගුණික විපර්යාසය, 異常気象 = අන්ත කාලගුණික තත්ත්ව, 集中豪雨 = තදබල වර්ෂාව, 氾濫 = ගංවතුර, 防災対策 = ආපදා වැළැක්වීමේ පියවර" },
         category: "transportasi",
         difficulty: 5,
       },
@@ -21826,7 +21850,7 @@ const JLPT_DATA = {
         id: "n2_6",
         title: "もんだい2 — Soal 1",
         jp: "A: 先日ご提案いただいた企画書ですが、社内で検討した結果、いくつかの修正点がございます。B: はい、どのような点でしょうか。A: まず、予算の内訳についてもう少し詳細な説明が必要です。また、スケジュールの現実性についても再考いただきたい。B: 承知しました。早急に修正いたします。",
-        hint: "A: Mengenai proposal yang Anda berikan, setelah dibahas di internal ada beberapa poin revisi. B: Ya, poin apa saja? A: Pertama, perlu penjelasan lebih rinci tentang rincian anggaran. Juga, mohon pertimbangkan ulang realitas jadwal. B: Baik, saya akan segera perbaiki.",
+        hint: { id: "A: Mengenai proposal yang Anda berikan, setelah dibahas di internal ada beberapa poin revisi. B: Ya, poin apa saja? A: Pertama, perlu penjelasan lebih rinci tentang rincian anggaran. Juga, mohon pertimbangkan ulang realitas jadwal. B: Baik, saya akan segera perbaiki.", en: "A: Regarding the proposal you gave us, after internal discussion there are a few revision points. B: Yes, what points? A: First, we need more detail on the budget breakdown. Also, please reconsider the schedule's feasibility. B: Understood, I'll fix it right away.", ja: "A：ご提出いただいた企画書について、社内で検討した結果、いくつか修正点があります。B：はい、どのような点でしょうか。A：まず、予算の内訳についてより詳細な説明が必要です。また、スケジュールの実現性を再検討してください。B：わかりました、早急に修正いたします。", zh: "A：关于您提交的企划书，经内部讨论后有几点需要修改。B：是的，是哪些方面？A：首先，预算明细需要更详细的说明。另外，请重新考虑日程的可行性。B：明白了，我马上修改。", ko: "A: 제출해 주신 기획서에 대해 사내에서 검토한 결과 몇 가지 수정할 점이 있습니다. B: 네, 어떤 점인가요? A: 먼저 예산 내역에 대해 더 자세한 설명이 필요합니다. 또한 일정의 실현 가능성을 재검토해 주세요. B: 알겠습니다, 서둘러 수정하겠습니다.", vi: "A: Về đề xuất anh/chị đã nộp, sau khi thảo luận nội bộ có vài điểm cần sửa. B: Vâng, điểm nào ạ? A: Trước tiên, cần giải thích chi tiết hơn về hạng mục ngân sách. Ngoài ra, hãy xem xét lại tính khả thi của lịch trình. B: Vâng, tôi sẽ sửa ngay.", my: "A: တင်ပြထားတဲ့ အစီအစဉ်စာတမ်းနဲ့ပတ်သက်ပြီး ကုမ္ပဏီအတွင်း ဆွေးနွေးခဲ့တဲ့ရလဒ်အနေနဲ့ ပြင်ဆင်ရမယ့်အချက်တွေရှိပါတယ်။ B: ဟုတ်ကဲ့၊ ဘယ်လိုအချက်တွေလဲ။ A: ပထမဆုံး ဘတ်ဂျက်အသေးစိတ်ကို ပိုပြီးရှင်းလင်းဖော်ပြဖို့ လိုပါတယ်။ ပြီးတော့ အချိန်ဇယားရဲ့ လက်တွေ့ဖြစ်နိုင်ခြေကို ပြန်စဉ်းစားပေးပါ။ B: ရပါတယ်၊ အမြန်ဆုံး ပြင်ဆင်ပါ့မယ်။", ne: "A: तपाईंले पेश गर्नुभएको प्रस्तावको बारेमा, आन्तरिक छलफलपछि केही सुधार बिन्दुहरू छन्। B: हो, कस्ता बिन्दुहरू? A: पहिलो, बजेट विवरणको बारेमा थप विस्तृत व्याख्या चाहिन्छ। साथै, समय तालिकाको व्यावहारिकता पुनरावलोकन गर्नुहोस्। B: बुझें, म तुरुन्तै सुधार्छु।", ru: "А: По поводу предложенного вами плана, после внутреннего обсуждения есть несколько моментов для доработки. Б: Да, какие именно? А: Во-первых, нужны более подробные пояснения по бюджету. Также пересмотрите реалистичность графика. Б: Понял, срочно исправлю.", si: "A: ඔබ ඉදිරිපත් කළ යෝජනාව සම්බන්ධව, අභ්‍යන්තර සාකච්ඡාවෙන් පසු සංශෝධන කරුණු කිහිපයක් තිබෙනවා. B: ඔව්, මොනවගේ කරුණුද? A: මුලින්ම, අයවැය විස්තර ගැන වඩාත් සවිස්තර පැහැදිලි කිරීමක් අවශ්‍යයි. ඒවගේම, කාලසටහනේ ප්‍රායෝගිකත්වය නැවත සලකා බලන්න. B: තේරුණා, ඉක්මනින් නිවැරදි කරන්නම්." },
         choices: [
           "企画書が承認された",
           "企画書に修正点がある",
@@ -21835,7 +21859,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "企画書 = proposal, 検討した結果 = setelah dibahas, 修正点 = poin revisi, 早急に = segera",
+          { id: "企画書 = proposal, 検討した結果 = setelah dibahas, 修正点 = poin revisi, 早急に = segera", en: "企画書 = proposal document, 検討した結果 = after discussion, 修正点 = points to revise, 早急に = promptly", ja: "企画書＝企画書、検討した結果＝検討した結果、修正点＝修正点、早急に＝早急に", zh: "企画書＝企划书，検討した結果＝讨论结果，修正点＝修改点，早急に＝立即", ko: "企画書＝기획서, 検討した結果＝검토 결과, 修正点＝수정할 점, 早急に＝서둘러", vi: "企画書 = tài liệu đề xuất, 検討した結果 = sau khi thảo luận, 修正点 = điểm cần sửa, 早急に = ngay lập tức", my: "企画書 = အစီအစဉ်စာတမ်း, 検討した結果 = ဆွေးနွေးခဲ့သည့်ရလဒ်, 修正点 = ပြင်ဆင်ရမည့်အချက်, 早急に = အမြန်ဆုံး", ne: "企画書 = प्रस्ताव कागजात, 検討した結果 = छलफलपछि, 修正点 = सुधार बिन्दु, 早急に = तुरुन्तै", ru: "企画書 = документ-предложение, 検討した結果 = после обсуждения, 修正点 = моменты для правки, 早急に = срочно", si: "企画書 = යෝජනා ලේඛනය, 検討した結果 = සාකච්ඡාවෙන් පසු, 修正点 = නිවැරදි කළ යුතු කරුණු, 早急に = ඉක්මනින්" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21843,7 +21867,7 @@ const JLPT_DATA = {
         id: "n2_7",
         title: "もんだい2 — Soal 2",
         jp: "A: 海外進出についてですが、市場調査の結果を踏まえると、現時点での参入はリスクが高いとの判断です。B: では、タイミングを再検討すべきでしょうか。A: ええ、少なくとも向こう2年は、国内市場の深耕に注力すべきだと考えます。",
-        hint: "A: Mengenai ekspansi ke luar negeri, berdasarkan hasil riset pasar, diputuskan bahwa masuk saat ini berisiko tinggi. B: Kalau begitu, sebaiknya kita pertimbangkan ulang waktunya? A: Ya, saya pikir setidaknya 2 tahun ke depan kita harus fokus memperdalam pasar domestik.",
+        hint: { id: "A: Mengenai ekspansi ke luar negeri, berdasarkan hasil riset pasar, diputuskan bahwa masuk saat ini berisiko tinggi. B: Kalau begitu, sebaiknya kita pertimbangkan ulang waktunya? A: Ya, saya pikir setidaknya 2 tahun ke depan kita harus fokus memperdalam pasar domestik.", en: "A: Regarding overseas expansion, based on market research results, we decided entering now is too risky. B: Then should we reconsider the timing? A: Yes, I think we should focus on deepening the domestic market for at least the next 2 years.", ja: "A：海外進出について、市場調査の結果を踏まえると、今の参入はリスクが高いと判断しました。B：それでは、時期を再検討した方がいいですか。A：はい、少なくとも今後2年間は国内市場の深耕に注力すべきだと思います。", zh: "A：关于海外扩张，根据市场调查结果判断，现在进入风险较高。B：那要重新考虑时机吗？A：是的，我认为至少未来2年应专注深耕国内市场。", ko: "A: 해외 진출에 대해 시장조사 결과를 보면 지금 진입은 리스크가 높다고 판단했습니다. B: 그럼 시기를 재검토하는 게 좋을까요? A: 네, 적어도 앞으로 2년간은 국내 시장 심화에 집중해야 한다고 생각합니다.", vi: "A: Về việc mở rộng ra nước ngoài, dựa trên kết quả khảo sát thị trường, chúng tôi đánh giá việc gia nhập lúc này có rủi ro cao. B: Vậy nên xem xét lại thời điểm chứ? A: Vâng, tôi nghĩ ít nhất trong 2 năm tới nên tập trung đào sâu thị trường trong nước.", my: "A: နိုင်ငံခြားချဲ့ထွင်မှုနဲ့ပတ်သက်ပြီး၊ ဈေးကွက်စစ်တမ်းရလဒ်ကို ကြည့်ရင် အခုဝင်ရောက်တာက အန္တရာယ်များတယ်လို့ ဆုံးဖြတ်ခဲ့ပါတယ်။ B: ဒါဆို အချိန်ကို ပြန်စဉ်းစားသင့်လား။ A: ဟုတ်ကဲ့၊ အနည်းဆုံး နောက် ၂နှစ်တောင်တော့ ပြည်တွင်းဈေးကွက်ကို နက်ရှိုင်းအောင် အာရုံစိုက်သင့်ပါတယ်။", ne: "A: विदेशी विस्तारको बारेमा, बजार अनुसन्धानको नतिजाअनुसार, अहिले प्रवेश गर्दा जोखिम उच्च छ भन्ने निर्णय गरियो। B: त्यसो भए समय पुनर्विचार गर्नु राम्रो हुन्छ? A: हो, कम्तिमा अबको २ वर्ष आन्तरिक बजारमा गहिराइ बढाउनमा ध्यान दिनुपर्छ जस्तो लाग्छ।", ru: "А: По поводу выхода за рубеж, судя по результатам исследования рынка, мы решили, что сейчас входить рискованно. Б: Тогда стоит пересмотреть сроки? А: Да, думаю, минимум следующие 2 года нужно сосредоточиться на углублении внутреннего рынка.", si: "A: විදේශ ව්‍යාප්තිය සම්බන්ධව, වෙළඳපොළ පර්යේෂණ ප්‍රතිඵල අනුව, දැන් ඇතුල් වීම අවදානම් සහගතයි කියලා තීරණය කළා. B: එහෙනම් කාලය නැවත සලකා බලන්න ඕනද? A: ඔව්, අවම වශයෙන් ඉදිරි වසර 2ක් දේශීය වෙළඳපොළ ගැඹුරු කිරීම කෙරෙහි අවධානය යොමු කළ යුතුයි කියලා හිතනවා." },
         choices: [
           "海外進出をすぐに実行する",
           "国内市場に注力すべきだと判断した",
@@ -21852,7 +21876,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "海外進出 = ekspansi ke luar negeri, リスク = risiko, 再検討 = pertimbangan ulang, 注力 = fokus",
+          { id: "海外進出 = ekspansi ke luar negeri, リスク = risiko, 再検討 = pertimbangan ulang, 注力 = fokus", en: "海外進出 = overseas expansion, リスク = risk, 再検討 = reconsideration, 注力 = focus effort", ja: "海外進出＝海外進出、リスク＝リスク、再検討＝再検討、注力＝注力", zh: "海外進出＝海外扩张，リスク＝风险，再検討＝重新考虑，注力＝专注", ko: "海外進出＝해외 진출, リスク＝리스크, 再検討＝재검토, 注力＝집중", vi: "海外進出 = mở rộng ra nước ngoài, リスク = rủi ro, 再検討 = xem xét lại, 注力 = tập trung nỗ lực", my: "海外進出 = နိုင်ငံခြားချဲ့ထွင်မှု, リスク = အန္တရာယ်, 再検討 = ပြန်လည်စဉ်းစားခြင်း, 注力 = အာရုံစိုက်ခြင်း", ne: "海外進出 = विदेशी विस्तार, リスク = जोखिम, 再検討 = पुनर्विचार, 注力 = ध्यान केन्द्रित", ru: "海外進出 = выход за рубеж, リスク = риск, 再検討 = пересмотр, 注力 = сосредоточение усилий", si: "海外進出 = විදේශ ව්‍යාප්තිය, リスク = අවදානම, 再検討 = නැවත සලකා බැලීම, 注力 = අවධානය යොමු කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21860,7 +21884,7 @@ const JLPT_DATA = {
         id: "n2_8",
         title: "もんだい2 — Soal 3",
         jp: "A: 今回のプロジェクト、想定よりも工数がかかっているようですね。B: そうですね。要件定義の段階で、お客様の要望が曖昧だったことが影響していると思います。A: では、早急に仕様を確定させて、開発チームと共有しましょう。",
-        hint: "A: Proyek ini sepertinya memakan lebih banyak jam kerja dari yang diperkirakan. B: Ya. Saya pikir itu karena kebutuhan pelanggan tidak jelas pada tahap definisi persyaratan. A: Kalau begitu, mari kita tentukan spesifikasi segera dan bagikan dengan tim pengembangan.",
+        hint: { id: "A: Proyek ini sepertinya memakan lebih banyak jam kerja dari yang diperkirakan. B: Ya. Saya pikir itu karena kebutuhan pelanggan tidak jelas pada tahap definisi persyaratan. A: Kalau begitu, mari kita tentukan spesifikasi segera dan bagikan dengan tim pengembangan.", en: "A: This project seems to be taking more man-hours than expected. B: Yes. I think it's because the client's needs were unclear at the requirements definition stage. A: Then let's finalize the specifications immediately and share with the development team.", ja: "A：このプロジェクト、予想より工数がかかっているようですね。B：はい。要件定義の段階で、お客様のニーズが曖昧だったのが原因だと思います。A：それでは、早急に仕様を確定させて、開発チームと共有しましょう。", zh: "A：这个项目好像比预想花费更多工时呢。B：是的。我认为是在需求定义阶段客户需求不明确所致。A：那我们赶紧确定规格并与开发团队共享吧。", ko: "A: 이 프로젝트, 예상보다 공수가 더 드는 것 같네요. B: 네. 요건 정의 단계에서 고객 니즈가 모호했던 게 원인인 것 같아요. A: 그럼 서둘러 사양을 확정하고 개발팀과 공유합시다.", vi: "A: Dự án này có vẻ tốn nhiều công sức hơn dự kiến nhỉ. B: Vâng. Tôi nghĩ nguyên nhân là do nhu cầu khách hàng không rõ ràng ở giai đoạn định nghĩa yêu cầu. A: Vậy hãy nhanh chóng xác định thông số kỹ thuật và chia sẻ với đội phát triển.", my: "A: ဒီပရောဂျက်က မျှော်လင့်ထားတာထက် အလုပ်ချိန်ပိုကုန်နေတယ်ထင်တယ်နော်။ B: ဟုတ်ကဲ့။ လိုအပ်ချက်သတ်မှတ်တဲ့အဆင့်မှာ ဖောက်သည်လိုအပ်ချက်တွေ မရှင်းလင်းလို့ဖြစ်နိုင်တယ်လို့ ထင်ပါတယ်။ A: ဒါဆို အမြန်ဆုံး သတ်မှတ်ချက်တွေချပြီး ဖွံ့ဖြိုးရေးအဖွဲ့နဲ့ မျှဝေကြရအောင်။", ne: "A: यो परियोजना अपेक्षाभन्दा बढी समय लिइरहेको जस्तो देखिन्छ। B: हो। आवश्यकता परिभाषा चरणमा ग्राहकको आवश्यकता अस्पष्ट भएकोले हो जस्तो लाग्छ। A: त्यसो भए तुरुन्तै विशेषताहरू निश्चित गरी विकास टोलीसँग साझा गरौं।", ru: "А: Похоже, этот проект отнимает больше человеко-часов, чем ожидалось. Б: Да. Думаю, причина в том, что на этапе определения требований потребности клиента были неясны. А: Тогда давайте срочно зафиксируем спецификации и поделимся с командой разработки.", si: "A: මේ ව්‍යාපෘතිය අපේක්ෂාවට වඩා වැඩි වේලාවක් ගන්නවා වගේ. B: ඔව්. අවශ්‍යතා නිර්වචන අවධියේදී ගනුදෙනුකරුගේ අවශ්‍යතා පැහැදිලි නොවීම හේතුවක් වෙන්න ඇති. A: එහෙනම් ඉක්මනින් පිරිවිතර තහවුරු කර සංවර්ධන කණ්ඩායම සමඟ බෙදාගමු." },
         choices: [
           "プロジェクトは予定通り進んでいる",
           "要件定義の段階で問題があった",
@@ -21869,7 +21893,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "工数 = jam kerja/man-hour, 要件定義 = definisi persyaratan, 曖昧 = tidak jelas, 仕様 = spesifikasi",
+          { id: "工数 = jam kerja/man-hour, 要件定義 = definisi persyaratan, 曖昧 = tidak jelas, 仕様 = spesifikasi", en: "工数 = man-hours, 要件定義 = requirements definition, 曖昧 = ambiguous, 仕様 = specifications", ja: "工数＝工数、要件定義＝要件定義、曖昧＝曖昧、仕様＝仕様", zh: "工数＝工时，要件定義＝需求定义，曖昧＝模糊，仕様＝规格", ko: "工数＝공수, 要件定義＝요건 정의, 曖昧＝모호함, 仕様＝사양", vi: "工数 = số giờ công, 要件定義 = định nghĩa yêu cầu, 曖昧 = mơ hồ, 仕様 = thông số kỹ thuật", my: "工数 = အလုပ်ချိန်, 要件定義 = လိုအပ်ချက်သတ်မှတ်ခြင်း, 曖昧 = မရှင်းလင်းခြင်း, 仕様 = သတ်မှတ်ချက်", ne: "工数 = कार्य घण्टा, 要件定義 = आवश्यकता परिभाषा, 曖昧 = अस्पष्ट, 仕様 = विशेषता", ru: "工数 = трудозатраты, 要件定義 = определение требований, 曖昧 = неясность, 仕様 = спецификация", si: "工数 = වැඩ පැය, 要件定義 = අවශ්‍යතා නිර්වචනය, 曖昧 = අපැහැදිලි, 仕様 = පිරිවිතර" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21877,7 +21901,7 @@ const JLPT_DATA = {
         id: "n2_9",
         title: "もんだい2 — Soal 4",
         jp: "A: 新製品のマーケティング戦略についてですが、ターゲット層を若年層に絞るべきだと思います。B: しかし、当社の既存顧客は中高年層が中心ですよ。A: だからこそ、新たな市場を開拓する必要があるのです。B: なるほど、確かにその視点は重要ですね。",
-        hint: "A: Mengenai strategi pemasaran produk baru, saya pikir kita harus fokus pada kelompok usia muda. B: Tapi pelanggan utama kami adalah kelompok usia paruh baya dan lanjut usia. A: Justru karena itu kita perlu mengembangkan pasar baru. B: Saya mengerti, sudut pandang itu memang penting.",
+        hint: { id: "A: Mengenai strategi pemasaran produk baru, saya pikir kita harus fokus pada kelompok usia muda. B: Tapi pelanggan utama kami adalah kelompok usia paruh baya dan lanjut usia. A: Justru karena itu kita perlu mengembangkan pasar baru. B: Saya mengerti, sudut pandang itu memang penting.", en: "A: Regarding the new product's marketing strategy, I think we should focus on the younger age group. B: But our main customers are middle-aged and elderly. A: That's exactly why we need to develop a new market. B: I understand, that perspective is indeed important.", ja: "A：新製品のマーケティング戦略について、若年層に焦点を当てるべきだと思います。B：でも、当社の主要顧客は中高年層です。A：だからこそ、新しい市場を開拓する必要があるんです。B：わかりました、その視点は確かに重要ですね。", zh: "A：关于新产品的营销策略，我认为应该聚焦年轻群体。B：但我们的主要客户是中老年群体。A：正因如此才需要开拓新市场。B：明白了，这个角度确实很重要。", ko: "A: 신제품 마케팅 전략에 대해 젊은층에 초점을 맞춰야 한다고 생각합니다. B: 하지만 저희 주요 고객은 중장년층입니다. A: 바로 그렇기 때문에 새로운 시장을 개척할 필요가 있는 거예요. B: 알겠습니다, 그 관점은 확실히 중요하네요.", vi: "A: Về chiến lược marketing sản phẩm mới, tôi nghĩ nên tập trung vào nhóm tuổi trẻ. B: Nhưng khách hàng chính của chúng ta là nhóm trung niên và cao tuổi. A: Chính vì vậy mới cần khai thác thị trường mới. B: Tôi hiểu, góc nhìn đó quả thực quan trọng.", my: "A: ထုတ်ကုန်အသစ်ရဲ့ ဈေးကွက်ဗျူဟာနဲ့ပတ်သက်ပြီး လူငယ်အုပ်စုကို အာရုံစိုက်သင့်တယ်လို့ ထင်ပါတယ်။ B: ဒါပေမယ့် ကျွန်တော်တို့ရဲ့ အဓိကဖောက်သည်တွေက အလယ်အလတ်နဲ့ သက်ကြီးရွယ်အိုအုပ်စုတွေပါ။ A: ဒါကြောင့်ပဲ ဈေးကွက်အသစ် ဖော်ထုတ်ဖို့ လိုအပ်တာပါ။ B: ရပါတယ်၊ အဲဒီရှုထောင့်က တကယ်အရေးကြီးပါတယ်။", ne: "A: नयाँ उत्पादनको मार्केटिङ रणनीतिको बारेमा, युवा वर्गमा केन्द्रित हुनुपर्छ जस्तो लाग्छ। B: तर हाम्रा मुख्य ग्राहकहरू मध्यवय र वृद्ध वर्ग हुन्। A: त्यसैले नयाँ बजार विकास गर्नु आवश्यक छ। B: बुझें, त्यो दृष्टिकोण वास्तवमै महत्त्वपूर्ण छ।", ru: "А: По поводу маркетинговой стратегии нового продукта, думаю, нужно сосредоточиться на молодой аудитории. Б: Но наши основные клиенты — люди среднего и старшего возраста. А: Именно поэтому нужно осваивать новый рынок. Б: Понятно, эта точка зрения действительно важна.", si: "A: නව නිෂ්පාදනයේ අලෙවිකරණ උපාය මාර්ගය සම්බන්ධව, තරුණ පිරිසට අවධානය යොමු කළ යුතුයි කියලා හිතනවා. B: ඒත් අපගේ ප්‍රධාන පාරිභෝගිකයන් මධ්‍යම වයස් සහ වයෝවෘද්ධ පිරිසයි. A: ඒ නිසාම අලුත් වෙළඳපොළක් සංවර්ධනය කිරීම අවශ්‍යයි. B: තේරුණා, ඒ දෘෂ්ටිකෝණය සැබවින්ම වැදගත්." },
         choices: [
           "若年層をターゲットにすべきだ",
           "既存顧客を重視すべきだ",
@@ -21886,7 +21910,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "マーケティング戦略 = strategi pemasaran, ターゲット層 = kelompok target, 若年層 = kelompok usia muda, 開拓 = pengembangan",
+          { id: "マーケティング戦略 = strategi pemasaran, ターゲット層 = kelompok target, 若年層 = kelompok usia muda, 開拓 = pengembangan", en: "マーケティング戦略 = marketing strategy, ターゲット層 = target demographic, 若年層 = younger age group, 開拓 = development/pioneering", ja: "マーケティング戦略＝マーケティング戦略、ターゲット層＝ターゲット層、若年層＝若年層、開拓＝開拓", zh: "マーケティング戦略＝营销战略，ターゲット層＝目标群体，若年層＝年轻群体，開拓＝开拓", ko: "マーケティング戦略＝마케팅 전략, ターゲット層＝타겟층, 若年層＝젊은층, 開拓＝개척", vi: "マーケティング戦略 = chiến lược marketing, ターゲット層 = nhóm khách hàng mục tiêu, 若年層 = nhóm tuổi trẻ, 開拓 = khai thác", my: "マーケティング戦略 = ဈေးကွက်ဗျူဟာ, ターゲット層 = ပစ်မှတ်အုပ်စု, 若年層 = လူငယ်အုပ်စု, 開拓 = ဖော်ထုတ်ခြင်း", ne: "マーケティング戦略 = मार्केटिङ रणनीति, ターゲット層 = लक्षित वर्ग, 若年層 = युवा वर्ग, 開拓 = विकास", ru: "マーケティング戦略 = маркетинговая стратегия, ターゲット層 = целевая аудитория, 若年層 = молодёжь, 開拓 = освоение", si: "マーケティング戦略 = අලෙවිකරණ උපාය මාර්ගය, ターゲット層 = ඉලක්ක කණ්ඩායම, 若年層 = තරුණ පිරිස, 開拓 = සංවර්ධනය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21894,7 +21918,7 @@ const JLPT_DATA = {
         id: "n2_10",
         title: "もんだい2 — Soal 5",
         jp: "A: 今期の営業成績ですが、目標達成率は85%にとどまりました。B: その要因は何だと考えますか。A: 競合他社の新製品投入が影響したことと、一部商品の在庫不足が納期に影響したことが挙げられます。B: では、来期に向けて対策を講じましょう。",
-        hint: "A: Mengenai kinerja penjualan periode ini, tingkat pencapaian target hanya 85%. B: Menurut Anda apa faktor penyebabnya? A: Peluncuran produk baru dari pesaing dan kekurangan stok beberapa produk yang mempengaruhi jadwal pengiriman. B: Kalau begitu, mari kita ambil langkah untuk periode depan.",
+        hint: { id: "A: Mengenai kinerja penjualan periode ini, tingkat pencapaian target hanya 85%. B: Menurut Anda apa faktor penyebabnya? A: Peluncuran produk baru dari pesaing dan kekurangan stok beberapa produk yang mempengaruhi jadwal pengiriman. B: Kalau begitu, mari kita ambil langkah untuk periode depan.", en: "A: Regarding this period's sales performance, the target achievement rate is only 85%. B: What do you think caused it? A: New product launches from competitors and stock shortages of some products affected the delivery schedule. B: Then let's take steps for the next period.", ja: "A：今期の営業成績について、目標達成率が85%にとどまりました。B：原因は何だと思いますか。A：競合他社の新製品発売と、一部製品の在庫不足が納期に影響したことです。B：それでは、来期に向けて対策を取りましょう。", zh: "A：关于本期的营业业绩，目标达成率只有85%。B：您认为原因是什么？A：竞争对手推出新品，以及部分产品库存不足影响了交货期。B：那我们为下期采取对策吧。", ko: "A: 이번 분기 영업 실적에 대해 목표 달성률이 85%에 그쳤습니다. B: 원인이 뭐라고 생각하세요? A: 경쟁사의 신제품 출시와 일부 제품의 재고 부족이 납기에 영향을 준 것입니다. B: 그럼 다음 분기를 위해 대책을 마련합시다.", vi: "A: Về thành tích kinh doanh kỳ này, tỷ lệ đạt mục tiêu chỉ dừng ở 85%. B: Anh/chị nghĩ nguyên nhân là gì? A: Việc đối thủ ra mắt sản phẩm mới và thiếu hàng tồn kho một số sản phẩm đã ảnh hưởng đến thời gian giao hàng. B: Vậy hãy đưa ra đối sách cho kỳ sau.", my: "A: ဒီကာလရဲ့ ရောင်းအားရလဒ်နဲ့ပတ်သက်ပြီး ရည်မှန်းချက်ရရှိမှုနှုန်း ၈၅% ပဲရှိတယ်။ B: အကြောင်းရင်းက ဘာလဲထင်ပါသလဲ။ A: ပြိုင်ဘက်ကုမ္ပဏီရဲ့ ထုတ်ကုန်အသစ်ထွက်ခြင်းနဲ့ ထုတ်ကုန်အချို့ ကုန်ကျန်ငြေ ပြတ်တောက်မှုက ပို့ဆောင်ချိန်ကို ထိခိုက်စေတယ်။ B: ဒါဆို နောက်ကာလအတွက် ဖြေရှင်းချက်လုပ်ကြရအောင်။", ne: "A: यस अवधिको बिक्री प्रदर्शनको बारेमा, लक्ष्य प्राप्ति दर ८५% मात्र भयो। B: कारण के हो जस्तो लाग्छ? A: प्रतिस्पर्धी कम्पनीहरूको नयाँ उत्पादन सुरुवात र केही उत्पादनको स्टक अभावले डेलिभरी समयलाई असर गरेको हो। B: त्यसो भए अर्को अवधिको लागि उपायहरू लिऔं।", ru: "А: По поводу результатов продаж за этот период, показатель достижения цели составил всего 85%. Б: Как думаете, в чём причина? А: Выпуск новых продуктов конкурентами и нехватка запасов некоторых товаров повлияли на сроки поставки. Б: Тогда давайте примем меры на следующий период.", si: "A: මේ කාලසීමාවේ විකුණුම් කාර්ය සාධනය සම්බන්ධව, ඉලක්ක සාක්ෂාත් කිරීමේ අනුපාතය 85%කින් නතර වුණා. B: හේතුව මොකක්ද කියලා හිතනවද? A: තරඟකාරී සමාගම්වල නව නිෂ්පාදන එළිදැක්වීම සහ සමහර නිෂ්පාදනවල තොග හිඟය බෙදාහැරීමේ කාලසටහනට බලපෑවා. B: එහෙනම් ලබන කාලසීමාව සඳහා පියවර ගමු." },
         choices: [
           "目標達成率は100%だった",
           "競合の新製品が影響した",
@@ -21903,7 +21927,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "営業成績 = kinerja penjualan, 目標達成率 = tingkat pencapaian target, 競合他社 = pesaing, 在庫不足 = kekurangan stok",
+          { id: "営業成績 = kinerja penjualan, 目標達成率 = tingkat pencapaian target, 競合他社 = pesaing, 在庫不足 = kekurangan stok", en: "営業成績 = sales performance, 目標達成率 = target achievement rate, 競合他社 = competitors, 在庫不足 = stock shortage", ja: "営業成績＝営業成績、目標達成率＝目標達成率、競合他社＝競合他社、在庫不足＝在庫不足", zh: "営業成績＝营业业绩，目標達成率＝目标达成率，競合他社＝竞争对手，在庫不足＝库存不足", ko: "営業成績＝영업 실적, 目標達成率＝목표 달성률, 競合他社＝경쟁사, 在庫不足＝재고 부족", vi: "営業成績 = thành tích kinh doanh, 目標達成率 = tỷ lệ đạt mục tiêu, 競合他社 = đối thủ cạnh tranh, 在庫不足 = thiếu hàng tồn kho", my: "営業成績 = ရောင်းအားရလဒ်, 目標達成率 = ရည်မှန်းချက်ရရှိမှုနှုန်း, 競合他社 = ပြိုင်ဘက်ကုမ္ပဏီ, 在庫不足 = ကုန်ကျန်ပြတ်တောက်မှု", ne: "営業成績 = बिक्री प्रदर्शन, 目標達成率 = लक्ष्य प्राप्ति दर, 競合他社 = प्रतिस्पर्धी कम्पनी, 在庫不足 = स्टक अभाव", ru: "営業成績 = результаты продаж, 目標達成率 = процент достижения цели, 競合他社 = конкуренты, 在庫不足 = нехватка запасов", si: "営業成績 = විකුණුම් කාර්ය සාධනය, 目標達成率 = ඉලක්ක සාක්ෂාත් අනුපාතය, 競合他社 = තරඟකාරී සමාගම්, 在庫不足 = තොග හිඟය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21915,7 +21939,7 @@ const JLPT_DATA = {
         id: "n2_11",
         title: "もんだい3 — Soal 1",
         jp: "近年、働き方改革の一環として、テレワークの導入が急速に進んでいる。これにより、通勤時間の削減や柔軟な働き方が実現される一方で、コミュニケーションの希薄化やオンライン会議疲れといった新たな課題も浮上している。企業はこれらの課題に対処しながら、生産性の向上と従業員のウェルビーイングの両立を図る必要がある。",
-        hint: "Akhir-akhir ini, sebagai bagian dari reformasi cara kerja, penerapan telework berkembang pesat. Di satu sisi, ini mengurangi waktu perjalanan dan memungkinkan cara kerja fleksibel, namun di sisi lain muncul masalah baru seperti berkurangnya komunikasi dan kelelahan akibat rapat online. Perusahaan perlu mengatasi masalah ini sambil menyeimbangkan peningkatan produktivitas dan kesejahteraan karyawan.",
+        hint: { id: "Akhir-akhir ini, sebagai bagian dari reformasi cara kerja, penerapan telework berkembang pesat. Di satu sisi, ini mengurangi waktu perjalanan dan memungkinkan cara kerja fleksibel, namun di sisi lain muncul masalah baru seperti berkurangnya komunikasi dan kelelahan akibat rapat online. Perusahaan perlu mengatasi masalah ini sambil menyeimbangkan peningkatan produktivitas dan kesejahteraan karyawan.", en: "Recently, as part of work style reform, telework adoption has grown rapidly. On one hand, this reduces commute time and enables flexible work styles, but on the other hand, new problems have emerged, such as reduced communication and fatigue from online meetings. Companies need to address these issues while balancing productivity gains and employee wellbeing.", ja: "最近、働き方改革の一環として、テレワークの導入が急速に進んでいます。一方で、通勤時間の削減や柔軟な働き方が可能になりますが、他方で、コミュニケーションの希薄化やオンライン会議による疲労といった新たな問題も生じています。企業は生産性向上と従業員のウェルビーイングの両立を図りながら、この課題に対応する必要があります。", zh: "最近，作为工作方式改革的一环，远程办公的推行迅速发展。一方面，这减少了通勤时间，实现了灵活的工作方式，但另一方面，沟通淡化和线上会议导致的疲劳等新问题也随之出现。企业需要在提高生产力和员工福祉之间取得平衡，同时应对这一课题。", ko: "최근 근무 방식 개혁의 일환으로 재택근무 도입이 급속히 진행되고 있습니다. 한편으로는 통근 시간 절감과 유연한 근무 방식이 가능해지지만, 다른 한편으로는 소통 희박화와 온라인 회의로 인한 피로 같은 새로운 문제도 발생하고 있습니다. 기업은 생산성 향상과 직원 웰빙의 양립을 도모하면서 이 과제에 대응할 필요가 있습니다.", vi: "Gần đây, như một phần của cải cách phương thức làm việc, việc áp dụng làm việc từ xa đang phát triển nhanh chóng. Một mặt, điều này giảm thời gian đi lại và cho phép cách làm việc linh hoạt, nhưng mặt khác, các vấn đề mới như giảm giao tiếp và mệt mỏi do họp trực tuyến cũng xuất hiện. Các công ty cần giải quyết vấn đề này trong khi cân bằng giữa tăng năng suất và sức khỏe nhân viên.", my: "မကြာသေးမီက အလုပ်ပုံစံပြုပြင်ပြောင်းလဲရေးရဲ့ တစ်စိတ်တစ်ပိုင်းအနေနဲ့ အဝေးမှအလုပ်လုပ်ခြင်း စတင်အသုံးပြုမှု လျင်မြန်စွာတိုးလာနေပါတယ်။ တစ်ဖက်မှာ အလုပ်သွားချိန် လျှော့ချနိုင်ပြီး ပြောင်းလွယ်ပြင်လွယ်အလုပ်ပုံစံ ဖြစ်လာနိုင်ပေမယ့် နောက်တစ်ဖက်မှာ ဆက်သွယ်ရေးနည်းပါးလာခြင်းနဲ့ အွန်လိုင်းအစည်းအဝေးကြောင့် ပင်ပန်းမှုစတဲ့ ပြဿနာအသစ်တွေလည်း ဖြစ်ပေါ်လာနေပါတယ်။ ကုမ္ပဏီများသည် ထုတ်လုပ်နိုင်စွမ်းမြှင့်တင်ခြင်းနဲ့ ဝန်ထမ်းကောင်းစားရေးကို ချိန်ညှိပြီး ဒီစိန်ခေါ်မှုကို ကိုင်တွယ်ရန် လိုအပ်ပါတယ်။", ne: "आजकल, कार्य शैली सुधारको एक भागको रूपमा, टेलिवर्क अपनाइ द्रुत गतिमा बढिरहेको छ। एकातिर, यसले यातायात समय घटाउँछ र लचिलो कार्य शैली सम्भव बनाउँछ, तर अर्कोतिर, सञ्चार कमजोर हुनु र अनलाइन बैठकबाट हुने थकान जस्ता नयाँ समस्याहरू पनि देखा परेका छन्। कम्पनीहरूले उत्पादकत्व वृद्धि र कर्मचारी कल्याणलाई सन्तुलनमा राख्दै यो चुनौतीको सामना गर्नुपर्छ।", ru: "В последнее время в рамках реформы стиля работы быстро распространяется удалённая работа. С одной стороны, это сокращает время на дорогу и позволяет гибкий график, но с другой — возникают новые проблемы, такие как ослабление коммуникации и усталость от онлайн-встреч. Компаниям нужно решать эту задачу, балансируя между ростом производительности и благополучием сотрудников.", si: "මෑතකදී, කාර්ය රටාව ප්‍රතිසංස්කරණයේ කොටසක් ලෙස, දුරස්ථ වැඩ ක්‍රියාත්මක කිරීම වේගයෙන් වර්ධනය වී තිබේ. එක් අතකින්, මෙය ගමන් කාලය අඩු කර නම්‍යශීලී වැඩ රටාවක් ඉඩ දෙයි, නමුත් අනෙක් අතින්, සන්නිවේදනය දුර්වල වීම සහ මාර්ගගත රැස්වීම්වලින් වෙහෙස වැනි නව ගැටලුද ඇති වී තිබේ. සමාගම් නිෂ්පාදන ක්ෂමතාව වැඩි කිරීම සහ සේවක යහපැවැත්ම සමතුලිත කරමින් මෙම අභියෝගයට මුහුණ දිය යුතුය." },
         choices: [
           "テレワークの問題点はない",
           "テレワークにはメリットとデメリットがある",
@@ -21924,7 +21948,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "働き方改革 = reformasi cara kerja, 希薄化 = berkurang, ウェルビーイング = kesejahteraan, 両立 = menyeimbangkan",
+          { id: "働き方改革 = reformasi cara kerja, 希薄化 = berkurang, ウェルビーイング = kesejahteraan, 両立 = menyeimbangkan", en: "働き方改革 = work style reform, 希薄化 = weakening/dilution, ウェルビーイング = wellbeing, 両立 = balancing", ja: "働き方改革＝働き方改革、希薄化＝希薄化、ウェルビーイング＝ウェルビーイング、両立＝両立", zh: "働き方改革＝工作方式改革，希薄化＝淡化，ウェルビーイング＝福祉，両立＝兼顾", ko: "働き方改革＝근무 방식 개혁, 希薄化＝희박화, ウェルビーイング＝웰빙, 両立＝양립", vi: "働き方改革 = cải cách phương thức làm việc, 希薄化 = suy giảm, ウェルビーイング = sức khỏe/hạnh phúc, 両立 = cân bằng", my: "働き方改革 = အလုပ်ပုံစံပြုပြင်ပြောင်းလဲရေး, 希薄化 = နည်းပါးလာခြင်း, ウェルビーイング = ကောင်းစားရေး, 両立 = ညှိနှိုင်းခြင်း", ne: "働き方改革 = कार्य शैली सुधार, 希薄化 = कमजोर हुनु, ウェルビーイング = कल्याण, 両立 = सन्तुलन", ru: "働き方改革 = реформа стиля работы, 希薄化 = ослабление, ウェルビーイング = благополучие, 両立 = совмещение", si: "働き方改革 = කාර්ය රටාව ප්‍රතිසංස්කරණය, 希薄化 = දුර්වල වීම, ウェルビーイング = යහපැවැත්ම, 両立 = සමතුලනය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21932,7 +21956,7 @@ const JLPT_DATA = {
         id: "n2_12",
         title: "もんだい3 — Soal 2",
         jp: "持続可能な社会の実現に向けて、再生可能エネルギーへの転換が世界的に進められている。特に、太陽光発電と風力発電は、コスト競争力が向上したことから、導入が加速している。しかし、天候に左右されるという不安定性が課題であり、蓄電技術の開発と電力網の整備が急務となっている。",
-        hint: "Menuju terwujudnya masyarakat berkelanjutan, transisi ke energi terbarukan sedang berlangsung secara global. Terutama, pembangkit listrik tenaga surya dan angin, karena daya saing biaya meningkat, implementasinya semakin cepat. Namun, ketidakstabilan yang tergantung cuaca adalah tantangan, dan pengembangan teknologi penyimpanan listrik serta pembangunan jaringan listrik menjadi mendesak.",
+        hint: { id: "Menuju terwujudnya masyarakat berkelanjutan, transisi ke energi terbarukan sedang berlangsung secara global. Terutama, pembangkit listrik tenaga surya dan angin, karena daya saing biaya meningkat, implementasinya semakin cepat. Namun, ketidakstabilan yang tergantung cuaca adalah tantangan, dan pengembangan teknologi penyimpanan listrik serta pembangunan jaringan listrik menjadi mendesak.", en: "Toward realizing a sustainable society, the transition to renewable energy is proceeding globally. In particular, solar and wind power generation are accelerating in implementation as their cost competitiveness improves. However, instability depending on weather is a challenge, and developing energy storage technology and power grid infrastructure has become urgent.", ja: "持続可能な社会の実現に向けて、再生可能エネルギーへの転換が世界的に進んでいます。特に、太陽光発電や風力発電は、コスト競争力が高まったことで導入が加速しています。でも、天候に左右される不安定性が課題であり、蓄電技術の開発や電力網の整備が急務となっています。", zh: "为实现可持续社会，全球正在推进向可再生能源的转型。尤其是太阳能和风能发电，因成本竞争力提高而加速普及。但受天气影响的不稳定性是个课题，电力储存技术开发和电网建设成为当务之急。", ko: "지속가능한 사회 실현을 위해 재생가능에너지로의 전환이 세계적으로 진행되고 있습니다. 특히 태양광과 풍력 발전은 비용 경쟁력이 높아지면서 도입이 가속화되고 있습니다. 하지만 날씨에 좌우되는 불안정성이 과제이며, 축전 기술 개발과 전력망 정비가 시급한 과제가 되고 있습니다.", vi: "Hướng tới hiện thực hóa xã hội bền vững, quá trình chuyển đổi sang năng lượng tái tạo đang tiến triển trên toàn cầu. Đặc biệt, điện mặt trời và điện gió đang được triển khai nhanh hơn do khả năng cạnh tranh chi phí tăng lên. Tuy nhiên, tính bất ổn phụ thuộc vào thời tiết là một thách thức, và việc phát triển công nghệ lưu trữ điện và xây dựng lưới điện trở nên cấp bách.", my: "ရေရှည်တည်တံ့ခိုင်မြဲသောလူ့အဖွဲ့အစည်း အကောင်အထည်ဖော်ရန် ပြန်လည်ပြည့်ဖြိုးနိုင်သော စွမ်းအင်သို့ ကူးပြောင်းခြင်းက ကမ္ဘာလုံးဆိုင်ရာ တိုးတက်နေပါတယ်။ အထူးသဖြင့် နေရောင်ခြည်စွမ်းအင်နဲ့ လေအားလျှပ်စစ် ကုန်ကျစရိတ်ယှဉ်ပြိုင်နိုင်စွမ်း မြင့်တက်လာလို့ စတင်အသုံးပြုမှု အရှိန်မြင့်လာနေပါတယ်။ ဒါပေမယ့် ရာသီဥတုပေါ်မူတည်တဲ့ မတည်ငြိမ်မှုက စိန်ခေါ်မှုတစ်ခုဖြစ်ပြီး၊ ဓာတ်အားသိုလှောင်ခြင်းနည်းပညာဖွံ့ဖြိုးမှုနဲ့ လျှပ်စစ်ကွန်ရက်တည်ဆောက်မှု အရေးပေါ်ကိစ္စ ဖြစ်နေပါတယ်။", ne: "दिगो समाज साकार पार्नका लागि, नवीकरणीय ऊर्जामा रूपान्तरण विश्वव्यापी रूपमा भइरहेको छ। विशेष गरी, सौर्य र वायु ऊर्जा उत्पादनको लागत प्रतिस्पर्धात्मकता बढेकोले अपनाइ द्रुत भइरहेको छ। तर, मौसममा निर्भर अस्थिरता चुनौती हो, र विद्युत भण्डारण प्रविधि विकास र विद्युत ग्रिड निर्माण जरुरी बनेको छ।", ru: "Для достижения устойчивого общества по всему миру идёт переход на возобновляемые источники энергии. В частности, солнечная и ветровая энергетика внедряются всё быстрее благодаря росту ценовой конкурентоспособности. Однако нестабильность, зависящая от погоды, остаётся проблемой, и развитие технологий хранения энергии и электросетей стало неотложной задачей.", si: "තිරසාර සමාජයක් සාක්ෂාත් කර ගැනීම සඳහා, පුනර්ජනනීය බලශක්තියට සංක්‍රමණය ගෝලීයව සිදුවෙමින් පවතී. විශේෂයෙන්, සූර්ය සහ සුළං බලශක්තිය, පිරිවැය තරඟකාරීත්වය වැඩි වීම නිසා ක්‍රියාත්මක කිරීම වේගවත් වෙමින් තිබේ. ඒත් කාලගුණයට යටත් අස්ථාවරත්වය අභියෝගයක් වන අතර, බලශක්ති ගබඩා තාක්ෂණ සංවර්ධනය සහ විදුලි ජාල ඉදිකිරීම හදිසි කාරණයක් වී තිබේ." },
         choices: [
           "再生可能エネルギーへの転換が進んでいる",
           "太陽光発電のコスト競争力は低い",
@@ -21941,7 +21965,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "持続可能な社会 = masyarakat berkelanjutan, 再生可能エネルギー = energi terbarukan, 導入 = implementasi, 不安定性 = ketidakstabilan",
+          { id: "持続可能な社会 = masyarakat berkelanjutan, 再生可能エネルギー = energi terbarukan, 導入 = implementasi, 不安定性 = ketidakstabilan", en: "持続可能な社会 = sustainable society, 再生可能エネルギー = renewable energy, 導入 = adoption/implementation, 不安定性 = instability", ja: "持続可能な社会＝持続可能な社会、再生可能エネルギー＝再生可能エネルギー、導入＝導入、不安定性＝不安定性", zh: "持続可能な社会＝可持续社会，再生可能エネルギー＝可再生能源，導入＝引进，不安定性＝不稳定性", ko: "持続可能な社会＝지속가능한 사회, 再生可能エネルギー＝재생가능에너지, 導入＝도입, 不安定性＝불안정성", vi: "持続可能な社会 = xã hội bền vững, 再生可能エネルギー = năng lượng tái tạo, 導入 = triển khai, 不安定性 = tính bất ổn", my: "持続可能な社会 = ရေရှည်တည်တံ့ခိုင်မြဲသောလူ့အဖွဲ့အစည်း, 再生可能エネルギー = ပြန်လည်ပြည့်ဖြိုးနိုင်သောစွမ်းအင်, 導入 = စတင်အသုံးပြုခြင်း, 不安定性 = မတည်ငြိမ်မှု", ne: "持続可能な社会 = दिगो समाज, 再生可能エネルギー = नवीकरणीय ऊर्जा, 導入 = अपनाइ, 不安定性 = अस्थिरता", ru: "持続可能な社会 = устойчивое общество, 再生可能エネルギー = возобновляемая энергия, 導入 = внедрение, 不安定性 = нестабильность", si: "持続可能な社会 = තිරසාර සමාජය, 再生可能エネルギー = පුනර්ජනනීය බලශක්තිය, 導入 = ක්‍රියාත්මක කිරීම, 不安定性 = අස්ථාවරත්වය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -21949,7 +21973,7 @@ const JLPT_DATA = {
         id: "n2_13",
         title: "もんだい3 — Soal 3",
         jp: "日本の教育現場では、IT化の遅れが指摘されている。一方で、GIGAスクール構想により、児童生徒一人一台の端末配布が進められている。しかし、端末を活用した授業の質や教員のスキル向上が不十分であるとの声もあり、ハード面とソフト面の両方での対応が求められている。",
-        hint: "Di bidang pendidikan Jepang, keterlambatan IT ditunjukkan. Di sisi lain, melalui program GIGA School, distribusi perangkat satu untuk setiap siswa sedang berlangsung. Namun, ada juga suara bahwa kualitas pembelajaran menggunakan perangkat dan peningkatan keterampilan guru tidak mencukupi, sehingga diperlukan respons baik dari sisi perangkat keras maupun lunak.",
+        hint: { id: "Di bidang pendidikan Jepang, keterlambatan IT ditunjukkan. Di sisi lain, melalui program GIGA School, distribusi perangkat satu untuk setiap siswa sedang berlangsung. Namun, ada juga suara bahwa kualitas pembelajaran menggunakan perangkat dan peningkatan keterampilan guru tidak mencukupi, sehingga diperlukan respons baik dari sisi perangkat keras maupun lunak.", en: "In Japanese education, IT delays are apparent. On the other hand, through the GIGA School program, distribution of one device per student is underway. However, there are also voices saying learning quality using devices and teacher skill improvement are insufficient, so a response is needed on both the hardware and software sides.", ja: "日本の教育現場では、IT化の遅れが指摘されています。一方で、GIGAスクール構想により、児童生徒1人1台端末の配布が進んでいます。でも、端末を使った学習の質や教員のスキル向上が不十分だという声もあり、ハード面とソフト面の両方からの対応が必要です。", zh: "在日本教育现场，IT化滞后被指出。另一方面，通过GIGA School构想，正在推进为每位学生配发一台设备。但也有声音认为，使用设备的学习质量和教师技能提升还不够，需要从硬件和软件两方面应对。", ko: "일본 교육 현장에서는 IT화 지연이 지적되고 있습니다. 한편, GIGA스쿨 구상에 따라 학생 1인 1대 단말기 배포가 진행되고 있습니다. 하지만 단말기를 활용한 학습의 질과 교사의 역량 향상이 불충분하다는 목소리도 있어, 하드웨어와 소프트웨어 양면에서의 대응이 필요합니다.", vi: "Trong lĩnh vực giáo dục Nhật Bản, sự chậm trễ trong ứng dụng CNTT được chỉ ra. Mặt khác, thông qua chương trình GIGA School, việc phân phối mỗi học sinh một thiết bị đang được tiến hành. Tuy nhiên, cũng có ý kiến cho rằng chất lượng học tập bằng thiết bị và nâng cao kỹ năng giáo viên chưa đủ, cần có phản ứng từ cả mặt phần cứng và phần mềm.", my: "ဂျပန်ပညာရေးနယ်ပယ်မှာ IT ဖြစ်စဉ်နှောင့်နှေးမှု ထောက်ပြခံနေရပါတယ်။ နောက်တစ်ဖက်မှာ GIGA ကျောင်းအစီအစဉ်ကြောင့် ကျောင်းသားတစ်ဦးလျှင် ကိရိယာတစ်ခု ဖြန့်ဝေခြင်း တိုးတက်နေပါတယ်။ ဒါပေမယ့် ကိရိယာသုံးသင်ယူမှုအရည်အသွေးနဲ့ ဆရာအရည်အချင်းမြှင့်တင်ခြင်း မလုံလောက်ဘူးလို့ အသံများလည်းရှိလို့ ဟာ့ဒ်ဝဲနဲ့ ဆော့ဖ်ဝဲ နှစ်ဖက်စလုံးက တုံ့ပြန်မှုလိုပါတယ်။", ne: "जापानी शिक्षा क्षेत्रमा, IT को ढिलाइ औंल्याइएको छ। अर्कोतिर, GIGA स्कूल योजनाद्वारा, विद्यार्थी एक जनालाई एउटा उपकरण वितरण भइरहेको छ। तर, उपकरण प्रयोग गरेर सिकाइको गुणस्तर र शिक्षकको सीप सुधार अपर्याप्त छ भन्ने आवाज पनि छ, हार्डवेयर र सफ्टवेयर दुवैतर्फबाट प्रतिक्रिया आवश्यक छ।", ru: "В сфере японского образования отмечается отставание в цифровизации. С другой стороны, благодаря программе GIGA School идёт распределение по одному устройству на каждого ученика. Однако есть мнения, что качество обучения с использованием устройств и повышение квалификации учителей недостаточны, поэтому нужны меры как в области оборудования, так и программного обеспечения.", si: "ජපාන අධ්‍යාපන ක්ෂේත්‍රයේ, IT ප්‍රමාදය පෙන්වා දී ඇත. අනෙක් අතට, GIGA පාසල් වැඩසටහන හරහා, සිසුවෙකුට උපකරණයක් බැගින් බෙදාහැරීම සිදුවෙමින් පවතී. ඒත් උපකරණ භාවිතයෙන් ඉගෙනීමේ ගුණාත්මකභාවය සහ ගුරු කුසලතා වර්ධනය ප්‍රමාණවත් නොවේ කියලා අදහස්ද තිබේ, දෘඩාංග සහ මෘදුකාංග යන දෙපැත්තෙන්ම ප්‍රතිචාරයක් අවශ්‍යයි." },
         choices: [
           "教育のIT化は十分に進んでいる",
           "GIGAスクール構想で端末配布が進められている",
@@ -21958,7 +21982,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "GIGAスクール構想 = program GIGA School, 端末 = perangkat, 配布 = distribusi, ハード面 = sisi perangkat keras",
+          { id: "GIGAスクール構想 = program GIGA School, 端末 = perangkat, 配布 = distribusi, ハード面 = sisi perangkat keras", en: "GIGAスクール構想 = GIGA School program, 端末 = device, 配布 = distribution, ハード面 = hardware side", ja: "GIGAスクール構想＝GIGAスクール構想、端末＝端末、配布＝配布、ハード面＝ハード面", zh: "GIGAスクール構想＝GIGA School构想，端末＝设备，配布＝分发，ハード面＝硬件方面", ko: "GIGAスクール構想＝GIGA스쿨 구상, 端末＝단말기, 配布＝배포, ハード面＝하드웨어 측면", vi: "GIGAスクール構想 = chương trình GIGA School, 端末 = thiết bị, 配布 = phân phối, ハード面 = mặt phần cứng", my: "GIGAスクール構想 = GIGA ကျောင်းအစီအစဉ်, 端末 = ကိရိယာ, 配布 = ဖြန့်ဝေခြင်း, ハード面 = ဟာ့ဒ်ဝဲဘက်", ne: "GIGAスクール構想 = GIGA स्कूल योजना, 端末 = उपकरण, 配布 = वितरण, ハード面 = हार्डवेयर पक्ष", ru: "GIGAスクール構想 = программа GIGA School, 端末 = устройство, 配布 = распределение, ハード面 = аппаратная сторона", si: "GIGAスクール構想 = GIGA පාසල් වැඩසටහන, 端末 = උපකරණය, 配布 = බෙදාහැරීම, ハード面 = දෘඩාංග පැත්ත" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -21966,7 +21990,7 @@ const JLPT_DATA = {
         id: "n2_14",
         title: "もんだい3 — Soal 4",
         jp: "少子高齢化が進む日本では、医療費の増大が財政を圧迫している。この問題に対処するため、予防医療の推進や在宅医療の拡充が検討されている。特に、高齢者の生活の質を維持しながら、医療費の削減を両立させる仕組みづくりが重要な課題となっている。",
-        hint: "Di Jepang yang mengalami penuaan populasi dan penurunan kelahiran, peningkatan biaya medis menekan keuangan negara. Untuk mengatasi masalah ini, promosi pengobatan preventif dan perluasan perawatan di rumah sedang dipertimbangkan. Terutama, membangun mekanisme yang menyeimbangkan pengurangan biaya medis sambil mempertahankan kualitas hidup lansia menjadi isu penting.",
+        hint: { id: "Di Jepang yang mengalami penuaan populasi dan penurunan kelahiran, peningkatan biaya medis menekan keuangan negara. Untuk mengatasi masalah ini, promosi pengobatan preventif dan perluasan perawatan di rumah sedang dipertimbangkan. Terutama, membangun mekanisme yang menyeimbangkan pengurangan biaya medis sambil mempertahankan kualitas hidup lansia menjadi isu penting.", en: "In Japan, experiencing an aging and declining birthrate population, rising medical costs are straining national finances. To address this, promotion of preventive medicine and expansion of home care are being considered. In particular, building a mechanism that balances reducing medical costs while maintaining elderly quality of life has become an important issue.", ja: "少子高齢化が進む日本では、医療費の増大が財政を圧迫しています。この問題に対応するため、予防医療の推進や在宅医療の拡充が検討されています。特に、医療費の抑制と高齢者の生活の質の維持を両立させる仕組みづくりが重要な課題となっています。", zh: "在少子老龄化不断加剧的日本，医疗费用增长正在压迫财政。为应对这一问题，正在探讨推进预防医疗和扩大居家医疗。尤其是构建既能抑制医疗费用又能维持老年人生活质量的机制成为重要课题。", ko: "저출산고령화가 진행되는 일본에서는 의료비 증가가 재정을 압박하고 있습니다. 이 문제에 대응하기 위해 예방의료 추진과 재택의료 확충이 검토되고 있습니다. 특히 의료비 억제와 고령자의 삶의 질 유지를 양립시키는 구조 만들기가 중요한 과제가 되고 있습니다.", vi: "Tại Nhật Bản, nơi tình trạng già hóa dân số và tỷ lệ sinh giảm đang gia tăng, chi phí y tế tăng cao đang gây áp lực lên tài chính. Để đối phó vấn đề này, việc thúc đẩy y học phòng ngừa và mở rộng chăm sóc tại nhà đang được xem xét. Đặc biệt, xây dựng cơ chế cân bằng giữa kiềm chế chi phí y tế và duy trì chất lượng cuộc sống người cao tuổi đã trở thành vấn đề quan trọng.", my: "ကလေးမွေးဖွားနှုန်းကျဆင်းပြီး သက်ကြီးရွယ်အိုများပြားလာနေတဲ့ ဂျပန်မှာ ဆေးကုသရေးကုန်ကျစရိတ်တိုးလာမှုက ငွေကြေးကို ဖိအားပေးနေပါတယ်။ ဒီပြဿနာကို ဖြေရှင်းဖို့ ကာကွယ်ဆေးကုသမှုတိုးမြှင့်ခြင်းနဲ့ အိမ်တွင်းဆေးကုသမှုချဲ့ထွင်ခြင်းကို စဉ်းစားနေကြပါတယ်။ အထူးသဖြင့် ဆေးကုသရေးကုန်ကျစရိတ်ချုပ်ချယ်ခြင်းနဲ့ သက်ကြီးရွယ်အိုတွေရဲ့ ဘဝအရည်အသွေးထိန်းသိမ်းခြင်း ညှိနှိုင်းနိုင်တဲ့ စနစ်တည်ဆောက်ခြင်းက အရေးကြီးတဲ့ ပြဿနာဖြစ်နေပါတယ်။", ne: "कम जन्मदर र वृद्धावस्था बढिरहेको जापानमा, चिकित्सा खर्च वृद्धिले वित्तमा दबाब पारिरहेको छ। यो समस्या समाधान गर्न, निवारक चिकित्सा प्रवर्द्धन र घरायसी उपचार विस्तार विचाराधीन छ। विशेष गरी, चिकित्सा खर्च नियन्त्रण र वृद्धहरूको जीवनस्तर कायम राख्ने संयन्त्र निर्माण महत्त्वपूर्ण मुद्दा बनेको छ।", ru: "В Японии, переживающей старение и снижение рождаемости, рост медицинских расходов давит на государственные финансы. Для решения этой проблемы рассматриваются продвижение профилактической медицины и расширение домашнего ухода. В частности, важной задачей стало создание механизма, сочетающего сдерживание медицинских расходов с сохранением качества жизни пожилых людей.", si: "දරු ප්‍රසූතිය අඩුවීම හා වයෝවෘද්ධ වීම ඉදිරියට යන ජපානයේ, වෛද්‍ය වියදම් වැඩිවීම රාජ්‍ය මුදල් තත්ත්වයට පීඩනයක් වේ. මෙම ගැටලුව විසඳීමට, වැළැක්වීමේ වෛද්‍ය ප්‍රවර්ධනය සහ ගෘහස්ථ සත්කාරක සේවා පුළුල් කිරීම සලකා බලමින් තිබේ. විශේෂයෙන්, වෛද්‍ය වියදම් අඩු කිරීම සහ වයෝවෘද්ධයන්ගේ ජීවන තත්ත්වය පවත්වා ගැනීම සමතුලිත කරන ක්‍රමවේදයක් ගොඩනැගීම වැදගත් කාරණයක් වී තිබේ." },
         choices: [
           "医療費の削減は課題ではない",
           "予防医療と在宅医療の拡充が検討されている",
@@ -21975,7 +21999,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "医療費 = biaya medis, 財政 = keuangan negara, 予防医療 = pengobatan preventif, 在宅医療 = perawatan di rumah",
+          { id: "医療費 = biaya medis, 財政 = keuangan negara, 予防医療 = pengobatan preventif, 在宅医療 = perawatan di rumah", en: "医療費 = medical costs, 財政 = national finances, 予防医療 = preventive medicine, 在宅医療 = home care", ja: "医療費＝医療費、財政＝財政、予防医療＝予防医療、在宅医療＝在宅医療", zh: "医療費＝医疗费，財政＝财政，予防医療＝预防医疗，在宅医療＝居家医疗", ko: "医療費＝의료비, 財政＝재정, 予防医療＝예방의료, 在宅医療＝재택의료", vi: "医療費 = chi phí y tế, 財政 = tài chính quốc gia, 予防医療 = y học phòng ngừa, 在宅医療 = chăm sóc tại nhà", my: "医療費 = ဆေးကုသရေးကုန်ကျစရိတ်, 財政 = ငွေကြေးအခြေအနေ, 予防医療 = ကာကွယ်ဆေးကုသမှု, 在宅医療 = အိမ်တွင်းဆေးကုသမှု", ne: "医療費 = चिकित्सा खर्च, 財政 = वित्त, 予防医療 = निवारक चिकित्सा, 在宅医療 = घरायसी उपचार", ru: "医療費 = медицинские расходы, 財政 = государственные финансы, 予防医療 = профилактическая медицина, 在宅医療 = домашний уход", si: "医療費 = වෛද්‍ය වියදම්, 財政 = රාජ්‍ය මුදල්, 予防医療 = වැළැක්වීමේ වෛද්‍ය, 在宅医療 = ගෘහස්ථ සත්කාරක සේවා" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -21983,7 +22007,7 @@ const JLPT_DATA = {
         id: "n2_15",
         title: "もんだい3 — Soal 5",
         jp: "近年、AI技術の発展が目覚ましく、様々な産業で活用が進んでいる。特に、製造業における生産ラインの自動化や、医療分野での診断支援システムの導入が進んでいる。しかし、AIの判断の透明性や倫理的問題への対応が不十分であり、法整備や倫理ガイドラインの策定が急務である。",
-        hint: "Akhir-akhir ini, perkembangan teknologi AI sangat pesat dan pemanfaatannya berkembang di berbagai industri. Terutama, otomatisasi jalur produksi di manufaktur dan pengenalan sistem pendukung diagnosis di bidang medis semakin maju. Namun, transparansi keputusan AI dan penanganan masalah etika tidak mencukupi, sehingga pengembangan hukum dan pedoman etika menjadi mendesak.",
+        hint: { id: "Akhir-akhir ini, perkembangan teknologi AI sangat pesat dan pemanfaatannya berkembang di berbagai industri. Terutama, otomatisasi jalur produksi di manufaktur dan pengenalan sistem pendukung diagnosis di bidang medis semakin maju. Namun, transparansi keputusan AI dan penanganan masalah etika tidak mencukupi, sehingga pengembangan hukum dan pedoman etika menjadi mendesak.", en: "Recently, AI technology development has been very rapid, and its use is expanding across various industries. In particular, automation of production lines in manufacturing and introduction of diagnostic support systems in medicine are advancing. However, transparency of AI decisions and handling of ethical issues are insufficient, making the development of laws and ethical guidelines urgent.", ja: "最近、AI技術の発展が著しく、その活用が様々な業界に広がっています。特に、製造業における生産ラインの自動化や、医療分野における診断支援システムの導入が進んでいます。でも、AIの判断の透明性や倫理的問題への対応が不十分であり、法整備や倫理指針の策定が急務となっています。", zh: "最近，AI技术发展显著，其应用正扩展到各行各业。尤其是制造业生产线自动化和医疗领域诊断辅助系统的引进正在推进。但AI决策透明度和伦理问题的应对还不够，法律建设和伦理指南制定成为当务之急。", ko: "최근 AI 기술 발전이 눈부시며, 그 활용이 다양한 업계로 확산되고 있습니다. 특히 제조업의 생산라인 자동화와 의료 분야의 진단 지원 시스템 도입이 진행되고 있습니다. 하지만 AI 판단의 투명성과 윤리적 문제 대응이 불충분해 법 정비와 윤리 지침 제정이 시급한 과제가 되고 있습니다.", vi: "Gần đây, sự phát triển công nghệ AI rất đáng kể, việc ứng dụng của nó đang lan rộng ra nhiều ngành. Đặc biệt, tự động hóa dây chuyền sản xuất trong ngành chế tạo và giới thiệu hệ thống hỗ trợ chẩn đoán trong y tế đang tiến triển. Tuy nhiên, tính minh bạch trong quyết định của AI và xử lý vấn đề đạo đức chưa đủ, khiến việc xây dựng pháp luật và hướng dẫn đạo đức trở nên cấp bách.", my: "မကြာသေးမီက AI နည်းပညာဖွံ့ဖြိုးမှု သိသိသာသာဖြစ်ပေါ်ပြီး၊ အသုံးချမှုက စက်မှုလုပ်ငန်းအမျိုးမျိုးသို့ ကျယ်ပြန့်လာနေပါတယ်။ အထူးသဖြင့် စက်မှုထုတ်လုပ်ရေးကဏ္ဍမှာ ထုတ်လုပ်မှုလိုင်း အလိုအလျောက်လုပ်ဆောင်ခြင်းနဲ့ ဆေးကုသရေးကဏ္ဍမှာ ရောဂါရှာဖွေရေးအထောက်အကူစနစ်ကို စတင်အသုံးပြုခြင်း တိုးတက်နေပါတယ်။ ဒါပေမယ့် AI ဆုံးဖြတ်ချက်ရဲ့ ပွင့်လင်းမြင်သာမှုနဲ့ ကျင့်ဝတ်ဆိုင်ရာပြဿနာများကို ကိုင်တွယ်ရေးက မလုံလောက်လို့၊ ဥပဒေတည်ဆောက်ခြင်းနဲ့ ကျင့်ဝတ်လမ်းညွှန်ချမှတ်ခြင်းက အရေးပေါ်ကိစ္စဖြစ်နေပါတယ်။", ne: "आजकल, AI प्रविधिको विकास उल्लेखनीय छ, र यसको प्रयोग विभिन्न उद्योगहरूमा फैलिँदै गएको छ। विशेष गरी, विनिर्माणमा उत्पादन लाइनको स्वचालन र स्वास्थ्य क्षेत्रमा निदान सहायता प्रणालीको परिचय भइरहेको छ। तर, AI को निर्णयको पारदर्शिता र नैतिक समस्याहरूको सम्बोधन अपर्याप्त छ, त्यसैले कानून निर्माण र नैतिक दिशानिर्देश तयार गर्नु जरुरी बनेको छ।", ru: "В последнее время развитие ИИ-технологий значительно, и их применение распространяется на различные отрасли. В частности, продвигаются автоматизация производственных линий в промышленности и внедрение систем поддержки диагностики в медицине. Однако прозрачность решений ИИ и решение этических вопросов недостаточны, поэтому развитие законодательства и этических принципов стало неотложным.", si: "මෑතකදී, AI තාක්ෂණ සංවර්ධනය කැපී පෙනෙන අතර, එහි භාවිතය විවිධ කර්මාන්ත වෙත ව්‍යාප්ත වෙමින් තිබේ. විශේෂයෙන්, නිෂ්පාදන ක්ෂේත්‍රයේ නිෂ්පාදන පෙළ ස්වයංක්‍රීයකරණය සහ වෛද්‍ය ක්ෂේත්‍රයේ රෝග විනිශ්චය සහාය පද්ධති හඳුන්වාදීම ඉදිරියට යමින් තිබේ. ඒත් AI තීරණවල විනිවිදභාවය සහ ආචාරධාර්මික ගැටලු කළමනාකරණය ප්‍රමාණවත් නොවේ, එබැවින් නීති සකස් කිරීම සහ ආචාරධාර්මික මාර්ගෝපදේශ සකස් කිරීම හදිසි කාරණයක් වී තිබේ." },
         choices: [
           "AI技術の活用は限られている",
           "AIの倫理的問題への対応が急務だ",
@@ -21992,7 +22016,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "AI技術 = teknologi AI, 透明性 = transparansi, 倫理的問題 = masalah etika, 法整備 = pengembangan hukum",
+          { id: "AI技術 = teknologi AI, 透明性 = transparansi, 倫理的問題 = masalah etika, 法整備 = pengembangan hukum", en: "AI技術 = AI technology, 透明性 = transparency, 倫理的問題 = ethical issues, 法整備 = legal development", ja: "AI技術＝AI技術、透明性＝透明性、倫理的問題＝倫理的問題、法整備＝法整備", zh: "AI技術＝AI技术，透明性＝透明度，倫理的問題＝伦理问题，法整備＝法律建设", ko: "AI技術＝AI 기술, 透明性＝투명성, 倫理的問題＝윤리적 문제, 法整備＝법 정비", vi: "AI技術 = công nghệ AI, 透明性 = minh bạch, 倫理的問題 = vấn đề đạo đức, 法整備 = xây dựng pháp luật", my: "AI技術 = AI နည်းပညာ, 透明性 = ပွင့်လင်းမြင်သာမှု, 倫理的問題 = ကျင့်ဝတ်ဆိုင်ရာပြဿနာ, 法整備 = ဥပဒေတည်ဆောက်ခြင်း", ne: "AI技術 = AI प्रविधि, 透明性 = पारदर्शिता, 倫理的問題 = नैतिक समस्या, 法整備 = कानून निर्माण", ru: "AI技術 = технологии ИИ, 透明性 = прозрачность, 倫理的問題 = этические вопросы, 法整備 = развитие законодательства", si: "AI技術 = AI තාක්ෂණය, 透明性 = විනිවිදභාවය, 倫理的問題 = ආචාරධාර්මික ගැටලු, 法整備 = නීති සකස් කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22004,7 +22028,7 @@ const JLPT_DATA = {
         id: "n2_16",
         title: "もんだい4 — Soal 1",
         jp: "恐れ入りますが、ご都合のよろしい日程を複数ご提示いただけますと幸いでございます。調整の上、改めてご連絡差し上げます。",
-        hint: "Mohon maaf, kami akan sangat terbantu jika Anda dapat memberikan beberapa tanggal yang cocok. Setelah penyesuaian, kami akan menghubungi Anda lagi.",
+        hint: { id: "Mohon maaf, kami akan sangat terbantu jika Anda dapat memberikan beberapa tanggal yang cocok. Setelah penyesuaian, kami akan menghubungi Anda lagi.", en: "We apologize for the inconvenience, but it would be very helpful if you could provide a few convenient dates. We will contact you again after adjusting.", ja: "恐れ入りますが、ご都合のよい日程をいくつかご提示いただけますと幸いです。調整の上、改めてご連絡いたします。", zh: "不好意思，如能提供几个方便的日期将非常感谢。调整后我们会再次联系您。", ko: "죄송하지만 편하신 일정을 몇 개 제시해 주시면 감사하겠습니다. 조율 후 다시 연락드리겠습니다.", vi: "Xin lỗi vì sự bất tiện, nếu quý vị có thể cho biết vài ngày thuận tiện thì rất cảm ơn. Sau khi điều chỉnh, chúng tôi sẽ liên hệ lại.", my: "နှောင့်နှေးမှုအတွက် တောင်းပန်ပါတယ်၊ အဆင်ပြေတဲ့ရက်စွဲအနည်းငယ် ပြပေးနိုင်ရင် ကျေးဇူးအထူးတင်ပါတယ်။ ညှိနှိုင်းပြီးနောက် ပြန်လည်ဆက်သွယ်ပါမယ်။", ne: "माफ गर्नुहोस्, केही सुविधाजनक मितिहरू दिनुभयो भने धेरै मद्दत हुनेछ। समायोजनपछि हामी फेरि सम्पर्क गर्नेछौं।", ru: "Приносим извинения за беспокойство, но будем очень благодарны, если вы сможете предложить несколько удобных дат. Мы свяжемся с вами снова после согласования.", si: "කණගාටුයි, ඔබට පහසු දිනයන් කිහිපයක් ලබා දිය හැකි නම් ඉතා ප්‍රයෝජනවත් වේ. සකස් කිරීමෙන් පසු නැවත සම්බන්ධ වෙන්නම්." },
         choices: [
           "日程の調整を依頼している",
           "日程を決定している",
@@ -22013,7 +22037,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "恐れ入ります = mohon maaf, ご都合 = jadwal, ご提示 = memberikan, 調整 = penyesuaian",
+          { id: "恐れ入ります = mohon maaf, ご都合 = jadwal, ご提示 = memberikan, 調整 = penyesuaian", en: "恐れ入ります = apologies (formal), ご都合 = your schedule, ご提示 = to present, 調整 = adjustment", ja: "恐れ入ります＝恐れ入ります、ご都合＝ご都合、ご提示＝ご提示、調整＝調整", zh: "恐れ入ります＝不好意思，ご都合＝方便的时间，ご提示＝提出，調整＝调整", ko: "恐れ入ります＝죄송합니다, ご都合＝사정, ご提示＝제시, 調整＝조율", vi: "恐れ入ります = xin lỗi (trang trọng), ご都合 = lịch trình của quý vị, ご提示 = trình bày, 調整 = điều chỉnh", my: "恐れ入ります = တောင်းပန်ပါသည်, ご都合 = အဆင်ပြေချိန်, ご提示 = တင်ပြခြင်း, 調整 = ညှိနှိုင်းခြင်း", ne: "恐れ入ります = माफी (औपचारिक), ご都合 = सुविधा, ご提示 = प्रस्तुत गर्नु, 調整 = समायोजन", ru: "恐れ入ります = извините (формально), ご都合 = ваше расписание, ご提示 = предоставить, 調整 = согласование", si: "恐れ入ります = සමාවෙන්න (විධිමත්), ご都合 = ඔබේ පහසුව, ご提示 = ඉදිරිපත් කිරීම, 調整 = සකස් කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22021,7 +22045,7 @@ const JLPT_DATA = {
         id: "n2_17",
         title: "もんだい4 — Soal 2",
         jp: "このたびのご注文に関して、一部商品に在庫切れが発生しております。大変申し訳ございませんが、代替品をご提案させていただくか、入荷までお待ちいただくかの選択をお願いいたします。",
-        hint: "Mengenai pesanan Anda kali ini, beberapa produk kehabisan stok. Maaf sekali, kami mohon Anda memilih antara kami menawarkan produk pengganti atau menunggu sampai stok tiba.",
+        hint: { id: "Mengenai pesanan Anda kali ini, beberapa produk kehabisan stok. Maaf sekali, kami mohon Anda memilih antara kami menawarkan produk pengganti atau menunggu sampai stok tiba.", en: "Regarding your current order, some products are out of stock. We're very sorry, and would like you to choose between us offering substitute products or waiting until stock arrives.", ja: "今回のご注文について、一部の商品が在庫切れとなっております。申し訳ございませんが、代替品をご提案するか、入荷までお待ちいただくか、お選びください。", zh: "关于您此次的订单，部分商品缺货。非常抱歉，请您在我们提供替代品或等待到货之间做出选择。", ko: "이번 주문에 대해 일부 상품이 품절되었습니다. 죄송하지만 대체품을 제안해 드리거나 입고까지 기다려주시는 것 중 선택해 주세요.", vi: "Về đơn hàng lần này của quý vị, một số sản phẩm đã hết hàng. Chúng tôi rất xin lỗi, mong quý vị chọn giữa việc chúng tôi đề xuất sản phẩm thay thế hoặc chờ đến khi có hàng.", my: "ဒီအကြိမ် မှာယူမှုနဲ့ပတ်သက်ပြီး ကုန်ပစ္စည်းအချို့ ကုန်ကျန်ငြေပြတ်တောက်နေပါတယ်။ တောင်းပန်ပါတယ်၊ အစားထိုးကုန်ပစ္စည်း အကြံပြုမလား (သို့) ရောက်ရှိအထိ စောင့်မလား ရွေးချယ်ပေးပါ။", ne: "तपाईंको यस अर्डरको बारेमा, केही उत्पादनहरू स्टक सकिएको छ। हामी धेरै माफी चाहन्छौं, र हामीले विकल्प उत्पादन प्रस्ताव गर्ने वा स्टक आउनेसम्म पर्खने बीचमा छनोट गर्नुहोस्।", ru: "По поводу вашего текущего заказа, некоторые товары закончились. Приносим глубокие извинения и просим выбрать между предложением замены или ожиданием поступления товара.", si: "ඔබේ මෙම ඇණවුම සම්බන්ධව, සමහර භාණ්ඩ තොග ඉවරයි. අපි ඉතා කනගාටු වෙනවා, විකල්ප භාණ්ඩයක් ලබා දීම හෝ තොගය එනතුරු බලා සිටීම අතරින් තෝරාගන්න." },
         choices: [
           "在庫切れの商品はない",
           "代替品の提案か入荷待ちを選ぶよう依頼している",
@@ -22030,7 +22054,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "ご注文 = pesanan, 在庫切れ = kehabisan stok, 代替品 = produk pengganti, 入荷 = barang tiba",
+          { id: "ご注文 = pesanan, 在庫切れ = kehabisan stok, 代替品 = produk pengganti, 入荷 = barang tiba", en: "ご注文 = order, 在庫切れ = out of stock, 代替品 = substitute product, 入荷 = arrival of stock", ja: "ご注文＝ご注文、在庫切れ＝在庫切れ、代替品＝代替品、入荷＝入荷", zh: "ご注文＝订单，在庫切れ＝缺货，代替品＝替代品，入荷＝到货", ko: "ご注文＝주문, 在庫切れ＝품절, 代替品＝대체품, 入荷＝입고", vi: "ご注文 = đơn hàng, 在庫切れ = hết hàng, 代替品 = sản phẩm thay thế, 入荷 = hàng về", my: "ご注文 = မှာယူမှု, 在庫切れ = ကုန်ကျန်ပြတ်တောက်ခြင်း, 代替品 = အစားထိုးကုန်ပစ္စည်း, 入荷 = ရောက်ရှိခြင်း", ne: "ご注文 = अर्डर, 在庫切れ = स्टक सकिनु, 代替品 = विकल्प उत्पादन, 入荷 = स्टक आउनु", ru: "ご注文 = заказ, 在庫切れ = нет в наличии, 代替品 = аналог, 入荷 = поступление товара", si: "ご注文 = ඇණවුම, 在庫切れ = තොග ඉවරයි, 代替品 = විකල්ප භාණ්ඩය, 入荷 = තොගය ලැබීම" },
         category: "belanja",
         difficulty: 5,
       },
@@ -22038,7 +22062,7 @@ const JLPT_DATA = {
         id: "n2_18",
         title: "もんだい4 — Soal 3",
         jp: "誠に申し訳ございませんが、システム障害のため、本日の営業を一時中断させていただいております。復旧次第、改めてご連絡申し上げますので、何卒ご了承くださいますようお願い申し上げます。",
-        hint: "Maaf sekali, karena gangguan sistem, operasi hari ini kami tunda sementara. Kami akan menghubungi Anda lagi setelah pemulihan, mohon pengertian Anda.",
+        hint: { id: "Maaf sekali, karena gangguan sistem, operasi hari ini kami tunda sementara. Kami akan menghubungi Anda lagi setelah pemulihan, mohon pengertian Anda.", en: "We're very sorry, but due to a system failure, today's operations are temporarily suspended. We'll contact you again after recovery, thank you for your understanding.", ja: "申し訳ございませんが、システム障害のため、本日の営業を一時中断させていただいております。復旧後、改めてご連絡いたします。ご理解のほどよろしくお願いいたします。", zh: "非常抱歉，由于系统故障，今天暂停营业。恢复后我们会再次联系您，敬请谅解。", ko: "죄송하지만 시스템 장애로 인해 오늘 영업을 일시 중단하고 있습니다. 복구 후 다시 연락드리겠습니다. 양해 부탁드립니다.", vi: "Chúng tôi rất xin lỗi, do sự cố hệ thống, hoạt động hôm nay tạm thời bị gián đoạn. Sau khi khôi phục, chúng tôi sẽ liên hệ lại. Mong quý vị thông cảm.", my: "တောင်းပန်ပါတယ်၊ စနစ်ချို့ယွင်းမှုကြောင့် ဒီနေ့လုပ်ငန်းလည်ပတ်မှုကို ယာယီရပ်ဆိုင်းထားပါတယ်။ ပြန်လည်ကောင်းမွန်ပြီးနောက် ပြန်လည်ဆက်သွယ်ပါမယ်။ နားလည်ပေးပါ။", ne: "धेरै माफी चाहन्छौं, प्रणाली समस्याका कारण आजको सञ्चालन अस्थायी रूपमा रोकिएको छ। पुनर्स्थापनापछि हामी फेरि सम्पर्क गर्नेछौं। बुझ्नुहोस्।", ru: "Приносим глубокие извинения, но из-за сбоя системы сегодняшняя работа временно приостановлена. Мы свяжемся с вами снова после восстановления. Просим понимания.", si: "අපි ඉතා කනගාටු වෙනවා, පද්ධති දෝෂයක් හේතුවෙන් අද ක්‍රියාකාරකම් තාවකාලිකව නවත්වා තිබෙනවා. යථා තත්ත්වයට පත් වූ පසු නැවත සම්බන්ධ වෙන්නම්. කරුණාකර තේරුම් ගන්න." },
         choices: [
           "システム障害で営業を中断している",
           "営業は通常通り行っている",
@@ -22047,7 +22071,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "システム障害 = gangguan sistem, 営業 = operasi, 中断 = penundaan, 復旧 = pemulihan",
+          { id: "システム障害 = gangguan sistem, 営業 = operasi, 中断 = penundaan, 復旧 = pemulihan", en: "システム障害 = system failure, 営業 = operations, 中断 = suspension, 復旧 = recovery", ja: "システム障害＝システム障害、営業＝営業、中断＝中断、復旧＝復旧", zh: "システム障害＝系统故障，営業＝营业，中断＝中断，復旧＝恢复", ko: "システム障害＝시스템 장애, 営業＝영업, 中断＝중단, 復旧＝복구", vi: "システム障害 = sự cố hệ thống, 営業 = hoạt động kinh doanh, 中断 = gián đoạn, 復旧 = khôi phục", my: "システム障害 = စနစ်ချို့ယွင်းမှု, 営業 = လုပ်ငန်းလည်ပတ်မှု, 中断 = ရပ်ဆိုင်းခြင်း, 復旧 = ပြန်လည်ကောင်းမွန်ခြင်း", ne: "システム障害 = प्रणाली समस्या, 営業 = सञ्चालन, 中断 = अवरोध, 復旧 = पुनर्स्थापना", ru: "システム障害 = сбой системы, 営業 = работа, 中断 = приостановка, 復旧 = восстановление", si: "システム障害 = පද්ධති දෝෂය, 営業 = ක්‍රියාකාරකම්, 中断 = නැවතුම, 復旧 = යථා තත්ත්වයට පත් කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22055,7 +22079,7 @@ const JLPT_DATA = {
         id: "n2_19",
         title: "もんだい4 — Soal 4",
         jp: "本件につきましては、関係各所と協議の上、来週までに結論をまとめ、ご報告させていただく所存でございます。",
-        hint: "Mengenai hal ini, setelah berunding dengan berbagai pihak terkait, kami berencana menyimpulkan dan melaporkan hasilnya minggu depan.",
+        hint: { id: "Mengenai hal ini, setelah berunding dengan berbagai pihak terkait, kami berencana menyimpulkan dan melaporkan hasilnya minggu depan.", en: "Regarding this matter, after consulting with various related parties, we plan to summarize and report the results next week.", ja: "本件につきまして、関係各所と協議した上で、来週結論をまとめてご報告する所存です。", zh: "关于此事，与相关各方协商后，我们计划下周汇总结论并向您报告。", ko: "본건에 대해 관계 각처와 협의한 후, 다음 주 결론을 정리해 보고드릴 예정입니다.", vi: "Về vấn đề này, sau khi thảo luận với các bên liên quan, chúng tôi dự định tổng hợp kết luận và báo cáo vào tuần sau.", my: "ဒီကိစ္စနဲ့ပတ်သက်ပြီး သက်ဆိုင်ရာနေရာများနဲ့ ညှိနှိုင်းပြီးနောက် လာမည့်အပတ်မှာ ကောက်ချက်ချပြီး အစီရင်ခံရန် ရည်ရွယ်ထားပါတယ်။", ne: "यस विषयमा, सम्बन्धित पक्षहरूसँग परामर्शपछि, अर्को हप्ता निष्कर्ष सारांशित गरी रिपोर्ट गर्ने योजना छ।", ru: "По данному вопросу, после консультаций с заинтересованными сторонами, мы планируем подвести итог и доложить результаты на следующей неделе.", si: "මෙම කාරණාව සම්බන්ධව, අදාළ පාර්ශව සමඟ සාකච්ඡා කිරීමෙන් පසු, ලබන සතියේ නිගමන සාරාංශ කර වාර්තා කිරීමට අපේක්ෂා කරමු." },
         choices: [
           "結論をすぐに報告する",
           "関係各所と協議してから結論を報告する",
@@ -22064,7 +22088,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "本件 = hal ini, 協議 = perundingan, 結論 = kesimpulan, 所存 = berniat",
+          { id: "本件 = hal ini, 協議 = perundingan, 結論 = kesimpulan, 所存 = berniat", en: "本件 = this matter, 協議 = consultation, 結論 = conclusion, 所存 = intention (formal)", ja: "本件＝本件、協議＝協議、結論＝結論、所存＝所存", zh: "本件＝此事，協議＝协商，結論＝结论，所存＝打算", ko: "本件＝본건, 協議＝협의, 結論＝결론, 所存＝계획", vi: "本件 = việc này, 協議 = thảo luận, 結論 = kết luận, 所存 = dự định (trang trọng)", my: "本件 = ဒီကိစ္စ, 協議 = ညှိနှိုင်းခြင်း, 結論 = ကောက်ချက်, 所存 = ရည်ရွယ်ချက်", ne: "本件 = यो विषय, 協議 = परामर्श, 結論 = निष्कर्ष, 所存 = इरादा (औपचारिक)", ru: "本件 = данный вопрос, 協議 = консультация, 結論 = заключение, 所存 = намерение (формально)", si: "本件 = මෙම කාරණය, 協議 = සාකච්ඡාව, 結論 = නිගමනය, 所存 = අභිප්‍රාය (විධිමත්)" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22072,7 +22096,7 @@ const JLPT_DATA = {
         id: "n2_20",
         title: "もんだい4 — Soal 5",
         jp: "何卒、ご高覧の上、忌憚のないご意見を賜りますようお願い申し上げます。今後の改善に役立ててまいります。",
-        hint: "Kami mohon Anda meluangkan waktu untuk melihat dan memberikan pendapat yang jujur. Ini akan berguna untuk perbaikan ke depan.",
+        hint: { id: "Kami mohon Anda meluangkan waktu untuk melihat dan memberikan pendapat yang jujur. Ini akan berguna untuk perbaikan ke depan.", en: "We would appreciate it if you could take time to review it and give your honest opinion. This will be useful for future improvements.", ja: "ご高覧の上、忌憚のないご意見を賜りますようお願い申し上げます。今後の改善に役立てさせていただきます。", zh: "敬请审阅并不吝赐教，您的宝贵意见将用于今后的改进。", ko: "검토하신 후 기탄없는 의견을 주시면 감사하겠습니다. 향후 개선에 활용하겠습니다.", vi: "Mong quý vị dành thời gian xem xét và cho ý kiến chân thành. Điều này sẽ hữu ích cho việc cải thiện trong tương lai.", my: "အချိန်ယူပြီး လေ့လာကြည့်ပြီးနောက် ရိုးရိုးသားသား အကြံပြုချက် ပေးပါလို့ တောင်းဆိုပါတယ်။ ဒါက အနာဂတ်တိုးတက်မှုအတွက် အသုံးဝင်ပါလိမ့်မယ်။", ne: "समय लगाएर हेरेर इमानदार राय दिनुभयो भने धन्यवाद। यसले भविष्यको सुधारमा उपयोगी हुनेछ।", ru: "Будем признательны, если вы уделите время ознакомлению и дадите откровенное мнение. Это будет полезно для будущих улучшений.", si: "කරුණාකර කාලය ගෙන පරීක්ෂා කර අවංක අදහසක් දෙන්න. මෙය අනාගත වැඩිදියුණු කිරීම් සඳහා ප්‍රයෝජනවත් වේ." },
         choices: [
           "意見を求めることを伝えている",
           "意見は不要だと伝えている",
@@ -22081,7 +22105,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "ご高覧 = melihat/membaca (hormat), 忌憚のない = jujur, 賜ります = mohon diberikan, 改善 = perbaikan",
+          { id: "ご高覧 = melihat/membaca (hormat), 忌憚のない = jujur, 賜ります = mohon diberikan, 改善 = perbaikan", en: "ご高覧 = to view/read (honorific), 忌憚のない = candid/honest, 賜ります = to receive (humble), 改善 = improvement", ja: "ご高覧＝ご高覧、忌憚のない＝忌憚のない、賜ります＝賜ります、改善＝改善", zh: "ご高覧＝审阅（敬语），忌憚のない＝坦率，賜ります＝承蒙赐予，改善＝改进", ko: "ご高覧＝검토（존경어）, 忌憚のない＝기탄없는, 賜ります＝받다（겸양어）, 改善＝개선", vi: "ご高覧 = xem xét (kính ngữ), 忌憚のない = thẳng thắn, 賜ります = nhận được (khiêm nhường), 改善 = cải thiện", my: "ご高覧 = လေ့လာခြင်း (ဂုဏ်ပြု), 忌憚のない = ရိုးသား, 賜ります = ခံယူခြင်း (နှိမ့်ချ), 改善 = တိုးတက်ခြင်း", ne: "ご高覧 = हेर्नु (सम्मानसूचक), 忌憚のない = खुला/इमानदार, 賜ります = प्राप्त गर्नु (नम्र), 改善 = सुधार", ru: "ご高覧 = ознакомиться (почтительно), 忌憚のない = откровенный, 賜ります = получить (скромно), 改善 = улучшение", si: "ご高覧 = නැරඹීම (ගෞරවනීය), 忌憚のない = අවංක, 賜ります = ලැබීම (නිහතමානී), 改善 = වැඩිදියුණු කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22093,7 +22117,7 @@ const JLPT_DATA = {
         id: "n2_21",
         title: "もんだい5 — Soal 1",
         jp: "当該書類は、各部署の責任者が自署の上、今月末までに総務部へご提出ください。なお、提出の際は、電子ファイルと紙媒体の両方をご用意いただく必要がございます。",
-        hint: "Dokumen ini harus ditandatangani sendiri oleh kepala setiap departemen dan diserahkan ke bagian umum akhir bulan ini. Saat menyerahkan, perlu menyiapkan file elektronik dan salinan kertas.",
+        hint: { id: "Dokumen ini harus ditandatangani sendiri oleh kepala setiap departemen dan diserahkan ke bagian umum akhir bulan ini. Saat menyerahkan, perlu menyiapkan file elektronik dan salinan kertas.", en: "This document must be personally signed by the head of each department and submitted to the general affairs department by the end of this month. When submitting, both an electronic file and paper copy need to be prepared.", ja: "この書類は各部署の責任者が自署の上、今月末までに総務部へ提出してください。提出の際は、電子ファイルと紙媒体の両方をご用意ください。", zh: "这份文件请各部门负责人亲自签名，并于本月底前提交至总务部。提交时请准备电子文件和纸质文件两种。", ko: "이 서류는 각 부서 책임자가 자필 서명한 후 이번 달 말까지 총무부에 제출해 주세요. 제출 시 전자 파일과 종이 문서 두 가지를 준비해 주세요.", vi: "Tài liệu này cần được trưởng mỗi bộ phận đích thân ký tên và nộp cho phòng tổng vụ trước cuối tháng này. Khi nộp, cần chuẩn bị cả file điện tử và bản giấy.", my: "ဒီစာရွက်ကို ဌာနတစ်ခုစီရဲ့ တာဝန်ခံက ကိုယ်တိုင်လက်မှတ်ရေးပြီး ဒီလကုန်အထိ အထွေထွေရေးရာဌာနကို တင်ပြပါ။ တင်ပြတဲ့အခါ အီလက်ထရွန်နစ်ဖိုင်နဲ့ စာရွက်ကူးပွား နှစ်ခုစလုံးပြင်ဆင်ပါ။", ne: "यो कागजात प्रत्येक विभागका प्रमुखले आफैं हस्ताक्षर गरी यस महिनाको अन्त्यसम्म सामान्य प्रशासन विभागमा पेश गर्नुहोस्। पेश गर्दा, इलेक्ट्रोनिक फाइल र कागज प्रतिलिपि दुवै तयार गर्नुहोस्।", ru: "Этот документ должен быть лично подписан руководителем каждого отдела и подан в общий отдел до конца этого месяца. При подаче необходимо подготовить как электронный файл, так и бумажную копию.", si: "මෙම ලේඛනය එක් එක් අංශයේ ප්‍රධානියා විසින්ම අත්සන් කර මේ මාසේ අග වන විට පොදු කටයුතු අංශයට භාර දිය යුතුයි. භාර දෙන විට, විද්‍යුත් ගොනුවක් සහ කඩදාසි පිටපතක් යන දෙකම සූදානම් කරන්න." },
         choices: [
           "責任者の署名が必要で、期限は今月末だ",
           "署名は不要だ",
@@ -22102,7 +22126,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "自署 = tanda tangan sendiri, 総務部 = bagian umum, 提出期限 = batas waktu penyerahan, 紙媒体 = salinan kertas",
+          { id: "自署 = tanda tangan sendiri, 総務部 = bagian umum, 提出期限 = batas waktu penyerahan, 紙媒体 = salinan kertas", en: "自署 = personal signature, 総務部 = general affairs department, 提出期限 = submission deadline, 紙媒体 = paper copy", ja: "自署＝自署、総務部＝総務部、提出期限＝提出期限、紙媒体＝紙媒体", zh: "自署＝亲笔签名，総務部＝总务部，提出期限＝提交截止日，紙媒体＝纸质文件", ko: "自署＝자필 서명, 総務部＝총무부, 提出期限＝제출 기한, 紙媒体＝종이 문서", vi: "自署 = tự ký tên, 総務部 = phòng tổng vụ, 提出期限 = hạn nộp, 紙媒体 = bản giấy", my: "自署 = ကိုယ်တိုင်လက်မှတ်ရေးခြင်း, 総務部 = အထွေထွေရေးရာဌာန, 提出期限 = တင်ပြရမည့်သတ်မှတ်ရက်, 紙媒体 = စာရွက်ကူးပွား", ne: "自署 = आफ्नै हस्ताक्षर, 総務部 = सामान्य प्रशासन विभाग, 提出期限 = पेश गर्ने अन्तिम समय, 紙媒体 = कागज प्रतिलिपि", ru: "自署 = личная подпись, 総務部 = отдел общих дел, 提出期限 = срок подачи, 紙媒体 = бумажная копия", si: "自署 = පුද්ගලික අත්සන, 総務部 = පොදු කටයුතු අංශය, 提出期限 = ඉදිරිපත් කිරීමේ අවසන් දිනය, 紙媒体 = කඩදාසි පිටපත" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22110,7 +22134,7 @@ const JLPT_DATA = {
         id: "n2_22",
         title: "もんだい5 — Soal 2",
         jp: "メンテナンス作業のため、明日の午前0時から午前6時までの間、システムがご利用いただけません。あらかじめご了承の上、必要なデータのバックアップをお取りいただきますようお願い申し上げます。",
-        hint: "Karena pekerjaan pemeliharaan, sistem tidak dapat digunakan dari jam 12 malam sampai jam 6 pagi besok. Mohon pengertian dan lakukan backup data yang diperlukan.",
+        hint: { id: "Karena pekerjaan pemeliharaan, sistem tidak dapat digunakan dari jam 12 malam sampai jam 6 pagi besok. Mohon pengertian dan lakukan backup data yang diperlukan.", en: "Due to maintenance work, the system will be unavailable from midnight to 6am tomorrow. Please understand and back up necessary data.", ja: "メンテナンス作業のため、本日深夜0時から明日朝6時まで、システムをご利用いただけません。ご了承の上、必要なデータのバックアップをお願いいたします。", zh: "因维护作业，今晚0点至明晨6点系统将无法使用。请谅解并对必要数据进行备份。", ko: "유지보수 작업으로 인해 오늘 밤 0시부터 내일 아침 6시까지 시스템을 이용하실 수 없습니다. 양해 부탁드리며 필요한 데이터는 백업해 주세요.", vi: "Do công tác bảo trì, hệ thống sẽ không thể sử dụng từ 0 giờ đêm nay đến 6 giờ sáng mai. Mong quý vị thông cảm và sao lưu dữ liệu cần thiết.", my: "ပြုပြင်ထိန်းသိမ်းမှုအလုပ်ကြောင့် ဒီနေ့ညသန်း ၀ နာရီကနေ မနက်ဖြန် ၆နာရီအထိ စနစ်ကို အသုံးပြုလို့မရပါ။ နားလည်ပေးပါ၊ လိုအပ်တဲ့ဒေတာများ ကူးယူသိမ်းဆည်းပါ။", ne: "मर्मत कार्यका कारण, आज मध्यरातदेखि भोलि बिहान ६ बजेसम्म प्रणाली प्रयोग गर्न सकिँदैन। बुझ्नुहोस् र आवश्यक डेटाको ब्याकअप गर्नुहोस्।", ru: "Из-за технического обслуживания система будет недоступна с полуночи до 6 утра завтра. Просим понимания и сделайте резервную копию необходимых данных.", si: "නඩත්තු වැඩ හේතුවෙන්, අද මධ්‍යම රාත්‍රියේ සිට හෙට උදේ 6 දක්වා පද්ධතිය භාවිත කළ නොහැක. කරුණාකර තේරුම් ගෙන අවශ්‍ය දත්ත උපස්ථ කරන්න." },
         choices: [
           "午前0時から6時までシステムが利用できる",
           "午前0時から6時までシステムが利用できない",
@@ -22119,7 +22143,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "メンテナンス = pemeliharaan, ご利用いただけません = tidak dapat digunakan, バックアップ = backup",
+          { id: "メンテナンス = pemeliharaan, ご利用いただけません = tidak dapat digunakan, バックアップ = backup", en: "メンテナンス = maintenance, ご利用いただけません = cannot be used, バックアップ = backup", ja: "メンテナンス＝メンテナンス、ご利用いただけません＝ご利用いただけません、バックアップ＝バックアップ", zh: "メンテナンス＝维护，ご利用いただけません＝无法使用，バックアップ＝备份", ko: "メンテナンス＝유지보수, ご利用いただけません＝이용하실 수 없음, バックアップ＝백업", vi: "メンテナンス = bảo trì, ご利用いただけません = không thể sử dụng, バックアップ = sao lưu", my: "メンテナンス = ပြုပြင်ထိန်းသိမ်းမှု, ご利用いただけません = အသုံးပြုလို့မရ, バックアップ = ကူးယူသိမ်းဆည်းခြင်း", ne: "メンテナンス = मर्मत, ご利用いただけません = प्रयोग गर्न नसकिने, バックアップ = ब्याकअप", ru: "メンテナンス = техобслуживание, ご利用いただけません = недоступно, バックアップ = резервная копия", si: "メンテナンス = නඩත්තුව, ご利用いただけません = භාවිත කළ නොහැක, バックアップ = උපස්ථය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22127,7 +22151,7 @@ const JLPT_DATA = {
         id: "n2_23",
         title: "もんだい5 — Soal 3",
         jp: "本製品をご使用の際は、添付の取扱説明書をよくお読みいただき、安全上の注意事項を必ず守ってご使用ください。万一、異常が発生した場合は、直ちにご使用を中止し、カスタマーサポートまでご連絡ください。",
-        hint: "Saat menggunakan produk ini, bacalah buku petunjuk terlampir dengan seksama dan patuhi peringatan keselamatan. Jika terjadi gangguan, segera hentikan penggunaan dan hubungi layanan pelanggan.",
+        hint: { id: "Saat menggunakan produk ini, bacalah buku petunjuk terlampir dengan seksama dan patuhi peringatan keselamatan. Jika terjadi gangguan, segera hentikan penggunaan dan hubungi layanan pelanggan.", en: "When using this product, carefully read the attached manual and follow the safety precautions. If a malfunction occurs, immediately stop use and contact customer support.", ja: "この製品をご使用の際は、添付の取扱説明書をよくお読みいただき、安全上の注意事項をお守りください。万一異常が発生した場合は、すぐに使用を中止し、カスタマーサポートにご連絡ください。", zh: "使用本产品时，请仔细阅读附带的说明书，遵守安全注意事项。万一发生异常，请立即停止使用并联系客服支持。", ko: "이 제품을 사용하실 때는 첨부된 취급설명서를 잘 읽으시고 안전상의 주의사항을 지켜주세요. 만일 이상이 발생하면 즉시 사용을 중지하고 고객지원센터에 연락해 주세요.", vi: "Khi sử dụng sản phẩm này, hãy đọc kỹ hướng dẫn sử dụng đính kèm và tuân thủ các lưu ý an toàn. Nếu có bất thường xảy ra, hãy ngừng sử dụng ngay và liên hệ bộ phận hỗ trợ khách hàng.", my: "ဒီထုတ်ကုန်ကို အသုံးပြုတဲ့အခါ ပူးတွဲပါ လမ်းညွှန်စာအုပ်ကို သေချာဖတ်ပြီး ဘေးကင်းရေးသတိပေးချက်များကို လိုက်နာပါ။ တစ်စုံတစ်ရာ ပုံမှန်မဟုတ်တာတွေ့ရင် ချက်ချင်းအသုံးပြုမှုရပ်ပြီး customer support ကို ဆက်သွယ်ပါ။", ne: "यो उत्पादन प्रयोग गर्दा, संलग्न नियमावली राम्ररी पढ्नुहोस् र सुरक्षा सावधानीहरू पालना गर्नुहोस्। कुनै असामान्यता भएमा, तुरुन्तै प्रयोग बन्द गरी ग्राहक सहायतालाई सम्पर्क गर्नुहोस्।", ru: "При использовании этого продукта внимательно прочитайте прилагаемую инструкцию и соблюдайте меры безопасности. При возникновении неисправности немедленно прекратите использование и обратитесь в службу поддержки клиентов.", si: "මෙම නිෂ්පාදනය භාවිත කරන විට, අමුණා ඇති උපදෙස් පොත හොඳින් කියවා ආරක්ෂක අවවාද පිළිපදින්න. යම් අසාමාන්‍යතාවක් ඇති වුවහොත්, වහාම භාවිතය නවත්වා පාරිභෝගික සහාය අමතන්න." },
         choices: [
           "取扱説明書を読まずに使用しても良い",
           "安全上の注意事項を守る必要がある",
@@ -22136,7 +22160,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "取扱説明書 = buku petunjuk, 安全上の注意事項 = peringatan keselamatan, 万一 = jika terjadi, カスタマーサポート = layanan pelanggan",
+          { id: "取扱説明書 = buku petunjuk, 安全上の注意事項 = peringatan keselamatan, 万一 = jika terjadi, カスタマーサポート = layanan pelanggan", en: "取扱説明書 = instruction manual, 安全上の注意事項 = safety precautions, 万一 = in the unlikely event, カスタマーサポート = customer support", ja: "取扱説明書＝取扱説明書、安全上の注意事項＝安全上の注意事項、万一＝万一、カスタマーサポート＝カスタマーサポート", zh: "取扱説明書＝说明书，安全上の注意事項＝安全注意事项，万一＝万一，カスタマーサポート＝客服支持", ko: "取扱説明書＝취급설명서, 安全上の注意事項＝안전상의 주의사항, 万一＝만일, カスタマーサポート＝고객지원", vi: "取扱説明書 = hướng dẫn sử dụng, 安全上の注意事項 = lưu ý an toàn, 万一 = trong trường hợp bất trắc, カスタマーサポート = hỗ trợ khách hàng", my: "取扱説明書 = လမ်းညွှန်စာအုပ်, 安全上の注意事項 = ဘေးကင်းရေးသတိပေးချက်, 万一 = တစ်စုံတစ်ရာဖြစ်လျှင်, カスタマーサポート = customer support", ne: "取扱説明書 = नियमावली, 安全上の注意事項 = सुरक्षा सावधानी, 万一 = अकस्मात, カスタマーサポート = ग्राहक सहायता", ru: "取扱説明書 = инструкция, 安全上の注意事項 = меры безопасности, 万一 = в случае чего, カスタマーサポート = служба поддержки", si: "取扱説明書 = උපදෙස් පොත, 安全上の注意事項 = ආරක්ෂක අවවාද, 万一 = හදිසියේ, カスタマーサポート = පාරිභෝගික සහාය" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -22144,7 +22168,7 @@ const JLPT_DATA = {
         id: "n2_24",
         title: "もんだい5 — Soal 4",
         jp: "この研修に参加される方は、事前にeラーニングシステムにて基礎知識の学習を完了しておいてください。研修当日は、学習内容を確認した上で、実践的な演習を行います。",
-        hint: "Peserta pelatihan ini, harap selesaikan pembelajaran pengetahuan dasar melalui sistem e-learning sebelumnya. Pada hari pelatihan, setelah memeriksa materi, akan dilakukan latihan praktis.",
+        hint: { id: "Peserta pelatihan ini, harap selesaikan pembelajaran pengetahuan dasar melalui sistem e-learning sebelumnya. Pada hari pelatihan, setelah memeriksa materi, akan dilakukan latihan praktis.", en: "Participants of this training should complete basic knowledge learning via the e-learning system in advance. On the training day, after checking the material, hands-on practice will be conducted.", ja: "この研修の参加者は、事前にeラーニングシステムで基礎知識の学習を終わらせてください。研修当日は、内容を確認した上で、実践演習を行います。", zh: "本次培训的参与者请事先通过e-learning系统完成基础知识学习。培训当天，在确认内容后将进行实践演习。", ko: "이번 연수 참가자는 사전에 e러닝 시스템으로 기초 지식 학습을 마쳐주세요. 연수 당일에는 내용을 확인한 후 실습을 진행합니다.", vi: "Người tham gia khóa đào tạo này hãy hoàn thành việc học kiến thức cơ bản qua hệ thống e-learning trước. Vào ngày đào tạo, sau khi kiểm tra nội dung, sẽ tiến hành thực hành.", my: "ဒီသင်တန်းသို့ ပါဝင်သူများ ကြိုတင်၍ e-learning စနစ်ဖြင့် အခြေခံအသိပညာသင်ယူမှု ပြီးစီးအောင်လုပ်ပါ။ သင်တန်းနေ့မှာ အကြောင်းအရာစစ်ဆေးပြီးနောက် လက်တွေ့လေ့ကျင့်မှုပြုလုပ်ပါမယ်။", ne: "यस तालिमका सहभागीहरूले पहिले नै ई-लर्निङ प्रणालीमा आधारभूत ज्ञान सिकाइ पूरा गर्नुहोस्। तालिमको दिन, सामग्री जाँचेपछि व्यावहारिक अभ्यास गरिनेछ।", ru: "Участники этого тренинга должны заранее завершить изучение базовых знаний через систему электронного обучения. В день тренинга после проверки материала будет проведена практическая тренировка.", si: "මෙම පුහුණුවේ සහභාගිවන්නන් කලින් e-learning පද්ධතිය හරහා මූලික දැනුම ඉගෙනීම අවසන් කරන්න. පුහුණු දිනයේ, අන්තර්ගතය පරීක්ෂා කිරීමෙන් පසු ප්‍රායෝගික අභ්‍යාස පවත්වනු ලැබේ." },
         choices: [
           "事前学習が必要だ",
           "事前学習は不要だ",
@@ -22153,7 +22177,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "事前に = sebelumnya, eラーニング = e-learning, 基礎知識 = pengetahuan dasar, 演習 = latihan praktis",
+          { id: "事前に = sebelumnya, eラーニング = e-learning, 基礎知識 = pengetahuan dasar, 演習 = latihan praktis", en: "事前に = in advance, eラーニング = e-learning, 基礎知識 = basic knowledge, 演習 = practice exercise", ja: "事前に＝事前に、eラーニング＝eラーニング、基礎知識＝基礎知識、演習＝演習", zh: "事前に＝事先，eラーニング＝网络学习，基礎知識＝基础知识，演習＝演习", ko: "事前に＝사전에, eラーニング＝이러닝, 基礎知識＝기초 지식, 演習＝실습", vi: "事前に = trước, eラーニング = học trực tuyến, 基礎知識 = kiến thức cơ bản, 演習 = thực hành", my: "事前に = ကြိုတင်၍, eラーニング = e-learning, 基礎知識 = အခြေခံအသိပညာ, 演習 = လက်တွေ့လေ့ကျင့်မှု", ne: "事前に = अगावै, eラーニング = ई-लर्निङ, 基礎知識 = आधारभूत ज्ञान, 演習 = व्यावहारिक अभ्यास", ru: "事前に = заранее, eラーニング = электронное обучение, 基礎知識 = базовые знания, 演習 = практическое упражнение", si: "事前に = කලින්, eラーニング = e-learning, 基礎知識 = මූලික දැනුම, 演習 = ප්‍රායෝගික අභ්‍යාසය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22161,7 +22185,7 @@ const JLPT_DATA = {
         id: "n2_25",
         title: "もんだい5 — Soal 5",
         jp: "このエレベーターは、11時から15時まで運休です。なお、運休時間中は、隣のビルにある非常用階段をご利用ください。ご不便をおかけしますが、ご理解のほどよろしくお願いいたします。",
-        hint: "Elevator ini tidak beroperasi dari jam 11 sampai 15. Selama waktu itu, gunakan tangga darurat di gedung sebelah. Mohon maaf atas ketidaknyamanannya dan terima kasih atas pengertiannya.",
+        hint: { id: "Elevator ini tidak beroperasi dari jam 11 sampai 15. Selama waktu itu, gunakan tangga darurat di gedung sebelah. Mohon maaf atas ketidaknyamanannya dan terima kasih atas pengertiannya.", en: "This elevator is out of service from 11 to 15. During that time, use the emergency stairs in the next building. We apologize for the inconvenience and thank you for your understanding.", ja: "このエレベーターは11時から15時まで運休します。その間は、隣の建物の非常用階段をご利用ください。ご不便をおかけしますが、ご理解のほどよろしくお願いいたします。", zh: "这台电梯从11点到15点停止运行。此期间请使用隔壁大楼的紧急楼梯。给您带来不便，敬请谅解。", ko: "이 엘리베이터는 11시부터 15시까지 운행이 중단됩니다. 그동안은 옆 건물의 비상계단을 이용해 주세요. 불편을 드려 죄송하지만 양해 부탁드립니다.", vi: "Thang máy này ngừng hoạt động từ 11 giờ đến 15 giờ. Trong thời gian đó, vui lòng sử dụng cầu thang khẩn cấp ở tòa nhà bên cạnh. Xin lỗi vì sự bất tiện, mong quý vị thông cảm.", my: "ဒီဓာတ်လှေကားက ၁၁နာရီကနေ ၁၅နာရီအထိ ရပ်ထားပါတယ်။ အဲဒီအချိန်အတွင်း ဘေးအဆောက်အအုံရဲ့ အရေးပေါ်လှေကားကို သုံးပါ။ အနှောင့်အယှက်ဖြစ်စေမှာ တောင်းပန်ပါတယ်၊ နားလည်ပေးပါ။", ne: "यो लिफ्ट ११ बजेदेखि १५ बजेसम्म बन्द रहन्छ। त्यस बेला, छेउको भवनको आपत्कालीन सिँढी प्रयोग गर्नुहोस्। असुविधाको लागि माफी चाहन्छौं, बुझ्नुहोस्।", ru: "Этот лифт не работает с 11 до 15 часов. В это время пользуйтесь аварийной лестницей соседнего здания. Приносим извинения за неудобства и благодарим за понимание.", si: "මේ එලවේටරය 11 සිට 15 දක්වා ක්‍රියා විරහිතයි. ඒ කාලය තුළ, යාබද ගොඩනැගිල්ලේ හදිසි පඩිපෙළ භාවිත කරන්න. අපහසුතාවයට කණගාටුයි, තේරුම් ගැනීමට ස්තූතියි." },
         choices: [
           "11時から15時までエレベーターが使える",
           "11時から15時までエレベーターが使えない",
@@ -22170,7 +22194,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "運休 = tidak beroperasi, 非常用階段 = tangga darurat, ご不便をおかけします = maaf atas ketidaknyamanan",
+          { id: "運休 = tidak beroperasi, 非常用階段 = tangga darurat, ご不便をおかけします = maaf atas ketidaknyamanan", en: "運休 = out of service, 非常用階段 = emergency stairs, ご不便をおかけします = sorry for the inconvenience", ja: "運休＝運休、非常用階段＝非常用階段、ご不便をおかけします＝ご不便をおかけします", zh: "運休＝停止运行，非常用階段＝紧急楼梯，ご不便をおかけします＝给您带来不便", ko: "運休＝운행 중단, 非常用階段＝비상계단, ご不便をおかけします＝불편을 드려 죄송합니다", vi: "運休 = ngừng hoạt động, 非常用階段 = cầu thang khẩn cấp, ご不便をおかけします = xin lỗi vì bất tiện", my: "運休 = ရပ်ထားခြင်း, 非常用階段 = အရေးပေါ်လှေကား, ご不便をおかけします = အနှောင့်အယှက်အတွက်တောင်းပန်ပါသည်", ne: "運休 = बन्द, 非常用階段 = आपत्कालीन सिँढी, ご不便をおかけします = असुविधाको लागि माफी", ru: "運休 = не работает, 非常用階段 = аварийная лестница, ご不便をおかけします = извините за неудобства", si: "運休 = ක්‍රියා විරහිත, 非常用階段 = හදිසි පඩිපෙළ, ご不便をおかけします = අපහසුතාවයට කණගාටුයි" },
         category: "transportasi",
         difficulty: 5,
       },
@@ -22187,7 +22211,7 @@ const JLPT_DATA = {
         id: "n1_1",
         title: "もんだい1 — Soal 1",
         jp: "政府は、少子化対策として、育児休業制度の拡充を検討している。",
-        hint: "Pemerintah sedang mempertimbangkan perluasan sistem cuti mengasuh anak sebagai kebijakan mengatasi penurunan kelahiran.",
+        hint: { id: "Pemerintah sedang mempertimbangkan perluasan sistem cuti mengasuh anak sebagai kebijakan mengatasi penurunan kelahiran.", en: "The government is considering expanding the childcare leave system as a policy to address the declining birthrate.", ja: "政府は少子化対策として、育児休業制度の拡充を検討しています。", zh: "政府正在考虑扩大育儿假制度，作为应对少子化的政策。", ko: "정부는 저출산 대책으로 육아휴직 제도 확충을 검토하고 있습니다.", vi: "Chính phủ đang xem xét mở rộng chế độ nghỉ chăm sóc con như một chính sách đối phó với tỷ lệ sinh giảm.", my: "အစိုးရက ကလေးမွေးဖွားနှုန်းကျဆင်းမှုကို ဖြေရှင်းဖို့ မူဝါဒတစ်ခုအနေနဲ့ ကလေးထိန်းခွင့်စနစ်ကို တိုးချဲ့ဖို့ စဉ်းစားနေပါတယ်။", ne: "सरकारले कम जन्मदर सम्बोधन गर्ने नीतिको रूपमा बालबालिका हेरचाह बिदा प्रणाली विस्तार गर्ने विचार गरिरहेको छ।", ru: "Правительство рассматривает расширение системы отпуска по уходу за ребёнком как меру для решения проблемы снижения рождаемости.", si: "රජය දරු ප්‍රසූතිය අඩුවීමට විසඳුමක් ලෙස දරු රැකවරණ නිවාඩු ක්‍රමය පුළුල් කිරීම සලකා බලමින් සිටී." },
         choices: [
           "少子化対策として、育児休業制度が拡充された",
           "少子化対策について、育児休業制度の拡充が検討されている",
@@ -22196,7 +22220,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "検討している = sedang mempertimbangkan, 拡充 = perluasan, 少子化 = penurunan kelahiran",
+          { id: "検討している = sedang mempertimbangkan, 拡充 = perluasan, 少子化 = penurunan kelahiran", en: "検討している = considering, 拡充 = expansion, 少子化 = declining birthrate", ja: "検討している＝検討している、拡充＝拡充、少子化＝少子化", zh: "検討している＝正在考虑，拡充＝扩大，少子化＝少子化", ko: "検討している＝검토 중, 拡充＝확충, 少子化＝저출산", vi: "検討している = đang xem xét, 拡充 = mở rộng, 少子化 = tỷ lệ sinh giảm", my: "検討している = စဉ်းစားနေခြင်း, 拡充 = တိုးချဲ့ခြင်း, 少子化 = ကလေးမွေးဖွားနှုန်းကျဆင်းခြင်း", ne: "検討している = विचार गर्दै, 拡充 = विस्तार, 少子化 = कम जन्मदर", ru: "検討している = рассматривает, 拡充 = расширение, 少子化 = снижение рождаемости", si: "検討している = සලකා බලමින්, 拡充 = පුළුල් කිරීම, 少子化 = දරු ප්‍රසූතිය අඩුවීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22204,7 +22228,7 @@ const JLPT_DATA = {
         id: "n1_2",
         title: "もんだい1 — Soal 2",
         jp: "当社は、来年度より、従業員の働き方改革を推進するために、フレックスタイム制度を導入する予定である。",
-        hint: "Perusahaan kami berencana memperkenalkan sistem jam kerja fleksibel mulai tahun depan untuk mendorong reformasi cara kerja karyawan.",
+        hint: { id: "Perusahaan kami berencana memperkenalkan sistem jam kerja fleksibel mulai tahun depan untuk mendorong reformasi cara kerja karyawan.", en: "Our company plans to introduce a flexible working hours system starting next fiscal year to promote work style reform for employees.", ja: "当社は来年度より、社員の働き方改革を推進するため、フレックスタイム制度を導入する予定です。", zh: "本公司计划从下一财年起引入弹性工作时间制度，以推动员工工作方式改革。", ko: "당사는 내년도부터 직원의 근무 방식 개혁을 추진하기 위해 유연근무제를 도입할 예정입니다.", vi: "Công ty chúng tôi dự định giới thiệu chế độ giờ làm việc linh hoạt từ năm tài chính sau để thúc đẩy cải cách phương thức làm việc của nhân viên.", my: "ကျွန်ုပ်တို့ကုမ္ပဏီက နောက်ဘဏ္ဍာရေးနှစ်ကနေ ဝန်ထမ်းများရဲ့ အလုပ်ပုံစံပြုပြင်ပြောင်းလဲရေးကို မြှင့်တင်ဖို့ လိုက်လျောညီထွေအလုပ်ချိန်စနစ်ကို စတင်အသုံးပြုဖို့ စီစဉ်ထားပါတယ်။", ne: "हाम्रो कम्पनीले अर्को आर्थिक वर्षदेखि, कर्मचारीको कार्य शैली सुधार प्रवर्द्धन गर्न लचिलो कार्य समय प्रणाली सुरु गर्ने योजना बनाएको छ।", ru: "Наша компания планирует ввести гибкий график работы со следующего финансового года для продвижения реформы стиля работы сотрудников.", si: "අපගේ සමාගම ලබන මූල්‍ය වර්ෂයේ සිට, සේවකයන්ගේ කාර්ය රටාව ප්‍රතිසංස්කරණය ප්‍රවර්ධනය කිරීම සඳහා නම්‍යශීලී වැඩ වේලා ක්‍රමය හඳුන්වා දීමට සැලසුම් කර ඇත." },
         choices: [
           "来年度からフレックスタイム制度が導入される",
           "今年度から働き方改革が始まる",
@@ -22213,7 +22237,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "来年度より = mulai tahun depan, 導入する予定 = berencana memperkenalkan, 推進 = mendorong",
+          { id: "来年度より = mulai tahun depan, 導入する予定 = berencana memperkenalkan, 推進 = mendorong", en: "来年度より = starting next fiscal year, 導入する予定 = plan to introduce, 推進 = to promote", ja: "来年度より＝来年度より、導入する予定＝導入する予定、推進＝推進", zh: "来年度より＝从下一财年起，導入する予定＝计划引入，推進＝推动", ko: "来年度より＝내년도부터, 導入する予定＝도입할 예정, 推進＝추진", vi: "来年度より = từ năm tài chính sau, 導入する予定 = dự định giới thiệu, 推進 = thúc đẩy", my: "来年度より = နောက်ဘဏ္ဍာရေးနှစ်ကနေ, 導入する予定 = စတင်အသုံးပြုဖို့စီစဉ်ထားခြင်း, 推進 = မြှင့်တင်ခြင်း", ne: "来年度より = अर्को आर्थिक वर्षदेखि, 導入する予定 = सुरु गर्ने योजना, 推進 = प्रवर्द्धन", ru: "来年度より = со следующего финансового года, 導入する予定 = планируют ввести, 推進 = продвижение", si: "来年度より = ලබන මූල්‍ය වර්ෂයේ සිට, 導入する予定 = හඳුන්වා දීමට සැලසුම්, 推進 = ප්‍රවර්ධනය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22221,7 +22245,7 @@ const JLPT_DATA = {
         id: "n1_3",
         title: "もんだい1 — Soal 3",
         jp: "最近の調査によると、若者の投票率が前回の選挙と比較して、約5パーセントポイント上昇したことが明らかになった。",
-        hint: "Berdasarkan survei terbaru, tingkat partisipasi pemilih pemuda meningkat sekitar 5 poin persentase dibandingkan pemilu sebelumnya.",
+        hint: { id: "Berdasarkan survei terbaru, tingkat partisipasi pemilih pemuda meningkat sekitar 5 poin persentase dibandingkan pemilu sebelumnya.", en: "According to a recent survey, youth voter turnout increased by about 5 percentage points compared to the previous election.", ja: "最近の調査によると、若者の投票率は前回の選挙に比べて約5ポイント上昇しました。", zh: "根据最近的调查，年轻人的投票率比上次选举提高了约5个百分点。", ko: "최근 조사에 따르면 젊은층 투표율이 지난 선거보다 약 5포인트 상승했습니다.", vi: "Theo khảo sát gần đây, tỷ lệ cử tri trẻ đi bỏ phiếu tăng khoảng 5 điểm phần trăm so với cuộc bầu cử trước.", my: "မကြာသေးမီက စစ်တမ်းအရ လူငယ်ရွေးကောက်ပွဲဆန္ဒမဲပေးနှုန်းက ပြီးခဲ့တဲ့ရွေးကောက်ပွဲနဲ့ယှဉ်ရင် ၅ရာခိုင်နှုန်းခန့် တိုးလာခဲ့ပါတယ်။", ne: "हालैको सर्वेक्षणअनुसार, युवा मतदाता उपस्थिति दर अघिल्लो निर्वाचनको तुलनामा लगभग ५ प्रतिशत बिन्दु बढेको छ।", ru: "Согласно недавнему опросу, явка молодых избирателей выросла примерно на 5 процентных пунктов по сравнению с предыдущими выборами.", si: "මෑත සමීක්ෂණයකට අනුව, තරුණ ඡන්දදායක සහභාගිත්වය පෙර මැතිවරණයට සාපේක්ෂව ආසන්න වශයෙන් ප්‍රතිශත ලකුණු 5කින් ඉහළ ගියේය." },
         choices: [
           "若者の投票率は前回より約5%減少した",
           "若者の投票率は前回より約5%上昇した",
@@ -22230,7 +22254,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "投票率 = tingkat partisipasi pemilih, 上昇 = meningkat, 約5% = sekitar 5%",
+          { id: "投票率 = tingkat partisipasi pemilih, 上昇 = meningkat, 約5% = sekitar 5%", en: "投票率 = voter turnout, 上昇 = rise, 約5% = about 5%", ja: "投票率＝投票率、上昇＝上昇、約5%＝約5%", zh: "投票率＝投票率，上昇＝上升，約5%＝约5%", ko: "投票率＝투표율, 上昇＝상승, 約5%＝약 5%", vi: "投票率 = tỷ lệ đi bầu, 上昇 = tăng, 約5% = khoảng 5%", my: "投票率 = ဆန္ဒမဲပေးနှုန်း, 上昇 = တက်လာခြင်း, 約5% = ၅%ခန့်", ne: "投票率 = मतदाता उपस्थिति दर, 上昇 = वृद्धि, 約5% = लगभग ५%", ru: "投票率 = явка избирателей, 上昇 = рост, 約5% = около 5%", si: "投票率 = ඡන්ද දායක අනුපාතය, 上昇 = ඉහළ යාම, 約5% = 5%ක් පමණ" },
         category: "transportasi",
         difficulty: 5,
       },
@@ -22238,7 +22262,7 @@ const JLPT_DATA = {
         id: "n1_4",
         title: "もんだい1 — Soal 4",
         jp: "世界的なインフレーションの影響により、原材料費が高騰している。このままコストが上昇し続ければ、製品価格の見直しを余儀なくされるだろう。",
-        hint: "Akibat inflasi global, biaya bahan baku melonjak. Jika biaya terus meningkat, akan terpaksa meninjau ulang harga produk.",
+        hint: { id: "Akibat inflasi global, biaya bahan baku melonjak. Jika biaya terus meningkat, akan terpaksa meninjau ulang harga produk.", en: "Due to global inflation, raw material costs have soared. If costs keep rising, product prices will inevitably need to be reviewed.", ja: "世界的なインフレーションにより、原材料費が高騰しています。コストが上昇し続ければ、製品価格の見直しを余儀なくされるでしょう。", zh: "由于全球通胀，原材料成本飙升。如果成本持续上涨，将不得不重新审视产品价格。", ko: "세계적인 인플레이션으로 원자재 비용이 급등하고 있습니다. 비용이 계속 상승하면 제품 가격 재검토가 불가피할 것입니다.", vi: "Do lạm phát toàn cầu, chi phí nguyên vật liệu tăng vọt. Nếu chi phí tiếp tục tăng, sẽ phải xem xét lại giá sản phẩm.", my: "ကမ္ဘာလုံးဆိုင်ရာ ငွေကြေးဖောင်းပွမှုကြောင့် ကုန်ကြမ်းစျေးနှုန်း မြင့်တက်နေပါတယ်။ ကုန်ကျစရိတ် ဆက်တိုက်တက်လာရင် ထုတ်ကုန်စျေးနှုန်းကို ပြန်စဉ်းစားရန် မလွှဲမရှောင်သာဖြစ်လာပါလိမ့်မယ်။", ne: "विश्वव्यापी मुद्रास्फीतिका कारण, कच्चा पदार्थको लागत बढेको छ। लागत बढ्दै गयो भने, उत्पादन मूल्य पुनरावलोकन गर्न बाध्य हुनेछ।", ru: "Из-за глобальной инфляции стоимость сырья взлетела. Если расходы продолжат расти, придётся пересмотреть цены на продукцию.", si: "ගෝලීය උද්ධමනය හේතුවෙන්, අමුද්‍රව්‍ය පිරිවැය ඉහළ ගොස් ඇත. පිරිවැය ඉහළ යනවා නම්, නිෂ්පාදන මිල නැවත සලකා බැලීමට බල කෙරෙනු ඇත." },
         choices: [
           "原材料費の高騰により、製品価格を据え置く",
           "インフレーションの影響で、製品価格の見直しを検討する",
@@ -22247,7 +22271,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "インフレーション = inflasi, 高騰 = melonjak, 余儀なくされる = terpaksa",
+          { id: "インフレーション = inflasi, 高騰 = melonjak, 余儀なくされる = terpaksa", en: "インフレーション = inflation, 高騰 = soaring, 余儀なくされる = to be forced to", ja: "インフレーション＝インフレーション、高騰＝高騰、余儀なくされる＝余儀なくされる", zh: "インフレーション＝通货膨胀，高騰＝飙升，余儀なくされる＝被迫", ko: "インフレーション＝인플레이션, 高騰＝급등, 余儀なくされる＝불가피함", vi: "インフレーション = lạm phát, 高騰 = tăng vọt, 余儀なくされる = bị buộc phải", my: "インフレーション = ငွေကြေးဖောင်းပွမှု, 高騰 = မြင့်တက်ခြင်း, 余儀なくされる = မလွှဲမရှောင်သာဖြစ်ခြင်း", ne: "インフレーション = मुद्रास्फीति, 高騰 = तीव्र वृद्धि, 余儀なくされる = बाध्य हुनु", ru: "インフレーション = инфляция, 高騰 = резкий рост, 余儀なくされる = быть вынужденным", si: "インフレーション = උද්ධමනය, 高騰 = ඉහළ යාම, 余儀なくされる = බල කිරීමට ලක් වීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22255,7 +22279,7 @@ const JLPT_DATA = {
         id: "n1_5",
         title: "もんだい1 — Soal 5",
         jp: "今月から施行された新しい法律では、企業は従業員の残業時間を月45時間以内に制限することが義務付けられている。",
-        hint: "Dalam undang-undang baru yang mulai berlaku bulan ini, perusahaan diwajibkan membatasi jam lembur karyawan hingga 45 jam per bulan.",
+        hint: { id: "Dalam undang-undang baru yang mulai berlaku bulan ini, perusahaan diwajibkan membatasi jam lembur karyawan hingga 45 jam per bulan.", en: "Under the new law that took effect this month, companies are required to limit employees' overtime to 45 hours per month.", ja: "今月施行された新しい法律では、企業は社員の残業時間を月45時間までに制限することが義務付けられています。", zh: "根据本月生效的新法律，企业被要求将员工加班时间限制在每月45小时以内。", ko: "이번 달 시행된 새 법률에서는 기업이 직원의 초과근무 시간을 월 45시간까지 제한하도록 의무화되어 있습니다.", vi: "Theo luật mới có hiệu lực từ tháng này, các công ty được yêu cầu giới hạn giờ làm thêm của nhân viên ở mức 45 giờ mỗi tháng.", my: "ဒီလမှစတင်အာဏာတည်တဲ့ ဥပဒေအသစ်အရ ကုမ္ပဏီများသည် ဝန်ထမ်းများရဲ့ အချိန်ပိုအလုပ်ချိန်ကို လစဉ် ၄၅နာရီအထိ ကန့်သတ်ရန် တာဝန်ရှိပါတယ်။", ne: "यस महिनादेखि लागू भएको नयाँ कानूनमा, कम्पनीहरूले कर्मचारीको ओभरटाइम घण्टा महिनाको ४५ घण्टासम्म सीमित गर्न बाध्यकारी छ।", ru: "Согласно новому закону, вступившему в силу в этом месяце, компании обязаны ограничивать сверхурочные часы сотрудников до 45 часов в месяц.", si: "මේ මාසේ බලාත්මක වූ නව නීතියට අනුව, සමාගම් සේවකයන්ගේ අතිකාල පැය මසකට 45ක් දක්වා සීමා කිරීමට බැඳී සිටී." },
         choices: [
           "残業時間は月45時間までに制限されている",
           "残業時間に制限はない",
@@ -22264,7 +22288,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "施行された = mulai berlaku, 義務付けられている = diwajibkan, 制限 = membatasi",
+          { id: "施行された = mulai berlaku, 義務付けられている = diwajibkan, 制限 = membatasi", en: "施行された = came into effect, 義務付けられている = is required, 制限 = to limit", ja: "施行された＝施行された、義務付けられている＝義務付けられている、制限＝制限", zh: "施行された＝已生效，義務付けられている＝被要求，制限＝限制", ko: "施行された＝시행되었다, 義務付けられている＝의무화되어 있다, 制限＝제한", vi: "施行された = có hiệu lực, 義務付けられている = được yêu cầu, 制限 = giới hạn", my: "施行された = အာဏာတည်ခြင်း, 義務付けられている = တာဝန်ရှိခြင်း, 制限 = ကန့်သတ်ခြင်း", ne: "施行された = लागू भएको, 義務付けられている = बाध्यकारी, 制限 = सीमित", ru: "施行された = вступил в силу, 義務付けられている = обязаны, 制限 = ограничение", si: "施行された = බලාත්මක වූ, 義務付けられている = බැඳී සිටී, 制限 = සීමා කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22276,7 +22300,7 @@ const JLPT_DATA = {
         id: "n1_6",
         title: "もんだい2 — Soal 1",
         jp: "当該プロジェクトの進捗状況について、来週の月曜日に中間報告を行う予定です。ただし、現時点では、予算の執行状況にやや遅れが生じているため、報告書の作成には慎重を期す必要があります。",
-        hint: "Mengenai kemajuan proyek tersebut, kami berencana melakukan laporan tengah pada hari Senin depan. Namun, saat ini ada sedikit keterlambatan dalam pelaksanaan anggaran, sehingga diperlukan kehati-hatian dalam pembuatan laporan.",
+        hint: { id: "Mengenai kemajuan proyek tersebut, kami berencana melakukan laporan tengah pada hari Senin depan. Namun, saat ini ada sedikit keterlambatan dalam pelaksanaan anggaran, sehingga diperlukan kehati-hatian dalam pembuatan laporan.", en: "Regarding the progress of the project, we plan to give an interim report next Monday. However, there is currently a slight delay in budget execution, so care is needed in preparing the report.", ja: "プロジェクトの進捗状況について、来週の月曜日に中間報告を行う予定です。でも、現在予算執行に若干の遅れが出ているため、報告書の作成には慎重を期す必要があります。", zh: "关于该项目的进展情况，我们计划下周一进行中期报告。但目前预算执行有些延迟，因此报告的编制需要谨慎。", ko: "프로젝트 진행 상황에 대해 다음 주 월요일에 중간 보고를 할 예정입니다. 하지만 현재 예산 집행에 다소 지연이 있어 보고서 작성에 신중을 기할 필요가 있습니다.", vi: "Về tiến độ dự án, chúng tôi dự định báo cáo giữa kỳ vào thứ Hai tuần sau. Tuy nhiên, hiện tại việc thực hiện ngân sách có chút chậm trễ, nên cần thận trọng khi lập báo cáo.", my: "ပရောဂျက်တိုးတက်မှုအခြေအနေနဲ့ပတ်သက်ပြီး လာမည့်တနင်္လာနေ့မှာ အလယ်ကာလအစီရင်ခံစာ ပြုလုပ်ဖို့ စီစဉ်ထားပါတယ်။ ဒါပေမယ့် အခုလက်ရှိ ဘတ်ဂျက်အကောင်အထည်ဖော်မှုမှာ အနည်းငယ် နှောင့်နှေးနေလို့ အစီရင်ခံစာရေးသားရာမှာ သတိထားရန် လိုပါတယ်။", ne: "परियोजनाको प्रगति स्थितिको बारेमा, अर्को सोमबार मध्यावधि रिपोर्ट गर्ने योजना छ। तर, हाल बजेट कार्यान्वयनमा केही ढिलाइ भएकोले रिपोर्ट तयार गर्दा सावधानी आवश्यक छ।", ru: "По поводу хода проекта, мы планируем сделать промежуточный отчёт в следующий понедельник. Однако сейчас наблюдается небольшая задержка в исполнении бюджета, поэтому при подготовке отчёта нужна осторожность.", si: "ව්‍යාපෘතියේ ප්‍රගතිය සම්බන්ධව, ලබන සඳුදා අතරමැදි වාර්තාවක් ලබා දීමට සැලසුම් කර ඇත. ඒත් දැනට අයවැය ක්‍රියාත්මක කිරීමේ සුළු ප්‍රමාදයක් ඇති නිසා, වාර්තාව සකස් කිරීමේදී ප්‍රවේශම් විය යුතුය." },
         choices: [
           "プロジェクトは予定通り進んでいる",
           "中間報告は来週の月曜日に行う",
@@ -22285,7 +22309,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "進捗状況 = kemajuan, 中間報告 = laporan tengah, 慎重を期す = hati-hati",
+          { id: "進捗状況 = kemajuan, 中間報告 = laporan tengah, 慎重を期す = hati-hati", en: "進捗状況 = progress status, 中間報告 = interim report, 慎重を期す = to exercise caution", ja: "進捗状況＝進捗状況、中間報告＝中間報告、慎重を期す＝慎重を期す", zh: "進捗状況＝进展情况，中間報告＝中期报告，慎重を期す＝谨慎行事", ko: "進捗状況＝진행 상황, 中間報告＝중간 보고, 慎重を期す＝신중을 기하다", vi: "進捗状況 = tình trạng tiến độ, 中間報告 = báo cáo giữa kỳ, 慎重を期す = thận trọng", my: "進捗状況 = တိုးတက်မှုအခြေအနေ, 中間報告 = အလယ်ကာလအစီရင်ခံစာ, 慎重を期す = သတိထားခြင်း", ne: "進捗状況 = प्रगति स्थिति, 中間報告 = मध्यावधि रिपोर्ट, 慎重を期す = सावधानी अपनाउनु", ru: "進捗状況 = ход выполнения, 中間報告 = промежуточный отчёт, 慎重を期す = проявлять осторожность", si: "進捗状況 = ප්‍රගති තත්ත්වය, 中間報告 = අතරමැදි වාර්තාව, 慎重を期す = ප්‍රවේශම් වීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22293,7 +22317,7 @@ const JLPT_DATA = {
         id: "n1_7",
         title: "もんだい2 — Soal 2",
         jp: "このたび、長年にわたり当社にご貢献いただいた山田部長が、来月末をもって退職されることになりました。つきましては、今月25日に送別会を開催いたしますので、ぜひご参加ください。",
-        hint: "Kali ini, Bapak Yamada yang telah berkontribusi lama di perusahaan kami akan pensiun akhir bulan depan. Oleh karena itu, akan diadakan acara perpisahan pada tanggal 25 bulan ini, mohon hadir.",
+        hint: { id: "Kali ini, Bapak Yamada yang telah berkontribusi lama di perusahaan kami akan pensiun akhir bulan depan. Oleh karena itu, akan diadakan acara perpisahan pada tanggal 25 bulan ini, mohon hadir.", en: "This time, Mr. Yamada, who has contributed to our company for a long time, will retire at the end of next month. Therefore, a farewell party will be held on the 25th of this month, please attend.", ja: "このたび、長年当社に貢献してくださった山田さんが来月末で退職されます。つきましては、今月25日に送別会を開催いたしますので、ご出席ください。", zh: "这次，长期为本公司做出贡献的山田先生将于下月底退休。为此，本月25日将举办欢送会，敬请出席。", ko: "이번에 오랫동안 당사에 공헌해 주신 야마다 씨가 다음 달 말로 퇴직하십니다. 이에 이번 달 25일에 송별회를 개최하니 참석 부탁드립니다.", vi: "Lần này, ông Yamada, người đã cống hiến lâu năm cho công ty chúng tôi, sẽ nghỉ hưu vào cuối tháng sau. Vì vậy, chúng tôi sẽ tổ chức tiệc chia tay vào ngày 25 tháng này, mong quý vị tham dự.", my: "ဒီတစ်ခါ ကျွန်ုပ်တို့ကုမ္ပဏီမှာ ကြာရှည်စွာ ပံ့ပိုးခဲ့တဲ့ ယမာဒစံ နောက်လကုန်မှာ အငြိမ်းစားယူတော့မှာပါ။ ဒါကြောင့် ဒီလ ၂၅ရက်နေ့မှာ နှုတ်ဆက်ပွဲ ကျင်းပမှာဖြစ်လို့ တက်ရောက်ပေးပါ။", ne: "यसपटक, हाम्रो कम्पनीमा लामो समयदेखि योगदान दिनुभएका यामादाजी अर्को महिनाको अन्त्यमा अवकाश लिनुहुनेछ। त्यसैले, यस महिनाको २५ तारेखमा बिदाइ पार्टी आयोजना गरिनेछ, उपस्थित हुनुहोस्।", ru: "На этот раз господин Ямада, который долгое время вносил вклад в нашу компанию, выйдет на пенсию в конце следующего месяца. В связи с этим 25 числа этого месяца состоится прощальная вечеринка, просим присутствовать.", si: "මෙවර, අපගේ සමාගමට වසර ගණනාවක් දායක වූ යමදා මහතා ලබන මාසේ අග විශ්‍රාම යනවා. එබැවින්, මේ මාසේ 25 වෙනිදා සමුගැනීමේ පාටියක් පවත්වන අතර, කරුණාකර සහභාගී වන්න." },
         choices: [
           "山田部長は来月から異動する",
           "山田部長の送別会は今月25日だ",
@@ -22302,7 +22326,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "退職 = pensiun, 送別会 = acara perpisahan, 開催 = diadakan",
+          { id: "退職 = pensiun, 送別会 = acara perpisahan, 開催 = diadakan", en: "退職 = retirement, 送別会 = farewell party, 開催 = to hold/host", ja: "退職＝退職、送別会＝送別会、開催＝開催", zh: "退職＝退休，送別会＝欢送会，開催＝举办", ko: "退職＝퇴직, 送別会＝송별회, 開催＝개최", vi: "退職 = nghỉ hưu, 送別会 = tiệc chia tay, 開催 = tổ chức", my: "退職 = အငြိမ်းစားယူခြင်း, 送別会 = နှုတ်ဆက်ပွဲ, 開催 = ကျင်းပခြင်း", ne: "退職 = अवकाश, 送別会 = बिदाइ पार्टी, 開催 = आयोजना", ru: "退職 = выход на пенсию, 送別会 = прощальная вечеринка, 開催 = проведение", si: "退職 = විශ්‍රාම යාම, 送別会 = සමුගැනීමේ පාටිය, 開催 = පැවැත්වීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22310,7 +22334,7 @@ const JLPT_DATA = {
         id: "n1_8",
         title: "もんだい2 — Soal 3",
         jp: "気象庁の発表によると、明日から明後日にかけて、関東地方では非常に激しい雨が予想されており、河川の増水や土砂災害に警戒が必要です。",
-        hint: "Menurut pengumuman BMKG, dari besok sampai lusa, diperkirakan hujan sangat deras di wilayah Kanto, dan kewaspadaan diperlukan terhadap banjir sungai dan bencana tanah longsor.",
+        hint: { id: "Menurut pengumuman BMKG, dari besok sampai lusa, diperkirakan hujan sangat deras di wilayah Kanto, dan kewaspadaan diperlukan terhadap banjir sungai dan bencana tanah longsor.", en: "According to the Meteorological Agency's announcement, very heavy rain is expected in the Kanto region from tomorrow through the day after, and caution is needed against river flooding and landslide disasters.", ja: "気象庁の発表によると、明日から明後日にかけて関東地方で非常に激しい雨が予想されており、河川の氾濫や土砂災害への警戒が必要です。", zh: "根据气象厅的发布，从明天到后天，关东地区预计有非常强烈的降雨，需要警惕河流泛滥和土砂灾害。", ko: "기상청 발표에 따르면 내일부터 모레까지 간토 지방에 매우 격렬한 비가 예상되어 하천 범람과 토사재해에 대한 경계가 필요합니다.", vi: "Theo thông báo của Cơ quan Khí tượng, từ ngày mai đến ngày kia, vùng Kanto sẽ có mưa rất lớn, cần cảnh giác với lũ sông và thiên tai sạt lở đất.", my: "မိုးလေဝသကြီးကြပ်ရေးဌာနရဲ့ ကြေညာချက်အရ မနက်ဖြန်ကနေ တစ်ရက်ကြာအထိ Kanto ဒေသမှာ အလွန်ပြင်းထန်တဲ့ မိုးရွာမယ်လို့ ခန့်မှန်းထားပြီး၊ မြစ်ရေလျှံခြင်းနဲ့ မြေပြိုမှုဘေးအန္တရာယ်ကို သတိထားရန် လိုအပ်ပါတယ်။", ne: "मौसम विज्ञान विभागको घोषणाअनुसार, भोलिदेखि पर्सिसम्म कान्तो क्षेत्रमा धेरै तीव्र वर्षा हुने अनुमान गरिएको छ, नदीको बाढी र पहिरो प्रकोपप्रति सतर्कता आवश्यक छ।", ru: "По данным метеорологического агентства, с завтрашнего дня до послезавтра в регионе Канто ожидается очень сильный дождь, необходима осторожность в отношении наводнений рек и оползневых бедствий.", si: "කාලගුණ විද්‍යා දෙපාර්තමේන්තුවේ නිවේදනයට අනුව, හෙට සිට අනිද්දා දක්වා කන්තෝ කලාපයේ අතිශය තදබල වර්ෂාවක් අපේක්ෂා කෙරෙන අතර, ගංගා ගං වතුර සහ නාය යාම් ආපදාවලට ප්‍රවේශම් වීම අවශ්‍යයි." },
         choices: [
           "明日から明後日にかけて雨が予想される",
           "関東地方では雪が降る",
@@ -22319,7 +22343,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "気象庁 = BMKG, 激しい雨 = hujan deras, 警戒 = kewaspadaan",
+          { id: "気象庁 = BMKG, 激しい雨 = hujan deras, 警戒 = kewaspadaan", en: "気象庁 = Meteorological Agency, 激しい雨 = heavy rain, 警戒 = vigilance/caution", ja: "気象庁＝気象庁、激しい雨＝激しい雨、警戒＝警戒", zh: "気象庁＝气象厅，激しい雨＝暴雨，警戒＝警惕", ko: "気象庁＝기상청, 激しい雨＝격렬한 비, 警戒＝경계", vi: "気象庁 = Cơ quan Khí tượng, 激しい雨 = mưa lớn, 警戒 = cảnh giác", my: "気象庁 = မိုးလေဝသကြီးကြပ်ရေးဌာန, 激しい雨 = ပြင်းထန်တဲ့မိုး, 警戒 = သတိထားခြင်း", ne: "気象庁 = मौसम विज्ञान विभाग, 激しい雨 = तीव्र वर्षा, 警戒 = सतर्कता", ru: "気象庁 = метеослужба, 激しい雨 = сильный дождь, 警戒 = настороженность", si: "気象庁 = කාලගුණ විද්‍යා දෙපාර්තමේන්තුව, 激しい雨 = තදබල වර්ෂාව, 警戒 = ප්‍රවේශම්කම" },
         category: "transportasi",
         difficulty: 5,
       },
@@ -22327,7 +22351,7 @@ const JLPT_DATA = {
         id: "n1_9",
         title: "もんだい2 — Soal 4",
         jp: "今期の売上高は、前期比で約3%増加いたしました。これは、主力商品の販売促進キャンペーンが功を奏したことによるものと考えられます。",
-        hint: "Pendapatan periode ini meningkat sekitar 3% dibandingkan periode sebelumnya. Ini dianggap karena kampanye promosi produk utama berhasil.",
+        hint: { id: "Pendapatan periode ini meningkat sekitar 3% dibandingkan periode sebelumnya. Ini dianggap karena kampanye promosi produk utama berhasil.", en: "Revenue this period increased about 3% compared to the previous period. This is considered due to the success of the main product's promotional campaign.", ja: "今期の売上高は前期比約3%増加しました。これは主力製品のプロモーションキャンペーンが功を奏したためと考えられます。", zh: "本期营收比上期增长约3%。这被认为是主力产品的促销活动奏效所致。", ko: "이번 분기 매출은 전기 대비 약 3% 증가했습니다. 이는 주력 제품의 프로모션 캠페인이 주효했기 때문으로 보입니다.", vi: "Doanh thu kỳ này tăng khoảng 3% so với kỳ trước. Điều này được cho là do chiến dịch khuyến mãi sản phẩm chủ lực đã phát huy hiệu quả.", my: "ဒီကာလ ဝင်ငွေက ပြီးခဲ့တဲ့ကာလနဲ့ယှဉ်ရင် ၃%ခန့် တိုးလာခဲ့ပါတယ်။ ဒါက အဓိကထုတ်ကုန်ရဲ့ ပရိုမိုးရှင်းလှုပ်ရှားမှု အောင်မြင်ခဲ့လို့ဖြစ်တယ်လို့ ယူဆပါတယ်။", ne: "यस अवधिको आम्दानी अघिल्लो अवधिको तुलनामा लगभग ३% बढेको छ। यो मुख्य उत्पादनको प्रवर्द्धन अभियान सफल भएकोले भएको मानिन्छ।", ru: "Выручка за этот период выросла примерно на 3% по сравнению с предыдущим периодом. Считается, что это связано с успехом промо-кампании основного продукта.", si: "මෙම කාලසීමාවේ ආදායම පෙර කාලයට සාපේක්ෂව 3%කින් වැඩි විය. මෙයට හේතුව ප්‍රධාන නිෂ්පාදනයේ ප්‍රවර්ධන ව්‍යාපාරය සාර්ථක වීම යැයි සැලකේ." },
         choices: [
           "売上高は前期より減少した",
           "売上高は前期より約3%増加した",
@@ -22336,7 +22360,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "売上高 = pendapatan, 前期比 = dibandingkan periode sebelumnya, 功を奏した = berhasil",
+          { id: "売上高 = pendapatan, 前期比 = dibandingkan periode sebelumnya, 功を奏した = berhasil", en: "売上高 = revenue, 前期比 = compared to previous period, 功を奏した = was successful", ja: "売上高＝売上高、前期比＝前期比、功を奏した＝功を奏した", zh: "売上高＝营收，前期比＝比上期，功を奏した＝奏效", ko: "売上高＝매출액, 前期比＝전기 대비, 功を奏した＝주효했다", vi: "売上高 = doanh thu, 前期比 = so với kỳ trước, 功を奏した = đã phát huy hiệu quả", my: "売上高 = ဝင်ငွေ, 前期比 = ယခင်ကာလနှင့်ယှဉ်, 功を奏した = အောင်မြင်ခြင်း", ne: "売上高 = आम्दानी, 前期比 = अघिल्लो अवधिको तुलनामा, 功を奏した = सफल भएको", ru: "売上高 = выручка, 前期比 = по сравнению с прошлым периодом, 功を奏した = сработало успешно", si: "売上高 = ආදායම, 前期比 = පෙර කාලයට සාපේක්ෂව, 功を奏した = සාර්ථක විය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22344,7 +22368,7 @@ const JLPT_DATA = {
         id: "n1_10",
         title: "もんだい2 — Soal 5",
         jp: "今回の学会では、AI技術の倫理的課題についてのパネルディスカッションが開催され、多くの研究者が参加して活発な議論が交わされた。",
-        hint: "Pada konferensi kali ini, diadakan diskusi panel tentang isu etika teknologi AI, dan banyak peneliti berpartisipasi dalam diskusi yang aktif.",
+        hint: { id: "Pada konferensi kali ini, diadakan diskusi panel tentang isu etika teknologi AI, dan banyak peneliti berpartisipasi dalam diskusi yang aktif.", en: "At this conference, a panel discussion on AI technology ethics issues was held, and many researchers actively participated in the discussion.", ja: "今回の会議では、AI技術の倫理的課題についてパネルディスカッションが行われ、多くの研究者が活発な議論に参加しました。", zh: "本次会议就AI技术伦理问题举行了小组讨论，许多研究人员参与了活跃的讨论。", ko: "이번 회의에서는 AI 기술의 윤리적 과제에 대해 패널 토론이 열려 많은 연구자가 활발한 논의에 참여했습니다.", vi: "Tại hội nghị lần này, một cuộc thảo luận nhóm về các vấn đề đạo đức của công nghệ AI đã được tổ chức, và nhiều nhà nghiên cứu đã tham gia thảo luận sôi nổi.", my: "ဒီအစည်းအဝေးမှာ AI နည်းပညာရဲ့ ကျင့်ဝတ်ဆိုင်ရာပြဿနာနဲ့ပတ်သက်ပြီး panel ဆွေးနွေးပွဲ ကျင်းပခဲ့ပြီး၊ သုတေသီများစွာ တက်ကြွစွာ ဆွေးနွေးမှုမှာ ပါဝင်ခဲ့ကြပါတယ်။", ne: "यस सम्मेलनमा, AI प्रविधिको नैतिक चुनौतीको बारेमा प्यानल छलफल आयोजना गरियो, र धेरै अनुसन्धानकर्ताहरूले सक्रिय छलफलमा भाग लिए।", ru: "На этой конференции состоялась панельная дискуссия по этическим вопросам ИИ-технологий, в которой активно участвовало множество исследователей.", si: "මෙම සම්මන්ත්‍රණයේදී, AI තාක්ෂණයේ ආචාරධාර්මික ගැටලු පිළිබඳ පැනල් සාකච්ඡාවක් පවත්වන ලද අතර, බොහෝ පර්යේෂකයන් සක්‍රිය සාකච්ඡාවකට සහභාගී වූහ." },
         choices: [
           "AI技術の応用について議論された",
           "AI技術の倫理的課題について議論された",
@@ -22353,7 +22377,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "倫理的課題 = isu etika, パネルディスカッション = diskusi panel, 活発な議論 = diskusi aktif",
+          { id: "倫理的課題 = isu etika, パネルディスカッション = diskusi panel, 活発な議論 = diskusi aktif", en: "倫理的課題 = ethical issue, パネルディスカッション = panel discussion, 活発な議論 = active discussion", ja: "倫理的課題＝倫理的課題、パネルディスカッション＝パネルディスカッション、活発な議論＝活発な議論", zh: "倫理的課題＝伦理问题，パネルディスカッション＝小组讨论，活発な議論＝活跃讨论", ko: "倫理的課題＝윤리적 과제, パネルディスカッション＝패널 토론, 活発な議論＝활발한 논의", vi: "倫理的課題 = vấn đề đạo đức, パネルディスカッション = thảo luận nhóm, 活発な議論 = thảo luận sôi nổi", my: "倫理的課題 = ကျင့်ဝတ်ဆိုင်ရာပြဿနာ, パネルディスカッション = panel ဆွေးနွေးပွဲ, 活発な議論 = တက်ကြွသောဆွေးနွေးမှု", ne: "倫理的課題 = नैतिक चुनौती, パネルディスカッション = प्यानल छलफल, 活発な議論 = सक्रिय छलफल", ru: "倫理的課題 = этическая проблема, パネルディスカッション = панельная дискуссия, 活発な議論 = активная дискуссия", si: "倫理的課題 = ආචාරධාර්මික ගැටලුව, パネルディスカッション = පැනල් සාකච්ඡාව, 活発な議論 = සක්‍රිය සාකච්ඡාව" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -22365,7 +22389,7 @@ const JLPT_DATA = {
         id: "n1_11",
         title: "もんだい3 — Soal 1",
         jp: "最近の研究では、十分な睡眠が記憶の定着に重要な役割を果たすことが明らかになっている。また、睡眠不足はストレスの原因にもなるため、生活の質を向上させるためには、質の良い睡眠を確保することが不可欠である。",
-        hint: "Penelitian terbaru menunjukkan bahwa tidur yang cukup memainkan peran penting dalam pembentukan memori. Selain itu, kurang tidur juga dapat menyebabkan stres, sehingga untuk meningkatkan kualitas hidup, memastikan tidur yang berkualitas sangat penting.",
+        hint: { id: "Penelitian terbaru menunjukkan bahwa tidur yang cukup memainkan peran penting dalam pembentukan memori. Selain itu, kurang tidur juga dapat menyebabkan stres, sehingga untuk meningkatkan kualitas hidup, memastikan tidur yang berkualitas sangat penting.", en: "Recent research shows that adequate sleep plays an important role in memory consolidation. Also, lack of sleep can cause stress, so ensuring quality sleep is essential for improving quality of life.", ja: "最近の研究により、十分な睡眠が記憶の定着に重要な役割を果たすことがわかっています。また、睡眠不足はストレスの原因にもなるため、生活の質を高めるには質の良い睡眠を確保することが不可欠です。", zh: "最近的研究表明，充足的睡眠对记忆巩固起着重要作用。此外，睡眠不足也会导致压力，因此为了提高生活质量，确保优质睡眠是必不可少的。", ko: "최근 연구에 따르면 충분한 수면이 기억 정착에 중요한 역할을 한다는 것이 밝혀졌습니다. 또한 수면 부족은 스트레스의 원인도 되기 때문에 삶의 질을 높이려면 양질의 수면을 확보하는 것이 필수적입니다.", vi: "Nghiên cứu gần đây cho thấy giấc ngủ đầy đủ đóng vai trò quan trọng trong việc củng cố trí nhớ. Ngoài ra, thiếu ngủ cũng có thể gây căng thẳng, nên để nâng cao chất lượng cuộc sống, đảm bảo giấc ngủ chất lượng là điều thiết yếu.", my: "မကြာသေးမီက သုတေသနအရ လုံလောက်တဲ့အိပ်စက်မှုက မှတ်ဉာဏ်ခိုင်မြဲမှုမှာ အရေးကြီးတဲ့အခန်းကဏ္ဍက ပါဝင်တယ်ဆိုတာ သိရှိခဲ့ပါတယ်။ ဒါ့အပြင် အိပ်စက်မှုမလုံလောက်ခြင်းက စိတ်ဖိစီးမှုကိုလည်း ဖြစ်စေနိုင်လို့ ဘဝအရည်အသွေးမြှင့်တင်ဖို့ အရည်အသွေးကောင်းတဲ့အိပ်စက်မှုကို သေချာစေဖို့ မရှိမဖြစ်လိုအပ်ပါတယ်။", ne: "हालैको अनुसन्धानले पर्याप्त निद्राले सम्झना स्थापनामा महत्त्वपूर्ण भूमिका खेल्ने देखाएको छ। साथै, निद्राको कमीले तनाव पनि निम्त्याउन सक्छ, त्यसैले जीवनस्तर बढाउन गुणस्तरीय निद्रा सुनिश्चित गर्नु आवश्यक छ।", ru: "Недавние исследования показывают, что достаточный сон играет важную роль в закреплении памяти. Кроме того, недостаток сна может вызывать стресс, поэтому для повышения качества жизни важно обеспечить качественный сон.", si: "මෑත පර්යේෂණවලින් පෙන්නුම් කරන්නේ ප්‍රමාණවත් නින්ද මතක ස්ථාපනයේ වැදගත් කාර්යභාරයක් ඉටු කරන බවයි. ඒවගේම, නින්ද ඌනතාවය ආතතියටද හේතු විය හැකි නිසා, ජීවන තත්ත්වය වැඩිදියුණු කිරීම සඳහා ගුණාත්මක නින්දක් සහතික කිරීම අත්‍යවශ්‍යයි." },
         choices: [
           "睡眠は記憶の定着に関係ない",
           "睡眠不足はストレスを軽減する",
@@ -22374,7 +22398,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "記憶の定着 = pembentukan memori, 睡眠不足 = kurang tidur, 不可欠 = penting",
+          { id: "記憶の定着 = pembentukan memori, 睡眠不足 = kurang tidur, 不可欠 = penting", en: "記憶の定着 = memory consolidation, 睡眠不足 = lack of sleep, 不可欠 = essential", ja: "記憶の定着＝記憶の定着、睡眠不足＝睡眠不足、不可欠＝不可欠", zh: "記憶の定着＝记忆巩固，睡眠不足＝睡眠不足，不可欠＝必不可少", ko: "記憶の定着＝기억 정착, 睡眠不足＝수면 부족, 不可欠＝필수적", vi: "記憶の定着 = củng cố trí nhớ, 睡眠不足 = thiếu ngủ, 不可欠 = thiết yếu", my: "記憶の定着 = မှတ်ဉာဏ်ခိုင်မြဲမှု, 睡眠不足 = အိပ်စက်မှုမလုံလောက်ခြင်း, 不可欠 = မရှိမဖြစ်", ne: "記憶の定着 = सम्झना स्थापना, 睡眠不足 = निद्राको कमी, 不可欠 = आवश्यक", ru: "記憶の定着 = закрепление памяти, 睡眠不足 = недостаток сна, 不可欠 = необходимо", si: "記憶の定着 = මතක ස්ථාපනය, 睡眠不足 = නින්ද ඌනතාවය, 不可欠 = අත්‍යවශ්‍ය" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -22382,7 +22406,7 @@ const JLPT_DATA = {
         id: "n1_12",
         title: "もんだい3 — Soal 2",
         jp: "今後の経済見通しについて、専門家の間では意見が分かれている。一部の専門家は、景気の回復が予想される一方で、他の専門家は、インフレーションの進行が経済成長の足かせとなる可能性を指摘している。",
-        hint: "Mengenai prospek ekonomi ke depan, pendapat para ahli terbagi. Beberapa ahli memperkirakan pemulihan ekonomi, sementara ahli lain menunjukkan bahwa inflasi dapat menjadi penghambat pertumbuhan ekonomi.",
+        hint: { id: "Mengenai prospek ekonomi ke depan, pendapat para ahli terbagi. Beberapa ahli memperkirakan pemulihan ekonomi, sementara ahli lain menunjukkan bahwa inflasi dapat menjadi penghambat pertumbuhan ekonomi.", en: "Regarding the future economic outlook, experts' opinions are divided. Some experts predict economic recovery, while others point out that inflation could become a hindrance to economic growth.", ja: "今後の景気見通しについて、専門家の意見が分かれています。景気の回復を予測する専門家がいる一方、インフレが経済成長の足かせになる可能性を指摘する専門家もいます。", zh: "关于未来的经济前景，专家意见分歧。一些专家预测经济复苏，而另一些专家指出通胀可能成为经济增长的障碍。", ko: "향후 경기 전망에 대해 전문가들의 의견이 갈립니다. 경기 회복을 예측하는 전문가가 있는 한편, 인플레이션이 경제 성장의 걸림돌이 될 가능성을 지적하는 전문가도 있습니다.", vi: "Về triển vọng kinh tế trong tương lai, ý kiến chuyên gia bị chia rẽ. Một số chuyên gia dự đoán phục hồi kinh tế, trong khi những người khác chỉ ra rằng lạm phát có thể trở thành trở ngại cho tăng trưởng kinh tế.", my: "အနာဂတ်စီးပွားရေးမျှော်မှန်းချက်နဲ့ပတ်သက်ပြီး ကျွမ်းကျင်သူတွေရဲ့ ထင်မြင်ချက်တွေ ကွဲပြားနေပါတယ်။ စီးပွားရေးပြန်လည်ကောင်းမွန်လာမယ်လို့ ခန့်မှန်းသူတွေရှိသလို ငွေကြေးဖောင်းပွမှုက စီးပွားရေးတိုးတက်မှုကို ဟန့်တားနိုင်တယ်လို့ ထောက်ပြသူတွေလည်းရှိပါတယ်။", ne: "भविष्यको आर्थिक दृष्टिकोणको बारेमा, विशेषज्ञहरूको राय विभाजित छ। केही विशेषज्ञले आर्थिक पुनरुत्थानको भविष्यवाणी गर्छन्, जबकि अरूले मुद्रास्फीति आर्थिक वृद्धिको बाधक बन्न सक्ने औंल्याउँछन्।", ru: "По поводу будущих экономических перспектив мнения экспертов разделились. Одни эксперты предсказывают восстановление экономики, другие указывают, что инфляция может стать препятствием для экономического роста.", si: "අනාගත ආර්ථික දැක්ම සම්බන්ධව, විශේෂඥයන්ගේ අදහස් බෙදී තිබේ. සමහර විශේෂඥයන් ආර්ථික ප්‍රතිසාධනය අනාවැකි කියන අතර, අනෙක් අය උද්ධමනය ආර්ථික වර්ධනයට බාධාවක් විය හැකි බව පෙන්වා දෙති." },
         choices: [
           "専門家の意見は一致している",
           "景気の回復は確実だ",
@@ -22391,7 +22415,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "意見が分かれている = pendapat terbagi, 景気の回復 = pemulihan ekonomi, 足かせ = penghambat",
+          { id: "意見が分かれている = pendapat terbagi, 景気の回復 = pemulihan ekonomi, 足かせ = penghambat", en: "意見が分かれている = opinions are divided, 景気の回復 = economic recovery, 足かせ = hindrance", ja: "意見が分かれている＝意見が分かれている、景気の回復＝景気の回復、足かせ＝足かせ", zh: "意見が分かれている＝意见分歧，景気の回復＝经济复苏，足かせ＝障碍", ko: "意見が分かれている＝의견이 갈리다, 景気の回復＝경기 회복, 足かせ＝걸림돌", vi: "意見が分かれている = ý kiến bị chia rẽ, 景気の回復 = phục hồi kinh tế, 足かせ = trở ngại", my: "意見が分かれている = ထင်မြင်ချက်ကွဲပြားခြင်း, 景気の回復 = စီးပွားရေးပြန်လည်ကောင်းမွန်ခြင်း, 足かせ = အဟန့်အတား", ne: "意見が分かれている = राय विभाजित, 景気の回復 = आर्थिक पुनरुत्थान, 足かせ = बाधक", ru: "意見が分かれている = мнения разделились, 景気の回復 = восстановление экономики, 足かせ = препятствие", si: "意見が分かれている = අදහස් බෙදී ඇත, 景気の回復 = ආර්ථික ප්‍රතිසාධනය, 足かせ = බාධාව" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22399,7 +22423,7 @@ const JLPT_DATA = {
         id: "n1_13",
         title: "もんだい3 — Soal 3",
         jp: "この都市では、人口の高齢化に伴い、医療サービスの需要が増加している。しかしながら、医療従事者の不足が深刻化しており、地域全体での対策が急務となっている。",
-        hint: "Di kota ini, permintaan layanan kesehatan meningkat seiring dengan penuaan populasi. Namun, kekurangan tenaga medis semakin parah, dan tindakan di seluruh wilayah menjadi mendesak.",
+        hint: { id: "Di kota ini, permintaan layanan kesehatan meningkat seiring dengan penuaan populasi. Namun, kekurangan tenaga medis semakin parah, dan tindakan di seluruh wilayah menjadi mendesak.", en: "In this city, demand for healthcare services is increasing along with the aging population. However, the shortage of medical staff is worsening, and city-wide measures have become urgent.", ja: "この街では、高齢化に伴い医療サービスへの需要が高まっています。でも、医療従事者の不足が深刻化しており、地域全体での対策が急務となっています。", zh: "在这个城市，随着人口老龄化，对医疗服务的需求正在增加。但医护人员短缺问题日益严重，全地区的应对措施成为当务之急。", ko: "이 도시에서는 고령화에 따라 의료 서비스에 대한 수요가 높아지고 있습니다. 하지만 의료종사자 부족이 심각해지고 있어 지역 전체의 대책이 시급한 과제가 되고 있습니다.", vi: "Ở thành phố này, nhu cầu dịch vụ y tế đang tăng lên cùng với già hóa dân số. Tuy nhiên, tình trạng thiếu nhân viên y tế đang trở nên nghiêm trọng, khiến các biện pháp trên toàn khu vực trở nên cấp bách.", my: "ဒီမြို့မှာ သက်ကြီးရွယ်အိုများပြားလာမှုနဲ့အတူ ဆေးကုသရေးဝန်ဆောင်မှုတောင်းဆိုမှု တိုးလာနေပါတယ်။ ဒါပေမယ့် ဆေးကုသရေးဝန်ထမ်း ပြတ်တောက်မှု ပိုဆိုးလာပြီး ဒေသတစ်ခုလုံးအတွက် အရေးပေါ်ကိစ္စဖြစ်နေပါတယ်။", ne: "यस सहरमा, वृद्धावस्थासँगै स्वास्थ्य सेवाको माग बढिरहेको छ। तर, स्वास्थ्यकर्मीको अभाव गम्भीर बन्दै गएकोले, सम्पूर्ण क्षेत्रका लागि उपायहरू जरुरी बनेका छन्।", ru: "В этом городе спрос на медицинские услуги растёт вместе со старением населения. Однако нехватка медицинского персонала обостряется, и меры в масштабах всего региона стали неотложными.", si: "මෙම නගරයේ, වයෝවෘද්ධ ජනගහනයත් සමඟ සෞඛ්‍ය සේවා ඉල්ලුම වැඩි වෙමින් පවතී. ඒත් වෛද්‍ය කාර්ය මණ්ඩල හිඟය උග්‍ර වෙමින් තිබෙන අතර, කලාපය පුරාම පියවර ගැනීම හදිසි කාරණයක් වී තිබේ." },
         choices: [
           "人口の高齢化で医療需要が減った",
           "医療従事者が十分にいる",
@@ -22408,7 +22432,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "高齢化 = penuaan, 医療従事者 = tenaga medis, 急務 = mendesak",
+          { id: "高齢化 = penuaan, 医療従事者 = tenaga medis, 急務 = mendesak", en: "高齢化 = aging population, 医療従事者 = medical staff, 急務 = urgent matter", ja: "高齢化＝高齢化、医療従事者＝医療従事者、急務＝急務", zh: "高齢化＝老龄化，医療従事者＝医护人员，急務＝当务之急", ko: "高齢化＝고령화, 医療従事者＝의료종사자, 急務＝시급한 과제", vi: "高齢化 = già hóa dân số, 医療従事者 = nhân viên y tế, 急務 = việc cấp bách", my: "高齢化 = သက်ကြီးရွယ်အိုများပြားလာခြင်း, 医療従事者 = ဆေးကုသရေးဝန်ထမ်း, 急務 = အရေးပေါ်ကိစ္စ", ne: "高齢化 = वृद्धावस्था, 医療従事者 = स्वास्थ्यकर्मी, 急務 = जरुरी काम", ru: "高齢化 = старение населения, 医療従事者 = медработники, 急務 = неотложная задача", si: "高齢化 = වයෝවෘද්ධ ජනගහනය, 医療従事者 = වෛද්‍ය කාර්ය මණ්ඩලය, 急務 = හදිසි කාරණය" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -22416,7 +22440,7 @@ const JLPT_DATA = {
         id: "n1_14",
         title: "もんだい3 — Soal 4",
         jp: "近年、企業の社会的責任（CSR）の重要性が高まっている。特に環境問題への取り組みや、地域社会への貢献が消費者からの評価に大きく影響するようになった。",
-        hint: "Akhir-akhir ini, pentingnya tanggung jawab sosial perusahaan (CSR) meningkat. Terutama upaya terhadap isu lingkungan dan kontribusi kepada masyarakat lokal sangat mempengaruhi penilaian dari konsumen.",
+        hint: { id: "Akhir-akhir ini, pentingnya tanggung jawab sosial perusahaan (CSR) meningkat. Terutama upaya terhadap isu lingkungan dan kontribusi kepada masyarakat lokal sangat mempengaruhi penilaian dari konsumen.", en: "Recently, the importance of corporate social responsibility (CSR) has increased. In particular, efforts on environmental issues and contributions to local communities greatly influence consumer evaluations.", ja: "最近、企業の社会的責任（CSR）の重要性が高まっています。特に、環境問題への取り組みや地域社会への貢献が消費者の評価に大きく影響しています。", zh: "最近，企业社会责任（CSR）的重要性日益提高。尤其是对环境问题的应对和对当地社区的贡献，极大地影响着消费者的评价。", ko: "최근 기업의 사회적 책임(CSR)의 중요성이 높아지고 있습니다. 특히 환경 문제에 대한 대응과 지역사회에 대한 공헌이 소비자 평가에 큰 영향을 미치고 있습니다.", vi: "Gần đây, tầm quan trọng của trách nhiệm xã hội doanh nghiệp (CSR) đang tăng lên. Đặc biệt, nỗ lực với vấn đề môi trường và đóng góp cho cộng đồng địa phương ảnh hưởng lớn đến đánh giá của người tiêu dùng.", my: "မကြာသေးမီက ကုမ္ပဏီရဲ့ လူမှုတာဝန်ခံမှု (CSR) အရေးကြီးမှု တိုးလာနေပါတယ်။ အထူးသဖြင့် သဘာဝပတ်ဝန်းကျင်ပြဿနာဖြေရှင်းမှုနဲ့ ဒေသခံလူ့အဖွဲ့အစည်းကို ပံ့ပိုးမှုက သုံးစွဲသူများရဲ့ အကဲဖြတ်မှုကို အလွန်သက်ရောက်စေပါတယ်။", ne: "आजकल, कर्पोरेट सामाजिक उत्तरदायित्व (CSR) को महत्त्व बढिरहेको छ। विशेष गरी, वातावरणीय समस्याप्रतिको प्रयास र स्थानीय समुदायमा योगदानले उपभोक्ताको मूल्याङ्कनमा ठूलो प्रभाव पारेको छ।", ru: "В последнее время растёт значимость корпоративной социальной ответственности (КСО). Особенно усилия по экологическим вопросам и вклад в местные сообщества сильно влияют на оценку потребителей.", si: "මෑතකදී, ආයතන සමාජ වගකීම (CSR) හි වැදගත්කම වැඩි වෙමින් තිබේ. විශේෂයෙන්, පාරිසරික ගැටලු සඳහා උත්සාහයන් සහ ප්‍රාදේශීය ප්‍රජාවන්ට දායකත්වය පාරිභෝගික ඇගයීම් වලට විශාල ලෙස බලපායි." },
         choices: [
           "CSRの重要性が低下している",
           "環境問題への取り組みは評価されない",
@@ -22425,7 +22449,7 @@ const JLPT_DATA = {
         ],
         answer: 2,
         explanation:
-          "CSR = tanggung jawab sosial perusahaan, 評価 = penilaian, 消費者 = konsumen",
+          { id: "CSR = tanggung jawab sosial perusahaan, 評価 = penilaian, 消費者 = konsumen", en: "CSR = corporate social responsibility, 評価 = evaluation, 消費者 = consumer", ja: "CSR＝CSR、評価＝評価、消費者＝消費者", zh: "CSR＝企业社会责任，評価＝评价，消費者＝消费者", ko: "CSR＝CSR, 評価＝평가, 消費者＝소비자", vi: "CSR = trách nhiệm xã hội doanh nghiệp, 評価 = đánh giá, 消費者 = người tiêu dùng", my: "CSR = ကုမ္ပဏီလူမှုတာဝန်ခံမှု, 評価 = အကဲဖြတ်မှု, 消費者 = သုံးစွဲသူ", ne: "CSR = कर्पोरेट सामाजिक उत्तरदायित्व, 評価 = मूल्याङ्कन, 消費者 = उपभोक्ता", ru: "CSR = корпоративная соц. ответственность, 評価 = оценка, 消費者 = потребитель", si: "CSR = ආයතන සමාජ වගකීම, 評価 = ඇගයීම, 消費者 = පාරිභෝගිකයා" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22433,7 +22457,7 @@ const JLPT_DATA = {
         id: "n1_15",
         title: "もんだい3 — Soal 5",
         jp: "新たな技術革新が産業界に大きな変革をもたらしている。特にAIとIoTの融合は、製造業の生産性向上に貢献するだけでなく、新たなビジネスモデルの創出にもつながっている。",
-        hint: "Inovasi teknologi baru membawa perubahan besar di dunia industri. Khususnya, integrasi AI dan IoT tidak hanya berkontribusi pada peningkatan produktivitas manufaktur tetapi juga mengarah pada penciptaan model bisnis baru.",
+        hint: { id: "Inovasi teknologi baru membawa perubahan besar di dunia industri. Khususnya, integrasi AI dan IoT tidak hanya berkontribusi pada peningkatan produktivitas manufaktur tetapi juga mengarah pada penciptaan model bisnis baru.", en: "New technological innovation is bringing major changes to the industrial world. In particular, the integration of AI and IoT is not only contributing to increased manufacturing productivity but also leading to the creation of new business models.", ja: "新しい技術革新が産業界に大きな変革をもたらしています。特に、AIとIoTの融合は、製造業の生産性向上に貢献するだけでなく、新しいビジネスモデルの創出にもつながっています。", zh: "新的技术创新给产业界带来了巨大变革。尤其是AI与IoT的融合，不仅有助于提高制造业生产力，还带来了新商业模式的创造。", ko: "새로운 기술 혁신이 산업계에 큰 변혁을 가져오고 있습니다. 특히 AI와 IoT의 융합은 제조업 생산성 향상에 기여할 뿐만 아니라 새로운 비즈니스 모델 창출로도 이어지고 있습니다.", vi: "Đổi mới công nghệ mới đang mang lại thay đổi lớn cho giới công nghiệp. Đặc biệt, sự kết hợp giữa AI và IoT không chỉ đóng góp vào việc tăng năng suất sản xuất mà còn dẫn đến việc tạo ra các mô hình kinh doanh mới.", my: "နည်းပညာတီထွင်ဆန်းသစ်မှုအသစ်များက စက်မှုလောကကို ကြီးမားတဲ့ ပြောင်းလဲမှုများ ဖြစ်ပေါ်စေပါတယ်။ အထူးသဖြင့် AI နဲ့ IoT ပေါင်းစည်းမှုက ထုတ်လုပ်မှုကဏ္ဍရဲ့ ထုတ်လုပ်နိုင်စွမ်းမြှင့်တင်မှုကိုသာမက စီးပွားရေးမော်ဒယ်အသစ်များ ဖန်တီးမှုကိုပါ ဆက်စပ်စေပါတယ်။", ne: "नयाँ प्रविधिक नवीनताले उद्योग जगतमा ठूलो परिवर्तन ल्याइरहेको छ। विशेष गरी, AI र IoT को एकीकरणले विनिर्माण उत्पादकत्व वृद्धिमा योगदान मात्र नभई नयाँ व्यापार मोडेल सिर्जनामा पनि नेतृत्व गरिरहेको छ।", ru: "Новые технологические инновации приносят значительные изменения в промышленность. В частности, интеграция ИИ и IoT не только способствует повышению производительности производства, но и ведёт к созданию новых бизнес-моделей.", si: "නව තාක්ෂණික නවෝත්පාදන කර්මාන්ත ලෝකයට විශාල වෙනස්කම් ගෙන එයි. විශේෂයෙන්, AI සහ IoT ඒකාබද්ධ වීම නිෂ්පාදන ක්ෂමතාව වැඩි කිරීමට දායක වීම පමණක් නොව නව ව්‍යාපාරික ආකෘති නිර්මාණය කිරීමටද මඟ පාදයි." },
         choices: [
           "技術革新は産業界に変化をもたらさない",
           "AIとIoTの融合は生産性向上に貢献する",
@@ -22442,7 +22466,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "技術革新 = inovasi teknologi, 変革 = perubahan, 融合 = integrasi",
+          { id: "技術革新 = inovasi teknologi, 変革 = perubahan, 融合 = integrasi", en: "技術革新 = technological innovation, 変革 = transformation, 融合 = integration", ja: "技術革新＝技術革新、変革＝変革、融合＝融合", zh: "技術革新＝技术创新，変革＝变革，融合＝融合", ko: "技術革新＝기술 혁신, 変革＝변혁, 融合＝융합", vi: "技術革新 = đổi mới công nghệ, 変革 = biến đổi, 融合 = kết hợp", my: "技術革新 = နည်းပညာတီထွင်ဆန်းသစ်မှု, 変革 = ပြောင်းလဲမှု, 融合 = ပေါင်းစည်းမှု", ne: "技術革新 = प्रविधिक नवीनता, 変革 = परिवर्तन, 融合 = एकीकरण", ru: "技術革新 = технологические инновации, 変革 = трансформация, 融合 = интеграция", si: "技術革新 = තාක්ෂණික නවෝත්පාදනය, 変革 = පරිවර්තනය, 融合 = ඒකාබද්ධ වීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22454,7 +22478,7 @@ const JLPT_DATA = {
         id: "n1_16",
         title: "もんだい4 — Soal 1",
         jp: "恐れ入りますが、こちらの書類にご記入いただいた上で、受付までお持ちいただけますでしょうか。",
-        hint: "Mohon maaf, setelah mengisi dokumen ini, bisa dibawa ke resepsionis?",
+        hint: { id: "Mohon maaf, setelah mengisi dokumen ini, bisa dibawa ke resepsionis?", en: "Excuse me, after filling out this document, could you take it to the receptionist?", ja: "恐れ入りますが、こちらの書類にご記入の上、受付までお持ちいただけますでしょうか。", zh: "不好意思，请填写这份文件后送到接待处，可以吗？", ko: "죄송하지만 이 서류를 작성하신 후 접수처로 가져다주실 수 있을까요?", vi: "Xin lỗi, sau khi điền vào tài liệu này, quý vị có thể mang đến quầy lễ tân không?", my: "တောင်းပန်ပါတယ်၊ ဒီစာရွက်ကို ဖြည့်ပြီးနောက် ကြိုဆိုရေးဆီ ယူသွားပေးနိုင်မလား။", ne: "माफ गर्नुहोस्, यो कागजात भरेपछि, स्वागत कक्षमा लैजान सकिन्छ?", ru: "Извините, не могли бы вы, заполнив этот документ, отнести его на стойку регистрации?", si: "සමාවෙන්න, මෙම ලේඛනය පුරවා ගත් පසු, පිළිගැනීමේ මේසයට ගෙනයා හැකිද?" },
         choices: [
           "書類を記入して持って行くよう頼んでいる",
           "書類を捨てるよう指示している",
@@ -22463,7 +22487,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "恐れ入ります = mohon maaf, ご記入 = mengisi, お持ちいただけます = bisa membawa",
+          { id: "恐れ入ります = mohon maaf, ご記入 = mengisi, お持ちいただけます = bisa membawa", en: "恐れ入ります = excuse me (formal), ご記入 = to fill in, お持ちいただけます = you could bring", ja: "恐れ入ります＝恐れ入ります、ご記入＝ご記入、お持ちいただけます＝お持ちいただけます", zh: "恐れ入ります＝不好意思，ご記入＝填写，お持ちいただけます＝可以带去", ko: "恐れ入ります＝죄송합니다, ご記入＝기입, お持ちいただけます＝가져다주실 수 있음", vi: "恐れ入ります = xin lỗi (trang trọng), ご記入 = điền vào, お持ちいただけます = có thể mang", my: "恐れ入ります = တောင်းပန်ပါသည်, ご記入 = ဖြည့်စွက်ခြင်း, お持ちいただけます = ယူသွားနိုင်ခြင်း", ne: "恐れ入ります = माफी (औपचारिक), ご記入 = भर्नु, お持ちいただけます = लैजान सकिने", ru: "恐れ入ります = извините (формально), ご記入 = заполнение, お持ちいただけます = могли бы принести", si: "恐れ入ります = සමාවෙන්න (විධිමත්), ご記入 = පිරවීම, お持ちいただけます = ගෙනයා හැකි" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22471,7 +22495,7 @@ const JLPT_DATA = {
         id: "n1_17",
         title: "もんだい4 — Soal 2",
         jp: "誠に申し訳ございませんが、ご依頼いただいた商品は在庫切れとなっておりまして、入荷までに少々お時間をいただくことになりそうです。",
-        hint: "Maaf sekali, barang yang Anda pesan sedang kehabisan stok, dan sepertinya akan memakan waktu sedikit sampai barang tiba.",
+        hint: { id: "Maaf sekali, barang yang Anda pesan sedang kehabisan stok, dan sepertinya akan memakan waktu sedikit sampai barang tiba.", en: "We're very sorry, the item you ordered is currently out of stock, and it seems it will take a little while for it to arrive.", ja: "申し訳ございませんが、ご注文の商品が現在在庫切れとなっており、入荷まで少しお時間がかかりそうです。", zh: "非常抱歉，您订购的商品目前缺货，到货可能还需要一些时间。", ko: "죄송하지만 주문하신 상품이 현재 품절이라 입고까지 시간이 조금 걸릴 것 같습니다.", vi: "Rất xin lỗi, sản phẩm quý vị đặt hiện đang hết hàng, có vẻ sẽ mất chút thời gian để có hàng.", my: "တောင်းပန်ပါတယ်၊ မှာယူထားတဲ့ ကုန်ပစ္စည်းက အခု ကုန်ကျန်ငြေပြတ်တောက်နေပြီး ရောက်ရှိဖို့ အချိန်နည်းငယ် ကြာနိုင်ပါတယ်။", ne: "धेरै माफी चाहन्छौं, तपाईंले अर्डर गर्नुभएको सामान अहिले स्टक सकिएको छ, र आउनको लागि केही समय लाग्ने देखिन्छ।", ru: "Приносим извинения, заказанный вами товар сейчас отсутствует на складе, и, кажется, потребуется немного времени, чтобы его получить.", si: "අපි ඉතා කනගාටු වෙනවා, ඔබ ඇණවුම් කළ භාණ්ඩය දැනට තොග ඉවරයි, ලැබීමට ටිකක් කාලයක් ගතවනු ඇති." },
         choices: [
           "商品が在庫切れであることを伝えている",
           "商品がすぐに届くことを伝えている",
@@ -22480,7 +22504,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "申し訳ございません = maaf, 在庫切れ = kehabisan stok, 入荷 = barang tiba",
+          { id: "申し訳ございません = maaf, 在庫切れ = kehabisan stok, 入荷 = barang tiba", en: "申し訳ございません = we're very sorry, 在庫切れ = out of stock, 入荷 = arrival of stock", ja: "申し訳ございません＝申し訳ございません、在庫切れ＝在庫切れ、入荷＝入荷", zh: "申し訳ございません＝非常抱歉，在庫切れ＝缺货，入荷＝到货", ko: "申し訳ございません＝죄송합니다, 在庫切れ＝품절, 入荷＝입고", vi: "申し訳ございません = rất xin lỗi, 在庫切れ = hết hàng, 入荷 = hàng về", my: "申し訳ございません = တောင်းပန်ပါသည်, 在庫切れ = ကုန်ကျန်ပြတ်တောက်ခြင်း, 入荷 = ရောက်ရှိခြင်း", ne: "申し訳ございません = धेरै माफी, 在庫切れ = स्टक सकिनु, 入荷 = स्टक आउनु", ru: "申し訳ございません = приносим извинения, 在庫切れ = нет в наличии, 入荷 = поступление товара", si: "申し訳ございません = ඉතා කනගාටුයි, 在庫切れ = තොග ඉවරයි, 入荷 = තොගය ලැබීම" },
         category: "belanja",
         difficulty: 5,
       },
@@ -22488,7 +22512,7 @@ const JLPT_DATA = {
         id: "n1_18",
         title: "もんだい4 — Soal 3",
         jp: "差し支えなければ、ご都合のよろしい日程をお知らせいただけますと幸いです。",
-        hint: "Jika tidak keberatan, kami akan sangat terbantu jika Anda memberi tahu kami jadwal yang cocok.",
+        hint: { id: "Jika tidak keberatan, kami akan sangat terbantu jika Anda memberi tahu kami jadwal yang cocok.", en: "If it's not too much trouble, it would be very helpful if you could let us know a convenient schedule.", ja: "差し支えなければ、ご都合の良い日程をお知らせいただけますと幸いです。", zh: "如果不麻烦的话，如能告知您方便的日期将非常感谢。", ko: "괜찮으시다면 편하신 일정을 알려주시면 감사하겠습니다.", vi: "Nếu không phiền, nếu quý vị có thể cho biết lịch trình thuận tiện thì rất cảm ơn.", my: "အဆင်ပြေရင် အဆင်ပြေတဲ့အချိန်ကို ပြောပြပေးရင် ကျေးဇူးအထူးတင်ပါတယ်။", ne: "असुविधा नभए, तपाईंको सुविधाजनक समय जानकारी दिनुभयो भने धेरै मद्दत हुनेछ।", ru: "Если это не затруднит, будем очень признательны, если вы сообщите удобное для вас время.", si: "අපහසුවක් නැත්නම්, ඔබට පහසු කාලසටහනක් දැනුම් දුන්නොත් ඉතා ප්‍රයෝජනවත් වේ." },
         choices: [
           "都合の良い日程を尋ねている",
           "日程を変更するよう依頼している",
@@ -22497,7 +22521,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "差し支えなければ = jika tidak keberatan, ご都合 = jadwal, 幸いです = akan terbantu",
+          { id: "差し支えなければ = jika tidak keberatan, ご都合 = jadwal, 幸いです = akan terbantu", en: "差し支えなければ = if it's not an inconvenience, ご都合 = your schedule, 幸いです = would be grateful", ja: "差し支えなければ＝差し支えなければ、ご都合＝ご都合、幸いです＝幸いです", zh: "差し支えなければ＝如果方便的话，ご都合＝方便的时间，幸いです＝将非常感谢", ko: "差し支えなければ＝괜찮으시다면, ご都合＝사정, 幸いです＝감사하겠습니다", vi: "差し支えなければ = nếu không phiền, ご都合 = lịch trình của quý vị, 幸いです = sẽ rất biết ơn", my: "差し支えなければ = အဆင်ပြေရင်, ご都合 = အဆင်ပြေချိန်, 幸いです = ကျေးဇူးတင်ပါသည်", ne: "差し支えなければ = असुविधा नभए, ご都合 = सुविधा, 幸いです = खुशी हुनेछ", ru: "差し支えなければ = если не затруднит, ご都合 = ваше расписание, 幸いです = были бы признательны", si: "差し支えなければ = අපහසුවක් නැත්නම්, ご都合 = ඔබේ පහසුව, 幸いです = ප්‍රසන්නයි" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22505,7 +22529,7 @@ const JLPT_DATA = {
         id: "n1_19",
         title: "もんだい4 — Soal 4",
         jp: "本件につきましては、慎重に検討を重ねた上で、最終的な結論を来週までにご報告いたします。",
-        hint: "Mengenai hal ini, setelah mempertimbangkan dengan hati-hati, kami akan melaporkan kesimpulan akhir minggu depan.",
+        hint: { id: "Mengenai hal ini, setelah mempertimbangkan dengan hati-hati, kami akan melaporkan kesimpulan akhir minggu depan.", en: "Regarding this matter, after repeated consideration, we will report the final conclusion next week.", ja: "本件につきまして、検討を重ねた結果、来週最終的な結論をご報告いたします。", zh: "关于此事，经过反复讨论，我们将于下周报告最终结论。", ko: "본건에 대해 검토를 거듭한 결과, 다음 주 최종 결론을 보고드리겠습니다.", vi: "Về vấn đề này, sau khi xem xét nhiều lần, chúng tôi sẽ báo cáo kết luận cuối cùng vào tuần sau.", my: "ဒီကိစ္စနဲ့ပတ်သက်ပြီး ထပ်ခါထပ်ခါ စဉ်းစားခဲ့ရလဒ်အနေနဲ့ လာမည့်အပတ်မှာ နောက်ဆုံးကောက်ချက်ကို အစီရင်ခံပါမယ်။", ne: "यस विषयमा, बारम्बार विचार गरेको नतिजाको रूपमा, अर्को हप्ता अन्तिम निष्कर्ष रिपोर्ट गर्नेछौं।", ru: "По данному вопросу, после многократного рассмотрения, мы доложим окончательное заключение на следующей неделе.", si: "මෙම කාරණාව සම්බන්ධව, නැවත නැවත සලකා බැලීමෙන් පසු, ලබන සතියේ අවසාන නිගමනය වාර්තා කරන්නෙමු." },
         choices: [
           "結論をすぐに報告する",
           "慎重に検討してから結論を報告する",
@@ -22514,7 +22538,7 @@ const JLPT_DATA = {
         ],
         answer: 1,
         explanation:
-          "検討を重ねた = mempertimbangkan, 最終的な結論 = kesimpulan akhir, ご報告 = melaporkan",
+          { id: "検討を重ねた = mempertimbangkan, 最終的な結論 = kesimpulan akhir, ご報告 = melaporkan", en: "検討を重ねた = after repeated deliberation, 最終的な結論 = final conclusion, ご報告 = to report", ja: "検討を重ねた＝検討を重ねた、最終的な結論＝最終的な結論、ご報告＝ご報告", zh: "検討を重ねた＝反复讨论，最終的な結論＝最终结论，ご報告＝报告", ko: "検討を重ねた＝검토를 거듭하다, 最終的な結論＝최종 결론, ご報告＝보고", vi: "検討を重ねた = xem xét nhiều lần, 最終的な結論 = kết luận cuối cùng, ご報告 = báo cáo", my: "検討を重ねた = ထပ်ခါထပ်ခါစဉ်းစားခြင်း, 最終的な結論 = နောက်ဆုံးကောက်ချက်, ご報告 = အစီရင်ခံခြင်း", ne: "検討を重ねた = बारम्बार विचार, 最終的な結論 = अन्तिम निष्कर्ष, ご報告 = रिपोर्ट", ru: "検討を重ねた = после многократного рассмотрения, 最終的な結論 = окончательное заключение, ご報告 = доклад", si: "検討を重ねた = නැවත නැවත සලකා බැලීම, 最終的な結論 = අවසාන නිගමනය, ご報告 = වාර්තා කිරීම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22522,7 +22546,7 @@ const JLPT_DATA = {
         id: "n1_20",
         title: "もんだい4 — Soal 5",
         jp: "今後とも変わらぬご愛顧を賜りますよう、お願い申し上げます。",
-        hint: "Kami mohon dukungan Anda yang terus-menerus di masa depan.",
+        hint: { id: "Kami mohon dukungan Anda yang terus-menerus di masa depan.", en: "We kindly ask for your continued support in the future.", ja: "今後とも変わらぬご愛顧を賜りますようお願い申し上げます。", zh: "今后也请一如既往地惠顾，敬请关照。", ko: "앞으로도 변함없는 애정 어린 성원을 부탁드립니다.", vi: "Kính mong quý vị tiếp tục ủng hộ như trước.", my: "နောင်တွင်လည်း မပြောင်းလဲသော ထောက်ခံမှုကို ပေးဆက်ပါလို့ တောင်းဆိုပါတယ်။", ne: "भविष्यमा पनि निरन्तर सहयोगको लागि अनुरोध गर्दछौं।", ru: "Просим вас и в дальнейшем оказывать нам неизменную поддержку.", si: "අනාගතයේදීද ඔබේ නොවෙනස් වූ අනුග්‍රහය අපේක්ෂා කරමු." },
         choices: [
           "今後の支援を求めている",
           "商品の値上げを伝えている",
@@ -22531,7 +22555,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "変わらぬ = tidak berubah, ご愛顧 = dukungan pelanggan, 賜ります = mohon diberikan",
+          { id: "変わらぬ = tidak berubah, ご愛顧 = dukungan pelanggan, 賜ります = mohon diberikan", en: "変わらぬ = unchanging, ご愛顧 = patronage/support, 賜ります = to receive (humble)", ja: "変わらぬ＝変わらぬ、ご愛顧＝ご愛顧、賜ります＝賜ります", zh: "変わらぬ＝一如既往，ご愛顧＝惠顾，賜ります＝承蒙赐予", ko: "変わらぬ＝변함없는, ご愛顧＝애정 어린 성원, 賜ります＝받다（겸양어）", vi: "変わらぬ = không đổi, ご愛顧 = sự ủng hộ, 賜ります = nhận được (khiêm nhường)", my: "変わらぬ = မပြောင်းလဲသော, ご愛顧 = ထောက်ခံမှု, 賜ります = ခံယူခြင်း (နှိမ့်ချ)", ne: "変わらぬ = अपरिवर्तित, ご愛顧 = सहयोग, 賜ります = प्राप्त गर्नु (नम्र)", ru: "変わらぬ = неизменный, ご愛顧 = покровительство, 賜ります = получить (скромно)", si: "変わらぬ = නොවෙනස්, ご愛顧 = අනුග්‍රහය, 賜ります = ලැබීම (නිහතමානී)" },
         category: "belanja",
         difficulty: 5,
       },
@@ -22543,7 +22567,7 @@ const JLPT_DATA = {
         id: "n1_21",
         title: "もんだい5 — Soal 1",
         jp: "この注意書きをよくお読みいただき、ご不明な点がございましたら、遠慮なく担当者までお問い合わせください。",
-        hint: "Mohon baca petunjuk ini dengan baik, dan jika ada yang kurang jelas, jangan ragu untuk menghubungi petugas yang bertanggung jawab.",
+        hint: { id: "Mohon baca petunjuk ini dengan baik, dan jika ada yang kurang jelas, jangan ragu untuk menghubungi petugas yang bertanggung jawab.", en: "Please read this notice carefully, and if anything is unclear, don't hesitate to contact the person in charge.", ja: "こちらの注意書きをよくお読みいただき、ご不明な点がございましたら、遠慮なく担当者までお問い合わせください。", zh: "请仔细阅读此说明，如有不清楚的地方，请随时联系负责人。", ko: "이 안내문을 잘 읽어주시고, 궁금한 점이 있으시면 주저하지 마시고 담당자에게 문의해 주세요.", vi: "Xin hãy đọc kỹ lưu ý này, nếu có điểm nào chưa rõ, xin đừng ngần ngại liên hệ người phụ trách.", my: "ဒီသတိပေးချက်ကို သေချာဖတ်ပြီး ရှင်းလင်းချက်မရှိတာများရှိရင် တွန့်ဆုတ်ခြင်းမရှိဘဲ တာဝန်ခံကို ဆက်သွယ်ပါ။", ne: "यो सूचना राम्ररी पढ्नुहोस्, र केही अस्पष्ट भएमा, संकोच नमानी जिम्मेवार व्यक्तिलाई सम्पर्क गर्नुहोस्।", ru: "Пожалуйста, внимательно прочитайте это уведомление, и если что-то неясно, не стесняйтесь обращаться к ответственному лицу.", si: "කරුණාකර මෙම දැන්වීම හොඳින් කියවා, කිසියම් අපැහැදිලි කරුණක් තිබේ නම්, පසුබට නොවී වගකිව යුතු පුද්ගලයා අමතන්න." },
         choices: [
           "注意書きを読んでから問い合わせるよう指示している",
           "注意書きを読む必要はないと伝えている",
@@ -22552,7 +22576,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "注意書き = petunjuk, ご不明な点 = hal yang kurang jelas, 遠慮なく = jangan ragu",
+          { id: "注意書き = petunjuk, ご不明な点 = hal yang kurang jelas, 遠慮なく = jangan ragu", en: "注意書き = notice, ご不明な点 = unclear points, 遠慮なく = without hesitation", ja: "注意書き＝注意書き、ご不明な点＝ご不明な点、遠慮なく＝遠慮なく", zh: "注意書き＝说明，ご不明な点＝不清楚的地方，遠慮なく＝不客气", ko: "注意書き＝안내문, ご不明な点＝궁금한 점, 遠慮なく＝주저 말고", vi: "注意書き = lưu ý, ご不明な点 = điểm chưa rõ, 遠慮なく = không ngần ngại", my: "注意書き = သတိပေးချက်, ご不明な点 = ရှင်းလင်းချက်မရှိမှု, 遠慮なく = တွန့်ဆုတ်ခြင်းမရှိဘဲ", ne: "注意書き = सूचना, ご不明な点 = अस्पष्ट बिन्दु, 遠慮なく = संकोच नगरी", ru: "注意書き = уведомление, ご不明な点 = неясные моменты, 遠慮なく = без колебаний", si: "注意書き = දැන්වීම, ご不明な点 = අපැහැදිලි කරුණු, 遠慮なく = පසුබට නොවී" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22560,7 +22584,7 @@ const JLPT_DATA = {
         id: "n1_22",
         title: "もんだい5 — Soal 2",
         jp: "送信前に、必ずファイルの内容をご確認の上、添付ファイルが正しく添付されているかもご確認ください。",
-        hint: "Sebelum mengirim, pastikan untuk memeriksa isi file dan juga memastikan file terlampir dengan benar.",
+        hint: { id: "Sebelum mengirim, pastikan untuk memeriksa isi file dan juga memastikan file terlampir dengan benar.", en: "Before sending, be sure to check the file contents and also make sure the attached file is correct.", ja: "送信前に、ファイルの内容をご確認いただき、添付ファイルが正しいことも確かめてください。", zh: "发送前，请确认文件内容，同时确保附件正确无误。", ko: "전송 전에 파일 내용을 확인하시고 첨부파일이 올바른지도 확인해 주세요.", vi: "Trước khi gửi, hãy kiểm tra nội dung file và cũng xác nhận file đính kèm chính xác.", my: "ပို့ခြင်းမပြုမီ ဖိုင်အကြောင်းအရာကို စစ်ဆေးပြီး ပူးတွဲဖိုင်မှန်ကန်မှုကိုလည်း သေချာအောင်လုပ်ပါ။", ne: "पठाउनु अघि, फाइलको सामग्री जाँच गर्नुहोस् र संलग्न फाइल सही छ भनी पनि सुनिश्चित गर्नुहोस्।", ru: "Перед отправкой обязательно проверьте содержимое файла, а также убедитесь, что вложенный файл правильный.", si: "යැවීමට පෙර, ගොනු අන්තර්ගතය පරීක්ෂා කර, ඇමුණුම නිවැරදිද යන්නද තහවුරු කරන්න." },
         choices: [
           "ファイルの確認と添付の確認を指示している",
           "ファイルを確認せずに送信するよう指示している",
@@ -22569,7 +22593,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "送信前に = sebelum mengirim, ご確認 = periksa, 添付ファイル = file terlampir",
+          { id: "送信前に = sebelum mengirim, ご確認 = periksa, 添付ファイル = file terlampir", en: "送信前に = before sending, ご確認 = to check, 添付ファイル = attached file", ja: "送信前に＝送信前に、ご確認＝ご確認、添付ファイル＝添付ファイル", zh: "送信前に＝发送前，ご確認＝确认，添付ファイル＝附件", ko: "送信前に＝전송 전에, ご確認＝확인, 添付ファイル＝첨부파일", vi: "送信前に = trước khi gửi, ご確認 = kiểm tra, 添付ファイル = file đính kèm", my: "送信前に = ပို့ခြင်းမပြုမီ, ご確認 = စစ်ဆေးခြင်း, 添付ファイル = ပူးတွဲဖိုင်", ne: "送信前に = पठाउनु अघि, ご確認 = जाँच, 添付ファイル = संलग्न फाइल", ru: "送信前に = перед отправкой, ご確認 = проверка, 添付ファイル = вложенный файл", si: "送信前に = යැවීමට පෙර, ご確認 = තහවුරු කිරීම, 添付ファイル = ඇමුණුම" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22577,7 +22601,7 @@ const JLPT_DATA = {
         id: "n1_23",
         title: "もんだい5 — Soal 3",
         jp: "この書類は、各部署の責任者が自署の上、総務部まで提出してください。なお、提出期限は今月の末日までとなっております。",
-        hint: "Dokumen ini harus ditandatangani oleh kepala masing-masing departemen dan diserahkan ke bagian umum. Batas waktu penyerahan adalah akhir bulan ini.",
+        hint: { id: "Dokumen ini harus ditandatangani oleh kepala masing-masing departemen dan diserahkan ke bagian umum. Batas waktu penyerahan adalah akhir bulan ini.", en: "This document must be signed by the head of each department and submitted to the general affairs department. The submission deadline is the end of this month.", ja: "この書類は各部署の責任者が署名し、総務部へ提出してください。提出期限は今月末です。", zh: "这份文件请各部门负责人签字后提交至总务部。提交截止日期为本月底。", ko: "이 서류는 각 부서 책임자가 서명하여 총무부에 제출해 주세요. 제출 기한은 이번 달 말입니다.", vi: "Tài liệu này cần được trưởng mỗi bộ phận ký tên và nộp cho phòng tổng vụ. Hạn nộp là cuối tháng này.", my: "ဒီစာရွက်ကို ဌာနတစ်ခုစီရဲ့ တာဝန်ခံက လက်မှတ်ရေးပြီး အထွေထွေရေးရာဌာနကို တင်ပြပါ။ တင်ပြရမည့်သတ်မှတ်ရက်က ဒီလကုန်ပါ။", ne: "यो कागजात प्रत्येक विभागका प्रमुखले हस्ताक्षर गरी सामान्य प्रशासन विभागमा पेश गर्नुहोस्। पेश गर्ने अन्तिम समय यस महिनाको अन्त्य हो।", ru: "Этот документ должен быть подписан руководителем каждого отдела и подан в общий отдел. Срок подачи — до конца этого месяца.", si: "මෙම ලේඛනය එක් එක් අංශයේ ප්‍රධානියා විසින් අත්සන් කර පොදු කටයුතු අංශයට භාර දිය යුතුයි. ඉදිරිපත් කිරීමේ අවසන් දිනය මේ මාසේ අගයි." },
         choices: [
           "責任者の署名が必要で、期限は今月末だ",
           "署名は不要で、期限は来月だ",
@@ -22586,7 +22610,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "自署 = tanda tangan sendiri, 総務部 = bagian umum, 提出期限 = batas waktu penyerahan",
+          { id: "自署 = tanda tangan sendiri, 総務部 = bagian umum, 提出期限 = batas waktu penyerahan", en: "自署 = personal signature, 総務部 = general affairs department, 提出期限 = submission deadline", ja: "自署＝自署、総務部＝総務部、提出期限＝提出期限", zh: "自署＝亲笔签名，総務部＝总务部，提出期限＝提交截止日", ko: "自署＝자필 서명, 総務部＝총무부, 提出期限＝제출 기한", vi: "自署 = tự ký tên, 総務部 = phòng tổng vụ, 提出期限 = hạn nộp", my: "自署 = ကိုယ်တိုင်လက်မှတ်ရေးခြင်း, 総務部 = အထွေထွေရေးရာဌာန, 提出期限 = တင်ပြရမည့်သတ်မှတ်ရက်", ne: "自署 = आफ्नै हस्ताक्षर, 総務部 = सामान्य प्रशासन विभाग, 提出期限 = पेश गर्ने अन्तिम समय", ru: "自署 = личная подпись, 総務部 = отдел общих дел, 提出期限 = срок подачи", si: "自署 = පුද්ගලික අත්සන, 総務部 = පොදු කටයුතු අංශය, 提出期限 = ඉදිරිපත් කිරීමේ අවසන් දිනය" },
         category: "kerja",
         difficulty: 5,
       },
@@ -22594,7 +22618,7 @@ const JLPT_DATA = {
         id: "n1_24",
         title: "もんだい5 — Soal 4",
         jp: "本製品をご使用になる前に、必ず安全上の注意事項をよくお読みになり、正しい使用方法を守ってご使用ください。",
-        hint: "Sebelum menggunakan produk ini, pastikan untuk membaca petunjuk keselamatan dengan baik dan ikuti cara penggunaan yang benar.",
+        hint: { id: "Sebelum menggunakan produk ini, pastikan untuk membaca petunjuk keselamatan dengan baik dan ikuti cara penggunaan yang benar.", en: "Before using this product, be sure to read the safety instructions carefully and follow the correct usage method.", ja: "この製品を使用する前に、安全上の注意事項をよくお読みになり、正しい使用方法に従ってください。", zh: "使用本产品前，请仔细阅读安全注意事项，并遵循正确的使用方法。", ko: "이 제품을 사용하기 전에 안전상의 주의사항을 잘 읽으시고 올바른 사용법을 따라주세요.", vi: "Trước khi sử dụng sản phẩm này, hãy đọc kỹ các lưu ý an toàn và tuân theo cách sử dụng đúng.", my: "ဒီထုတ်ကုန်ကို မသုံးမီ ဘေးကင်းရေးသတိပေးချက်များကို သေချာဖတ်ပြီး မှန်ကန်တဲ့အသုံးပြုနည်းကို လိုက်နာပါ။", ne: "यो उत्पादन प्रयोग गर्नुअघि, सुरक्षा सावधानीहरू राम्ररी पढ्नुहोस् र सही प्रयोग विधि पालना गर्नुहोस्।", ru: "Перед использованием этого продукта внимательно прочитайте меры безопасности и следуйте правильному способу использования.", si: "මෙම නිෂ්පාදනය භාවිත කිරීමට පෙර, ආරක්ෂක අවවාද හොඳින් කියවා නිවැරදි භාවිත ක්‍රමය අනුගමනය කරන්න." },
         choices: [
           "安全上の注意事項を読んでから使用するよう指示している",
           "注意事項を読まずに使用しても良い",
@@ -22603,7 +22627,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "安全上の注意事項 = petunjuk keselamatan, お読みになり = baca, 正しい使用方法 = cara penggunaan yang benar",
+          { id: "安全上の注意事項 = petunjuk keselamatan, お読みになり = baca, 正しい使用方法 = cara penggunaan yang benar", en: "安全上の注意事項 = safety precautions, お読みになり = to read (honorific), 正しい使用方法 = correct usage method", ja: "安全上の注意事項＝安全上の注意事項、お読みになり＝お読みになり、正しい使用方法＝正しい使用方法", zh: "安全上の注意事項＝安全注意事项，お読みになり＝阅读（敬语），正しい使用方法＝正确使用方法", ko: "安全上の注意事項＝안전상의 주의사항, お読みになり＝읽으시고（존경어）, 正しい使用方法＝올바른 사용법", vi: "安全上の注意事項 = lưu ý an toàn, お読みになり = đọc (kính ngữ), 正しい使用方法 = cách sử dụng đúng", my: "安全上の注意事項 = ဘေးကင်းရေးသတိပေးချက်, お読みになり = ဖတ်ခြင်း (ဂုဏ်ပြု), 正しい使用方法 = မှန်ကန်တဲ့အသုံးပြုနည်း", ne: "安全上の注意事項 = सुरक्षा सावधानी, お読みになり = पढ्नु (सम्मानसूचक), 正しい使用方法 = सही प्रयोग विधि", ru: "安全上の注意事項 = меры безопасности, お読みになり = прочитать (почтительно), 正しい使用方法 = правильный способ использования", si: "安全上の注意事項 = ආරක්ෂක අවවාද, お読みになり = කියවීම (ගෞරවනීය), 正しい使用方法 = නිවැරදි භාවිත ක්‍රමය" },
         category: "sekolah",
         difficulty: 5,
       },
@@ -22611,7 +22635,7 @@ const JLPT_DATA = {
         id: "n1_25",
         title: "もんだい5 — Soal 5",
         jp: "このたびのシステム更新に伴い、一時的にサービスがご利用いただけない時間帯がございます。ご迷惑をおかけいたしますが、何卒ご了承くださいますようお願い申し上げます。",
-        hint: "Sehubungan dengan pembaruan sistem kali ini, ada waktu dimana layanan tidak dapat digunakan. Kami mohon maaf atas ketidaknyamanannya dan memohon pengertian Anda.",
+        hint: { id: "Sehubungan dengan pembaruan sistem kali ini, ada waktu dimana layanan tidak dapat digunakan. Kami mohon maaf atas ketidaknyamanannya dan memohon pengertian Anda.", en: "Regarding this system update, there will be times when the service is unavailable. We apologize for the inconvenience and ask for your understanding.", ja: "今回のシステム更新に伴い、サービスをご利用いただけない時間帯がございます。ご不便をおかけしますが、ご了承ください。", zh: "随着本次系统更新，将有一段时间无法使用服务。给您带来不便，敬请谅解。", ko: "이번 시스템 업데이트에 따라 서비스를 이용하실 수 없는 시간대가 있습니다. 불편을 드려 죄송하지만 양해 부탁드립니다.", vi: "Cùng với việc cập nhật hệ thống lần này, sẽ có khoảng thời gian không thể sử dụng dịch vụ. Xin lỗi vì sự bất tiện, mong quý vị thông cảm.", my: "ဒီစနစ်အသစ်ပြောင်းလဲမှုနဲ့အတူ ဝန်ဆောင်မှုကို အသုံးပြုလို့မရတဲ့ အချိန်ကာလများရှိပါလိမ့်မယ်။ အနှောင့်အယှက်ဖြစ်စေမှာ တောင်းပန်ပါတယ်၊ နားလည်ပေးပါ။", ne: "यस पटकको प्रणाली अद्यावधिकसँगै, सेवा प्रयोग गर्न नसकिने समय अवधि हुनेछ। असुविधाको लागि माफी चाहन्छौं, बुझ्नुहोस्।", ru: "В связи с этим обновлением системы будут периоды, когда сервис будет недоступен. Приносим извинения за неудобства и просим понимания.", si: "මෙම පද්ධති යාවත්කාලීන කිරීමත් සමඟ, සේවාව භාවිත කළ නොහැකි කාල පරාසයන් ඇති වේ. අපහසුතාවයට කණගාටුයි, කරුණාකර තේරුම් ගන්න." },
         choices: [
           "システム更新で一時的にサービス停止があることを伝えている",
           "システム更新は行われない",
@@ -22620,7 +22644,7 @@ const JLPT_DATA = {
         ],
         answer: 0,
         explanation:
-          "システム更新 = pembaruan sistem, 一時的に = sementara, ご了承ください = mohon pengertian",
+          { id: "システム更新 = pembaruan sistem, 一時的に = sementara, ご了承ください = mohon pengertian", en: "システム更新 = system update, 一時的に = temporarily, ご了承ください = please understand", ja: "システム更新＝システム更新、一時的に＝一時的に、ご了承ください＝ご了承ください", zh: "システム更新＝系统更新，一時的に＝暂时，ご了承ください＝敬请谅解", ko: "システム更新＝시스템 업데이트, 一時的に＝일시적으로, ご了承ください＝양해 부탁드립니다", vi: "システム更新 = cập nhật hệ thống, 一時的に = tạm thời, ご了承ください = mong thông cảm", my: "システム更新 = စနစ်အသစ်ပြောင်းလဲမှု, 一時的に = ယာယီ, ご了承ください = နားလည်ပေးပါ", ne: "システム更新 = प्रणाली अद्यावधिक, 一時的に = अस्थायी रूपमा, ご了承ください = बुझ्नुहोस्", ru: "システム更新 = обновление системы, 一時的に = временно, ご了承ください = просим понимания", si: "システム更新 = පද්ධති යාවත්කාලීන කිරීම, 一時的に = තාවකාලිකව, ご了承ください = කරුණාකර තේරුම් ගන්න" },
         category: "kerja",
         difficulty: 5,
       },
@@ -23321,9 +23345,9 @@ function renderJLPTList() {
         item.jp
       }</div>
         <div class="jlpt-hint" id="jhint-${cardIndex}" style="display:none">${
-        item.hint || ""
+        tl(item.hint) || ""
       }</div>
-        <div class="jlpt-question">${item.title}</div>
+        <div class="jlpt-question">${jlptTitle(item.title)}</div>
         <div class="jlpt-choices">${opts}</div>
         <div class="jlpt-feedback" id="jlpt-feedback-${cardIndex}" style="display:none"></div>
       </div>`;
@@ -23472,10 +23496,10 @@ function answerJLPT(cardIndex, selectedIndex, correctIndex) {
         state.jlptCat === data.cats[0] || it.title.startsWith(state.jlptCat),
     );
     const item = items[cardIndex];
-    if (item && item.explanation) {
+    if (item && tl(item.explanation)) {
       feedbackDiv.innerHTML += `
         <div style="margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--accent3);">
-          💡 ${item.explanation}
+          💡 ${tl(item.explanation)}
         </div>`;
     }
   }

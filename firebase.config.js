@@ -6,15 +6,7 @@ import {
   doc,
   getDoc,
   setDoc,
-  collection,
-  query,
-  orderBy,
-  getDocs,
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-import {
-  getFunctions,
-  httpsCallable,
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAAddFJYOuX6GVdhxVtzEG7G-zZS2gekQk",
@@ -30,7 +22,6 @@ const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export const functions = getFunctions(app);
 export const storage = getStorage(app);
 
 export async function getUserData(userId) {
@@ -118,49 +109,5 @@ export async function syncProgressStats() {
     await setDoc(userRef, { vocabCount, kanjiCount, bunpouCount }, { merge: true });
   } catch (error) {
     console.error("Error syncing progress stats ke Firestore:", error);
-  }
-}
-
-/**
- * Memanggil Cloud Function verifyGooglePlayPurchase setelah purchaseProduct()
- * dari plugin @capgo/native-purchases sukses di client. purchaseToken TIDAK
- * pernah dipercaya begitu saja — Cloud Function ini memverifikasinya ke Play
- * Developer API dulu, baru mengaktifkan Premium.
- * Mengembalikan { isPremium, premiumExpiry }.
- */
-export async function verifyGooglePlayPurchase(purchaseToken) {
-  const callable = httpsCallable(functions, "verifyGooglePlayPurchase");
-  const result = await callable({ purchaseToken });
-  return result.data;
-}
-
-/**
- * Memanggil Cloud Function checkPremiumStatus. Kalau user sudah pernah punya
- * purchaseToken tersimpan, status-nya selalu diverifikasi ulang LIVE ke Play
- * Developer API (bukan cuma baca cache Firestore) supaya perubahan seperti
- * refund, pembatalan, atau perpanjangan langsung ketahuan.
- */
-export async function checkPremiumStatus() {
-  const callable = httpsCallable(functions, "checkPremiumStatus");
-  const result = await callable();
-  return result.data; // { isPremium, premiumExpiry }
-}
-
-/**
- * Mengambil riwayat pembayaran user dari Firestore
- * (users/{uid}/payments), diurutkan dari yang terbaru.
- * Data ini ditulis oleh Cloud Function verifyGooglePlayPurchase (pembelian
- * awal) dan playRtdnHandler (perpanjangan/pembatalan/refund) — bukan dari
- * client — jadi aman dibaca langsung tanpa lewat callable.
- */
-export async function getPaymentHistory(userId) {
-  try {
-    const paymentsRef = collection(db, "users", userId, "payments");
-    const q = query(paymentsRef, orderBy("paidAt", "desc"));
-    const snap = await getDocs(q);
-    return snap.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
-  } catch (error) {
-    console.error("Error getting payment history:", error);
-    return [];
   }
 }

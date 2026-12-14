@@ -6,7 +6,6 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "install:all": "npm install",
-    "build:upgrade": "esbuild upgrade.js --bundle --format=esm --outfile=www/upgrade.js --external:https://www.gstatic.com/*",
     "sync:www": "powershell -ExecutionPolicy Bypass -File sync-web-assets.ps1",
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
     "deploy:functions": "firebase deploy --only functions",

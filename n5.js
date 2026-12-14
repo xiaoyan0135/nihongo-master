@@ -2,23 +2,35 @@
    JLPT N5 - Data Lengkap untuk Lulus Ujian
    ======================================== */
 
-import { getCurrentLang } from "./translations.js";
+import {
+  getCurrentLang,
+  applyTranslations,
+  getContentText,
+  getTranslation,
+} from "./translations.js";
 
 // Ambil teks sesuai bahasa aktif user.
 // Mendukung field lama (string biasa) maupun field baru (objek per-bahasa),
 // jadi bagian yang belum diterjemahkan tetap tampil (fallback ke id/en).
 function pick(field) {
+  const lang = getCurrentLang();
   if (field && typeof field === "object") {
-    const lang = getCurrentLang();
+    if (field[lang] != null) return field[lang];
+    const src = field.id ?? field.en;
+    if (src != null) {
+      const viaMap = getContentText(src, lang);
+      if (viaMap != null) return viaMap;
+    }
     return (
-      field[lang] ??
       field.id ??
       field.en ??
       Object.values(field).find((v) => v) ??
       ""
     );
   }
-  return field;
+  // field berupa string biasa: coba peta terjemahan berdasarkan teksnya
+  const viaMap = getContentText(field, lang);
+  return viaMap != null ? viaMap : field;
 }
 
 // ==================== DATA ====================
@@ -13415,7 +13427,7 @@ function renderVocab() {
   }
 
   const countEl = document.getElementById("vocab-count");
-  if (countEl) countEl.innerText = `${filtered.length} kata`;
+  if (countEl) countEl.innerText = `${filtered.length} ${getTranslation("jlpt_unitKata")}`;
 
   console.log(`📊 Menampilkan ${filtered.length} kosakata`);
 
@@ -13457,7 +13469,7 @@ function renderVocab() {
       <div class="vocab-example">例: ${v.example}</div>
       <div class="vocab-example-trans">${pick(v.trans)}</div>
       <button class="btn-learn" onclick="toggleLearn('vocab','${v.jp}')">
-        ${progress.learnedVocab.includes(v.jp) ? "✓ Sudah" : "+ Tandai"}
+        ${progress.learnedVocab.includes(v.jp) ? getTranslation("jlpt_markLearned") : getTranslation("jlpt_markButton")}
       </button>
     </div>
   `,
@@ -13482,7 +13494,7 @@ function renderKanji() {
   }
 
   const countEl = document.getElementById("kanji-count");
-  if (countEl) countEl.innerText = `${filtered.length} kanji`;
+  if (countEl) countEl.innerText = `${filtered.length} ${getTranslation("jlpt_unitKanji")}`;
 
   console.log(`📊 Menampilkan ${filtered.length} kanji`);
 
@@ -13510,14 +13522,14 @@ function renderKanji() {
             (ex) => `
           <div style="display:flex;align-items:baseline;gap:0.4rem;flex-wrap:wrap;">
             <ruby style="font-size:0.95rem;color:var(--text);">${ex.word}<rt style="font-size:0.55em;color:var(--accent3);font-weight:400;">${ex.reading}</rt></ruby>
-            <span style="font-size:0.78rem;color:#888;">— ${ex.meaning}</span>
+            <span style="font-size:0.78rem;color:#888;">— ${pick(ex.meaning)}</span>
           </div>
         `,
           )
           .join("")}
       </div>
       <button class="btn-learn" onclick="toggleLearn('kanji','${k.char}')">
-        ${progress.learnedKanji.includes(k.char) ? "✓ Sudah" : "+ Tandai"}
+        ${progress.learnedKanji.includes(k.char) ? getTranslation("jlpt_markLearned") : getTranslation("jlpt_markButton")}
       </button>
     </div>
   `,
@@ -13543,7 +13555,7 @@ function renderGrammar() {
   }
 
   const countEl = document.getElementById("bunpou-count");
-  if (countEl) countEl.innerText = `${filtered.length} pola`;
+  if (countEl) countEl.innerText = `${filtered.length} ${getTranslation("jlpt_unitPola")}`;
 
   console.log(`📊 Menampilkan ${filtered.length} grammar`);
 
@@ -13557,7 +13569,7 @@ function renderGrammar() {
       <div class="grammar-desc">${pick(g.meaning)}</div>
       ${
         g.structure
-          ? `<div class="grammar-structure" style="font-size:0.8rem;font-weight:600;margin-top:0.4rem;padding:0.3rem 0.5rem;background:rgba(255,255,255,0.06);border-radius:6px;">📐 Pola: ${g.structure}</div>`
+          ? `<div class="grammar-structure" style="font-size:0.8rem;font-weight:600;margin-top:0.4rem;padding:0.3rem 0.5rem;background:rgba(255,255,255,0.06);border-radius:6px;">${getTranslation("jlpt_patternLabel")} ${pick(g.structure)}</div>`
           : ""
       }
       ${
@@ -13578,7 +13590,7 @@ function renderGrammar() {
           : ""
       }
       <button class="btn-learn" onclick="toggleLearn('grammar','${g.pattern}')">
-        ${progress.learnedGrammar.includes(g.pattern) ? "✓ Sudah" : "+ Tandai"}
+        ${progress.learnedGrammar.includes(g.pattern) ? getTranslation("jlpt_markLearned") : getTranslation("jlpt_markButton")}
       </button>
     </div>
   `,
@@ -13607,7 +13619,7 @@ function renderReading() {
         .map(
           (q, j) => `
         <div class="reading-question" id="rq-${i}-${j}">
-          <p><strong>Soal ${j + 1}:</strong> ${q.text}</p>
+          <p><strong>${getTranslation("jlpt_dokkaiQuestionLabel").replace("{n}", j + 1)}</strong> ${q.text}</p>
           <div class="reading-options">
             ${q.options
               .map(
@@ -13685,13 +13697,13 @@ function checkDokkaiAnswers() {
         feedbackEl.style.display = "block";
         let statusHtml;
         if (selected === null) {
-          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(255,193,7,0.15);border-left:3px solid #ffc107;">⚠️ Belum dijawab. Jawaban yang benar: <strong>${
+          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(255,193,7,0.15);border-left:3px solid #ffc107;">${getTranslation("jlpt_dokkaiUnanswered")} <strong>${
             q.options[q.correct]
           }</strong></div>`;
         } else if (isCorrect) {
-          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(76,175,80,0.15);border-left:3px solid #4caf50;">✅ Benar!</div>`;
+          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(76,175,80,0.15);border-left:3px solid #4caf50;">${getTranslation("jlpt_dokkaiCorrect")}</div>`;
         } else {
-          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(244,67,54,0.15);border-left:3px solid #f44336;">❌ Kurang tepat. Jawaban yang benar: <strong>${
+          statusHtml = `<div style="margin-top:0.5rem;padding:0.5rem 0.7rem;border-radius:8px;background:rgba(244,67,54,0.15);border-left:3px solid #f44336;">${getTranslation("jlpt_dokkaiWrong")} <strong>${
             q.options[q.correct]
           }</strong></div>`;
         }
@@ -13711,8 +13723,13 @@ function checkDokkaiAnswers() {
   const scoreEl = document.getElementById("dokkai-score");
   if (scoreEl) {
     const percent = Math.round((correct / total) * 100);
+    const scoreText = getTranslation("jlpt_dokkaiScoreTemplate")
+      .replace("{correct}", correct)
+      .replace("{total}", total)
+      .replace("{percent}", percent)
+      .replace("{quizNum}", progress.quizDone);
     scoreEl.style.display = "block";
-    scoreEl.innerHTML = `📊 Skor: ${correct}/${total} (${percent}%) — Quiz ke-${progress.quizDone} selesai! <button class="btn-check" style="margin-left:0.8rem;" onclick="renderReading()">🔄 Ulangi Latihan</button>`;
+    scoreEl.innerHTML = `${scoreText} <button class="btn-check" style="margin-left:0.8rem;" onclick="renderReading()">${getTranslation("jlpt_repeatPractice")}</button>`;
     scoreEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
@@ -13721,6 +13738,10 @@ function checkDokkaiAnswers() {
 
 function init() {
   console.log("🚀 N5.js init() dipanggil");
+
+  // Terapkan terjemahan UI statis (tab, judul, placeholder, tombol) sesuai
+  // bahasa aktif yang dipilih user.
+  applyTranslations();
 
   // Tab switching
   document.querySelectorAll(".tab-btn").forEach((btn) => {
